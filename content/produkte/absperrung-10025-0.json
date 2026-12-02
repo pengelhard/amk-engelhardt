@@ -1,0 +1,118 @@
+{
+  "artikelnummer": "10025.0",
+  "name": "Absperrgitter schwer",
+  "slug": "absperrung-10025-0",
+  "kategorie": "Bauzaun & Absperrgitter",
+  "unterkategorie": "Absperrgitter",
+  "mieten": false,
+  "kaufen": true,
+  "status": "verfuegbar",
+  "einzelstueck": false,
+  "preis": null,
+  "kurzbeschreibung": "Absperrgitter schwer.",
+  "kurzmass": "2.500 × 1.100 mm · 19 kg",
+  "beschreibung": "10025.0 ist die schwere Version des Absperrzauns, analog zum Modell 10026. Sie ist mehr als 3 Kilo schwerer und kann – auf besonderen Wunsch unserer Kunden – auch mit einer reflektierenden Tafel ausgestattet werden. Dieses Modell ist mit einer Haken-Öse ausgestattet, die das Aufstellen des gesamten Zaunsystems erheblich erleichtert.",
+  "technische_daten": [
+    {
+      "schluessel": "Das Paket",
+      "wert": "50"
+    },
+    {
+      "schluessel": "Maße",
+      "wert": "2500mm x 1100 mm"
+    },
+    {
+      "schluessel": "Querrohr",
+      "wert": "⌀ 38"
+    },
+    {
+      "schluessel": "H/Ö",
+      "wert": "Ja"
+    },
+    {
+      "schluessel": "Stäbe",
+      "wert": "19"
+    },
+    {
+      "schluessel": "Gewicht",
+      "wert": "19 kg"
+    }
+  ],
+  "bilder": [
+    {
+      "pfad": "images/kk/absperrung-10025-0.webp",
+      "alt": "Absperrgitter schwer",
+      "breite": 1200,
+      "hoehe": 675,
+      "klein": "images/kk/absperrung-10025-0-640.webp"
+    }
+  ],
+  "zubehoer": [],
+  "varianten": [],
+  "sortierung": 58,
+  "quelle": "https://kkservice.de/absperrgitter/",
+  "abschnitt": "Gitter",
+  "liste": true,
+  "seite": true,
+  "layout": "standard",
+  "bildzuschnitt": "klein",
+  "pdf": "https://kkservice.de/download/10025.0.pdf",
+  "katalog": {
+    "slug": "absperrung-10025-0",
+    "name": "Absperrgitter schwer",
+    "kat": "verkehrssicherung",
+    "gruppe": "Gitter",
+    "lead": "Absperrgitter schwer.",
+    "bild": "images/kk/absperrung-10025-0.webp",
+    "bildSmall": "images/kk/absperrung-10025-0-640.webp",
+    "width": 1200,
+    "height": 675,
+    "alt": "Absperrgitter schwer",
+    "kicker": "2.500 × 1.100 mm · 19 kg",
+    "specs": [
+      [
+        "Das Paket",
+        "50"
+      ],
+      [
+        "Maße",
+        "2500mm x 1100 mm"
+      ],
+      [
+        "Querrohr",
+        "⌀ 38"
+      ],
+      [
+        "H/Ö",
+        "Ja"
+      ],
+      [
+        "Stäbe",
+        "19"
+      ],
+      [
+        "Gewicht",
+        "19 kg"
+      ]
+    ],
+    "quelle": "https://kkservice.de/wp-content/uploads/2024/09/10025.0-1280-x-720.webp",
+    "seite": "https://kkservice.de/absperrgitter/",
+    "code": "10025.0",
+    "rechte": "Nutzungsrecht in Klärung",
+    "preis": null,
+    "bestand": null,
+    "shop": "gitter",
+    "attr": {
+      "breite": "2,5 m",
+      "hoehe": "1,1 m",
+      "art": "Schwer"
+    },
+    "text": [
+      "10025.0 ist die schwere Version des Absperrzauns, analog zum Modell 10026. Sie ist mehr als 3 Kilo schwerer und kann – auf besonderen Wunsch unserer Kunden – auch mit einer reflektierenden Tafel ausgestattet werden. Dieses Modell ist mit einer Haken-Öse ausgestattet, die das Aufstellen des gesamten Zaunsystems erheblich erleichtert."
+    ],
+    "pdf": "https://kkservice.de/download/10025.0.pdf",
+    "modi": [
+      "kauf"
+    ]
+  }
+}

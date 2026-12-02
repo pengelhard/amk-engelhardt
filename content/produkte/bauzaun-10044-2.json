@@ -1,0 +1,129 @@
+{
+  "artikelnummer": "10044.2",
+  "name": "Bauzaun Profi Exklusiv 3,5 × 2,5 m",
+  "slug": "bauzaun-10044-2",
+  "kategorie": "Bauzaun & Absperrgitter",
+  "unterkategorie": "Bauzaun",
+  "mieten": false,
+  "kaufen": true,
+  "status": "verfuegbar",
+  "einzelstueck": false,
+  "preis": null,
+  "kurzbeschreibung": "Offenes Gitterfeld. Vollfeuerverzinkt.",
+  "kurzmass": "3,5 × 2,5 m · 26,5 kg",
+  "beschreibung": "Mobilzaun Profi Exklusiv 10044.2 ist auf einem Rahmen aus 28 mm x 1,1 mm horizontalem Rohr und 40 mm x 1,1 mm vertikalem Rohr aufgebaut, die zusammen mit verschweißten 3 mm dicken Drähten ein Netz von 50×300 bilden.",
+  "technische_daten": [
+    {
+      "schluessel": "Querrohr",
+      "wert": "28 x 1.4 mm"
+    },
+    {
+      "schluessel": "Standrohr",
+      "wert": "40 x 1.4 mm"
+    },
+    {
+      "schluessel": "Mittelrohr",
+      "wert": "28 x 1.4 mm"
+    },
+    {
+      "schluessel": "horizontaler Draht",
+      "wert": "3 mm"
+    },
+    {
+      "schluessel": "vertikaler Draht",
+      "wert": "3 mm"
+    },
+    {
+      "schluessel": "Maschenweite",
+      "wert": "50 x 300"
+    },
+    {
+      "schluessel": "Gewicht",
+      "wert": "26,5 kg"
+    }
+  ],
+  "bilder": [
+    {
+      "pfad": "images/kk/bauzaun-10044-2.webp",
+      "alt": "Bauzaun Profi Exklusiv 3,5 × 2,5 m",
+      "breite": 1200,
+      "hoehe": 675,
+      "klein": "images/kk/bauzaun-10044-2-640.webp"
+    }
+  ],
+  "zubehoer": [],
+  "varianten": [],
+  "sortierung": 9,
+  "quelle": "https://kkservice.de/2-5m-zaune/",
+  "abschnitt": "2,5 m",
+  "liste": true,
+  "seite": true,
+  "layout": "standard",
+  "bildzuschnitt": "klein",
+  "pdf": "https://kkservice.de/download/10044.2.pdf",
+  "katalog": {
+    "slug": "bauzaun-10044-2",
+    "name": "Bauzaun Profi Exklusiv 3,5 × 2,5 m",
+    "kat": "bauzaun",
+    "gruppe": "2,5 m",
+    "lead": "Offenes Gitterfeld. Vollfeuerverzinkt.",
+    "bild": "images/kk/bauzaun-10044-2.webp",
+    "bildSmall": "images/kk/bauzaun-10044-2-640.webp",
+    "width": 1200,
+    "height": 675,
+    "alt": "Bauzaun Profi Exklusiv 3,5 × 2,5 m",
+    "kicker": "3,5 × 2,5 m · 26,5 kg",
+    "specs": [
+      [
+        "Querrohr",
+        "28 x 1.4 mm"
+      ],
+      [
+        "Standrohr",
+        "40 x 1.4 mm"
+      ],
+      [
+        "Mittelrohr",
+        "28 x 1.4 mm"
+      ],
+      [
+        "horizontaler Draht",
+        "3 mm"
+      ],
+      [
+        "vertikaler Draht",
+        "3 mm"
+      ],
+      [
+        "Maschenweite",
+        "50 x 300"
+      ],
+      [
+        "Gewicht",
+        "26,5 kg"
+      ]
+    ],
+    "quelle": "https://kkservice.de/wp-content/uploads/2024/09/1044.2-1280-x-720.webp",
+    "seite": "https://kkservice.de/2-5m-zaune/",
+    "code": "10044.2",
+    "rechte": "Nutzungsrecht in Klärung",
+    "preis": null,
+    "bestand": null,
+    "shop": "bauzaune",
+    "attr": {
+      "breite": "3,5 m",
+      "hoehe": "2,5 m",
+      "masche": "50 x 300",
+      "draht": "3 mm",
+      "standrohr": "40 x 1.4 mm",
+      "oberflaeche": "Vollfeuerverzinkt"
+    },
+    "text": [
+      "Mobilzaun Profi Exklusiv 10044.2 ist auf einem Rahmen aus 28 mm x 1,1 mm horizontalem Rohr und 40 mm x 1,1 mm vertikalem Rohr aufgebaut, die zusammen mit verschweißten 3 mm dicken Drähten ein Netz von 50×300 bilden."
+    ],
+    "pdf": "https://kkservice.de/download/10044.2.pdf",
+    "modi": [
+      "kauf"
+    ]
+  }
+}

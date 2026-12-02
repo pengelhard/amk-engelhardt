@@ -1,0 +1,121 @@
+{
+  "artikelnummer": "10069.13",
+  "name": "Bauzaun Press 3,5 × 2,0 m, 17,1 kg",
+  "slug": "bauzaun-10069-13",
+  "kategorie": "Bauzaun & Absperrgitter",
+  "unterkategorie": "Bauzaun",
+  "mieten": false,
+  "kaufen": true,
+  "status": "verfuegbar",
+  "einzelstueck": false,
+  "preis": null,
+  "kurzbeschreibung": "Offenes Gitterfeld.",
+  "kurzmass": "3,5 × 2,0 m · 17,1 kg",
+  "beschreibung": "Das Modell des Gitterrosts Profi Press Economy 10069.13 ist zweifellos das stabilste Modell dieser PRESS-Serie. Die dickeren vertikalen und horizontalen Rohre – 1,2 mm – sowie der dickere vertikale und horizontale Draht – 3,8 mm – machen das Gitter extrem stabil und widerstandsfähig gegen mechanische Belastungen, wiederholte Montagen und den Transport. Die Standardmaschenweite beträgt 100 x 300 mm, das Gewicht eines Gitters beträgt 17,1 kg.",
+  "technische_daten": [
+    {
+      "schluessel": "Querrohr",
+      "wert": "25 x 1.2 mm"
+    },
+    {
+      "schluessel": "Standrohr",
+      "wert": "40 x 1.2 mm"
+    },
+    {
+      "schluessel": "horizontaler Draht",
+      "wert": "3.8 mm"
+    },
+    {
+      "schluessel": "vertikaler Draht",
+      "wert": "3.8 mm"
+    },
+    {
+      "schluessel": "Maschenweite",
+      "wert": "100 x 300"
+    },
+    {
+      "schluessel": "Gewicht",
+      "wert": "17,1 kg"
+    }
+  ],
+  "bilder": [
+    {
+      "pfad": "images/kk/bauzaun-10069-10.webp",
+      "alt": "Bauzaun Press 3,5 × 2,0 m, 17,1 kg",
+      "breite": 1200,
+      "hoehe": 821,
+      "klein": "images/kk/bauzaun-10069-10-640.webp"
+    }
+  ],
+  "zubehoer": [],
+  "varianten": [],
+  "sortierung": 13,
+  "quelle": "https://kkservice.de/vorverzinkte-zaune/",
+  "abschnitt": "Vorverzinkt",
+  "liste": true,
+  "seite": true,
+  "layout": "standard",
+  "bildzuschnitt": "klein",
+  "pdf": "https://kkservice.pl/download/10069.13.pdf",
+  "katalog": {
+    "slug": "bauzaun-10069-13",
+    "name": "Bauzaun Press 3,5 × 2,0 m, 17,1 kg",
+    "kat": "bauzaun",
+    "gruppe": "Vorverzinkt",
+    "lead": "Offenes Gitterfeld.",
+    "bild": "images/kk/bauzaun-10069-10.webp",
+    "bildSmall": "images/kk/bauzaun-10069-10-640.webp",
+    "width": 1200,
+    "height": 821,
+    "alt": "Bauzaun Press 3,5 × 2,0 m, 17,1 kg",
+    "kicker": "3,5 × 2,0 m · 17,1 kg",
+    "specs": [
+      [
+        "Querrohr",
+        "25 x 1.2 mm"
+      ],
+      [
+        "Standrohr",
+        "40 x 1.2 mm"
+      ],
+      [
+        "horizontaler Draht",
+        "3.8 mm"
+      ],
+      [
+        "vertikaler Draht",
+        "3.8 mm"
+      ],
+      [
+        "Maschenweite",
+        "100 x 300"
+      ],
+      [
+        "Gewicht",
+        "17,1 kg"
+      ]
+    ],
+    "quelle": "https://kkservice.de/wp-content/uploads/2026/03/10069.10.webp",
+    "seite": "https://kkservice.de/vorverzinkte-zaune/",
+    "code": "10069.13",
+    "rechte": "Nutzungsrecht in Klärung",
+    "preis": null,
+    "bestand": null,
+    "shop": "bauzaune",
+    "attr": {
+      "breite": "3,5 m",
+      "hoehe": "2,0 m",
+      "masche": "100 x 300",
+      "draht": "3.8 mm",
+      "standrohr": "40 x 1.2 mm",
+      "oberflaeche": "Vorverzinkt"
+    },
+    "text": [
+      "Das Modell des Gitterrosts Profi Press Economy 10069.13 ist zweifellos das stabilste Modell dieser PRESS-Serie. Die dickeren vertikalen und horizontalen Rohre – 1,2 mm – sowie der dickere vertikale und horizontale Draht – 3,8 mm – machen das Gitter extrem stabil und widerstandsfähig gegen mechanische Belastungen, wiederholte Montagen und den Transport. Die Standardmaschenweite beträgt 100 x 300 mm, das Gewicht eines Gitters beträgt 17,1 kg."
+    ],
+    "pdf": "https://kkservice.pl/download/10069.13.pdf",
+    "modi": [
+      "kauf"
+    ]
+  }
+}

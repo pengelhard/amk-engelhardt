@@ -1,0 +1,121 @@
+{
+  "artikelnummer": "10039.3",
+  "name": "Bauzaun Profi Round 3,5 × 2,0 m",
+  "slug": "bauzaun-10039-3",
+  "kategorie": "Bauzaun & Absperrgitter",
+  "unterkategorie": "Bauzaun",
+  "mieten": false,
+  "kaufen": true,
+  "status": "verfuegbar",
+  "einzelstueck": false,
+  "preis": null,
+  "kurzbeschreibung": "Offenes Gitterfeld. Vollfeuerverzinkt. Haken und Ösen verbinden die Felder.",
+  "kurzmass": "3,5 × 2,0 m · 16 kg",
+  "beschreibung": "Das Modell 10039.3 zeichnet sich neben der verstärkten Konstruktion und dem dickeren, geschweißten 4mm-Draht durch sein Design in Form von profilierten Ecken aus. Dieses Modell ist außerdem mit Haken/Ösen ausgestattet, um die Möglichkeit der Befestigung von Feldern zu erhöhen. Maschenweite 100×300. Gewicht 16kg.",
+  "technische_daten": [
+    {
+      "schluessel": "Querrohr",
+      "wert": "28 x 1.1 mm"
+    },
+    {
+      "schluessel": "Standrohr",
+      "wert": "40 x 1.1 mm"
+    },
+    {
+      "schluessel": "horizontaler Draht",
+      "wert": "4 mm"
+    },
+    {
+      "schluessel": "vertikaler Draht",
+      "wert": "4 mm"
+    },
+    {
+      "schluessel": "Maschenweite",
+      "wert": "100 x 300"
+    },
+    {
+      "schluessel": "Gewicht",
+      "wert": "16 kg"
+    }
+  ],
+  "bilder": [
+    {
+      "pfad": "images/kk/bauzaun-10039-3.webp",
+      "alt": "Bauzaun Profi Round 3,5 × 2,0 m",
+      "breite": 1200,
+      "hoehe": 675,
+      "klein": "images/kk/bauzaun-10039-3-640.webp"
+    }
+  ],
+  "zubehoer": [],
+  "varianten": [],
+  "sortierung": 7,
+  "quelle": "https://kkservice.de/2m-zaune/",
+  "abschnitt": "2,0 m",
+  "liste": true,
+  "seite": true,
+  "layout": "standard",
+  "bildzuschnitt": "klein",
+  "pdf": "https://kkservice.de/download/10039.3.pdf",
+  "katalog": {
+    "slug": "bauzaun-10039-3",
+    "name": "Bauzaun Profi Round 3,5 × 2,0 m",
+    "kat": "bauzaun",
+    "gruppe": "2,0 m",
+    "lead": "Offenes Gitterfeld. Vollfeuerverzinkt. Haken und Ösen verbinden die Felder.",
+    "bild": "images/kk/bauzaun-10039-3.webp",
+    "bildSmall": "images/kk/bauzaun-10039-3-640.webp",
+    "width": 1200,
+    "height": 675,
+    "alt": "Bauzaun Profi Round 3,5 × 2,0 m",
+    "kicker": "3,5 × 2,0 m · 16 kg",
+    "specs": [
+      [
+        "Querrohr",
+        "28 x 1.1 mm"
+      ],
+      [
+        "Standrohr",
+        "40 x 1.1 mm"
+      ],
+      [
+        "horizontaler Draht",
+        "4 mm"
+      ],
+      [
+        "vertikaler Draht",
+        "4 mm"
+      ],
+      [
+        "Maschenweite",
+        "100 x 300"
+      ],
+      [
+        "Gewicht",
+        "16 kg"
+      ]
+    ],
+    "quelle": "https://kkservice.de/wp-content/uploads/2024/09/10039.3-1280-x-720.webp",
+    "seite": "https://kkservice.de/2m-zaune/",
+    "code": "10039.3",
+    "rechte": "Nutzungsrecht in Klärung",
+    "preis": null,
+    "bestand": null,
+    "shop": "bauzaune",
+    "attr": {
+      "breite": "3,5 m",
+      "hoehe": "2,0 m",
+      "masche": "100 x 300",
+      "draht": "4 mm",
+      "standrohr": "40 x 1.1 mm",
+      "oberflaeche": "Vollfeuerverzinkt"
+    },
+    "text": [
+      "Das Modell 10039.3 zeichnet sich neben der verstärkten Konstruktion und dem dickeren, geschweißten 4mm-Draht durch sein Design in Form von profilierten Ecken aus. Dieses Modell ist außerdem mit Haken/Ösen ausgestattet, um die Möglichkeit der Befestigung von Feldern zu erhöhen. Maschenweite 100×300. Gewicht 16kg."
+    ],
+    "pdf": "https://kkservice.de/download/10039.3.pdf",
+    "modi": [
+      "kauf"
+    ]
+  }
+}

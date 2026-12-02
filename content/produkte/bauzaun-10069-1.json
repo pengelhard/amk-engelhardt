@@ -1,0 +1,121 @@
+{
+  "artikelnummer": "10069.1",
+  "name": "Bauzaun Profi Press engmaschig 3,5 × 2,0 m",
+  "slug": "bauzaun-10069-1",
+  "kategorie": "Bauzaun & Absperrgitter",
+  "unterkategorie": "Bauzaun",
+  "mieten": false,
+  "kaufen": true,
+  "status": "verfuegbar",
+  "einzelstueck": false,
+  "preis": null,
+  "kurzbeschreibung": "Offenes Gitterfeld. Engmaschig.",
+  "kurzmass": "3,5 × 2,0 m · 22 kg",
+  "beschreibung": "Unter allen Mobilzäunen verdient der Mobilzaun Profi Economy Plus 10069.1 besondere Aufmerksamkeit. Neben seiner Standardkonstruktion und der Zinkbeschichtung zeichnet er sich durch eine sehr kleine Masche von 35×150 aus, die vor dem Überklettern schützt. Das Gewicht eines Paneels beträgt 22 kg.",
+  "technische_daten": [
+    {
+      "schluessel": "Querrohr",
+      "wert": "25 x 1.1 mm"
+    },
+    {
+      "schluessel": "Standrohr",
+      "wert": "40 x 1.1 mm"
+    },
+    {
+      "schluessel": "horizontaler Draht",
+      "wert": "3 mm"
+    },
+    {
+      "schluessel": "vertikaler Draht",
+      "wert": "2.5 mm"
+    },
+    {
+      "schluessel": "Maschenweite",
+      "wert": "35 x 150"
+    },
+    {
+      "schluessel": "Gewicht",
+      "wert": "22 kg"
+    }
+  ],
+  "bilder": [
+    {
+      "pfad": "images/kk/bauzaun-10069-1.webp",
+      "alt": "Bauzaun Profi Press engmaschig 3,5 × 2,0 m",
+      "breite": 1200,
+      "hoehe": 675,
+      "klein": "images/kk/bauzaun-10069-1-640.webp"
+    }
+  ],
+  "zubehoer": [],
+  "varianten": [],
+  "sortierung": 15,
+  "quelle": "https://kkservice.de/vorverzinkte-zaune/",
+  "abschnitt": "Vorverzinkt",
+  "liste": true,
+  "seite": true,
+  "layout": "standard",
+  "bildzuschnitt": "klein",
+  "pdf": "https://kkservice.de/download/10069.1.pdf",
+  "katalog": {
+    "slug": "bauzaun-10069-1",
+    "name": "Bauzaun Profi Press engmaschig 3,5 × 2,0 m",
+    "kat": "bauzaun",
+    "gruppe": "Vorverzinkt",
+    "lead": "Offenes Gitterfeld. Engmaschig.",
+    "bild": "images/kk/bauzaun-10069-1.webp",
+    "bildSmall": "images/kk/bauzaun-10069-1-640.webp",
+    "width": 1200,
+    "height": 675,
+    "alt": "Bauzaun Profi Press engmaschig 3,5 × 2,0 m",
+    "kicker": "3,5 × 2,0 m · 22 kg",
+    "specs": [
+      [
+        "Querrohr",
+        "25 x 1.1 mm"
+      ],
+      [
+        "Standrohr",
+        "40 x 1.1 mm"
+      ],
+      [
+        "horizontaler Draht",
+        "3 mm"
+      ],
+      [
+        "vertikaler Draht",
+        "2.5 mm"
+      ],
+      [
+        "Maschenweite",
+        "35 x 150"
+      ],
+      [
+        "Gewicht",
+        "22 kg"
+      ]
+    ],
+    "quelle": "https://kkservice.de/wp-content/uploads/2024/09/10069.1-1280-x-720.webp",
+    "seite": "https://kkservice.de/vorverzinkte-zaune/",
+    "code": "10069.1",
+    "rechte": "Nutzungsrecht in Klärung",
+    "preis": null,
+    "bestand": null,
+    "shop": "bauzaune",
+    "attr": {
+      "breite": "3,5 m",
+      "hoehe": "2,0 m",
+      "masche": "35 x 150",
+      "draht": "2.5 mm",
+      "standrohr": "40 x 1.1 mm",
+      "oberflaeche": "Vorverzinkt"
+    },
+    "text": [
+      "Unter allen Mobilzäunen verdient der Mobilzaun Profi Economy Plus 10069.1 besondere Aufmerksamkeit. Neben seiner Standardkonstruktion und der Zinkbeschichtung zeichnet er sich durch eine sehr kleine Masche von 35×150 aus, die vor dem Überklettern schützt. Das Gewicht eines Paneels beträgt 22 kg."
+    ],
+    "pdf": "https://kkservice.de/download/10069.1.pdf",
+    "modi": [
+      "kauf"
+    ]
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "artikelnummer": "10014",
+  "name": "Bodenplatte",
+  "slug": "zubehoer-10014",
+  "kategorie": "Bauzaun & Absperrgitter",
+  "unterkategorie": "Zaunzubehör",
+  "mieten": false,
+  "kaufen": true,
+  "status": "verfuegbar",
+  "einzelstueck": false,
+  "preis": null,
+  "kurzbeschreibung": "Für den Stand im Boden.",
+  "kurzmass": "",
+  "beschreibung": "",
+  "technische_daten": [],
+  "bilder": [
+    {
+      "pfad": "images/kk/zubehoer-10014.webp",
+      "alt": "Bodenplatte",
+      "breite": 1024,
+      "hoehe": 576,
+      "klein": "images/kk/zubehoer-10014-640.webp"
+    }
+  ],
+  "zubehoer": [],
+  "varianten": [],
+  "sortierung": 39,
+  "quelle": "https://kkservice.de/zubehor/",
+  "abschnitt": "Zubehör",
+  "liste": true,
+  "seite": true,
+  "layout": "standard",
+  "bildzuschnitt": "klein",
+  "katalog": {
+    "slug": "zubehoer-10014",
+    "name": "Bodenplatte",
+    "kat": "bauzaun",
+    "gruppe": "Zubehör",
+    "lead": "Für den Stand im Boden.",
+    "bild": "images/kk/zubehoer-10014.webp",
+    "bildSmall": "images/kk/zubehoer-10014-640.webp",
+    "width": 1024,
+    "height": 576,
+    "alt": "Bodenplatte",
+    "kicker": "",
+    "specs": [],
+    "quelle": "https://kkservice.de/wp-content/uploads/2024/09/10066-.webp",
+    "seite": "https://kkservice.de/zubehor/",
+    "code": "10014",
+    "rechte": "Nutzungsrecht in Klärung",
+    "preis": null,
+    "bestand": null,
+    "shop": "zubehoer",
+    "attr": {
+      "art": "Bodenhalter"
+    },
+    "text": [],
+    "pdf": null,
+    "modi": [
+      "kauf"
+    ]
+  }
+}

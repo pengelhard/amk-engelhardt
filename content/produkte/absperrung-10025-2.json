@@ -1,0 +1,102 @@
+{
+  "artikelnummer": "10025.2",
+  "name": "Eingangsschleusensystem - Seitenteil",
+  "slug": "absperrung-10025-2",
+  "kategorie": "Bauzaun & Absperrgitter",
+  "unterkategorie": "Schleusen",
+  "mieten": false,
+  "kaufen": true,
+  "status": "verfuegbar",
+  "einzelstueck": false,
+  "preis": null,
+  "kurzbeschreibung": "Eingangsschleusensystem - Seitenteil.",
+  "kurzmass": "2.200 × 1.100 mm · 13,5 kg",
+  "beschreibung": "Das Modell 10025.2 ist eine Grundausführung des Trenngitters mit der zusätzlichen Möglichkeit, zusätzliche Felder senkrecht zu montieren. Gewicht 14 kg.",
+  "technische_daten": [
+    {
+      "schluessel": "Maße",
+      "wert": "2200mm x 1100 mm"
+    },
+    {
+      "schluessel": "Querrohr",
+      "wert": "⌀ 38"
+    },
+    {
+      "schluessel": "Stäbe",
+      "wert": "19"
+    },
+    {
+      "schluessel": "Gewicht",
+      "wert": "13,5 kg"
+    }
+  ],
+  "bilder": [
+    {
+      "pfad": "images/kk/absperrung-10025-2.webp",
+      "alt": "Eingangsschleusensystem - Seitenteil",
+      "breite": 1024,
+      "hoehe": 701,
+      "klein": "images/kk/absperrung-10025-2-640.webp"
+    }
+  ],
+  "zubehoer": [],
+  "varianten": [],
+  "sortierung": 64,
+  "quelle": "https://kkservice.de/absperrgitter/",
+  "abschnitt": "Schleusen",
+  "liste": true,
+  "seite": true,
+  "layout": "standard",
+  "bildzuschnitt": "klein",
+  "pdf": "https://kkservice.de/download/10025.2.pdf",
+  "katalog": {
+    "slug": "absperrung-10025-2",
+    "name": "Eingangsschleusensystem - Seitenteil",
+    "kat": "verkehrssicherung",
+    "gruppe": "Schleusen",
+    "lead": "Eingangsschleusensystem - Seitenteil.",
+    "bild": "images/kk/absperrung-10025-2.webp",
+    "bildSmall": "images/kk/absperrung-10025-2-640.webp",
+    "width": 1024,
+    "height": 701,
+    "alt": "Eingangsschleusensystem - Seitenteil",
+    "kicker": "2.200 × 1.100 mm · 13,5 kg",
+    "specs": [
+      [
+        "Maße",
+        "2200mm x 1100 mm"
+      ],
+      [
+        "Querrohr",
+        "⌀ 38"
+      ],
+      [
+        "Stäbe",
+        "19"
+      ],
+      [
+        "Gewicht",
+        "13,5 kg"
+      ]
+    ],
+    "quelle": "https://kkservice.de/wp-content/uploads/2024/09/10025.2-seitliche-10025.2-1024x701-1.webp",
+    "seite": "https://kkservice.de/absperrgitter/",
+    "code": "10025.2",
+    "rechte": "Nutzungsrecht in Klärung",
+    "preis": null,
+    "bestand": null,
+    "shop": "verkehr",
+    "attr": {
+      "breite": "2,2 m",
+      "hoehe": "1,1 m",
+      "art": "Schleuse"
+    },
+    "text": [
+      "Das Modell 10025.2 ist eine Grundausführung des Trenngitters mit der zusätzlichen Möglichkeit, zusätzliche Felder senkrecht zu montieren. Gewicht 14 kg."
+    ],
+    "pdf": "https://kkservice.de/download/10025.2.pdf",
+    "modi": [
+      "kauf"
+    ]
+  }
+}

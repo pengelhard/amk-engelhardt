@@ -1,6 +1,6 @@
 # AMK Engelhardt – Prototyp
 
-Statische Testseite für AMK Engelhardt (Absperrungen Mieten Kaufen), Oberer Kesselweg 2, 86744 Hainsfarth. Kein Build, kein Framework. Alle Links sind relativ und funktionieren unter `/amk-engelhardt/`, sobald GitHub Pages aus dem Branch `main` eingeschaltet wird. Eine Pages-Action und eine Vercel-Konfiguration gibt es bewusst nicht. Die Datei `.nojekyll` liegt bereit.
+Statische Testseite für AMK Engelhardt (Absperrungen Mieten Kaufen), Oberer Kesselweg 2, 86744 Hainsfarth. Kein Framework. Die Produktseiten und die Kaufliste erzeugt `npm run produkte` aus `content/produkte/`. Alle Links sind relativ und funktionieren unter `/amk-engelhardt/`. GitHub Pages liefert `main` aus. Die Action `.github/workflows/site.yml` prüft den Stand und veröffentlicht ihn. Eine Vercel-Konfiguration gibt es nicht. Die Datei `.nojekyll` liegt bereit.
 
 Suchmaschinen sind ausgesperrt: `meta name="robots" content="noindex, nofollow"` auf jeder Seite und `robots.txt` mit `Disallow: /`. Beides ist unsichtbar. Auf den Seiten steht kein „Prototyp“, kein „Beispiel“ und kein grüner Testbalken. Zoomen ist nicht gesperrt (`width=device-width, initial-scale=1, viewport-fit=cover`, ohne `maximum-scale`).
 
@@ -36,7 +36,7 @@ Darunter die vier Gruppen, jede mit Mieten und Kaufen. Neuheiten & Angebote lies
 
 ## Aktuelles und Angebote
 
-Michael Engelhardt pflegt nur diesen Bereich, über [Pages CMS](https://pagescms.org). Alles andere auf der Testseite pflegen wir. Pages CMS schreibt in `data/aktuelles.json`. Die Startseite und `aktuelles/` lesen dieselbe Datei, ohne Build. Eine Liste aus einzelnen Markdown-Dateien wäre ohne Build nicht auffindbar, deshalb ist die Sammlung diese eine JSON-Liste. `.pages.yml` gibt im CMS nur diese Liste und den Medienordner `images/aktuelles/` frei.
+Michael Engelhardt pflegt Aktuelles über [Pages CMS](https://pagescms.org). Pages CMS schreibt in `data/aktuelles.json`. Die Startseite und `aktuelles/` lesen dieselbe Datei. `.pages.yml` gibt Aktuelles, die Produktsammlung `content/produkte/` und die Medienordner frei. Neue Produkte legt `docs/produkt-anlegen.md` an. Der Generator schreibt danach die Seiten.
 
 Felder: Titel, Kurztext, Bild, Bildbeschreibung, Typ (Angebot, Neuheit, Besonderes Produkt), Mieten oder kaufen (Miete, Kauf, Beides), Gruppe (Bauzaun & Absperrgitter, Verkehrsschilder, Verkehrsabsperreinrichtungen, Anhänger), Preis (leer bleibt ohne Preiszeile), Datum, Gültig bis, Sichtbar. Abgelaufene Einträge und unsichtbare Einträge verschwinden. Der genannte Gültig-bis-Tag zählt noch. Die Startseite zeigt höchstens die drei neuesten und blendet den ganzen Bereich aus, wenn nichts sichtbar ist. Ein einzelner Eintrag wird als breites Banner gezeigt. Mieten und Kaufen öffnen die gewählte Gruppe. „Anfragen“ legt den Eintrag in den Anfragekorb.
 

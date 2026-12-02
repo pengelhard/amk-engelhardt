@@ -1,0 +1,121 @@
+{
+  "artikelnummer": "10069.11",
+  "name": "Bauzaun Press 3,5 × 2,0 m, 13,1 kg",
+  "slug": "bauzaun-10069-11",
+  "kategorie": "Bauzaun & Absperrgitter",
+  "unterkategorie": "Bauzaun",
+  "mieten": false,
+  "kaufen": true,
+  "status": "verfuegbar",
+  "einzelstueck": false,
+  "preis": null,
+  "kurzbeschreibung": "Offenes Gitterfeld.",
+  "kurzmass": "3,5 × 2,0 m · 13,1 kg",
+  "beschreibung": "Das Modell 10069.11 wird im Vergleich zu seinem Vorgängermodell ebenfalls in PRESS-Technologie gefertigt und unterscheidet sich lediglich durch die verwendete Stärke des vertikalen Drahtes – 3 mm – sowie durch das Gewicht. Ein durchbrochenes Element 1069.11 wiegt 13,1 kg.",
+  "technische_daten": [
+    {
+      "schluessel": "Querrohr",
+      "wert": "25 x 1.0 mm"
+    },
+    {
+      "schluessel": "Standrohr",
+      "wert": "40 x 1.0 mm"
+    },
+    {
+      "schluessel": "horizontaler Draht",
+      "wert": "3 mm"
+    },
+    {
+      "schluessel": "vertikaler Draht",
+      "wert": "3 mm"
+    },
+    {
+      "schluessel": "Maschenweite",
+      "wert": "100 x 300"
+    },
+    {
+      "schluessel": "Gewicht",
+      "wert": "13,1 kg"
+    }
+  ],
+  "bilder": [
+    {
+      "pfad": "images/kk/bauzaun-10069-10.webp",
+      "alt": "Bauzaun Press 3,5 × 2,0 m, 13,1 kg",
+      "breite": 1200,
+      "hoehe": 821,
+      "klein": "images/kk/bauzaun-10069-10-640.webp"
+    }
+  ],
+  "zubehoer": [],
+  "varianten": [],
+  "sortierung": 11,
+  "quelle": "https://kkservice.de/vorverzinkte-zaune/",
+  "abschnitt": "Vorverzinkt",
+  "liste": true,
+  "seite": true,
+  "layout": "standard",
+  "bildzuschnitt": "klein",
+  "pdf": "https://kkservice.pl/download/10069.11.pdf",
+  "katalog": {
+    "slug": "bauzaun-10069-11",
+    "name": "Bauzaun Press 3,5 × 2,0 m, 13,1 kg",
+    "kat": "bauzaun",
+    "gruppe": "Vorverzinkt",
+    "lead": "Offenes Gitterfeld.",
+    "bild": "images/kk/bauzaun-10069-10.webp",
+    "bildSmall": "images/kk/bauzaun-10069-10-640.webp",
+    "width": 1200,
+    "height": 821,
+    "alt": "Bauzaun Press 3,5 × 2,0 m, 13,1 kg",
+    "kicker": "3,5 × 2,0 m · 13,1 kg",
+    "specs": [
+      [
+        "Querrohr",
+        "25 x 1.0 mm"
+      ],
+      [
+        "Standrohr",
+        "40 x 1.0 mm"
+      ],
+      [
+        "horizontaler Draht",
+        "3 mm"
+      ],
+      [
+        "vertikaler Draht",
+        "3 mm"
+      ],
+      [
+        "Maschenweite",
+        "100 x 300"
+      ],
+      [
+        "Gewicht",
+        "13,1 kg"
+      ]
+    ],
+    "quelle": "https://kkservice.de/wp-content/uploads/2026/03/10069.10.webp",
+    "seite": "https://kkservice.de/vorverzinkte-zaune/",
+    "code": "10069.11",
+    "rechte": "Nutzungsrecht in Klärung",
+    "preis": null,
+    "bestand": null,
+    "shop": "bauzaune",
+    "attr": {
+      "breite": "3,5 m",
+      "hoehe": "2,0 m",
+      "masche": "100 x 300",
+      "draht": "3 mm",
+      "standrohr": "40 x 1.0 mm",
+      "oberflaeche": "Vorverzinkt"
+    },
+    "text": [
+      "Das Modell 10069.11 wird im Vergleich zu seinem Vorgängermodell ebenfalls in PRESS-Technologie gefertigt und unterscheidet sich lediglich durch die verwendete Stärke des vertikalen Drahtes – 3 mm – sowie durch das Gewicht. Ein durchbrochenes Element 1069.11 wiegt 13,1 kg."
+    ],
+    "pdf": "https://kkservice.pl/download/10069.11.pdf",
+    "modi": [
+      "kauf"
+    ]
+  }
+}

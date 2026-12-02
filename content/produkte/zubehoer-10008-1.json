@@ -1,0 +1,63 @@
+{
+  "artikelnummer": "10008.1",
+  "name": "Stützstrebe mit großer Platte",
+  "slug": "zubehoer-10008-1",
+  "kategorie": "Bauzaun & Absperrgitter",
+  "unterkategorie": "Zaunzubehör",
+  "mieten": false,
+  "kaufen": true,
+  "status": "verfuegbar",
+  "einzelstueck": false,
+  "preis": null,
+  "kurzbeschreibung": "Strebe für die Zaunlinie.",
+  "kurzmass": "",
+  "beschreibung": "",
+  "technische_daten": [],
+  "bilder": [
+    {
+      "pfad": "images/kk/zubehoer-10008-1.webp",
+      "alt": "Stützstrebe mit großer Platte",
+      "breite": 1024,
+      "hoehe": 576,
+      "klein": "images/kk/zubehoer-10008-1-640.webp"
+    }
+  ],
+  "zubehoer": [],
+  "varianten": [],
+  "sortierung": 41,
+  "quelle": "https://kkservice.de/zubehor/",
+  "abschnitt": "Zubehör",
+  "liste": true,
+  "seite": true,
+  "layout": "standard",
+  "bildzuschnitt": "klein",
+  "katalog": {
+    "slug": "zubehoer-10008-1",
+    "name": "Stützstrebe mit großer Platte",
+    "kat": "bauzaun",
+    "gruppe": "Zubehör",
+    "lead": "Strebe für die Zaunlinie.",
+    "bild": "images/kk/zubehoer-10008-1.webp",
+    "bildSmall": "images/kk/zubehoer-10008-1-640.webp",
+    "width": 1024,
+    "height": 576,
+    "alt": "Stützstrebe mit großer Platte",
+    "kicker": "",
+    "specs": [],
+    "quelle": "https://kkservice.de/wp-content/uploads/2024/09/10008.2-.webp",
+    "seite": "https://kkservice.de/zubehor/",
+    "code": "10008.1",
+    "rechte": "Nutzungsrecht in Klärung",
+    "preis": null,
+    "bestand": null,
+    "shop": "zubehoer",
+    "attr": {
+      "art": "Streben"
+    },
+    "text": [],
+    "pdf": null,
+    "modi": [
+      "kauf"
+    ]
+  }
+}

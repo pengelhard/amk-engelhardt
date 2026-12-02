@@ -1,0 +1,85 @@
+{
+  "artikelnummer": "10005.2",
+  "name": "Betonleitschwelle 900 kg, 3,5 m",
+  "slug": "schwelle-10005-2",
+  "kategorie": "Bauzaun & Absperrgitter",
+  "unterkategorie": "Bodenleitschwellen",
+  "mieten": false,
+  "kaufen": true,
+  "status": "verfuegbar",
+  "einzelstueck": false,
+  "preis": null,
+  "kurzbeschreibung": "Betonleitschwelle 900 kg, 3,5 m.",
+  "kurzmass": "900 kg",
+  "beschreibung": "Das Modell 10005.2 unterscheidet sich von seinem Vorgänger in Länge und Gewicht. Diese Betonschwelle mit einem Gewicht von 900 kg ist fü Mobilzäune von 3,5 m geeignet und funktioniert nach dem gleichen Prinzip wie das Modell 500 kg/2,5 m",
+  "technische_daten": [
+    {
+      "schluessel": "Länge",
+      "wert": "3500 mm"
+    },
+    {
+      "schluessel": "Gewicht",
+      "wert": "900 kg"
+    }
+  ],
+  "bilder": [
+    {
+      "pfad": "images/kk/schwelle-10005-2.webp",
+      "alt": "Betonleitschwelle 900 kg, 3,5 m",
+      "breite": 1200,
+      "hoehe": 675,
+      "klein": "images/kk/schwelle-10005-2-640.webp"
+    }
+  ],
+  "zubehoer": [],
+  "varianten": [],
+  "sortierung": 61,
+  "quelle": "https://kkservice.de/betonfuse-und-betonleitschwellen/",
+  "abschnitt": "Bodenleitschwellen",
+  "liste": true,
+  "seite": true,
+  "layout": "standard",
+  "bildzuschnitt": "klein",
+  "pdf": "https://kkservice.de/download/10005.2.pdf",
+  "katalog": {
+    "slug": "schwelle-10005-2",
+    "name": "Betonleitschwelle 900 kg, 3,5 m",
+    "kat": "verkehrssicherung",
+    "gruppe": "Bodenleitschwellen",
+    "lead": "Betonleitschwelle 900 kg, 3,5 m.",
+    "bild": "images/kk/schwelle-10005-2.webp",
+    "bildSmall": "images/kk/schwelle-10005-2-640.webp",
+    "width": 1200,
+    "height": 675,
+    "alt": "Betonleitschwelle 900 kg, 3,5 m",
+    "kicker": "900 kg",
+    "specs": [
+      [
+        "Länge",
+        "3500 mm"
+      ],
+      [
+        "Gewicht",
+        "900 kg"
+      ]
+    ],
+    "quelle": "https://kkservice.de/wp-content/uploads/2024/09/10005.2-_2-1280-x-720.webp",
+    "seite": "https://kkservice.de/betonfuse-und-betonleitschwellen/",
+    "code": "10005.2",
+    "rechte": "Nutzungsrecht in Klärung",
+    "preis": null,
+    "bestand": null,
+    "shop": "verkehr",
+    "attr": {
+      "laenge": "3,5 m",
+      "art": "Betonschwellen"
+    },
+    "text": [
+      "Das Modell 10005.2 unterscheidet sich von seinem Vorgänger in Länge und Gewicht. Diese Betonschwelle mit einem Gewicht von 900 kg ist fü Mobilzäune von 3,5 m geeignet und funktioniert nach dem gleichen Prinzip wie das Modell 500 kg/2,5 m"
+    ],
+    "pdf": "https://kkservice.de/download/10005.2.pdf",
+    "modi": [
+      "kauf"
+    ]
+  }
+}

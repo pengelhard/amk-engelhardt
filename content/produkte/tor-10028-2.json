@@ -1,0 +1,73 @@
+{
+  "artikelnummer": "10028.2",
+  "name": "Lauftor mit Rahmen und Schloss schwer",
+  "slug": "tor-10028-2",
+  "kategorie": "Bauzaun & Absperrgitter",
+  "unterkategorie": "Türen & Tore",
+  "mieten": false,
+  "kaufen": true,
+  "status": "verfuegbar",
+  "einzelstueck": false,
+  "preis": null,
+  "kurzbeschreibung": "Tor im Zaunverlauf.",
+  "kurzmass": "89 kg",
+  "beschreibung": "Hochsicherheitstor. Matte 50/50/5, Panikschloss. Schwergewicht, wenn es um komplette Tore einschließlich des Rahmens geht – perfekt für Baustellen. Durchgreifschutz. Gewicht 89 kg.",
+  "technische_daten": [
+    {
+      "schluessel": "Gewicht",
+      "wert": "89 kg"
+    }
+  ],
+  "bilder": [
+    {
+      "pfad": "images/kk/tor-10028-2.webp",
+      "alt": "Lauftor mit Rahmen und Schloss schwer",
+      "breite": 1024,
+      "hoehe": 701,
+      "klein": "images/kk/tor-10028-2-640.webp"
+    }
+  ],
+  "zubehoer": [],
+  "varianten": [],
+  "sortierung": 21,
+  "quelle": "https://kkservice.de/lauftore/",
+  "abschnitt": "Tore",
+  "liste": true,
+  "seite": true,
+  "layout": "standard",
+  "bildzuschnitt": "klein",
+  "katalog": {
+    "slug": "tor-10028-2",
+    "name": "Lauftor mit Rahmen und Schloss schwer",
+    "kat": "bauzaun",
+    "gruppe": "Tore",
+    "lead": "Tor im Zaunverlauf.",
+    "bild": "images/kk/tor-10028-2.webp",
+    "bildSmall": "images/kk/tor-10028-2-640.webp",
+    "width": 1024,
+    "height": 701,
+    "alt": "Lauftor mit Rahmen und Schloss schwer",
+    "kicker": "89 kg",
+    "specs": [
+      [
+        "Gewicht",
+        "89 kg"
+      ]
+    ],
+    "quelle": "https://kkservice.de/wp-content/uploads/2024/09/10028.2-10028.2-1024x701-1.webp",
+    "seite": "https://kkservice.de/lauftore/",
+    "code": "10028.2",
+    "rechte": "Nutzungsrecht in Klärung",
+    "preis": null,
+    "bestand": null,
+    "shop": "tore",
+    "attr": {},
+    "text": [
+      "Hochsicherheitstor. Matte 50/50/5, Panikschloss. Schwergewicht, wenn es um komplette Tore einschließlich des Rahmens geht – perfekt für Baustellen. Durchgreifschutz. Gewicht 89 kg."
+    ],
+    "pdf": null,
+    "modi": [
+      "kauf"
+    ]
+  }
+}

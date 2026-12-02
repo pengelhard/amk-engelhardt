@@ -4,6 +4,7 @@
   "description": "Statische Testseite. npm run verify prüft Syntax, Links, Navigation, noindex und Secrets, ohne Abhängigkeiten.",
   "scripts": {
     "verify": "node scripts/verify.mjs",
+    "produkte": "node scripts/generate-produkte.mjs",
     "kauf": "node --test --test-timeout 180000 scripts/kauf-verhalten.test.mjs"
   },
   "engines": {

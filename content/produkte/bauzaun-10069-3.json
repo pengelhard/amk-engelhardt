@@ -1,0 +1,129 @@
+{
+  "artikelnummer": "10069.3",
+  "name": "Bauzaun Profi Press 3,5 × 2,0 m mit Mittelrohr",
+  "slug": "bauzaun-10069-3",
+  "kategorie": "Bauzaun & Absperrgitter",
+  "unterkategorie": "Bauzaun",
+  "mieten": false,
+  "kaufen": true,
+  "status": "verfuegbar",
+  "einzelstueck": false,
+  "preis": null,
+  "kurzbeschreibung": "Offenes Gitterfeld. Mit Mittelrohr.",
+  "kurzmass": "3,5 × 2,0 m · 14 kg",
+  "beschreibung": "Mobilzaun Profi-Economy 10069.3 ist ein sehr robuster und langlebiger Bauzaun der mit einem Mittelrohr von 25 mm Durchmesser verstärkt ist. Das zusätzliche horizontale Mittelrohr sorgt für verbesserte Stabilität. Gewicht 14kg.",
+  "technische_daten": [
+    {
+      "schluessel": "Querrohr",
+      "wert": "25 x 1.1 mm"
+    },
+    {
+      "schluessel": "Standrohr",
+      "wert": "40 x 1.1 mm"
+    },
+    {
+      "schluessel": "Mittelrohr",
+      "wert": "20 x 1 mm"
+    },
+    {
+      "schluessel": "horizontaler Draht",
+      "wert": "3 mm"
+    },
+    {
+      "schluessel": "vertikaler Draht",
+      "wert": "2.5 mm"
+    },
+    {
+      "schluessel": "Maschenweite",
+      "wert": "100 x 300"
+    },
+    {
+      "schluessel": "Gewicht",
+      "wert": "14 kg"
+    }
+  ],
+  "bilder": [
+    {
+      "pfad": "images/kk/bauzaun-10069-3.webp",
+      "alt": "Bauzaun Profi Press 3,5 × 2,0 m mit Mittelrohr",
+      "breite": 1200,
+      "hoehe": 675,
+      "klein": "images/kk/bauzaun-10069-3-640.webp"
+    }
+  ],
+  "zubehoer": [],
+  "varianten": [],
+  "sortierung": 14,
+  "quelle": "https://kkservice.de/vorverzinkte-zaune/",
+  "abschnitt": "Vorverzinkt",
+  "liste": true,
+  "seite": true,
+  "layout": "standard",
+  "bildzuschnitt": "klein",
+  "pdf": "https://kkservice.de/download/10069.3.pdf",
+  "katalog": {
+    "slug": "bauzaun-10069-3",
+    "name": "Bauzaun Profi Press 3,5 × 2,0 m mit Mittelrohr",
+    "kat": "bauzaun",
+    "gruppe": "Vorverzinkt",
+    "lead": "Offenes Gitterfeld. Mit Mittelrohr.",
+    "bild": "images/kk/bauzaun-10069-3.webp",
+    "bildSmall": "images/kk/bauzaun-10069-3-640.webp",
+    "width": 1200,
+    "height": 675,
+    "alt": "Bauzaun Profi Press 3,5 × 2,0 m mit Mittelrohr",
+    "kicker": "3,5 × 2,0 m · 14 kg",
+    "specs": [
+      [
+        "Querrohr",
+        "25 x 1.1 mm"
+      ],
+      [
+        "Standrohr",
+        "40 x 1.1 mm"
+      ],
+      [
+        "Mittelrohr",
+        "20 x 1 mm"
+      ],
+      [
+        "horizontaler Draht",
+        "3 mm"
+      ],
+      [
+        "vertikaler Draht",
+        "2.5 mm"
+      ],
+      [
+        "Maschenweite",
+        "100 x 300"
+      ],
+      [
+        "Gewicht",
+        "14 kg"
+      ]
+    ],
+    "quelle": "https://kkservice.de/wp-content/uploads/2024/09/10069.3-1280-x-720.webp",
+    "seite": "https://kkservice.de/vorverzinkte-zaune/",
+    "code": "10069.3",
+    "rechte": "Nutzungsrecht in Klärung",
+    "preis": null,
+    "bestand": null,
+    "shop": "bauzaune",
+    "attr": {
+      "breite": "3,5 m",
+      "hoehe": "2,0 m",
+      "masche": "100 x 300",
+      "draht": "2.5 mm",
+      "standrohr": "40 x 1.1 mm",
+      "oberflaeche": "Vorverzinkt"
+    },
+    "text": [
+      "Mobilzaun Profi-Economy 10069.3 ist ein sehr robuster und langlebiger Bauzaun der mit einem Mittelrohr von 25 mm Durchmesser verstärkt ist. Das zusätzliche horizontale Mittelrohr sorgt für verbesserte Stabilität. Gewicht 14kg."
+    ],
+    "pdf": "https://kkservice.de/download/10069.3.pdf",
+    "modi": [
+      "kauf"
+    ]
+  }
+}

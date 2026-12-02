@@ -1,0 +1,63 @@
+{
+  "artikelnummer": "10022.1",
+  "name": "Kupplung für 3 m Zaun",
+  "slug": "zubehoer-10022-1",
+  "kategorie": "Bauzaun & Absperrgitter",
+  "unterkategorie": "Zaunzubehör",
+  "mieten": false,
+  "kaufen": true,
+  "status": "verfuegbar",
+  "einzelstueck": false,
+  "preis": null,
+  "kurzbeschreibung": "Zubehör zum Zaun.",
+  "kurzmass": "",
+  "beschreibung": "",
+  "technische_daten": [],
+  "bilder": [
+    {
+      "pfad": "images/kk/zubehoer-10022-1.webp",
+      "alt": "Kupplung für 3 m Zaun",
+      "breite": 1024,
+      "hoehe": 576,
+      "klein": "images/kk/zubehoer-10022-1-640.webp"
+    }
+  ],
+  "zubehoer": [],
+  "varianten": [],
+  "sortierung": 45,
+  "quelle": "https://kkservice.de/zubehor/",
+  "abschnitt": "Zubehör",
+  "liste": true,
+  "seite": true,
+  "layout": "standard",
+  "bildzuschnitt": "klein",
+  "katalog": {
+    "slug": "zubehoer-10022-1",
+    "name": "Kupplung für 3 m Zaun",
+    "kat": "bauzaun",
+    "gruppe": "Zubehör",
+    "lead": "Zubehör zum Zaun.",
+    "bild": "images/kk/zubehoer-10022-1.webp",
+    "bildSmall": "images/kk/zubehoer-10022-1-640.webp",
+    "width": 1024,
+    "height": 576,
+    "alt": "Kupplung für 3 m Zaun",
+    "kicker": "",
+    "specs": [],
+    "quelle": "https://kkservice.de/wp-content/uploads/2024/09/10077-.webp",
+    "seite": "https://kkservice.de/zubehor/",
+    "code": "10022.1",
+    "rechte": "Nutzungsrecht in Klärung",
+    "preis": null,
+    "bestand": null,
+    "shop": "zubehoer",
+    "attr": {
+      "art": "Kupplung"
+    },
+    "text": [],
+    "pdf": null,
+    "modi": [
+      "kauf"
+    ]
+  }
+}

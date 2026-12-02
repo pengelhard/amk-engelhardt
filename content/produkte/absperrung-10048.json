@@ -1,0 +1,65 @@
+{
+  "artikelnummer": "10048",
+  "name": "Bühnenabsperrung Ecke",
+  "slug": "absperrung-10048",
+  "kategorie": "Bauzaun & Absperrgitter",
+  "unterkategorie": "Bühnen",
+  "mieten": false,
+  "kaufen": true,
+  "status": "verfuegbar",
+  "einzelstueck": false,
+  "preis": null,
+  "kurzbeschreibung": "Bühnenabsperrung Ecke.",
+  "kurzmass": "",
+  "beschreibung": "Die Bühnengeländerecke ist, ähnlich wie das Bühnengeländertor, das wichtigste Zusatzelement bei Geländerzäunen. Sie ist ein integraler Bestandteil der Zaunsysteme bei Konzerten und Massenveranstaltungen.",
+  "technische_daten": [],
+  "bilder": [
+    {
+      "pfad": "images/kk/absperrung-10048.webp",
+      "alt": "Bühnenabsperrung Ecke",
+      "breite": 1024,
+      "hoehe": 701,
+      "klein": "images/kk/absperrung-10048-640.webp"
+    }
+  ],
+  "zubehoer": [],
+  "varianten": [],
+  "sortierung": 68,
+  "quelle": "https://kkservice.de/absperrgitter/",
+  "abschnitt": "Bühnen",
+  "liste": true,
+  "seite": true,
+  "layout": "standard",
+  "bildzuschnitt": "klein",
+  "katalog": {
+    "slug": "absperrung-10048",
+    "name": "Bühnenabsperrung Ecke",
+    "kat": "verkehrssicherung",
+    "gruppe": "Bühnen",
+    "lead": "Bühnenabsperrung Ecke.",
+    "bild": "images/kk/absperrung-10048.webp",
+    "bildSmall": "images/kk/absperrung-10048-640.webp",
+    "width": 1024,
+    "height": 701,
+    "alt": "Bühnenabsperrung Ecke",
+    "kicker": "",
+    "specs": [],
+    "quelle": "https://kkservice.de/wp-content/uploads/2024/09/10049-ecke-10048-1024x701-1.webp",
+    "seite": "https://kkservice.de/absperrgitter/",
+    "code": "10048",
+    "rechte": "Nutzungsrecht in Klärung",
+    "preis": null,
+    "bestand": null,
+    "shop": "verkehr",
+    "attr": {
+      "art": "Bühne"
+    },
+    "text": [
+      "Die Bühnengeländerecke ist, ähnlich wie das Bühnengeländertor, das wichtigste Zusatzelement bei Geländerzäunen. Sie ist ein integraler Bestandteil der Zaunsysteme bei Konzerten und Massenveranstaltungen."
+    ],
+    "pdf": null,
+    "modi": [
+      "kauf"
+    ]
+  }
+}

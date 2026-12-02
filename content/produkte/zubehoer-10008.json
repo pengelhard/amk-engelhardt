@@ -1,0 +1,64 @@
+{
+  "artikelnummer": "10008",
+  "name": "Stützstrebe",
+  "slug": "zubehoer-10008",
+  "kategorie": "Bauzaun & Absperrgitter",
+  "unterkategorie": "Zaunzubehör",
+  "mieten": false,
+  "kaufen": true,
+  "status": "verfuegbar",
+  "einzelstueck": false,
+  "preis": null,
+  "kurzbeschreibung": "Strebe für die Zaunlinie. Verzinkt.",
+  "kurzmass": "",
+  "beschreibung": "",
+  "technische_daten": [],
+  "bilder": [
+    {
+      "pfad": "images/kk/zubehoer-10008.webp",
+      "alt": "Stützstrebe",
+      "breite": 1024,
+      "hoehe": 576,
+      "klein": "images/kk/zubehoer-10008-640.webp"
+    }
+  ],
+  "zubehoer": [],
+  "varianten": [],
+  "sortierung": 40,
+  "quelle": "https://kkservice.de/zubehor/",
+  "abschnitt": "Zubehör",
+  "liste": true,
+  "seite": true,
+  "layout": "standard",
+  "bildzuschnitt": "klein",
+  "katalog": {
+    "slug": "zubehoer-10008",
+    "name": "Stützstrebe",
+    "kat": "bauzaun",
+    "gruppe": "Zubehör",
+    "lead": "Strebe für die Zaunlinie. Verzinkt.",
+    "bild": "images/kk/zubehoer-10008.webp",
+    "bildSmall": "images/kk/zubehoer-10008-640.webp",
+    "width": 1024,
+    "height": 576,
+    "alt": "Stützstrebe",
+    "kicker": "",
+    "specs": [],
+    "quelle": "https://kkservice.de/wp-content/uploads/2024/09/10008.1-.webp",
+    "seite": "https://kkservice.de/zubehor/",
+    "code": "10008",
+    "rechte": "Nutzungsrecht in Klärung",
+    "preis": null,
+    "bestand": null,
+    "shop": "zubehoer",
+    "attr": {
+      "oberflaeche": "Verzinkt",
+      "art": "Streben"
+    },
+    "text": [],
+    "pdf": null,
+    "modi": [
+      "kauf"
+    ]
+  }
+}

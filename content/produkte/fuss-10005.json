@@ -1,0 +1,77 @@
+{
+  "artikelnummer": "10005",
+  "name": "Betonfuß 31 kg",
+  "slug": "fuss-10005",
+  "kategorie": "Bauzaun & Absperrgitter",
+  "unterkategorie": "Zaunzubehör",
+  "mieten": false,
+  "kaufen": true,
+  "status": "verfuegbar",
+  "einzelstueck": false,
+  "preis": null,
+  "kurzbeschreibung": "Fuß für die Zaunfelder.",
+  "kurzmass": "31 kg",
+  "beschreibung": "Der Betonfuß 10005 ist das Basisprodukt und das beliebteste Produkt in unserem Sortiment an Betonfüßen und -barrieren. Der handliche, stabile Betonstein ist perfekt für jedes Gelände und kann Zaunfelder jeder Größe tragen. Das Gewicht des Steines beträgt 31 kg.",
+  "technische_daten": [
+    {
+      "schluessel": "Gewicht",
+      "wert": "31 kg"
+    }
+  ],
+  "bilder": [
+    {
+      "pfad": "images/kk/fuss-10005.webp",
+      "alt": "Betonfuß 31 kg",
+      "breite": 1200,
+      "hoehe": 675,
+      "klein": "images/kk/fuss-10005-640.webp"
+    }
+  ],
+  "zubehoer": [],
+  "varianten": [],
+  "sortierung": 23,
+  "quelle": "https://kkservice.de/betonfuse-und-betonleitschwellen/",
+  "abschnitt": "Füße",
+  "liste": true,
+  "seite": true,
+  "layout": "standard",
+  "bildzuschnitt": "klein",
+  "pdf": "https://kkservice.de/download/10005.pdf",
+  "katalog": {
+    "slug": "fuss-10005",
+    "name": "Betonfuß 31 kg",
+    "kat": "bauzaun",
+    "gruppe": "Füße",
+    "lead": "Fuß für die Zaunfelder.",
+    "bild": "images/kk/fuss-10005.webp",
+    "bildSmall": "images/kk/fuss-10005-640.webp",
+    "width": 1200,
+    "height": 675,
+    "alt": "Betonfuß 31 kg",
+    "kicker": "31 kg",
+    "specs": [
+      [
+        "Gewicht",
+        "31 kg"
+      ]
+    ],
+    "quelle": "https://kkservice.de/wp-content/uploads/2024/09/10005-1280-x-720.webp",
+    "seite": "https://kkservice.de/betonfuse-und-betonleitschwellen/",
+    "code": "10005",
+    "rechte": "Nutzungsrecht in Klärung",
+    "preis": null,
+    "bestand": null,
+    "shop": "zubehoer",
+    "attr": {
+      "art": "Füße",
+      "fussart": "Beton"
+    },
+    "text": [
+      "Der Betonfuß 10005 ist das Basisprodukt und das beliebteste Produkt in unserem Sortiment an Betonfüßen und -barrieren. Der handliche, stabile Betonstein ist perfekt für jedes Gelände und kann Zaunfelder jeder Größe tragen. Das Gewicht des Steines beträgt 31 kg."
+    ],
+    "pdf": "https://kkservice.de/download/10005.pdf",
+    "modi": [
+      "kauf"
+    ]
+  }
+}

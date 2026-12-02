@@ -1,0 +1,65 @@
+{
+  "artikelnummer": "10066.1",
+  "name": "Platte 25 × 50 cm",
+  "slug": "zubehoer-10066-1",
+  "kategorie": "Bauzaun & Absperrgitter",
+  "unterkategorie": "Zaunzubehör",
+  "mieten": false,
+  "kaufen": true,
+  "status": "verfuegbar",
+  "einzelstueck": false,
+  "preis": null,
+  "kurzbeschreibung": "Platte unter dem Feld.",
+  "kurzmass": "",
+  "beschreibung": "",
+  "technische_daten": [],
+  "bilder": [
+    {
+      "pfad": "images/kk/zubehoer-10066-1.webp",
+      "alt": "Platte 25 × 50 cm",
+      "breite": 1024,
+      "hoehe": 576,
+      "klein": "images/kk/zubehoer-10066-1-640.webp"
+    }
+  ],
+  "zubehoer": [],
+  "varianten": [],
+  "sortierung": 47,
+  "quelle": "https://kkservice.de/zubehor/",
+  "abschnitt": "Zubehör",
+  "liste": true,
+  "seite": true,
+  "layout": "standard",
+  "bildzuschnitt": "klein",
+  "katalog": {
+    "slug": "zubehoer-10066-1",
+    "name": "Platte 25 × 50 cm",
+    "kat": "bauzaun",
+    "gruppe": "Zubehör",
+    "lead": "Platte unter dem Feld.",
+    "bild": "images/kk/zubehoer-10066-1.webp",
+    "bildSmall": "images/kk/zubehoer-10066-1-640.webp",
+    "width": 1024,
+    "height": 576,
+    "alt": "Platte 25 × 50 cm",
+    "kicker": "",
+    "specs": [],
+    "quelle": "https://kkservice.de/wp-content/uploads/2024/09/10066.2-.webp",
+    "seite": "https://kkservice.de/zubehor/",
+    "code": "10066.1",
+    "rechte": "Nutzungsrecht in Klärung",
+    "preis": null,
+    "bestand": null,
+    "shop": "zubehoer",
+    "attr": {
+      "breite": "25 cm",
+      "hoehe": "50 cm",
+      "art": "Platte"
+    },
+    "text": [],
+    "pdf": null,
+    "modi": [
+      "kauf"
+    ]
+  }
+}

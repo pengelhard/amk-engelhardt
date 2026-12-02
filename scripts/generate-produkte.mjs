@@ -1,0 +1,192 @@
+import fs from "node:fs";
+import path from "node:path";
+import { pathToFileURL } from "node:url";
+import { root } from "./lib.mjs";
+import {
+  ABSCHNITTE,
+  STANDARD_SKRIPTE,
+  UNTERKATEGORIE,
+  absatzListe,
+  esc,
+  hauptbild,
+  inDerListe,
+  katalogListe,
+  ladeProdukte,
+  preisText,
+  schreibeJson,
+  srcsetWert,
+} from "./produkte-lib.mjs";
+
+function metaBeschreibung(produkt) {
+  if (produkt.layout === "schild") return produkt.kurzbeschreibung || produkt.name;
+  if (produkt.kurzmass) return produkt.kurzmass;
+  return produkt.name;
+}
+
+function skripteVon(produkt) {
+  return produkt.skripte && produkt.skripte.length ? produkt.skripte : STANDARD_SKRIPTE;
+}
+
+function kategorieKat(produkt) {
+  if (produkt.katalog && produkt.katalog.kat) return produkt.katalog.kat;
+  return (UNTERKATEGORIE[produkt.unterkategorie] || {}).kat || "";
+}
+
+function figure(produkt) {
+  const bild = hauptbild(produkt);
+  const srcset = srcsetWert(produkt, "../../");
+  const set = srcset ? ` srcset="${esc(srcset)}"` : "";
+  const sizes = srcset ? ' sizes="(min-width: 800px) 46vw, 100vw"' : "";
+  return `<figure class="scene"><img src="../../${esc(bild.pfad)}"${set}${sizes} width="${bild.breite}" height="${bild.hoehe}" alt="${esc(bild.alt)}" decoding="async"></figure>`;
+}
+
+function crumbs(produkt) {
+  const name = esc(produkt.name);
+  const mitte = produkt.layout === "schild"
+    ? ' <span aria-hidden="true">›</span> <a href="../../kaufen/?gruppe=verkehr">Verkehrsabsicherung &amp; Schilder</a>'
+    : "";
+  return `<nav class="crumbs" aria-label="Brotkrumen"><a href="../../">Start</a> <span aria-hidden="true">›</span> <a href="../../kaufen/">Kaufen</a>${mitte} <span aria-hidden="true">›</span> <span aria-current="page">${name}</span></nav>`;
+}
+
+function datenHtml(produkt) {
+  const zeilen = produkt.technische_daten || [];
+  const texte = absatzListe(produkt.beschreibung);
+  const pdf = produkt.pdf || "";
+  let html = "";
+  if (zeilen.length || pdf) {
+    const rows = zeilen.map((zeile) => `            <tr><th scope="row">${esc(zeile.schluessel)}</th><td>${esc(zeile.wert)}</td></tr>`).join("\n");
+    const table = zeilen.length
+      ? `<table class="spec-table">\n          <tbody>\n${rows}\n          </tbody>\n        </table>`
+      : "";
+    const pdfHtml = pdf ? `\n        <p class="sheet-pdf"><a href="${esc(pdf)}">Datenblatt (PDF)</a></p>` : "";
+    html += `<details class="sheet">\n        <summary>Technische Daten</summary>\n        ${table}${pdfHtml}\n      </details>\n`;
+  }
+  if (texte.length) {
+    const absatz = texte.map((text) => `        <p>${esc(text)}</p>`).join("\n");
+    html += `<details class="sheet">\n        <summary>Beschreibung</summary>\n${absatz}\n      </details>\n`;
+  }
+  return html;
+}
+
+function formular(produkt) {
+  if (produkt.layout === "sammel") {
+    return `<form class="schilder" data-schilder>
+            <div class="schild-liste" data-schild-liste></div>
+            <div class="field"><label for="hinweis-schilder-seite">Größe, Folie, Ständer</label><textarea id="hinweis-schilder-seite" name="hinweis"></textarea></div>
+            <button class="btn" type="submit">In den Anfragekorb</button>
+          </form>`;
+  }
+  const bild = hauptbild(produkt);
+  const slug = produkt.bestellslug || produkt.slug;
+  return `<form class="order" data-order data-slug="${esc(slug)}" data-name="${esc(produkt.name)}" data-bild="${esc(bild.pfad)}" data-kat="${esc(kategorieKat(produkt))}">
+      <div class="field order-qty"><label for="menge-${esc(produkt.slug)}">Menge</label><input id="menge-${esc(produkt.slug)}" name="menge" type="number" min="1" max="9999" value="1" inputmode="numeric" required></div>
+      <button class="btn" type="submit">In den Anfragekorb</button>
+    </form>`;
+}
+
+export function hauptteil(produkt) {
+  const lead = produkt.layout === "sammel" ? "" : (produkt.kurzbeschreibung || "");
+  const leadHtml = lead ? `\n          <p>${esc(lead)}</p>` : "";
+  const daten = produkt.layout === "sammel" ? "" : datenHtml(produkt);
+  return `  <main id="inhalt">
+    <section>
+      <div class="wrap detail">
+        ${figure(produkt)}
+        <div>
+          ${crumbs(produkt)}
+          <h1>${esc(produkt.name)}</h1>${leadHtml}
+          <ul class="specs"><li><span>Preis</span><strong>${esc(preisText(produkt))}</strong></li></ul>
+          ${daten}${formular(produkt)}
+        </div>
+      </div>
+    </section>
+  </main>`;
+}
+
+export function seitenHtml(produkt, vorlage) {
+  return vorlage
+    .replaceAll("{{TITEL}}", `${esc(produkt.name)} – AMK Engelhardt`)
+    .replaceAll("{{BESCHREIBUNG}}", esc(metaBeschreibung(produkt)))
+    .replaceAll("{{MAIN}}", hauptteil(produkt))
+    .replaceAll("{{SKRIPTE}}", skripteVon(produkt).map((src) => `  <script src="${esc(src)}"></script>`).join("\n"));
+}
+
+function kachelHtml(produkt) {
+  const bild = hauptbild(produkt);
+  const srcset = srcsetWert(produkt, "../");
+  const set = srcset ? ` srcset="${esc(srcset)}"` : "";
+  const sizes = srcset ? ' sizes="(min-width: 800px) 30vw, 100vw"' : "";
+  const kicker = produkt.kurzmass ? `\n      <p>${esc(produkt.kurzmass)}</p>` : "\n";
+  const form = produkt.layout === "sammel" ? "" : `${formular(produkt)}\n    `;
+  return `<article class="tile">
+      <a href="../produkt/${esc(produkt.slug)}/">
+        <span class="frame"><img loading="lazy" src="../${esc(bild.pfad)}"${set}${sizes} width="${bild.breite}" height="${bild.hoehe}" alt="${esc(bild.alt)}" decoding="async"></span>
+        <h3>${esc(produkt.name)}</h3>
+      </a>${kicker}
+      ${datenHtml(produkt)}${form}</article>`;
+}
+
+export function kaufAbschnitte(produkte) {
+  const bekannt = new Set(ABSCHNITTE.map((abschnitt) => abschnitt.titel));
+  const extra = [];
+  for (const produkt of produkte) {
+    if (!inDerListe(produkt) || !produkt.abschnitt || bekannt.has(produkt.abschnitt)) continue;
+    bekannt.add(produkt.abschnitt);
+    extra.push({ titel: produkt.abschnitt });
+  }
+  return [...ABSCHNITTE, ...extra].map((abschnitt) => {
+    const id = abschnitt.id ? ` id="${esc(abschnitt.id)}"` : "";
+    const titel = `<h2${id}>${esc(abschnitt.titel)}</h2>`;
+    if (abschnitt.nurTitel) return `<section class="copy"><div class="wrap">${titel}</div></section>`;
+    const kacheln = produkte.filter((produkt) => produkt.abschnitt === abschnitt.titel && inDerListe(produkt));
+    return `<section class="copy"><div class="wrap">${titel}<div class="tiles">${kacheln.map(kachelHtml).join("")}</div></div></section>`;
+  }).join("\n");
+}
+
+export function kaufenHtml(bisher, produkte) {
+  const start = bisher.indexOf('<section class="copy">');
+  const ende = bisher.indexOf("</main>", start);
+  if (start < 0 || ende < 0) throw new Error("kaufen/index.html: Produktliste nicht gefunden");
+  return `${bisher.slice(0, start)}${kaufAbschnitte(produkte)}\n${bisher.slice(ende)}`;
+}
+
+function ziel(datei, text, pruefen, abweichungen) {
+  const vorhanden = fs.existsSync(datei) ? fs.readFileSync(datei, "utf8") : "";
+  if (pruefen) {
+    if (vorhanden !== text) abweichungen.push(path.relative(root, datei).split(path.sep).join("/"));
+    return;
+  }
+  if (vorhanden === text) return;
+  fs.mkdirSync(path.dirname(datei), { recursive: true });
+  fs.writeFileSync(datei, text);
+}
+
+export function erzeuge(start, { pruefen = false } = {}) {
+  const produkte = ladeProdukte(start);
+  const vorlage = fs.readFileSync(path.join(start, "scripts/vorlagen/produkt.html"), "utf8");
+  const kaufen = fs.readFileSync(path.join(start, "kaufen/index.html"), "utf8");
+  const abweichungen = [];
+  const katalogText = `${JSON.stringify(katalogListe(produkte), null, 2)}\n`;
+  ziel(path.join(start, "data/katalog.json"), katalogText, pruefen, abweichungen);
+  ziel(path.join(start, "kaufen/index.html"), kaufenHtml(kaufen, produkte), pruefen, abweichungen);
+  for (const produkt of produkte) {
+    if (produkt.seite === false) continue;
+    const datei = path.join(start, "produkt", produkt.slug, "index.html");
+    ziel(datei, seitenHtml(produkt, vorlage), pruefen, abweichungen);
+  }
+  return abweichungen;
+}
+
+function main() {
+  const pruefen = process.argv.includes("--check");
+  const abweichungen = erzeuge(root, { pruefen });
+  if (pruefen && abweichungen.length) {
+    console.error(`Generator: ${abweichungen.length} Datei(en) weichen von content/produkte ab`);
+    for (const datei of abweichungen.slice(0, 40)) console.error(`  ${datei}`);
+    if (abweichungen.length > 40) console.error(`  … ${abweichungen.length - 40} weitere`);
+    process.exit(1);
+  }
+  console.log(pruefen ? "Generator: Ausgabe stimmt mit content/produkte überein" : "Generator: Kaufliste, Produktseiten und data/katalog.json geschrieben");
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) main();

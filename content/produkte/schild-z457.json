@@ -1,0 +1,34 @@
+{
+  "artikelnummer": "Z 457.1",
+  "name": "Z 457.1 Umleitungsankündigung",
+  "slug": "schild-z457",
+  "kategorie": "Verkehrsabsicherung & Schilder",
+  "unterkategorie": "Richtzeichen",
+  "mieten": true,
+  "kaufen": true,
+  "status": "verfuegbar",
+  "einzelstueck": false,
+  "preis": null,
+  "kurzbeschreibung": "Richtzeichen",
+  "kurzmass": "",
+  "beschreibung": "",
+  "technische_daten": [],
+  "bilder": [
+    {
+      "pfad": "images/schilder/z457.svg",
+      "alt": "Z 457.1 Umleitungsankündigung",
+      "breite": 200,
+      "hoehe": 200
+    }
+  ],
+  "zubehoer": [],
+  "varianten": [],
+  "sortierung": 10019,
+  "quelle": "",
+  "abschnitt": "",
+  "liste": false,
+  "seite": true,
+  "layout": "schild",
+  "bildzuschnitt": "keins",
+  "bestellslug": "schild:z457"
+}

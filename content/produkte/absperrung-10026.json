@@ -1,0 +1,119 @@
+{
+  "artikelnummer": "10026",
+  "name": "Absperrgitter leicht",
+  "slug": "absperrung-10026",
+  "kategorie": "Bauzaun & Absperrgitter",
+  "unterkategorie": "Absperrgitter",
+  "mieten": true,
+  "kaufen": true,
+  "status": "verfuegbar",
+  "einzelstueck": false,
+  "preis": null,
+  "kurzbeschreibung": "Absperrgitter leicht.",
+  "kurzmass": "2.500 × 1.100 mm · 15,7 kg",
+  "beschreibung": "10026 ist das Basismodell des leichten Absperrzauns in unserem Sortiment. Mit einem Gewicht von 15,7 kg ist er handlich und leicht aufzustellen. Auf besonderen Wunsch unserer Kunden kann dieses Modell zusätzlich mit einer reflektierenden Tafel ausgestattet werden.",
+  "technische_daten": [
+    {
+      "schluessel": "Das Paket",
+      "wert": "72."
+    },
+    {
+      "schluessel": "Maße",
+      "wert": "2500mm x 1100 mm"
+    },
+    {
+      "schluessel": "Querrohr",
+      "wert": "⌀ 25"
+    },
+    {
+      "schluessel": "H/Ö",
+      "wert": "Ja"
+    },
+    {
+      "schluessel": "Stäbe",
+      "wert": "19"
+    },
+    {
+      "schluessel": "Gewicht",
+      "wert": "15,7 kg"
+    }
+  ],
+  "bilder": [
+    {
+      "pfad": "images/kk/absperrung-10026.webp",
+      "alt": "Absperrgitter leicht",
+      "breite": 1200,
+      "hoehe": 821,
+      "klein": "images/kk/absperrung-10026-640.webp"
+    }
+  ],
+  "zubehoer": [],
+  "varianten": [],
+  "sortierung": 57,
+  "quelle": "https://kkservice.de/absperrgitter/",
+  "abschnitt": "Gitter",
+  "liste": true,
+  "seite": true,
+  "layout": "standard",
+  "bildzuschnitt": "klein",
+  "pdf": "https://kkservice.de/download/10026.pdf",
+  "katalog": {
+    "slug": "absperrung-10026",
+    "name": "Absperrgitter leicht",
+    "kat": "verkehrssicherung",
+    "gruppe": "Gitter",
+    "lead": "Absperrgitter leicht.",
+    "bild": "images/kk/absperrung-10026.webp",
+    "bildSmall": "images/kk/absperrung-10026-640.webp",
+    "width": 1200,
+    "height": 821,
+    "alt": "Absperrgitter leicht",
+    "kicker": "2.500 × 1.100 mm · 15,7 kg",
+    "specs": [
+      [
+        "Das Paket",
+        "72."
+      ],
+      [
+        "Maße",
+        "2500mm x 1100 mm"
+      ],
+      [
+        "Querrohr",
+        "⌀ 25"
+      ],
+      [
+        "H/Ö",
+        "Ja"
+      ],
+      [
+        "Stäbe",
+        "19"
+      ],
+      [
+        "Gewicht",
+        "15,7 kg"
+      ]
+    ],
+    "quelle": "https://kkservice.de/wp-content/uploads/2024/09/10026-_1.webp",
+    "seite": "https://kkservice.de/absperrgitter/",
+    "code": "10026",
+    "rechte": "Nutzungsrecht in Klärung",
+    "preis": null,
+    "bestand": null,
+    "shop": "gitter",
+    "attr": {
+      "breite": "2,5 m",
+      "hoehe": "1,1 m",
+      "art": "Leicht"
+    },
+    "text": [
+      "10026 ist das Basismodell des leichten Absperrzauns in unserem Sortiment. Mit einem Gewicht von 15,7 kg ist er handlich und leicht aufzustellen. Auf besonderen Wunsch unserer Kunden kann dieses Modell zusätzlich mit einer reflektierenden Tafel ausgestattet werden."
+    ],
+    "pdf": "https://kkservice.de/download/10026.pdf",
+    "modi": [
+      "kauf",
+      "miete"
+    ]
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "artikelnummer": "10006",
+  "name": "Kunststofffuß schwer 23 kg",
+  "slug": "fuss-10006",
+  "kategorie": "Bauzaun & Absperrgitter",
+  "unterkategorie": "Zaunzubehör",
+  "mieten": true,
+  "kaufen": true,
+  "status": "verfuegbar",
+  "einzelstueck": false,
+  "preis": null,
+  "kurzbeschreibung": "Fuß für die Zaunfelder.",
+  "kurzmass": "23 kg",
+  "beschreibung": "Der 10006 ist ein leichteres Modell als der 1006.2, ebenfalls aus Kunststoff, mit einer geformten rechteckigen Struktur und einem Gewicht von 23 kg. Ein sehr vielseitiger Fuß.",
+  "technische_daten": [
+    {
+      "schluessel": "Gewicht",
+      "wert": "23 kg"
+    }
+  ],
+  "bilder": [
+    {
+      "pfad": "images/kk/fuss-10006.webp",
+      "alt": "Kunststofffuß schwer 23 kg",
+      "breite": 1200,
+      "hoehe": 675,
+      "klein": "images/kk/fuss-10006-640.webp"
+    }
+  ],
+  "zubehoer": [],
+  "varianten": [],
+  "sortierung": 25,
+  "quelle": "https://kkservice.de/betonfuse-und-betonleitschwellen/",
+  "abschnitt": "Füße",
+  "liste": true,
+  "seite": true,
+  "layout": "standard",
+  "bildzuschnitt": "klein",
+  "katalog": {
+    "slug": "fuss-10006",
+    "name": "Kunststofffuß schwer 23 kg",
+    "kat": "bauzaun",
+    "gruppe": "Füße",
+    "lead": "Fuß für die Zaunfelder.",
+    "bild": "images/kk/fuss-10006.webp",
+    "bildSmall": "images/kk/fuss-10006-640.webp",
+    "width": 1200,
+    "height": 675,
+    "alt": "Kunststofffuß schwer 23 kg",
+    "kicker": "23 kg",
+    "specs": [
+      [
+        "Gewicht",
+        "23 kg"
+      ]
+    ],
+    "quelle": "https://kkservice.de/wp-content/uploads/2024/09/10006-1280-x-720.webp",
+    "seite": "https://kkservice.de/betonfuse-und-betonleitschwellen/",
+    "code": "10006",
+    "rechte": "Nutzungsrecht in Klärung",
+    "preis": null,
+    "bestand": null,
+    "shop": "zubehoer",
+    "attr": {
+      "art": "Füße",
+      "fussart": "Kunststoff"
+    },
+    "text": [
+      "Der 10006 ist ein leichteres Modell als der 1006.2, ebenfalls aus Kunststoff, mit einer geformten rechteckigen Struktur und einem Gewicht von 23 kg. Ein sehr vielseitiger Fuß."
+    ],
+    "pdf": null,
+    "modi": [
+      "kauf",
+      "miete"
+    ]
+  }
+}

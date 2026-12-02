@@ -1,0 +1,82 @@
+{
+  "artikelnummer": "10025.1",
+  "name": "Eingangsschleusensystem – Schiene",
+  "slug": "absperrung-10025-1",
+  "kategorie": "Bauzaun & Absperrgitter",
+  "unterkategorie": "Schleusen",
+  "mieten": false,
+  "kaufen": true,
+  "status": "verfuegbar",
+  "einzelstueck": false,
+  "preis": null,
+  "kurzbeschreibung": "Eingangsschleusensystem – Schiene.",
+  "kurzmass": "13,5 kg",
+  "beschreibung": "",
+  "technische_daten": [
+    {
+      "schluessel": "Länge",
+      "wert": "1450 mm"
+    },
+    {
+      "schluessel": "Gewicht",
+      "wert": "13,5 kg"
+    }
+  ],
+  "bilder": [
+    {
+      "pfad": "images/kk/absperrung-10025-1.webp",
+      "alt": "Eingangsschleusensystem – Schiene",
+      "breite": 1200,
+      "hoehe": 801,
+      "klein": "images/kk/absperrung-10025-1-640.webp"
+    }
+  ],
+  "zubehoer": [],
+  "varianten": [],
+  "sortierung": 63,
+  "quelle": "https://kkservice.de/absperrgitter/",
+  "abschnitt": "Schleusen",
+  "liste": true,
+  "seite": true,
+  "layout": "standard",
+  "bildzuschnitt": "klein",
+  "katalog": {
+    "slug": "absperrung-10025-1",
+    "name": "Eingangsschleusensystem – Schiene",
+    "kat": "verkehrssicherung",
+    "gruppe": "Schleusen",
+    "lead": "Eingangsschleusensystem – Schiene.",
+    "bild": "images/kk/absperrung-10025-1.webp",
+    "bildSmall": "images/kk/absperrung-10025-1-640.webp",
+    "width": 1200,
+    "height": 801,
+    "alt": "Eingangsschleusensystem – Schiene",
+    "kicker": "13,5 kg",
+    "specs": [
+      [
+        "Länge",
+        "1450 mm"
+      ],
+      [
+        "Gewicht",
+        "13,5 kg"
+      ]
+    ],
+    "quelle": "https://kkservice.de/wp-content/uploads/2024/12/10025.1.jpg",
+    "seite": "https://kkservice.de/absperrgitter/",
+    "code": "10025.1",
+    "rechte": "Nutzungsrecht in Klärung",
+    "preis": null,
+    "bestand": null,
+    "shop": "verkehr",
+    "attr": {
+      "laenge": "1,45 m",
+      "art": "Schleuse"
+    },
+    "text": [],
+    "pdf": null,
+    "modi": [
+      "kauf"
+    ]
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "artikelnummer": "10041",
+  "name": "Absperrgitter Nordic 2,5 × 1,1 m",
+  "slug": "absperrung-10041",
+  "kategorie": "Bauzaun & Absperrgitter",
+  "unterkategorie": "Absperrgitter",
+  "mieten": false,
+  "kaufen": true,
+  "status": "verfuegbar",
+  "einzelstueck": false,
+  "preis": null,
+  "kurzbeschreibung": "Absperrgitter Nordic 2,5 × 1,1 m.",
+  "kurzmass": "2,5 × 1,1 m · 14 kg",
+  "beschreibung": "NORDIC Absperrgitter 2,5 m lang mit zusätzlichen Haken-/Ösen.",
+  "technische_daten": [
+    {
+      "schluessel": "Querrohr",
+      "wert": "⌀ 38"
+    },
+    {
+      "schluessel": "H/Ö",
+      "wert": "Ja"
+    },
+    {
+      "schluessel": "Stäbe",
+      "wert": "19"
+    },
+    {
+      "schluessel": "Gewicht",
+      "wert": "14 kg"
+    }
+  ],
+  "bilder": [
+    {
+      "pfad": "images/kk/absperrung-10041.webp",
+      "alt": "Absperrgitter Nordic 2,5 × 1,1 m",
+      "breite": 1024,
+      "hoehe": 701,
+      "klein": "images/kk/absperrung-10041-640.webp"
+    }
+  ],
+  "zubehoer": [],
+  "varianten": [],
+  "sortierung": 59,
+  "quelle": "https://kkservice.de/absperrgitter/",
+  "abschnitt": "Gitter",
+  "liste": true,
+  "seite": true,
+  "layout": "standard",
+  "bildzuschnitt": "klein",
+  "pdf": "https://kkservice.de/download/10041.pdf",
+  "katalog": {
+    "slug": "absperrung-10041",
+    "name": "Absperrgitter Nordic 2,5 × 1,1 m",
+    "kat": "verkehrssicherung",
+    "gruppe": "Gitter",
+    "lead": "Absperrgitter Nordic 2,5 × 1,1 m.",
+    "bild": "images/kk/absperrung-10041.webp",
+    "bildSmall": "images/kk/absperrung-10041-640.webp",
+    "width": 1024,
+    "height": 701,
+    "alt": "Absperrgitter Nordic 2,5 × 1,1 m",
+    "kicker": "2,5 × 1,1 m · 14 kg",
+    "specs": [
+      [
+        "Querrohr",
+        "⌀ 38"
+      ],
+      [
+        "H/Ö",
+        "Ja"
+      ],
+      [
+        "Stäbe",
+        "19"
+      ],
+      [
+        "Gewicht",
+        "14 kg"
+      ]
+    ],
+    "quelle": "https://kkservice.de/wp-content/uploads/2024/09/10041-Absperrgitter-NORDIC-2.5m-x-1.1m-10041-1024x701-1.webp",
+    "seite": "https://kkservice.de/absperrgitter/",
+    "code": "10041",
+    "rechte": "Nutzungsrecht in Klärung",
+    "preis": null,
+    "bestand": null,
+    "shop": "gitter",
+    "attr": {
+      "breite": "2,5 m",
+      "hoehe": "1,1 m",
+      "art": "Nordic"
+    },
+    "text": [
+      "NORDIC Absperrgitter 2,5 m lang mit zusätzlichen Haken-/Ösen."
+    ],
+    "pdf": "https://kkservice.de/download/10041.pdf",
+    "modi": [
+      "kauf"
+    ]
+  }
+}

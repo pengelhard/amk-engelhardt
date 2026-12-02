@@ -1,0 +1,63 @@
+{
+  "artikelnummer": "10002",
+  "name": "Verbindungsschelle 3 mm",
+  "slug": "zubehoer-10002",
+  "kategorie": "Bauzaun & Absperrgitter",
+  "unterkategorie": "Zaunzubehör",
+  "mieten": false,
+  "kaufen": true,
+  "status": "verfuegbar",
+  "einzelstueck": false,
+  "preis": null,
+  "kurzbeschreibung": "Verbindung der Felder.",
+  "kurzmass": "",
+  "beschreibung": "",
+  "technische_daten": [],
+  "bilder": [
+    {
+      "pfad": "images/kk/zubehoer-10002.webp",
+      "alt": "Verbindungsschelle 3 mm",
+      "breite": 1024,
+      "hoehe": 576,
+      "klein": "images/kk/zubehoer-10002-640.webp"
+    }
+  ],
+  "zubehoer": [],
+  "varianten": [],
+  "sortierung": 27,
+  "quelle": "https://kkservice.de/zubehor/",
+  "abschnitt": "Zubehör",
+  "liste": true,
+  "seite": true,
+  "layout": "standard",
+  "bildzuschnitt": "klein",
+  "katalog": {
+    "slug": "zubehoer-10002",
+    "name": "Verbindungsschelle 3 mm",
+    "kat": "bauzaun",
+    "gruppe": "Zubehör",
+    "lead": "Verbindung der Felder.",
+    "bild": "images/kk/zubehoer-10002.webp",
+    "bildSmall": "images/kk/zubehoer-10002-640.webp",
+    "width": 1024,
+    "height": 576,
+    "alt": "Verbindungsschelle 3 mm",
+    "kicker": "",
+    "specs": [],
+    "quelle": "https://kkservice.de/wp-content/uploads/2024/09/10002.1-.webp",
+    "seite": "https://kkservice.de/zubehor/",
+    "code": "10002",
+    "rechte": "Nutzungsrecht in Klärung",
+    "preis": null,
+    "bestand": null,
+    "shop": "zubehoer",
+    "attr": {
+      "art": "Schellen"
+    },
+    "text": [],
+    "pdf": null,
+    "modi": [
+      "kauf"
+    ]
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "artikelnummer": "10069.6",
+  "name": "Bauzaun Round 3,5 × 1,2 m",
+  "slug": "bauzaun-10069-6",
+  "kategorie": "Bauzaun & Absperrgitter",
+  "unterkategorie": "Bauzaun",
+  "mieten": false,
+  "kaufen": true,
+  "status": "verfuegbar",
+  "einzelstueck": false,
+  "preis": null,
+  "kurzbeschreibung": "Offenes Gitterfeld. Verzinkt. Haken und Ösen verbinden die Felder.",
+  "kurzmass": "3,5 × 1,2 m · 11 kg",
+  "beschreibung": "Das Modell 10069.6 ist eine beliebte Version des Paneels mit einer Höhe von 1,2 m. Die Ausführung mit Haken und Ösen erleichtert die Befestigung der einzelnen Paneele untereinander, während die Verzinkung Langlebigkeit und Beständigkeit gegen die anspruchsvollsten Wetterbedingungen garantiert.",
+  "technische_daten": [
+    {
+      "schluessel": "Querrohr",
+      "wert": "28 x 1.0 mm"
+    },
+    {
+      "schluessel": "Standrohr",
+      "wert": "40 x 1.0 mm"
+    },
+    {
+      "schluessel": "horizontaler Draht",
+      "wert": "3 mm"
+    },
+    {
+      "schluessel": "vertikaler Draht",
+      "wert": "2.5 mm"
+    },
+    {
+      "schluessel": "Maschenweite",
+      "wert": "100 x 245"
+    },
+    {
+      "schluessel": "Gewicht",
+      "wert": "11 kg"
+    }
+  ],
+  "bilder": [
+    {
+      "pfad": "images/kk/bauzaun-10069-6.webp",
+      "alt": "Bauzaun Round 3,5 × 1,2 m",
+      "breite": 1200,
+      "hoehe": 821,
+      "klein": "images/kk/bauzaun-10069-6-640.webp"
+    }
+  ],
+  "zubehoer": [],
+  "varianten": [],
+  "sortierung": 51,
+  "quelle": "https://kkservice.de/1-2m-zaune/",
+  "abschnitt": "1,2 m",
+  "liste": true,
+  "seite": true,
+  "layout": "standard",
+  "bildzuschnitt": "klein",
+  "katalog": {
+    "slug": "bauzaun-10069-6",
+    "name": "Bauzaun Round 3,5 × 1,2 m",
+    "kat": "bauzaun",
+    "gruppe": "1,2 m",
+    "lead": "Offenes Gitterfeld. Verzinkt. Haken und Ösen verbinden die Felder.",
+    "bild": "images/kk/bauzaun-10069-6.webp",
+    "bildSmall": "images/kk/bauzaun-10069-6-640.webp",
+    "width": 1200,
+    "height": 821,
+    "alt": "Bauzaun Round 3,5 × 1,2 m",
+    "kicker": "3,5 × 1,2 m · 11 kg",
+    "specs": [
+      [
+        "Querrohr",
+        "28 x 1.0 mm"
+      ],
+      [
+        "Standrohr",
+        "40 x 1.0 mm"
+      ],
+      [
+        "horizontaler Draht",
+        "3 mm"
+      ],
+      [
+        "vertikaler Draht",
+        "2.5 mm"
+      ],
+      [
+        "Maschenweite",
+        "100 x 245"
+      ],
+      [
+        "Gewicht",
+        "11 kg"
+      ]
+    ],
+    "quelle": "https://kkservice.de/wp-content/uploads/2024/09/10069.6-Panel-Round-3.5-x-1.2-ocynkowany-HU-10069.6.webp",
+    "seite": "https://kkservice.de/1-2m-zaune/",
+    "code": "10069.6",
+    "rechte": "Nutzungsrecht in Klärung",
+    "preis": null,
+    "bestand": null,
+    "shop": "bauzaune",
+    "attr": {
+      "breite": "3,5 m",
+      "hoehe": "1,2 m",
+      "masche": "100 x 245",
+      "draht": "2.5 mm",
+      "standrohr": "40 x 1.0 mm",
+      "oberflaeche": "Verzinkt"
+    },
+    "text": [
+      "Das Modell 10069.6 ist eine beliebte Version des Paneels mit einer Höhe von 1,2 m. Die Ausführung mit Haken und Ösen erleichtert die Befestigung der einzelnen Paneele untereinander, während die Verzinkung Langlebigkeit und Beständigkeit gegen die anspruchsvollsten Wetterbedingungen garantiert."
+    ],
+    "pdf": null,
+    "modi": [
+      "kauf"
+    ]
+  }
+}

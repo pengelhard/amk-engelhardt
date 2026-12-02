@@ -1,0 +1,95 @@
+{
+  "artikelnummer": "10024.1",
+  "name": "Kunststoff Schrankenzaun mit Folie RA1",
+  "slug": "schranke-10024-1",
+  "kategorie": "Verkehrsabsicherung & Schilder",
+  "unterkategorie": "Absperrschranken",
+  "mieten": true,
+  "kaufen": true,
+  "status": "verfuegbar",
+  "einzelstueck": false,
+  "preis": null,
+  "kurzbeschreibung": "Kunststoff Schrankenzaun mit Folie RA1.",
+  "kurzmass": "12 kg",
+  "beschreibung": "TL-Absturzsicherung aus hochwertigem Kunststoff, geprüft nach TL Absperrtechnik 97, ist eine sanftere Option für die Sperrung und Absicherung von Minibaustellen, kleineren Baustellen oder die Einrichtung von sichtbaren Gehwegen. Der Zaun mit 5 fest angeblasenen Lampenstutzen ist mit reflektierendem Klebeband Oralite ausgestattet, das schon von weitem gut sichtbar ist. Das Gewicht einer Schranke beträgt 12 kg.\n\nVon oben bis unten durchgehendes Stahlrohr für sehr hohe Stabilität. Durch den Verbindungsbügel an der Seite können die Absperrschrankengitter miteinander verbunden werden. Möglichkeiten des Aufbringens eines Logos.",
+  "technische_daten": [
+    {
+      "schluessel": "Länge",
+      "wert": "2100mm"
+    },
+    {
+      "schluessel": "Höhe",
+      "wert": "1150"
+    },
+    {
+      "schluessel": "Gewicht",
+      "wert": "12kg"
+    }
+  ],
+  "bilder": [
+    {
+      "pfad": "images/schranke-folie-ra1.webp",
+      "alt": "Kunststoff Schrankenzaun mit Folie RA1",
+      "breite": 610,
+      "hoehe": 420,
+      "klein": "images/schranke-folie-ra1-640.webp"
+    }
+  ],
+  "zubehoer": [],
+  "varianten": [],
+  "sortierung": 54,
+  "quelle": "https://commons.wikimedia.org/wiki/File:The_Stow,_Harlow,_Essex,_England_-_plastic_barriers.jpg",
+  "abschnitt": "Schranken",
+  "liste": true,
+  "seite": true,
+  "layout": "standard",
+  "bildzuschnitt": "klein",
+  "katalog": {
+    "slug": "schranke-10024-1",
+    "name": "Kunststoff Schrankenzaun mit Folie RA1",
+    "kat": "verkehrssicherung",
+    "gruppe": "Schranken",
+    "lead": "Kunststoff Schrankenzaun mit Folie RA1.",
+    "bild": "images/schranke-folie-ra1.webp",
+    "bildSmall": "images/schranke-folie-ra1-640.webp",
+    "width": 610,
+    "height": 420,
+    "alt": "Kunststoff Schrankenzaun mit Folie RA1",
+    "kicker": "12 kg",
+    "specs": [
+      [
+        "Länge",
+        "2100mm"
+      ],
+      [
+        "Höhe",
+        "1150"
+      ],
+      [
+        "Gewicht",
+        "12kg"
+      ]
+    ],
+    "quelle": "https://commons.wikimedia.org/wiki/File:The_Stow,_Harlow,_Essex,_England_-_plastic_barriers.jpg",
+    "seite": "https://commons.wikimedia.org/wiki/File:The_Stow,_Harlow,_Essex,_England_-_plastic_barriers.jpg",
+    "code": "10024.1",
+    "rechte": "CC BY-SA 4.0, Acabashi, Wikimedia Commons",
+    "preis": null,
+    "bestand": null,
+    "shop": "verkehr",
+    "attr": {
+      "laenge": "2,1 m",
+      "hoehe": "1150",
+      "art": "Schranken"
+    },
+    "text": [
+      "TL-Absturzsicherung aus hochwertigem Kunststoff, geprüft nach TL Absperrtechnik 97, ist eine sanftere Option für die Sperrung und Absicherung von Minibaustellen, kleineren Baustellen oder die Einrichtung von sichtbaren Gehwegen. Der Zaun mit 5 fest angeblasenen Lampenstutzen ist mit reflektierendem Klebeband Oralite ausgestattet, das schon von weitem gut sichtbar ist. Das Gewicht einer Schranke beträgt 12 kg.",
+      "Von oben bis unten durchgehendes Stahlrohr für sehr hohe Stabilität. Durch den Verbindungsbügel an der Seite können die Absperrschrankengitter miteinander verbunden werden. Möglichkeiten des Aufbringens eines Logos."
+    ],
+    "pdf": null,
+    "modi": [
+      "kauf",
+      "miete"
+    ]
+  }
+}

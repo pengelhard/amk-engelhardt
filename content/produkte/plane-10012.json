@@ -1,0 +1,85 @@
+{
+  "artikelnummer": "10012",
+  "name": "Sichtschutzplane",
+  "slug": "plane-10012",
+  "kategorie": "Bauzaun & Absperrgitter",
+  "unterkategorie": "Sichtschutz & Planen",
+  "mieten": true,
+  "kaufen": true,
+  "status": "verfuegbar",
+  "einzelstueck": false,
+  "preis": null,
+  "kurzbeschreibung": "Plane vor dem Gitterfeld.",
+  "kurzmass": "",
+  "beschreibung": "",
+  "technische_daten": [],
+  "bilder": [
+    {
+      "pfad": "images/bauzaun-plane.webp",
+      "alt": "Bauzaunfelder mit weißer Plane",
+      "breite": 800,
+      "hoehe": 521
+    },
+    {
+      "pfad": "images/start/kat-bauzaun.webp",
+      "alt": "Bauzaunfelder mit grüner Plane vor einem Rohbau",
+      "breite": 1280,
+      "hoehe": 720,
+      "klein": "images/start/kat-bauzaun-768.webp"
+    }
+  ],
+  "zubehoer": [],
+  "varianten": [],
+  "sortierung": 18,
+  "quelle": "",
+  "abschnitt": "Sichtschutz",
+  "liste": true,
+  "seite": true,
+  "layout": "standard",
+  "bildzuschnitt": "keins",
+  "katalog": {
+    "slug": "plane-10012",
+    "name": "Sichtschutzplane",
+    "kat": "bauzaun",
+    "gruppe": "Sichtschutz",
+    "lead": "Plane vor dem Gitterfeld.",
+    "bild": "images/bauzaun-plane.webp",
+    "bildSmall": "",
+    "width": 800,
+    "height": 521,
+    "alt": "Bauzaunfelder mit weißer Plane",
+    "kicker": "",
+    "specs": [],
+    "quelle": "",
+    "seite": "",
+    "code": "10012",
+    "rechte": "Vorhandenes Foto im Repo. Das Lieferantenbild 100022 ist ein Rinnenstück und wird nicht mehr gezeigt.",
+    "preis": null,
+    "bestand": null,
+    "shop": "sichtschutz",
+    "attr": {
+      "art": "Plane"
+    },
+    "text": [],
+    "pdf": null,
+    "bilder": [
+      {
+        "src": "images/bauzaun-plane.webp",
+        "w": 800,
+        "h": 521,
+        "alt": "Bauzaunfelder mit weißer Plane"
+      },
+      {
+        "src": "images/start/kat-bauzaun.webp",
+        "small": "images/start/kat-bauzaun-768.webp",
+        "w": 1280,
+        "h": 720,
+        "alt": "Bauzaunfelder mit grüner Plane vor einem Rohbau"
+      }
+    ],
+    "modi": [
+      "kauf",
+      "miete"
+    ]
+  }
+}

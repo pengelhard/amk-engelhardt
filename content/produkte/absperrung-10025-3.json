@@ -1,0 +1,94 @@
+{
+  "artikelnummer": "10025.3",
+  "name": "Eingangsschleusensystem – Kopfteil",
+  "slug": "absperrung-10025-3",
+  "kategorie": "Bauzaun & Absperrgitter",
+  "unterkategorie": "Schleusen",
+  "mieten": false,
+  "kaufen": true,
+  "status": "verfuegbar",
+  "einzelstueck": false,
+  "preis": null,
+  "kurzbeschreibung": "Eingangsschleusensystem – Kopfteil.",
+  "kurzmass": "5 kg",
+  "beschreibung": "Der Frontzaun 10025.3 ist ein sehr verbreitetes und beliebtes Element der Bühnenumzäunung oder -ausstattung für Konzerte, Festivals und Massenveranstaltungen. Er ermöglicht es, das Schema des gesamten Zaunsystems leicht zu ändern.",
+  "technische_daten": [
+    {
+      "schluessel": "Abmessungen",
+      "wert": "900mm x 600 mm"
+    },
+    {
+      "schluessel": "Querrohr",
+      "wert": "⌀ 38"
+    },
+    {
+      "schluessel": "Gewicht",
+      "wert": "5kg"
+    }
+  ],
+  "bilder": [
+    {
+      "pfad": "images/kk/absperrung-10025-3.webp",
+      "alt": "Eingangsschleusensystem – Kopfteil",
+      "breite": 1024,
+      "hoehe": 701,
+      "klein": "images/kk/absperrung-10025-3-640.webp"
+    }
+  ],
+  "zubehoer": [],
+  "varianten": [],
+  "sortierung": 65,
+  "quelle": "https://kkservice.de/absperrgitter/",
+  "abschnitt": "Schleusen",
+  "liste": true,
+  "seite": true,
+  "layout": "standard",
+  "bildzuschnitt": "klein",
+  "pdf": "https://kkservice.de/download/10025.3.pdf",
+  "katalog": {
+    "slug": "absperrung-10025-3",
+    "name": "Eingangsschleusensystem – Kopfteil",
+    "kat": "verkehrssicherung",
+    "gruppe": "Schleusen",
+    "lead": "Eingangsschleusensystem – Kopfteil.",
+    "bild": "images/kk/absperrung-10025-3.webp",
+    "bildSmall": "images/kk/absperrung-10025-3-640.webp",
+    "width": 1024,
+    "height": 701,
+    "alt": "Eingangsschleusensystem – Kopfteil",
+    "kicker": "5 kg",
+    "specs": [
+      [
+        "Abmessungen",
+        "900mm x 600 mm"
+      ],
+      [
+        "Querrohr",
+        "⌀ 38"
+      ],
+      [
+        "Gewicht",
+        "5kg"
+      ]
+    ],
+    "quelle": "https://kkservice.de/wp-content/uploads/2024/09/10025.3-frontal-10025.3-1024x701-1.webp",
+    "seite": "https://kkservice.de/absperrgitter/",
+    "code": "10025.3",
+    "rechte": "Nutzungsrecht in Klärung",
+    "preis": null,
+    "bestand": null,
+    "shop": "verkehr",
+    "attr": {
+      "breite": "0,9 m",
+      "hoehe": "0,6 m",
+      "art": "Schleuse"
+    },
+    "text": [
+      "Der Frontzaun 10025.3 ist ein sehr verbreitetes und beliebtes Element der Bühnenumzäunung oder -ausstattung für Konzerte, Festivals und Massenveranstaltungen. Er ermöglicht es, das Schema des gesamten Zaunsystems leicht zu ändern."
+    ],
+    "pdf": "https://kkservice.de/download/10025.3.pdf",
+    "modi": [
+      "kauf"
+    ]
+  }
+}

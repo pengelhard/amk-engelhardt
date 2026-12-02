@@ -1,0 +1,132 @@
+{
+  "artikelnummer": "10075",
+  "name": "Bauzaun Profi 3,5 × 2,0 m",
+  "slug": "bauzaun-10075",
+  "kategorie": "Bauzaun & Absperrgitter",
+  "unterkategorie": "Bauzaun",
+  "mieten": true,
+  "kaufen": true,
+  "status": "verfuegbar",
+  "einzelstueck": false,
+  "preis": null,
+  "kurzbeschreibung": "Offenes Gitterfeld. Vollfeuerverzinkt.",
+  "kurzmass": "3,5 × 2,0 m · 14 kg",
+  "beschreibung": "10075 ist das Spitzenmodell der Bauzäune in 2000 mm Höhe und 3500 mm Länge. Die relativ leichte Konstruktion bietet eine hervorragende Mobilität, ohne dass die Stabilität und Robustheit darunter leidet.\n\nDie Version 10075 verfügt über Haken-Ösen-Befestigungen und ist vollfeuerverzinkt.",
+  "technische_daten": [
+    {
+      "schluessel": "Querrohr",
+      "wert": "28 x 1.1 mm"
+    },
+    {
+      "schluessel": "Standrohr",
+      "wert": "40 x 1.1 mm"
+    },
+    {
+      "schluessel": "horizontaler Draht",
+      "wert": "3 mm"
+    },
+    {
+      "schluessel": "vertikaler Draht",
+      "wert": "3 mm"
+    },
+    {
+      "schluessel": "Maschenweite",
+      "wert": "100 x 300"
+    },
+    {
+      "schluessel": "Gewicht",
+      "wert": "14 kg"
+    }
+  ],
+  "bilder": [
+    {
+      "pfad": "images/kk/bauzaun-10075.webp",
+      "alt": "Bauzaun Profi 3,5 × 2,0 m",
+      "breite": 1200,
+      "hoehe": 675,
+      "klein": "images/kk/bauzaun-10075-640.webp"
+    }
+  ],
+  "zubehoer": [],
+  "varianten": [],
+  "sortierung": 0,
+  "quelle": "https://kkservice.de/2m-zaune/",
+  "abschnitt": "2,0 m",
+  "liste": true,
+  "seite": true,
+  "layout": "standard",
+  "bildzuschnitt": "klein",
+  "skripte": [
+    "../../js/nav.js?v=an",
+    "../../js/merkzettel.js",
+    "../../js/zeitraum.js",
+    "../../js/galerie.js?v=ae",
+    "../../js/kauf-store.js?v=au",
+    "../../js/kauf-auswahl.js?v=bh",
+    "../../js/produkt.js?v=ag",
+    "../../js/bestellen.js"
+  ],
+  "katalog": {
+    "slug": "bauzaun-10075",
+    "name": "Bauzaun Profi 3,5 × 2,0 m",
+    "kat": "bauzaun",
+    "gruppe": "2,0 m",
+    "lead": "Offenes Gitterfeld. Vollfeuerverzinkt.",
+    "bild": "images/kk/bauzaun-10075.webp",
+    "bildSmall": "images/kk/bauzaun-10075-640.webp",
+    "width": 1200,
+    "height": 675,
+    "alt": "Bauzaun Profi 3,5 × 2,0 m",
+    "kicker": "3,5 × 2,0 m · 14 kg",
+    "specs": [
+      [
+        "Querrohr",
+        "28 x 1.1 mm"
+      ],
+      [
+        "Standrohr",
+        "40 x 1.1 mm"
+      ],
+      [
+        "horizontaler Draht",
+        "3 mm"
+      ],
+      [
+        "vertikaler Draht",
+        "3 mm"
+      ],
+      [
+        "Maschenweite",
+        "100 x 300"
+      ],
+      [
+        "Gewicht",
+        "14 kg"
+      ]
+    ],
+    "quelle": "https://kkservice.de/wp-content/uploads/2024/09/10075-1280x720-1.webp",
+    "seite": "https://kkservice.de/2m-zaune/",
+    "code": "10075",
+    "rechte": "Nutzungsrecht in Klärung",
+    "preis": null,
+    "bestand": null,
+    "shop": "bauzaune",
+    "attr": {
+      "breite": "3,5 m",
+      "hoehe": "2,0 m",
+      "masche": "100 x 300",
+      "draht": "3 mm",
+      "standrohr": "40 x 1.1 mm",
+      "oberflaeche": "Vollfeuerverzinkt"
+    },
+    "text": [
+      "10075 ist das Spitzenmodell der Bauzäune in 2000 mm Höhe und 3500 mm Länge. Die relativ leichte Konstruktion bietet eine hervorragende Mobilität, ohne dass die Stabilität und Robustheit darunter leidet.",
+      "Die Version 10075 verfügt über Haken-Ösen-Befestigungen und ist vollfeuerverzinkt."
+    ],
+    "pdf": null,
+    "modi": [
+      "kauf",
+      "miete"
+    ]
+  }
+}

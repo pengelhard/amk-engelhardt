@@ -315,6 +315,13 @@ export function navSignature(html, fromFile, start = root) {
   return { signature: parts.join("\n") };
 }
 
+const COOKIE_BANNER = /cookiebot|cookieconsent|cookie-banner|cookies akzeptieren|cookie-hinweis|onetrust|klaro\.js/i;
+
+export function cookieBannerIssues(html, rel = "seite") {
+  if (COOKIE_BANNER.test(html)) return [`${rel}: Cookie-Banner ist nicht vorgesehen`];
+  return [];
+}
+
 export function robotsIssues(text) {
   const lines = String(text).split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
   if (lines.length !== 2 || lines[0] !== "User-agent: *" || lines[1] !== "Disallow: /") {
@@ -357,6 +364,7 @@ export function collectInvariantIssues(start = root) {
     if (robots.length !== 1 || !/^noindex\s*,\s*nofollow$/i.test(robots[0].trim())) {
       issues.push(`${rel}: robots soll „noindex, nofollow“ sein`);
     }
+    issues.push(...cookieBannerIssues(html, rel));
 
     if (isRedirect(html)) continue;
     const nav = navSignature(html, rel, start);

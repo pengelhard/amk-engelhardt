@@ -66,6 +66,8 @@ Ein PDF wird als „Datenblatt (PDF)“ verlinkt, wenn die Produktseite eines zu
 
 ## Artikel ergänzen
 
+Neue Produkte kommen aus `content/produkte/<slug>.json`. Der Generator schreibt daraus die Kacheln, die Produktseiten und `data/katalog.json`. Die Schritte stehen in `docs/produkt-anlegen.md`.
+
 1. Eintrag in `data/katalog.json`: `slug`, `name`, `code`, `shop`, `attr`, `specs`, `text`, `pdf`. `specs` ist die Tabelle als Paare, `text` sind die Absätze, `pdf` ist die Adresse oder `null`.
 2. Kachel in `kaufen/index.html` mit demselben `data-slug`, dazu die `<details>` aus `specs`, `text` und `pdf`.
 3. Seite `produkt/<slug>/index.html` im selben Aufbau. Formular `data-order` und `data-slug` unverändert lassen. Preis bleibt „Preis auf Anfrage“.

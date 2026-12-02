@@ -1,0 +1,76 @@
+{
+  "artikelnummer": "10047",
+  "name": "Bühnengeländer",
+  "slug": "absperrung-10047",
+  "kategorie": "Bauzaun & Absperrgitter",
+  "unterkategorie": "Bühnen",
+  "mieten": false,
+  "kaufen": true,
+  "status": "verfuegbar",
+  "einzelstueck": false,
+  "preis": null,
+  "kurzbeschreibung": "Bühnengeländer.",
+  "kurzmass": "45 kg",
+  "beschreibung": "Die Bühnenabsperrung ist das wichtigste Element zur Gewährleistung der Sicherheit bei Massenveranstaltungen und Konzerten. Sie trennt die Bühne direkt von der Menge der Teilnehmer. Dank ihres Designs und ihres angemessenen Gewichts funktioniert sie perfekt als erste Sicherheitslinie.",
+  "technische_daten": [
+    {
+      "schluessel": "Gewicht",
+      "wert": "45 kg"
+    }
+  ],
+  "bilder": [
+    {
+      "pfad": "images/kk/absperrung-10047.webp",
+      "alt": "Bühnengeländer",
+      "breite": 1024,
+      "hoehe": 576,
+      "klein": "images/kk/absperrung-10047-640.webp"
+    }
+  ],
+  "zubehoer": [],
+  "varianten": [],
+  "sortierung": 66,
+  "quelle": "https://kkservice.de/absperrgitter/",
+  "abschnitt": "Bühnen",
+  "liste": true,
+  "seite": true,
+  "layout": "standard",
+  "bildzuschnitt": "klein",
+  "pdf": "https://kkservice.de/download/10047.pdf",
+  "katalog": {
+    "slug": "absperrung-10047",
+    "name": "Bühnengeländer",
+    "kat": "verkehrssicherung",
+    "gruppe": "Bühnen",
+    "lead": "Bühnengeländer.",
+    "bild": "images/kk/absperrung-10047.webp",
+    "bildSmall": "images/kk/absperrung-10047-640.webp",
+    "width": 1024,
+    "height": 576,
+    "alt": "Bühnengeländer",
+    "kicker": "45 kg",
+    "specs": [
+      [
+        "Gewicht",
+        "45 kg"
+      ]
+    ],
+    "quelle": "https://kkservice.de/wp-content/uploads/2024/09/buhne_10023-1280-x-720-1024x576-1.webp",
+    "seite": "https://kkservice.de/absperrgitter/",
+    "code": "10047",
+    "rechte": "Nutzungsrecht in Klärung",
+    "preis": null,
+    "bestand": null,
+    "shop": "verkehr",
+    "attr": {
+      "art": "Bühne"
+    },
+    "text": [
+      "Die Bühnenabsperrung ist das wichtigste Element zur Gewährleistung der Sicherheit bei Massenveranstaltungen und Konzerten. Sie trennt die Bühne direkt von der Menge der Teilnehmer. Dank ihres Designs und ihres angemessenen Gewichts funktioniert sie perfekt als erste Sicherheitslinie."
+    ],
+    "pdf": "https://kkservice.de/download/10047.pdf",
+    "modi": [
+      "kauf"
+    ]
+  }
+}

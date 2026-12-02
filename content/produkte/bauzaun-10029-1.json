@@ -1,0 +1,120 @@
+{
+  "artikelnummer": "10029.1",
+  "name": "Bauzaun Profi engmaschig 2,2 × 2,0 m Ausgleichselement",
+  "slug": "bauzaun-10029-1",
+  "kategorie": "Bauzaun & Absperrgitter",
+  "unterkategorie": "Bauzaun",
+  "mieten": false,
+  "kaufen": true,
+  "status": "verfuegbar",
+  "einzelstueck": false,
+  "preis": null,
+  "kurzbeschreibung": "Offenes Gitterfeld. Vollfeuerverzinkt. Engmaschig. Kürzeres Feld für den Anschluss.",
+  "kurzmass": "2,2 × 2,0 m · 13 kg",
+  "beschreibung": "Unter den 2m-Paneelen ist auch das Modell 10029.1 zu erwähnen – es ist die Basisversion des 2200er-Paneels mit kleinerem Maschenabstand und zusätzlich feuerverzinkt. Durch seine kürzeren Abmessungen und sein relativ geringes Gewicht – 13 kg – ist es sehr handlich und erfüllt seine Funktionen auch in anspruchsvollem Gelände.",
+  "technische_daten": [
+    {
+      "schluessel": "Querrohr",
+      "wert": "28 x 1.1 mm"
+    },
+    {
+      "schluessel": "Standrohr",
+      "wert": "40 x 1.1 mm"
+    },
+    {
+      "schluessel": "horizontaler Draht",
+      "wert": "3 mm"
+    },
+    {
+      "schluessel": "vertikaler Draht",
+      "wert": "3 mm"
+    },
+    {
+      "schluessel": "Maschenweite",
+      "wert": "50 x 300"
+    },
+    {
+      "schluessel": "Gewicht",
+      "wert": "13 kg"
+    }
+  ],
+  "bilder": [
+    {
+      "pfad": "images/kk/bauzaun-10029-1.webp",
+      "alt": "Bauzaun Profi engmaschig 2,2 × 2,0 m Ausgleichselement",
+      "breite": 1200,
+      "hoehe": 675,
+      "klein": "images/kk/bauzaun-10029-1-640.webp"
+    }
+  ],
+  "zubehoer": [],
+  "varianten": [],
+  "sortierung": 4,
+  "quelle": "https://kkservice.de/2m-zaune/",
+  "abschnitt": "2,0 m",
+  "liste": true,
+  "seite": true,
+  "layout": "standard",
+  "bildzuschnitt": "klein",
+  "katalog": {
+    "slug": "bauzaun-10029-1",
+    "name": "Bauzaun Profi engmaschig 2,2 × 2,0 m Ausgleichselement",
+    "kat": "bauzaun",
+    "gruppe": "2,0 m",
+    "lead": "Offenes Gitterfeld. Vollfeuerverzinkt. Engmaschig. Kürzeres Feld für den Anschluss.",
+    "bild": "images/kk/bauzaun-10029-1.webp",
+    "bildSmall": "images/kk/bauzaun-10029-1-640.webp",
+    "width": 1200,
+    "height": 675,
+    "alt": "Bauzaun Profi engmaschig 2,2 × 2,0 m Ausgleichselement",
+    "kicker": "2,2 × 2,0 m · 13 kg",
+    "specs": [
+      [
+        "Querrohr",
+        "28 x 1.1 mm"
+      ],
+      [
+        "Standrohr",
+        "40 x 1.1 mm"
+      ],
+      [
+        "horizontaler Draht",
+        "3 mm"
+      ],
+      [
+        "vertikaler Draht",
+        "3 mm"
+      ],
+      [
+        "Maschenweite",
+        "50 x 300"
+      ],
+      [
+        "Gewicht",
+        "13 kg"
+      ]
+    ],
+    "quelle": "https://kkservice.de/wp-content/uploads/2024/09/10029.1-1280x720-1.webp",
+    "seite": "https://kkservice.de/2m-zaune/",
+    "code": "10029.1",
+    "rechte": "Nutzungsrecht in Klärung",
+    "preis": null,
+    "bestand": null,
+    "shop": "bauzaune",
+    "attr": {
+      "breite": "2,2 m",
+      "hoehe": "2,0 m",
+      "masche": "50 x 300",
+      "draht": "3 mm",
+      "standrohr": "40 x 1.1 mm",
+      "oberflaeche": "Vollfeuerverzinkt"
+    },
+    "text": [
+      "Unter den 2m-Paneelen ist auch das Modell 10029.1 zu erwähnen – es ist die Basisversion des 2200er-Paneels mit kleinerem Maschenabstand und zusätzlich feuerverzinkt. Durch seine kürzeren Abmessungen und sein relativ geringes Gewicht – 13 kg – ist es sehr handlich und erfüllt seine Funktionen auch in anspruchsvollem Gelände."
+    ],
+    "pdf": null,
+    "modi": [
+      "kauf"
+    ]
+  }
+}

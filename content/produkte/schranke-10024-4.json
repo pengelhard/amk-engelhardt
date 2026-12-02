@@ -1,0 +1,94 @@
+{
+  "artikelnummer": "10024.4",
+  "name": "Leitbake hell RA1",
+  "slug": "schranke-10024-4",
+  "kategorie": "Verkehrsabsicherung & Schilder",
+  "unterkategorie": "Leitbaken",
+  "mieten": false,
+  "kaufen": true,
+  "status": "verfuegbar",
+  "einzelstueck": false,
+  "preis": null,
+  "kurzbeschreibung": "Leitbake hell RA1.",
+  "kurzmass": "1.300 × 310 mm · 2,7 kg",
+  "beschreibung": "Die hellere Verkehrsbake RA1 ist ein unverzichtbares Hilfsmittel zur Sicherung und Lenkung des Verkehrs . Wichtig für die Sicherheit und Sichtbarkeit für den Straßenverkehr, vielseitig einsetzbar und robust.\n\nMögliche Varianten: Schraffenbake, Pfeilbake rechts- oder linksweisend, einseitig oder beidseitig.",
+  "technische_daten": [
+    {
+      "schluessel": "Das Paket",
+      "wert": "78"
+    },
+    {
+      "schluessel": "Maße",
+      "wert": "1300mm x 310 mm"
+    },
+    {
+      "schluessel": "Gewicht",
+      "wert": "2,7 kg"
+    }
+  ],
+  "bilder": [
+    {
+      "pfad": "images/leitbake-hell.webp",
+      "alt": "Leitbake hell RA1",
+      "breite": 429,
+      "hoehe": 1024,
+      "klein": "images/leitbake-hell-640.webp"
+    }
+  ],
+  "zubehoer": [],
+  "varianten": [],
+  "sortierung": 56,
+  "quelle": "https://commons.wikimedia.org/wiki/File:Warnbake_(fcm).jpg",
+  "abschnitt": "Schranken",
+  "liste": true,
+  "seite": true,
+  "layout": "standard",
+  "bildzuschnitt": "klein",
+  "katalog": {
+    "slug": "schranke-10024-4",
+    "name": "Leitbake hell RA1",
+    "kat": "verkehrssicherung",
+    "gruppe": "Schranken",
+    "lead": "Leitbake hell RA1.",
+    "bild": "images/leitbake-hell.webp",
+    "bildSmall": "images/leitbake-hell-640.webp",
+    "width": 429,
+    "height": 1024,
+    "alt": "Leitbake hell RA1",
+    "kicker": "1.300 × 310 mm · 2,7 kg",
+    "specs": [
+      [
+        "Das Paket",
+        "78"
+      ],
+      [
+        "Maße",
+        "1300mm x 310 mm"
+      ],
+      [
+        "Gewicht",
+        "2,7 kg"
+      ]
+    ],
+    "quelle": "https://commons.wikimedia.org/wiki/File:Warnbake_(fcm).jpg",
+    "seite": "https://commons.wikimedia.org/wiki/File:Warnbake_(fcm).jpg",
+    "code": "10024.4",
+    "rechte": "CC BY-SA 4.0, Frank C. Müller, Wikimedia Commons",
+    "preis": null,
+    "bestand": null,
+    "shop": "verkehr",
+    "attr": {
+      "breite": "1,3 m",
+      "hoehe": "0,31 m",
+      "art": "Baken"
+    },
+    "text": [
+      "Die hellere Verkehrsbake RA1 ist ein unverzichtbares Hilfsmittel zur Sicherung und Lenkung des Verkehrs . Wichtig für die Sicherheit und Sichtbarkeit für den Straßenverkehr, vielseitig einsetzbar und robust.",
+      "Mögliche Varianten: Schraffenbake, Pfeilbake rechts- oder linksweisend, einseitig oder beidseitig."
+    ],
+    "pdf": null,
+    "modi": [
+      "kauf"
+    ]
+  }
+}

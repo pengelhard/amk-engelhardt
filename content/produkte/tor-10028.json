@@ -1,0 +1,120 @@
+{
+  "artikelnummer": "10028",
+  "name": "Lauftor 1,2 × 2,0 m",
+  "slug": "tor-10028",
+  "kategorie": "Bauzaun & Absperrgitter",
+  "unterkategorie": "Türen & Tore",
+  "mieten": false,
+  "kaufen": true,
+  "status": "verfuegbar",
+  "einzelstueck": false,
+  "preis": null,
+  "kurzbeschreibung": "Tor im Zaunverlauf. Vollfeuerverzinkt.",
+  "kurzmass": "1,2 × 2,0 m · 7,5 kg",
+  "beschreibung": "Das Modell 10028 ist ein einfacher Gitterzaun-Tor mit einer Höhe von 1,2 m, das zusätzlich feuerverzinkt ist, was seine Kondition und Witterungsbeständigkeit erhöht. Durch das geringe Gewicht von 7,5 kg ist die Pforte sehr handlich und kann frei innerhalb des Zaunsystems positioniert werden.",
+  "technische_daten": [
+    {
+      "schluessel": "Querrohr",
+      "wert": "28 x 1.1 mm"
+    },
+    {
+      "schluessel": "Standrohr",
+      "wert": "40 x 1.1 mm"
+    },
+    {
+      "schluessel": "horizontaler Draht",
+      "wert": "3 mm"
+    },
+    {
+      "schluessel": "vertikaler Draht",
+      "wert": "3 mm"
+    },
+    {
+      "schluessel": "Maschenweite",
+      "wert": "100 x 300"
+    },
+    {
+      "schluessel": "Gewicht",
+      "wert": "7,5 kg"
+    }
+  ],
+  "bilder": [
+    {
+      "pfad": "images/kk/tor-10028.webp",
+      "alt": "Lauftor 1,2 × 2,0 m",
+      "breite": 1024,
+      "hoehe": 701,
+      "klein": "images/kk/tor-10028-640.webp"
+    }
+  ],
+  "zubehoer": [],
+  "varianten": [],
+  "sortierung": 19,
+  "quelle": "https://kkservice.de/lauftore/",
+  "abschnitt": "Tore",
+  "liste": true,
+  "seite": true,
+  "layout": "standard",
+  "bildzuschnitt": "klein",
+  "katalog": {
+    "slug": "tor-10028",
+    "name": "Lauftor 1,2 × 2,0 m",
+    "kat": "bauzaun",
+    "gruppe": "Tore",
+    "lead": "Tor im Zaunverlauf. Vollfeuerverzinkt.",
+    "bild": "images/kk/tor-10028.webp",
+    "bildSmall": "images/kk/tor-10028-640.webp",
+    "width": 1024,
+    "height": 701,
+    "alt": "Lauftor 1,2 × 2,0 m",
+    "kicker": "1,2 × 2,0 m · 7,5 kg",
+    "specs": [
+      [
+        "Querrohr",
+        "28 x 1.1 mm"
+      ],
+      [
+        "Standrohr",
+        "40 x 1.1 mm"
+      ],
+      [
+        "horizontaler Draht",
+        "3 mm"
+      ],
+      [
+        "vertikaler Draht",
+        "3 mm"
+      ],
+      [
+        "Maschenweite",
+        "100 x 300"
+      ],
+      [
+        "Gewicht",
+        "7,5 kg"
+      ]
+    ],
+    "quelle": "https://kkservice.de/wp-content/uploads/2024/09/10028-1.2-x-2.0-10028-1024x701-1.webp",
+    "seite": "https://kkservice.de/lauftore/",
+    "code": "10028",
+    "rechte": "Nutzungsrecht in Klärung",
+    "preis": null,
+    "bestand": null,
+    "shop": "tore",
+    "attr": {
+      "breite": "1,2 m",
+      "hoehe": "2,0 m",
+      "masche": "100 x 300",
+      "draht": "3 mm",
+      "standrohr": "40 x 1.1 mm",
+      "oberflaeche": "Vollfeuerverzinkt"
+    },
+    "text": [
+      "Das Modell 10028 ist ein einfacher Gitterzaun-Tor mit einer Höhe von 1,2 m, das zusätzlich feuerverzinkt ist, was seine Kondition und Witterungsbeständigkeit erhöht. Durch das geringe Gewicht von 7,5 kg ist die Pforte sehr handlich und kann frei innerhalb des Zaunsystems positioniert werden."
+    ],
+    "pdf": null,
+    "modi": [
+      "kauf"
+    ]
+  }
+}

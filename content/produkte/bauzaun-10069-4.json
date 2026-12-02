@@ -1,0 +1,120 @@
+{
+  "artikelnummer": "10069.4",
+  "name": "Bauzaun Round 3,5 × 2,0 m Masche 100 × 300 mm",
+  "slug": "bauzaun-10069-4",
+  "kategorie": "Bauzaun & Absperrgitter",
+  "unterkategorie": "Bauzaun",
+  "mieten": false,
+  "kaufen": true,
+  "status": "verfuegbar",
+  "einzelstueck": false,
+  "preis": null,
+  "kurzbeschreibung": "Offenes Gitterfeld. Verzinkt.",
+  "kurzmass": "3,5 × 2,0 m · 14 kg",
+  "beschreibung": "Unter den Paneelen in vorverzinkter Ausführung durfte natürlich auch ein Paneel mit konturiertem Design nicht fehlen. Dieses Modell ist Mobilzaun Round 10069.4, ein klassisches Round 3500×2000, Masche 100×300. Das Gewicht eines Feldes beträgt 14 kg.",
+  "technische_daten": [
+    {
+      "schluessel": "Querrohr",
+      "wert": "25 x 1.1 mm"
+    },
+    {
+      "schluessel": "Standrohr",
+      "wert": "40 x 1.1 mm"
+    },
+    {
+      "schluessel": "horizontaler Draht",
+      "wert": "3 mm"
+    },
+    {
+      "schluessel": "vertikaler Draht",
+      "wert": "2.5 mm"
+    },
+    {
+      "schluessel": "Maschenweite",
+      "wert": "100 x 300"
+    },
+    {
+      "schluessel": "Gewicht",
+      "wert": "14 kg"
+    }
+  ],
+  "bilder": [
+    {
+      "pfad": "images/kk/bauzaun-10069-4.webp",
+      "alt": "Bauzaun Round 3,5 × 2,0 m Masche 100 × 300 mm",
+      "breite": 1200,
+      "hoehe": 675,
+      "klein": "images/kk/bauzaun-10069-4-640.webp"
+    }
+  ],
+  "zubehoer": [],
+  "varianten": [],
+  "sortierung": 16,
+  "quelle": "https://kkservice.de/vorverzinkte-zaune/",
+  "abschnitt": "Vorverzinkt",
+  "liste": true,
+  "seite": true,
+  "layout": "standard",
+  "bildzuschnitt": "klein",
+  "katalog": {
+    "slug": "bauzaun-10069-4",
+    "name": "Bauzaun Round 3,5 × 2,0 m Masche 100 × 300 mm",
+    "kat": "bauzaun",
+    "gruppe": "Vorverzinkt",
+    "lead": "Offenes Gitterfeld. Verzinkt.",
+    "bild": "images/kk/bauzaun-10069-4.webp",
+    "bildSmall": "images/kk/bauzaun-10069-4-640.webp",
+    "width": 1200,
+    "height": 675,
+    "alt": "Bauzaun Round 3,5 × 2,0 m Masche 100 × 300 mm",
+    "kicker": "3,5 × 2,0 m · 14 kg",
+    "specs": [
+      [
+        "Querrohr",
+        "25 x 1.1 mm"
+      ],
+      [
+        "Standrohr",
+        "40 x 1.1 mm"
+      ],
+      [
+        "horizontaler Draht",
+        "3 mm"
+      ],
+      [
+        "vertikaler Draht",
+        "2.5 mm"
+      ],
+      [
+        "Maschenweite",
+        "100 x 300"
+      ],
+      [
+        "Gewicht",
+        "14 kg"
+      ]
+    ],
+    "quelle": "https://kkservice.de/wp-content/uploads/2024/09/10069.4-1280-x-720.webp",
+    "seite": "https://kkservice.de/vorverzinkte-zaune/",
+    "code": "10069.4",
+    "rechte": "Nutzungsrecht in Klärung",
+    "preis": null,
+    "bestand": null,
+    "shop": "bauzaune",
+    "attr": {
+      "breite": "3,5 m",
+      "hoehe": "2,0 m",
+      "masche": "100 x 300",
+      "draht": "2.5 mm",
+      "standrohr": "40 x 1.1 mm",
+      "oberflaeche": "Vorverzinkt"
+    },
+    "text": [
+      "Unter den Paneelen in vorverzinkter Ausführung durfte natürlich auch ein Paneel mit konturiertem Design nicht fehlen. Dieses Modell ist Mobilzaun Round 10069.4, ein klassisches Round 3500×2000, Masche 100×300. Das Gewicht eines Feldes beträgt 14 kg."
+    ],
+    "pdf": null,
+    "modi": [
+      "kauf"
+    ]
+  }
+}

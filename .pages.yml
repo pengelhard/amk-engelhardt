@@ -7,6 +7,13 @@ media:
     extensions: [webp, jpg, jpeg, png]
     categories: [image]
     rename: safe
+  - name: produkte
+    label: Produktbilder
+    input: images/produkte
+    output: images/produkte
+    extensions: [webp]
+    categories: [image]
+    rename: safe
 
 content:
   - name: aktuelles
@@ -115,3 +122,217 @@ content:
         type: boolean
         default: true
         description: Ausblenden, ohne den Eintrag zu löschen.
+      - name: bildKlein
+        label: Kleines Bild
+        type: string
+        required: false
+        description: Kleinere Datei zur selben Meldung. Leer lassen, wenn es keine gibt.
+      - name: breite
+        label: Bildbreite
+        type: number
+        required: false
+      - name: hoehe
+        label: Bildhöhe
+        type: number
+        required: false
+
+  - name: produkte
+    label: Produkte
+    type: collection
+    path: content/produkte
+    format: json
+    view:
+      fields: [name, artikelnummer, status]
+      primary: name
+      sort: sortierung
+      order: asc
+    fields:
+      - name: artikelnummer
+        label: Artikelnummer
+        type: string
+        description: Leer nur bei Sammelposten und Anhänger-Typen ohne Lieferantennummer. Sonst eindeutig.
+      - name: name
+        label: Name
+        type: string
+        required: true
+      - name: slug
+        label: Adresse
+        type: string
+        required: true
+        pattern: '^[a-z0-9-]+$'
+        description: Ordner unter produkt/. Bestehende Adressen bleiben.
+      - name: kategorie
+        label: Hauptkategorie
+        type: select
+        required: true
+        options:
+          values:
+            - Bauzaun & Absperrgitter
+            - Verkehrsabsicherung & Schilder
+            - Anhänger
+      - name: unterkategorie
+        label: Unterkategorie
+        type: select
+        required: true
+        options:
+          values:
+            - Bauzaun
+            - Absperrgitter
+            - Bodenleitschwellen
+            - Schleusen
+            - Bühnen
+            - Zaunzubehör
+            - Türen & Tore
+            - Sichtschutz & Planen
+            - Verkehrsschilder
+            - Absperrschranken
+            - Leitbaken
+            - Gefahrzeichen
+            - Vorschriftzeichen
+            - Richtzeichen
+            - Verkehrseinrichtungen
+            - Hochlader
+            - Planenanhänger
+            - Kofferanhänger
+            - Fahrzeugtransporter
+            - Kühlanhänger
+      - name: mieten
+        label: Mieten
+        type: boolean
+        default: false
+      - name: kaufen
+        label: Kaufen
+        type: boolean
+        default: true
+      - name: status
+        label: Status
+        type: select
+        required: true
+        options:
+          values:
+            - verfuegbar
+            - verkauft
+            - ausgeblendet
+        description: verkauft und ausgeblendet erscheinen nicht in der Liste.
+      - name: einzelstueck
+        label: Einzelstück
+        type: boolean
+        default: false
+        description: Gebrauchte Hänger. Nur dann, oder bei gesetzter Preisanzeige, steht der Preis auf der Seite.
+      - name: preisAnzeigen
+        label: Preis anzeigen
+        type: boolean
+        default: false
+        description: Für ein Angebot am Produkt. Neuheiten und Angebote bleiben sonst in Aktuelles.
+      - name: preis
+        label: Preis
+        type: string
+        required: false
+        description: Optional. Ohne Anzeige oder Einzelstück zeigt die Seite „Preis auf Anfrage“.
+      - name: kurzbeschreibung
+        label: Kurzbeschreibung
+        type: text
+        description: Satz unter der Überschrift.
+      - name: kurzmass
+        label: Kurzmaß
+        type: string
+        description: Zeile auf der Kachel, zum Beispiel 3,5 × 2,0 m · 14 kg.
+      - name: beschreibung
+        label: Beschreibung
+        type: text
+        description: Absätze mit einer Leerzeile trennen.
+      - name: technische_daten
+        label: Technische Daten
+        type: object
+        list: true
+        fields:
+          - name: schluessel
+            label: Bezeichnung
+            type: string
+          - name: wert
+            label: Wert
+            type: string
+      - name: bilder
+        label: Bilder
+        type: object
+        list: true
+        fields:
+          - name: pfad
+            label: Pfad
+            type: string
+            required: true
+            description: Ab der Wurzel, zum Beispiel images/produkte/name.webp. Neue WebP-Dateien liegen in images/produkte.
+          - name: alt
+            label: Bildbeschreibung
+            type: string
+            required: true
+          - name: breite
+            label: Breite
+            type: number
+          - name: hoehe
+            label: Höhe
+            type: number
+          - name: klein
+            label: Kleine Datei
+            type: string
+            required: false
+      - name: zubehoer
+        label: Zubehör
+        type: string
+        list: true
+        description: Artikelnummern, die dazu passen.
+      - name: varianten
+        label: Varianten
+        type: string
+        list: true
+        description: Artikelnummern der Varianten.
+      - name: sortierung
+        label: Sortierung
+        type: number
+        default: 1000
+      - name: quelle
+        label: Quelle
+        type: string
+        required: false
+        description: Zum Beispiel die Seite bei kkservice.de. Keine Einkaufspreise.
+      - name: abschnitt
+        label: Abschnitt in der Kaufliste
+        type: string
+        description: Überschrift in der versteckten Liste, zum Beispiel 2,0 m oder Zubehör.
+      - name: liste
+        label: In der Kaufliste
+        type: boolean
+        default: true
+      - name: seite
+        label: Produktseite erzeugen
+        type: boolean
+        default: true
+      - name: layout
+        label: Seitenart
+        type: select
+        options:
+          values:
+            - standard
+            - sammel
+            - schild
+      - name: bildzuschnitt
+        label: Bildzuschnitt in der Liste
+        type: select
+        options:
+          values:
+            - klein
+            - einzeln
+            - keins
+      - name: pdf
+        label: Datenblatt
+        type: string
+        required: false
+      - name: bestellslug
+        label: Bestellkürzel
+        type: string
+        required: false
+        description: Nur für Schilder, zum Beispiel schild:z123.
+
+settings:
+  content:
+    merge: true

@@ -1,0 +1,75 @@
+{
+  "artikelnummer": "10047.1",
+  "name": "Bühnenschranke Eingangstor",
+  "slug": "absperrung-10047-1",
+  "kategorie": "Bauzaun & Absperrgitter",
+  "unterkategorie": "Bühnen",
+  "mieten": false,
+  "kaufen": true,
+  "status": "verfuegbar",
+  "einzelstueck": false,
+  "preis": null,
+  "kurzbeschreibung": "Bühnenschranke Eingangstor.",
+  "kurzmass": "65 kg",
+  "beschreibung": "Das Eingangstor der Bühnenschranke ist eine zusätzliche Option, um das Zaunsystem entsprechend zu organisieren und vorzubereiten. Sie ermöglicht es, jederzeit einen Kommunikationsdurchgang innerhalb des Geländers vorzubereiten, der den Verkehrsfluss in Ausnahmesituationen reibungsloser gestaltet.",
+  "technische_daten": [
+    {
+      "schluessel": "Gewicht",
+      "wert": "65 kg"
+    }
+  ],
+  "bilder": [
+    {
+      "pfad": "images/kk/absperrung-10047-1.webp",
+      "alt": "Bühnenschranke Eingangstor",
+      "breite": 1024,
+      "hoehe": 576,
+      "klein": "images/kk/absperrung-10047-1-640.webp"
+    }
+  ],
+  "zubehoer": [],
+  "varianten": [],
+  "sortierung": 67,
+  "quelle": "https://kkservice.de/absperrgitter/",
+  "abschnitt": "Bühnen",
+  "liste": true,
+  "seite": true,
+  "layout": "standard",
+  "bildzuschnitt": "klein",
+  "katalog": {
+    "slug": "absperrung-10047-1",
+    "name": "Bühnenschranke Eingangstor",
+    "kat": "verkehrssicherung",
+    "gruppe": "Bühnen",
+    "lead": "Bühnenschranke Eingangstor.",
+    "bild": "images/kk/absperrung-10047-1.webp",
+    "bildSmall": "images/kk/absperrung-10047-1-640.webp",
+    "width": 1024,
+    "height": 576,
+    "alt": "Bühnenschranke Eingangstor",
+    "kicker": "65 kg",
+    "specs": [
+      [
+        "Gewicht",
+        "65 kg"
+      ]
+    ],
+    "quelle": "https://kkservice.de/wp-content/uploads/2024/09/buhne-eingang10047.1-1280-x-720-1024x576-1.webp",
+    "seite": "https://kkservice.de/absperrgitter/",
+    "code": "10047.1",
+    "rechte": "Nutzungsrecht in Klärung",
+    "preis": null,
+    "bestand": null,
+    "shop": "verkehr",
+    "attr": {
+      "art": "Bühne"
+    },
+    "text": [
+      "Das Eingangstor der Bühnenschranke ist eine zusätzliche Option, um das Zaunsystem entsprechend zu organisieren und vorzubereiten. Sie ermöglicht es, jederzeit einen Kommunikationsdurchgang innerhalb des Geländers vorzubereiten, der den Verkehrsfluss in Ausnahmesituationen reibungsloser gestaltet."
+    ],
+    "pdf": null,
+    "modi": [
+      "kauf"
+    ]
+  }
+}

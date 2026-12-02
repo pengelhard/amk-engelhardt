@@ -1,0 +1,77 @@
+{
+  "artikelnummer": "10004",
+  "name": "Kunststofffuß leicht",
+  "slug": "fuss-10004",
+  "kategorie": "Bauzaun & Absperrgitter",
+  "unterkategorie": "Zaunzubehör",
+  "mieten": false,
+  "kaufen": true,
+  "status": "verfuegbar",
+  "einzelstueck": false,
+  "preis": null,
+  "kurzbeschreibung": "Fuß für die Zaunfelder. Aus Kunststoff.",
+  "kurzmass": "17 kg",
+  "beschreibung": "Modell 10004 ist ein 17 Kilo schwerer Kunststofffuß mit einem einzigartigen Volumen. Der Fuß ist auf jedem Untergrund einsetzbar und eignet sich perfekt als Verbindung zwischen aufeinanderfolgenden Zaunfeldern.",
+  "technische_daten": [
+    {
+      "schluessel": "Gewicht",
+      "wert": "17 kg"
+    }
+  ],
+  "bilder": [
+    {
+      "pfad": "images/kk/fuss-10004.webp",
+      "alt": "Kunststofffuß leicht",
+      "breite": 1200,
+      "hoehe": 675,
+      "klein": "images/kk/fuss-10004-640.webp"
+    }
+  ],
+  "zubehoer": [],
+  "varianten": [],
+  "sortierung": 24,
+  "quelle": "https://kkservice.de/betonfuse-und-betonleitschwellen/",
+  "abschnitt": "Füße",
+  "liste": true,
+  "seite": true,
+  "layout": "standard",
+  "bildzuschnitt": "klein",
+  "pdf": "https://kkservice.de/download/10004.pdf",
+  "katalog": {
+    "slug": "fuss-10004",
+    "name": "Kunststofffuß leicht",
+    "kat": "bauzaun",
+    "gruppe": "Füße",
+    "lead": "Fuß für die Zaunfelder. Aus Kunststoff.",
+    "bild": "images/kk/fuss-10004.webp",
+    "bildSmall": "images/kk/fuss-10004-640.webp",
+    "width": 1200,
+    "height": 675,
+    "alt": "Kunststofffuß leicht",
+    "kicker": "17 kg",
+    "specs": [
+      [
+        "Gewicht",
+        "17 kg"
+      ]
+    ],
+    "quelle": "https://kkservice.de/wp-content/uploads/2024/09/10004-1280-x-720.webp",
+    "seite": "https://kkservice.de/betonfuse-und-betonleitschwellen/",
+    "code": "10004",
+    "rechte": "Nutzungsrecht in Klärung",
+    "preis": null,
+    "bestand": null,
+    "shop": "zubehoer",
+    "attr": {
+      "art": "Füße",
+      "fussart": "Kunststoff"
+    },
+    "text": [
+      "Modell 10004 ist ein 17 Kilo schwerer Kunststofffuß mit einem einzigartigen Volumen. Der Fuß ist auf jedem Untergrund einsetzbar und eignet sich perfekt als Verbindung zwischen aufeinanderfolgenden Zaunfeldern."
+    ],
+    "pdf": "https://kkservice.de/download/10004.pdf",
+    "modi": [
+      "kauf"
+    ]
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "artikelnummer": "10075.3",
+  "name": "Bauzaun Profi 3,5 × 2,0 m mit Mittelrohr",
+  "slug": "bauzaun-10075-3",
+  "kategorie": "Bauzaun & Absperrgitter",
+  "unterkategorie": "Bauzaun",
+  "mieten": false,
+  "kaufen": true,
+  "status": "verfuegbar",
+  "einzelstueck": false,
+  "preis": null,
+  "kurzbeschreibung": "Offenes Gitterfeld. Vollfeuerverzinkt. Mit Mittelrohr.",
+  "kurzmass": "3,5 × 2,0 m · 16 kg",
+  "beschreibung": "Der Bauzaun Modell 10075.3 ist zusätzlich mit einem Mittelrohr von 28 x 1,1 mm ausgestattet, das die Stabilität des Feldes deutlich erhöht. Er hat eine Maschenweite von 100 x 300 und ist etwas schwerer – er wiegt 16 kg.",
+  "technische_daten": [
+    {
+      "schluessel": "Querrohr",
+      "wert": "28 x 1.1 mm"
+    },
+    {
+      "schluessel": "Standrohr",
+      "wert": "40 x 1.1 mm"
+    },
+    {
+      "schluessel": "Mittelrohr",
+      "wert": "28 x 1.1 mm"
+    },
+    {
+      "schluessel": "horizontaler Draht",
+      "wert": "3 mm"
+    },
+    {
+      "schluessel": "vertikaler Draht",
+      "wert": "3 mm"
+    },
+    {
+      "schluessel": "Maschenweite",
+      "wert": "100 x 300"
+    },
+    {
+      "schluessel": "Gewicht",
+      "wert": "16 kg"
+    }
+  ],
+  "bilder": [
+    {
+      "pfad": "images/kk/bauzaun-10075-3.webp",
+      "alt": "Bauzaun Profi 3,5 × 2,0 m mit Mittelrohr",
+      "breite": 1200,
+      "hoehe": 675,
+      "klein": "images/kk/bauzaun-10075-3-640.webp"
+    }
+  ],
+  "zubehoer": [],
+  "varianten": [],
+  "sortierung": 2,
+  "quelle": "https://kkservice.de/2m-zaune/",
+  "abschnitt": "2,0 m",
+  "liste": true,
+  "seite": true,
+  "layout": "standard",
+  "bildzuschnitt": "klein",
+  "pdf": "https://kkservice.de/download/10075.3.pdf",
+  "katalog": {
+    "slug": "bauzaun-10075-3",
+    "name": "Bauzaun Profi 3,5 × 2,0 m mit Mittelrohr",
+    "kat": "bauzaun",
+    "gruppe": "2,0 m",
+    "lead": "Offenes Gitterfeld. Vollfeuerverzinkt. Mit Mittelrohr.",
+    "bild": "images/kk/bauzaun-10075-3.webp",
+    "bildSmall": "images/kk/bauzaun-10075-3-640.webp",
+    "width": 1200,
+    "height": 675,
+    "alt": "Bauzaun Profi 3,5 × 2,0 m mit Mittelrohr",
+    "kicker": "3,5 × 2,0 m · 16 kg",
+    "specs": [
+      [
+        "Querrohr",
+        "28 x 1.1 mm"
+      ],
+      [
+        "Standrohr",
+        "40 x 1.1 mm"
+      ],
+      [
+        "Mittelrohr",
+        "28 x 1.1 mm"
+      ],
+      [
+        "horizontaler Draht",
+        "3 mm"
+      ],
+      [
+        "vertikaler Draht",
+        "3 mm"
+      ],
+      [
+        "Maschenweite",
+        "100 x 300"
+      ],
+      [
+        "Gewicht",
+        "16 kg"
+      ]
+    ],
+    "quelle": "https://kkservice.de/wp-content/uploads/2024/09/10075.2-1280-x-720.webp",
+    "seite": "https://kkservice.de/2m-zaune/",
+    "code": "10075.3",
+    "rechte": "Nutzungsrecht in Klärung",
+    "preis": null,
+    "bestand": null,
+    "shop": "bauzaune",
+    "attr": {
+      "breite": "3,5 m",
+      "hoehe": "2,0 m",
+      "masche": "100 x 300",
+      "draht": "3 mm",
+      "standrohr": "40 x 1.1 mm",
+      "oberflaeche": "Vollfeuerverzinkt"
+    },
+    "text": [
+      "Der Bauzaun Modell 10075.3 ist zusätzlich mit einem Mittelrohr von 28 x 1,1 mm ausgestattet, das die Stabilität des Feldes deutlich erhöht. Er hat eine Maschenweite von 100 x 300 und ist etwas schwerer – er wiegt 16 kg."
+    ],
+    "pdf": "https://kkservice.de/download/10075.3.pdf",
+    "modi": [
+      "kauf"
+    ]
+  }
+}

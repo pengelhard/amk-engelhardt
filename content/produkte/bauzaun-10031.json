@@ -1,0 +1,120 @@
+{
+  "artikelnummer": "10031",
+  "name": "Bauzaun Handlauf 3,5 × 1,2 m",
+  "slug": "bauzaun-10031",
+  "kategorie": "Bauzaun & Absperrgitter",
+  "unterkategorie": "Bauzaun",
+  "mieten": false,
+  "kaufen": true,
+  "status": "verfuegbar",
+  "einzelstueck": false,
+  "preis": null,
+  "kurzbeschreibung": "Offenes Gitterfeld. Vollfeuerverzinkt. Haken und Ösen verbinden die Felder. Mit Handlauf.",
+  "kurzmass": "3,5 × 1,2 m · 14 kg",
+  "beschreibung": "10031 ist ein niedriger Gitterzaun mit den Maßen 3500m x 1200mm. Dank seiner Feuerverzinkung zeichnet er sich durch eine sehr hohe Festigkeit und Widerstandsfähigkeit gegen die anspruchsvollsten Wetterbedingungen aus. Außerdem lässt sich das gesamte Zaunsystem mit Haken/Ösen leicht positionieren und befestigen.",
+  "technische_daten": [
+    {
+      "schluessel": "Querrohr",
+      "wert": "28 x 1.1 mm"
+    },
+    {
+      "schluessel": "Standrohr",
+      "wert": "40 x 1.1 mm"
+    },
+    {
+      "schluessel": "horizontaler Draht",
+      "wert": "3 mm"
+    },
+    {
+      "schluessel": "vertikaler Draht",
+      "wert": "3 mm"
+    },
+    {
+      "schluessel": "Maschenweite",
+      "wert": "100 x 300"
+    },
+    {
+      "schluessel": "Gewicht",
+      "wert": "14 kg"
+    }
+  ],
+  "bilder": [
+    {
+      "pfad": "images/kk/bauzaun-10031.webp",
+      "alt": "Bauzaun Handlauf 3,5 × 1,2 m",
+      "breite": 1200,
+      "hoehe": 821,
+      "klein": "images/kk/bauzaun-10031-640.webp"
+    }
+  ],
+  "zubehoer": [],
+  "varianten": [],
+  "sortierung": 52,
+  "quelle": "https://kkservice.de/1-2m-zaune/",
+  "abschnitt": "1,2 m",
+  "liste": true,
+  "seite": true,
+  "layout": "standard",
+  "bildzuschnitt": "klein",
+  "katalog": {
+    "slug": "bauzaun-10031",
+    "name": "Bauzaun Handlauf 3,5 × 1,2 m",
+    "kat": "bauzaun",
+    "gruppe": "1,2 m",
+    "lead": "Offenes Gitterfeld. Vollfeuerverzinkt. Haken und Ösen verbinden die Felder. Mit Handlauf.",
+    "bild": "images/kk/bauzaun-10031.webp",
+    "bildSmall": "images/kk/bauzaun-10031-640.webp",
+    "width": 1200,
+    "height": 821,
+    "alt": "Bauzaun Handlauf 3,5 × 1,2 m",
+    "kicker": "3,5 × 1,2 m · 14 kg",
+    "specs": [
+      [
+        "Querrohr",
+        "28 x 1.1 mm"
+      ],
+      [
+        "Standrohr",
+        "40 x 1.1 mm"
+      ],
+      [
+        "horizontaler Draht",
+        "3 mm"
+      ],
+      [
+        "vertikaler Draht",
+        "3 mm"
+      ],
+      [
+        "Maschenweite",
+        "100 x 300"
+      ],
+      [
+        "Gewicht",
+        "14 kg"
+      ]
+    ],
+    "quelle": "https://kkservice.de/wp-content/uploads/2024/09/10031-Panel-Azurowy-niski-3.5-x-1.2-cynk.-ogniowo-HU-10031.webp",
+    "seite": "https://kkservice.de/1-2m-zaune/",
+    "code": "10031",
+    "rechte": "Nutzungsrecht in Klärung",
+    "preis": null,
+    "bestand": null,
+    "shop": "bauzaune",
+    "attr": {
+      "breite": "3,5 m",
+      "hoehe": "1,2 m",
+      "masche": "100 x 300",
+      "draht": "3 mm",
+      "standrohr": "40 x 1.1 mm",
+      "oberflaeche": "Vollfeuerverzinkt"
+    },
+    "text": [
+      "10031 ist ein niedriger Gitterzaun mit den Maßen 3500m x 1200mm. Dank seiner Feuerverzinkung zeichnet er sich durch eine sehr hohe Festigkeit und Widerstandsfähigkeit gegen die anspruchsvollsten Wetterbedingungen aus. Außerdem lässt sich das gesamte Zaunsystem mit Haken/Ösen leicht positionieren und befestigen."
+    ],
+    "pdf": null,
+    "modi": [
+      "kauf"
+    ]
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "artikelnummer": "10005.4",
+  "name": "Betonleitschwelle 500 kg, 2,5 m",
+  "slug": "schwelle-10005-4",
+  "kategorie": "Bauzaun & Absperrgitter",
+  "unterkategorie": "Bodenleitschwellen",
+  "mieten": false,
+  "kaufen": true,
+  "status": "verfuegbar",
+  "einzelstueck": false,
+  "preis": null,
+  "kurzbeschreibung": "Betonleitschwelle 500 kg, 2,5 m.",
+  "kurzmass": "500 kg",
+  "beschreibung": "Die erste und zugleich leichteste Betonschranke in unserem Sortiment ist die 10005.4, eine 2,5 m lange und 500 kg schwere Betonschranke, die für das Einsetzen eines Mobilzaun-Paneels konzipiert ist, wodurch ihre Stabilität zusätzlich verstärkt wird, und die für Zaunsysteme bestimmt ist, die ihre Position nicht verändern sollen.",
+  "technische_daten": [
+    {
+      "schluessel": "Länge",
+      "wert": "2500 mm"
+    },
+    {
+      "schluessel": "Gewicht",
+      "wert": "500 kg"
+    }
+  ],
+  "bilder": [
+    {
+      "pfad": "images/kk/schwelle-10005-4.webp",
+      "alt": "Betonleitschwelle 500 kg, 2,5 m",
+      "breite": 1200,
+      "hoehe": 675,
+      "klein": "images/kk/schwelle-10005-4-640.webp"
+    }
+  ],
+  "zubehoer": [],
+  "varianten": [],
+  "sortierung": 60,
+  "quelle": "https://kkservice.de/betonfuse-und-betonleitschwellen/",
+  "abschnitt": "Bodenleitschwellen",
+  "liste": true,
+  "seite": true,
+  "layout": "standard",
+  "bildzuschnitt": "klein",
+  "katalog": {
+    "slug": "schwelle-10005-4",
+    "name": "Betonleitschwelle 500 kg, 2,5 m",
+    "kat": "verkehrssicherung",
+    "gruppe": "Bodenleitschwellen",
+    "lead": "Betonleitschwelle 500 kg, 2,5 m.",
+    "bild": "images/kk/schwelle-10005-4.webp",
+    "bildSmall": "images/kk/schwelle-10005-4-640.webp",
+    "width": 1200,
+    "height": 675,
+    "alt": "Betonleitschwelle 500 kg, 2,5 m",
+    "kicker": "500 kg",
+    "specs": [
+      [
+        "Länge",
+        "2500 mm"
+      ],
+      [
+        "Gewicht",
+        "500 kg"
+      ]
+    ],
+    "quelle": "https://kkservice.de/wp-content/uploads/2024/09/10005.4-1280-x-720.webp",
+    "seite": "https://kkservice.de/betonfuse-und-betonleitschwellen/",
+    "code": "10005.4",
+    "rechte": "Nutzungsrecht in Klärung",
+    "preis": null,
+    "bestand": null,
+    "shop": "verkehr",
+    "attr": {
+      "laenge": "2,5 m",
+      "art": "Betonschwellen"
+    },
+    "text": [
+      "Die erste und zugleich leichteste Betonschranke in unserem Sortiment ist die 10005.4, eine 2,5 m lange und 500 kg schwere Betonschranke, die für das Einsetzen eines Mobilzaun-Paneels konzipiert ist, wodurch ihre Stabilität zusätzlich verstärkt wird, und die für Zaunsysteme bestimmt ist, die ihre Position nicht verändern sollen."
+    ],
+    "pdf": null,
+    "modi": [
+      "kauf"
+    ]
+  }
+}

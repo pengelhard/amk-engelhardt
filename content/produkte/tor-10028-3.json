@@ -1,0 +1,73 @@
+{
+  "artikelnummer": "10028.3",
+  "name": "Lauftor mit Klinke und Zylinderschloss",
+  "slug": "tor-10028-3",
+  "kategorie": "Bauzaun & Absperrgitter",
+  "unterkategorie": "Türen & Tore",
+  "mieten": false,
+  "kaufen": true,
+  "status": "verfuegbar",
+  "einzelstueck": false,
+  "preis": null,
+  "kurzbeschreibung": "Tor im Zaunverlauf.",
+  "kurzmass": "36,5 kg",
+  "beschreibung": "Komplettes durchbrochenes Gitter mit kleinem Gitterrahmen. Gewicht 36,5 kg",
+  "technische_daten": [
+    {
+      "schluessel": "Gewicht",
+      "wert": "36,5 kg"
+    }
+  ],
+  "bilder": [
+    {
+      "pfad": "images/kk/tor-10028-3.webp",
+      "alt": "Lauftor mit Klinke und Zylinderschloss",
+      "breite": 1024,
+      "hoehe": 701,
+      "klein": "images/kk/tor-10028-3-640.webp"
+    }
+  ],
+  "zubehoer": [],
+  "varianten": [],
+  "sortierung": 22,
+  "quelle": "https://kkservice.de/lauftore/",
+  "abschnitt": "Tore",
+  "liste": true,
+  "seite": true,
+  "layout": "standard",
+  "bildzuschnitt": "klein",
+  "katalog": {
+    "slug": "tor-10028-3",
+    "name": "Lauftor mit Klinke und Zylinderschloss",
+    "kat": "bauzaun",
+    "gruppe": "Tore",
+    "lead": "Tor im Zaunverlauf.",
+    "bild": "images/kk/tor-10028-3.webp",
+    "bildSmall": "images/kk/tor-10028-3-640.webp",
+    "width": 1024,
+    "height": 701,
+    "alt": "Lauftor mit Klinke und Zylinderschloss",
+    "kicker": "36,5 kg",
+    "specs": [
+      [
+        "Gewicht",
+        "36,5 kg"
+      ]
+    ],
+    "quelle": "https://kkservice.de/wp-content/uploads/2024/09/10028.3-50-10028.3-1024x701-1.webp",
+    "seite": "https://kkservice.de/lauftore/",
+    "code": "10028.3",
+    "rechte": "Nutzungsrecht in Klärung",
+    "preis": null,
+    "bestand": null,
+    "shop": "tore",
+    "attr": {},
+    "text": [
+      "Komplettes durchbrochenes Gitter mit kleinem Gitterrahmen. Gewicht 36,5 kg"
+    ],
+    "pdf": null,
+    "modi": [
+      "kauf"
+    ]
+  }
+}

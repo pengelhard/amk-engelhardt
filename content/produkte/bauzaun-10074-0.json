@@ -1,0 +1,121 @@
+{
+  "artikelnummer": "10074.0",
+  "name": "Bauzaun Profi 2,2 × 1,2 m",
+  "slug": "bauzaun-10074-0",
+  "kategorie": "Bauzaun & Absperrgitter",
+  "unterkategorie": "Bauzaun",
+  "mieten": false,
+  "kaufen": true,
+  "status": "verfuegbar",
+  "einzelstueck": false,
+  "preis": null,
+  "kurzbeschreibung": "Offenes Gitterfeld. Vollfeuerverzinkt. Haken und Ösen verbinden die Felder.",
+  "kurzmass": "2,2 × 1,2 m · 7,5 kg",
+  "beschreibung": "10074.0 Mobilzaun Profi Business ist ein relativ kleines Gitterpaneel im gesamten Sortiment. Es ist sehr leicht – nur 7,5 kg – was ihm, zusammen mit einem Haken-/Ösen-System, eine große Mobilität verleiht. Dieses Spannfeld ist sehr beliebt für die Markierung von Verkehrswegen bei Massenveranstaltungen und Festen.",
+  "technische_daten": [
+    {
+      "schluessel": "Querrohr",
+      "wert": "28 x 1.1 mm"
+    },
+    {
+      "schluessel": "Standrohr",
+      "wert": "40 x 1.1 mm"
+    },
+    {
+      "schluessel": "horizontaler Draht",
+      "wert": "3 mm"
+    },
+    {
+      "schluessel": "vertikaler Draht",
+      "wert": "3 mm"
+    },
+    {
+      "schluessel": "Maschenweite",
+      "wert": "100 x 245"
+    },
+    {
+      "schluessel": "Gewicht",
+      "wert": "7,5 kg"
+    }
+  ],
+  "bilder": [
+    {
+      "pfad": "images/kk/bauzaun-10074-0.webp",
+      "alt": "Bauzaun Profi 2,2 × 1,2 m",
+      "breite": 1200,
+      "hoehe": 675,
+      "klein": "images/kk/bauzaun-10074-0-640.webp"
+    }
+  ],
+  "zubehoer": [],
+  "varianten": [],
+  "sortierung": 48,
+  "quelle": "https://kkservice.de/1-2m-zaune/",
+  "abschnitt": "1,2 m",
+  "liste": true,
+  "seite": true,
+  "layout": "standard",
+  "bildzuschnitt": "klein",
+  "pdf": "https://kkservice.de/download/10074.0.pdf",
+  "katalog": {
+    "slug": "bauzaun-10074-0",
+    "name": "Bauzaun Profi 2,2 × 1,2 m",
+    "kat": "bauzaun",
+    "gruppe": "1,2 m",
+    "lead": "Offenes Gitterfeld. Vollfeuerverzinkt. Haken und Ösen verbinden die Felder.",
+    "bild": "images/kk/bauzaun-10074-0.webp",
+    "bildSmall": "images/kk/bauzaun-10074-0-640.webp",
+    "width": 1200,
+    "height": 675,
+    "alt": "Bauzaun Profi 2,2 × 1,2 m",
+    "kicker": "2,2 × 1,2 m · 7,5 kg",
+    "specs": [
+      [
+        "Querrohr",
+        "28 x 1.1 mm"
+      ],
+      [
+        "Standrohr",
+        "40 x 1.1 mm"
+      ],
+      [
+        "horizontaler Draht",
+        "3 mm"
+      ],
+      [
+        "vertikaler Draht",
+        "3 mm"
+      ],
+      [
+        "Maschenweite",
+        "100 x 245"
+      ],
+      [
+        "Gewicht",
+        "7,5 kg"
+      ]
+    ],
+    "quelle": "https://kkservice.de/wp-content/uploads/2024/09/10074.0-1280-x-720-1.webp",
+    "seite": "https://kkservice.de/1-2m-zaune/",
+    "code": "10074.0",
+    "rechte": "Nutzungsrecht in Klärung",
+    "preis": null,
+    "bestand": null,
+    "shop": "bauzaune",
+    "attr": {
+      "breite": "2,2 m",
+      "hoehe": "1,2 m",
+      "masche": "100 x 245",
+      "draht": "3 mm",
+      "standrohr": "40 x 1.1 mm",
+      "oberflaeche": "Vollfeuerverzinkt"
+    },
+    "text": [
+      "10074.0 Mobilzaun Profi Business ist ein relativ kleines Gitterpaneel im gesamten Sortiment. Es ist sehr leicht – nur 7,5 kg – was ihm, zusammen mit einem Haken-/Ösen-System, eine große Mobilität verleiht. Dieses Spannfeld ist sehr beliebt für die Markierung von Verkehrswegen bei Massenveranstaltungen und Festen."
+    ],
+    "pdf": "https://kkservice.de/download/10074.0.pdf",
+    "modi": [
+      "kauf"
+    ]
+  }
+}

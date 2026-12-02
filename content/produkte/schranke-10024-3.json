@@ -1,0 +1,94 @@
+{
+  "artikelnummer": "10024.3",
+  "name": "Kunststoff Schrankenzaun mit Folie RA2",
+  "slug": "schranke-10024-3",
+  "kategorie": "Verkehrsabsicherung & Schilder",
+  "unterkategorie": "Absperrschranken",
+  "mieten": true,
+  "kaufen": true,
+  "status": "verfuegbar",
+  "einzelstueck": false,
+  "preis": null,
+  "kurzbeschreibung": "Kunststoff Schrankenzaun mit Folie RA2.",
+  "kurzmass": "12 kg",
+  "beschreibung": "Das Modell 10024.3 ist eine TL-Absturzsicherung, die sich von ihrem Vorgänger durch den dunkleren Reflex-Folientyp RA2 unterscheidet.",
+  "technische_daten": [
+    {
+      "schluessel": "Länge",
+      "wert": "2100mm"
+    },
+    {
+      "schluessel": "Höhe",
+      "wert": "1150"
+    },
+    {
+      "schluessel": "Gewicht",
+      "wert": "12kg"
+    }
+  ],
+  "bilder": [
+    {
+      "pfad": "images/schranke-rotweiss.webp",
+      "alt": "Kunststoff Schrankenzaun mit Folie RA2",
+      "breite": 500,
+      "hoehe": 255,
+      "klein": "images/schranke-rotweiss-640.webp"
+    }
+  ],
+  "zubehoer": [],
+  "varianten": [],
+  "sortierung": 55,
+  "quelle": "https://commons.wikimedia.org/wiki/File:Baustellenabsperrung_mit_Warnleuchten.JPG",
+  "abschnitt": "Schranken",
+  "liste": true,
+  "seite": true,
+  "layout": "standard",
+  "bildzuschnitt": "klein",
+  "katalog": {
+    "slug": "schranke-10024-3",
+    "name": "Kunststoff Schrankenzaun mit Folie RA2",
+    "kat": "verkehrssicherung",
+    "gruppe": "Schranken",
+    "lead": "Kunststoff Schrankenzaun mit Folie RA2.",
+    "bild": "images/schranke-rotweiss.webp",
+    "bildSmall": "images/schranke-rotweiss-640.webp",
+    "width": 500,
+    "height": 255,
+    "alt": "Kunststoff Schrankenzaun mit Folie RA2",
+    "kicker": "12 kg",
+    "specs": [
+      [
+        "Länge",
+        "2100mm"
+      ],
+      [
+        "Höhe",
+        "1150"
+      ],
+      [
+        "Gewicht",
+        "12kg"
+      ]
+    ],
+    "quelle": "https://commons.wikimedia.org/wiki/File:Baustellenabsperrung_mit_Warnleuchten.JPG",
+    "seite": "https://commons.wikimedia.org/wiki/File:Baustellenabsperrung_mit_Warnleuchten.JPG",
+    "code": "10024.3",
+    "rechte": "Public domain, noebse, Wikimedia Commons",
+    "preis": null,
+    "bestand": null,
+    "shop": "verkehr",
+    "attr": {
+      "laenge": "2,1 m",
+      "hoehe": "1150",
+      "art": "Schranken"
+    },
+    "text": [
+      "Das Modell 10024.3 ist eine TL-Absturzsicherung, die sich von ihrem Vorgänger durch den dunkleren Reflex-Folientyp RA2 unterscheidet."
+    ],
+    "pdf": null,
+    "modi": [
+      "kauf",
+      "miete"
+    ]
+  }
+}

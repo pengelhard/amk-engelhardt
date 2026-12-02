@@ -1,0 +1,112 @@
+{
+  "artikelnummer": "10037.2",
+  "name": "Geschlossenes Paneel 2,8 × 2,0 m",
+  "slug": "sichtschutz-10037-2",
+  "kategorie": "Bauzaun & Absperrgitter",
+  "unterkategorie": "Sichtschutz & Planen",
+  "mieten": false,
+  "kaufen": true,
+  "status": "verfuegbar",
+  "einzelstueck": false,
+  "preis": null,
+  "kurzbeschreibung": "Geschlossenes Feld. Verzinkt.",
+  "kurzmass": "2,8 × 2,0 m · 38 kg",
+  "beschreibung": "Der geschlossene Zaun 10037.2 ist das Schwergewicht in unserem Sortiment. Es ist das einzige Modell mit geschlossenem Feld , das anstelle von geschweißtem Drahtgeflecht eine T18-Trapezblechausfachung hat. Dank der Verzinkung sind diese Paneel sehr oft den anspruchsvollsten Wetterbedingungen ausgesetzt. Das Gewicht eines Feldes beträgt 38 kg.",
+  "technische_daten": [
+    {
+      "schluessel": "Standrohr",
+      "wert": "40 x 1.25 mm"
+    },
+    {
+      "schluessel": "Trapezblech",
+      "wert": "T18"
+    },
+    {
+      "schluessel": "Oberer C-Profil",
+      "wert": "50 x 30 x 20 x 2.5"
+    },
+    {
+      "schluessel": "Unterer Rahmen",
+      "wert": "50 x 30 x 2.5"
+    },
+    {
+      "schluessel": "Gewicht",
+      "wert": "38 kg"
+    }
+  ],
+  "bilder": [
+    {
+      "pfad": "images/kk/sichtschutz-10037-2.webp",
+      "alt": "Geschlossenes Paneel 2,8 × 2,0 m",
+      "breite": 1200,
+      "hoehe": 675,
+      "klein": "images/kk/sichtschutz-10037-2-640.webp"
+    }
+  ],
+  "zubehoer": [],
+  "varianten": [],
+  "sortierung": 17,
+  "quelle": "https://kkservice.de/geschlossene-zaune/",
+  "abschnitt": "Sichtschutz",
+  "liste": true,
+  "seite": true,
+  "layout": "standard",
+  "bildzuschnitt": "klein",
+  "pdf": "https://kkservice.de/download/10037.2.pdf",
+  "katalog": {
+    "slug": "sichtschutz-10037-2",
+    "name": "Geschlossenes Paneel 2,8 × 2,0 m",
+    "kat": "bauzaun",
+    "gruppe": "Sichtschutz",
+    "lead": "Geschlossenes Feld. Verzinkt.",
+    "bild": "images/kk/sichtschutz-10037-2.webp",
+    "bildSmall": "images/kk/sichtschutz-10037-2-640.webp",
+    "width": 1200,
+    "height": 675,
+    "alt": "Geschlossenes Paneel 2,8 × 2,0 m",
+    "kicker": "2,8 × 2,0 m · 38 kg",
+    "specs": [
+      [
+        "Standrohr",
+        "40 x 1.25 mm"
+      ],
+      [
+        "Trapezblech",
+        "T18"
+      ],
+      [
+        "Oberer C-Profil",
+        "50 x 30 x 20 x 2.5"
+      ],
+      [
+        "Unterer Rahmen",
+        "50 x 30 x 2.5"
+      ],
+      [
+        "Gewicht",
+        "38 kg"
+      ]
+    ],
+    "quelle": "https://kkservice.de/wp-content/uploads/2024/09/10037.2-1280-x-720.webp",
+    "seite": "https://kkservice.de/geschlossene-zaune/",
+    "code": "10037.2",
+    "rechte": "Nutzungsrecht in Klärung",
+    "preis": null,
+    "bestand": null,
+    "shop": "sichtschutz",
+    "attr": {
+      "breite": "2,8 m",
+      "hoehe": "2,0 m",
+      "standrohr": "40 x 1.25 mm",
+      "oberflaeche": "Verzinkt",
+      "art": "Paneel"
+    },
+    "text": [
+      "Der geschlossene Zaun 10037.2 ist das Schwergewicht in unserem Sortiment. Es ist das einzige Modell mit geschlossenem Feld , das anstelle von geschweißtem Drahtgeflecht eine T18-Trapezblechausfachung hat. Dank der Verzinkung sind diese Paneel sehr oft den anspruchsvollsten Wetterbedingungen ausgesetzt. Das Gewicht eines Feldes beträgt 38 kg."
+    ],
+    "pdf": "https://kkservice.de/download/10037.2.pdf",
+    "modi": [
+      "kauf"
+    ]
+  }
+}

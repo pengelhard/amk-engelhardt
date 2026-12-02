@@ -1,0 +1,63 @@
+{
+  "artikelnummer": "10003.3",
+  "name": "Sicherheitsschelle Security",
+  "slug": "zubehoer-10003-3",
+  "kategorie": "Bauzaun & Absperrgitter",
+  "unterkategorie": "Zaunzubehör",
+  "mieten": false,
+  "kaufen": true,
+  "status": "verfuegbar",
+  "einzelstueck": false,
+  "preis": null,
+  "kurzbeschreibung": "Verbindung der Felder.",
+  "kurzmass": "",
+  "beschreibung": "",
+  "technische_daten": [],
+  "bilder": [
+    {
+      "pfad": "images/kk/zubehoer-10003-3.webp",
+      "alt": "Sicherheitsschelle Security",
+      "breite": 1024,
+      "hoehe": 576,
+      "klein": "images/kk/zubehoer-10003-3-640.webp"
+    }
+  ],
+  "zubehoer": [],
+  "varianten": [],
+  "sortierung": 30,
+  "quelle": "https://kkservice.de/zubehor/",
+  "abschnitt": "Zubehör",
+  "liste": true,
+  "seite": true,
+  "layout": "standard",
+  "bildzuschnitt": "klein",
+  "katalog": {
+    "slug": "zubehoer-10003-3",
+    "name": "Sicherheitsschelle Security",
+    "kat": "bauzaun",
+    "gruppe": "Zubehör",
+    "lead": "Verbindung der Felder.",
+    "bild": "images/kk/zubehoer-10003-3.webp",
+    "bildSmall": "images/kk/zubehoer-10003-3-640.webp",
+    "width": 1024,
+    "height": 576,
+    "alt": "Sicherheitsschelle Security",
+    "kicker": "",
+    "specs": [],
+    "quelle": "https://kkservice.de/wp-content/uploads/2024/09/10018-.webp",
+    "seite": "https://kkservice.de/zubehor/",
+    "code": "10003.3",
+    "rechte": "Nutzungsrecht in Klärung",
+    "preis": null,
+    "bestand": null,
+    "shop": "zubehoer",
+    "attr": {
+      "art": "Schellen"
+    },
+    "text": [],
+    "pdf": null,
+    "modi": [
+      "kauf"
+    ]
+  }
+}

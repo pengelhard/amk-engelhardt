@@ -1,0 +1,120 @@
+{
+  "artikelnummer": "10069.5",
+  "name": "Bauzaun Round 3,5 × 2,0 m",
+  "slug": "bauzaun-10069-5",
+  "kategorie": "Bauzaun & Absperrgitter",
+  "unterkategorie": "Bauzaun",
+  "mieten": false,
+  "kaufen": true,
+  "status": "verfuegbar",
+  "einzelstueck": false,
+  "preis": null,
+  "kurzbeschreibung": "Offenes Gitterfeld. Verzinkt. Haken und Ösen verbinden die Felder.",
+  "kurzmass": "3,5 × 2,0 m · 14 kg",
+  "beschreibung": "Wir bieten auch 2m-Paneele mit Haken-Ösen-Befestigung, verzinkt, in einer 3,5m-Rundversion an. Sie unterscheiden sich von ihrem Prototyp, der Business-Version, durch ihr abgerundetes Design. Das Gewicht eines Feldes beträgt 14 kg.",
+  "technische_daten": [
+    {
+      "schluessel": "Querrohr",
+      "wert": "28 x 1.0 mm"
+    },
+    {
+      "schluessel": "Standrohr",
+      "wert": "40 x 1.0 mm"
+    },
+    {
+      "schluessel": "horizontaler Draht",
+      "wert": "3 mm"
+    },
+    {
+      "schluessel": "vertikaler Draht",
+      "wert": "2.5 mm"
+    },
+    {
+      "schluessel": "Maschenweite",
+      "wert": "100 x 300"
+    },
+    {
+      "schluessel": "Gewicht",
+      "wert": "14 kg"
+    }
+  ],
+  "bilder": [
+    {
+      "pfad": "images/kk/bauzaun-10069-5.webp",
+      "alt": "Bauzaun Round 3,5 × 2,0 m",
+      "breite": 1200,
+      "hoehe": 675,
+      "klein": "images/kk/bauzaun-10069-5-640.webp"
+    }
+  ],
+  "zubehoer": [],
+  "varianten": [],
+  "sortierung": 8,
+  "quelle": "https://kkservice.de/2m-zaune/",
+  "abschnitt": "2,0 m",
+  "liste": true,
+  "seite": true,
+  "layout": "standard",
+  "bildzuschnitt": "klein",
+  "katalog": {
+    "slug": "bauzaun-10069-5",
+    "name": "Bauzaun Round 3,5 × 2,0 m",
+    "kat": "bauzaun",
+    "gruppe": "2,0 m",
+    "lead": "Offenes Gitterfeld. Verzinkt. Haken und Ösen verbinden die Felder.",
+    "bild": "images/kk/bauzaun-10069-5.webp",
+    "bildSmall": "images/kk/bauzaun-10069-5-640.webp",
+    "width": 1200,
+    "height": 675,
+    "alt": "Bauzaun Round 3,5 × 2,0 m",
+    "kicker": "3,5 × 2,0 m · 14 kg",
+    "specs": [
+      [
+        "Querrohr",
+        "28 x 1.0 mm"
+      ],
+      [
+        "Standrohr",
+        "40 x 1.0 mm"
+      ],
+      [
+        "horizontaler Draht",
+        "3 mm"
+      ],
+      [
+        "vertikaler Draht",
+        "2.5 mm"
+      ],
+      [
+        "Maschenweite",
+        "100 x 300"
+      ],
+      [
+        "Gewicht",
+        "14 kg"
+      ]
+    ],
+    "quelle": "https://kkservice.de/wp-content/uploads/2024/09/10069.5-1280-x-720.webp",
+    "seite": "https://kkservice.de/2m-zaune/",
+    "code": "10069.5",
+    "rechte": "Nutzungsrecht in Klärung",
+    "preis": null,
+    "bestand": null,
+    "shop": "bauzaune",
+    "attr": {
+      "breite": "3,5 m",
+      "hoehe": "2,0 m",
+      "masche": "100 x 300",
+      "draht": "2.5 mm",
+      "standrohr": "40 x 1.0 mm",
+      "oberflaeche": "Verzinkt"
+    },
+    "text": [
+      "Wir bieten auch 2m-Paneele mit Haken-Ösen-Befestigung, verzinkt, in einer 3,5m-Rundversion an. Sie unterscheiden sich von ihrem Prototyp, der Business-Version, durch ihr abgerundetes Design. Das Gewicht eines Feldes beträgt 14 kg."
+    ],
+    "pdf": null,
+    "modi": [
+      "kauf"
+    ]
+  }
+}

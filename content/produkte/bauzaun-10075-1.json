@@ -1,0 +1,121 @@
+{
+  "artikelnummer": "10075.1",
+  "name": "Bauzaun Profi engmaschig 3,5 × 2,0 m",
+  "slug": "bauzaun-10075-1",
+  "kategorie": "Bauzaun & Absperrgitter",
+  "unterkategorie": "Bauzaun",
+  "mieten": false,
+  "kaufen": true,
+  "status": "verfuegbar",
+  "einzelstueck": false,
+  "preis": null,
+  "kurzbeschreibung": "Offenes Gitterfeld. Vollfeuerverzinkt. Engmaschig.",
+  "kurzmass": "3,5 × 2,0 m · 18,5 kg",
+  "beschreibung": "Im Gegensatz zum Modell 10075 enthält der Mobilzaun Profi Business 10075.1 einen dichter geschweißten Draht mit einer sehr engen Maschenweite von 45 x 300 mm. Das Business-Gitter ist außerdem feuerverzinkt, was seine Witterungsbeständigkeit erhöht.",
+  "technische_daten": [
+    {
+      "schluessel": "Querrohr",
+      "wert": "28 x 1.1 mm"
+    },
+    {
+      "schluessel": "Standrohr",
+      "wert": "40 x 1.1 mm"
+    },
+    {
+      "schluessel": "horizontaler Draht",
+      "wert": "3 mm"
+    },
+    {
+      "schluessel": "vertikaler Draht",
+      "wert": "3 mm"
+    },
+    {
+      "schluessel": "Maschenweite",
+      "wert": "45 x 300"
+    },
+    {
+      "schluessel": "Gewicht",
+      "wert": "18,5 kg"
+    }
+  ],
+  "bilder": [
+    {
+      "pfad": "images/kk/bauzaun-10075-1.webp",
+      "alt": "Bauzaun Profi engmaschig 3,5 × 2,0 m",
+      "breite": 1200,
+      "hoehe": 675,
+      "klein": "images/kk/bauzaun-10075-1-640.webp"
+    }
+  ],
+  "zubehoer": [],
+  "varianten": [],
+  "sortierung": 1,
+  "quelle": "https://kkservice.de/2m-zaune/",
+  "abschnitt": "2,0 m",
+  "liste": true,
+  "seite": true,
+  "layout": "standard",
+  "bildzuschnitt": "klein",
+  "pdf": "https://kkservice.de/download/10075.1.pdf",
+  "katalog": {
+    "slug": "bauzaun-10075-1",
+    "name": "Bauzaun Profi engmaschig 3,5 × 2,0 m",
+    "kat": "bauzaun",
+    "gruppe": "2,0 m",
+    "lead": "Offenes Gitterfeld. Vollfeuerverzinkt. Engmaschig.",
+    "bild": "images/kk/bauzaun-10075-1.webp",
+    "bildSmall": "images/kk/bauzaun-10075-1-640.webp",
+    "width": 1200,
+    "height": 675,
+    "alt": "Bauzaun Profi engmaschig 3,5 × 2,0 m",
+    "kicker": "3,5 × 2,0 m · 18,5 kg",
+    "specs": [
+      [
+        "Querrohr",
+        "28 x 1.1 mm"
+      ],
+      [
+        "Standrohr",
+        "40 x 1.1 mm"
+      ],
+      [
+        "horizontaler Draht",
+        "3 mm"
+      ],
+      [
+        "vertikaler Draht",
+        "3 mm"
+      ],
+      [
+        "Maschenweite",
+        "45 x 300"
+      ],
+      [
+        "Gewicht",
+        "18,5 kg"
+      ]
+    ],
+    "quelle": "https://kkservice.de/wp-content/uploads/2024/09/10051.1-1280x720-1.webp",
+    "seite": "https://kkservice.de/2m-zaune/",
+    "code": "10075.1",
+    "rechte": "Nutzungsrecht in Klärung",
+    "preis": null,
+    "bestand": null,
+    "shop": "bauzaune",
+    "attr": {
+      "breite": "3,5 m",
+      "hoehe": "2,0 m",
+      "masche": "45 x 300",
+      "draht": "3 mm",
+      "standrohr": "40 x 1.1 mm",
+      "oberflaeche": "Vollfeuerverzinkt"
+    },
+    "text": [
+      "Im Gegensatz zum Modell 10075 enthält der Mobilzaun Profi Business 10075.1 einen dichter geschweißten Draht mit einer sehr engen Maschenweite von 45 x 300 mm. Das Business-Gitter ist außerdem feuerverzinkt, was seine Witterungsbeständigkeit erhöht."
+    ],
+    "pdf": "https://kkservice.de/download/10075.1.pdf",
+    "modi": [
+      "kauf"
+    ]
+  }
+}

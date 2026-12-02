@@ -1,0 +1,120 @@
+{
+  "artikelnummer": "10028.0",
+  "name": "Tor 1,2 × 1,2 m",
+  "slug": "tor-10028-0",
+  "kategorie": "Bauzaun & Absperrgitter",
+  "unterkategorie": "Türen & Tore",
+  "mieten": false,
+  "kaufen": true,
+  "status": "verfuegbar",
+  "einzelstueck": false,
+  "preis": null,
+  "kurzbeschreibung": "Tor im Zaunverlauf. Vollfeuerverzinkt.",
+  "kurzmass": "1,2 × 1,2 m · 5,5 kg",
+  "beschreibung": "Das Modell 10028.0 unterscheidet sich von seinem Vorgänger 10028 vor allem durch seine Größe. Es ist niedriger und hat eine kleinere Maschenweite von 100×245, was sich auf das Gewicht des gesamten Tores auswirkt. Es ist eines der am häufigsten von unseren Kunden gewählten Modelle.",
+  "technische_daten": [
+    {
+      "schluessel": "Querrohr",
+      "wert": "28 x 1.1 mm"
+    },
+    {
+      "schluessel": "Standrohr",
+      "wert": "40 x 1.1 mm"
+    },
+    {
+      "schluessel": "horizontaler Draht",
+      "wert": "3 mm"
+    },
+    {
+      "schluessel": "vertikaler Draht",
+      "wert": "3 mm"
+    },
+    {
+      "schluessel": "Maschenweite",
+      "wert": "100 x 245"
+    },
+    {
+      "schluessel": "Gewicht",
+      "wert": "5,5 kg"
+    }
+  ],
+  "bilder": [
+    {
+      "pfad": "images/kk/tor-10028-0.webp",
+      "alt": "Tor 1,2 × 1,2 m",
+      "breite": 1024,
+      "hoehe": 701,
+      "klein": "images/kk/tor-10028-0-640.webp"
+    }
+  ],
+  "zubehoer": [],
+  "varianten": [],
+  "sortierung": 20,
+  "quelle": "https://kkservice.de/lauftore/",
+  "abschnitt": "Tore",
+  "liste": true,
+  "seite": true,
+  "layout": "standard",
+  "bildzuschnitt": "klein",
+  "katalog": {
+    "slug": "tor-10028-0",
+    "name": "Tor 1,2 × 1,2 m",
+    "kat": "bauzaun",
+    "gruppe": "Tore",
+    "lead": "Tor im Zaunverlauf. Vollfeuerverzinkt.",
+    "bild": "images/kk/tor-10028-0.webp",
+    "bildSmall": "images/kk/tor-10028-0-640.webp",
+    "width": 1024,
+    "height": 701,
+    "alt": "Tor 1,2 × 1,2 m",
+    "kicker": "1,2 × 1,2 m · 5,5 kg",
+    "specs": [
+      [
+        "Querrohr",
+        "28 x 1.1 mm"
+      ],
+      [
+        "Standrohr",
+        "40 x 1.1 mm"
+      ],
+      [
+        "horizontaler Draht",
+        "3 mm"
+      ],
+      [
+        "vertikaler Draht",
+        "3 mm"
+      ],
+      [
+        "Maschenweite",
+        "100 x 245"
+      ],
+      [
+        "Gewicht",
+        "5,5 kg"
+      ]
+    ],
+    "quelle": "https://kkservice.de/wp-content/uploads/2024/09/10028.0-1.2-x-1.2-10028.0-1024x701-1.webp",
+    "seite": "https://kkservice.de/lauftore/",
+    "code": "10028.0",
+    "rechte": "Nutzungsrecht in Klärung",
+    "preis": null,
+    "bestand": null,
+    "shop": "tore",
+    "attr": {
+      "breite": "1,2 m",
+      "hoehe": "1,2 m",
+      "masche": "100 x 245",
+      "draht": "3 mm",
+      "standrohr": "40 x 1.1 mm",
+      "oberflaeche": "Vollfeuerverzinkt"
+    },
+    "text": [
+      "Das Modell 10028.0 unterscheidet sich von seinem Vorgänger 10028 vor allem durch seine Größe. Es ist niedriger und hat eine kleinere Maschenweite von 100×245, was sich auf das Gewicht des gesamten Tores auswirkt. Es ist eines der am häufigsten von unseren Kunden gewählten Modelle."
+    ],
+    "pdf": null,
+    "modi": [
+      "kauf"
+    ]
+  }
+}

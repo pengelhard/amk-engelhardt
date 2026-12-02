@@ -1,0 +1,121 @@
+{
+  "artikelnummer": "10038.0",
+  "name": "Bauzaun Profi Round 3,5 × 1,2 m",
+  "slug": "bauzaun-10038-0",
+  "kategorie": "Bauzaun & Absperrgitter",
+  "unterkategorie": "Bauzaun",
+  "mieten": false,
+  "kaufen": true,
+  "status": "verfuegbar",
+  "einzelstueck": false,
+  "preis": null,
+  "kurzbeschreibung": "Offenes Gitterfeld. Vollfeuerverzinkt. Haken und Ösen verbinden die Felder.",
+  "kurzmass": "3,5 × 1,2 m · 13 kg",
+  "beschreibung": "Unter den 1200 mm hohen Paneelen verdient das Modell 10038.0, das sich durch ein Design mit abgerundeten Ecken auszeichnet, besondere Aufmerksamkeit. Das Profirund-Paneel ist zusätzlich mit einem Haken/Ösen ausgestattet, was die Möglichkeit der Stabilisierung des gesamten Zaunes weiter erhöht. Das Gewicht eines Paneels beträgt 13 kg.",
+  "technische_daten": [
+    {
+      "schluessel": "Querrohr",
+      "wert": "28 x 1.1 mm"
+    },
+    {
+      "schluessel": "Standrohr",
+      "wert": "40 x 1.1 mm"
+    },
+    {
+      "schluessel": "horizontaler Draht",
+      "wert": "3 mm"
+    },
+    {
+      "schluessel": "vertikaler Draht",
+      "wert": "3 mm"
+    },
+    {
+      "schluessel": "Maschenweite",
+      "wert": "100 x 245"
+    },
+    {
+      "schluessel": "Gewicht",
+      "wert": "13 kg"
+    }
+  ],
+  "bilder": [
+    {
+      "pfad": "images/kk/bauzaun-10038-0.webp",
+      "alt": "Bauzaun Profi Round 3,5 × 1,2 m",
+      "breite": 1200,
+      "hoehe": 675,
+      "klein": "images/kk/bauzaun-10038-0-640.webp"
+    }
+  ],
+  "zubehoer": [],
+  "varianten": [],
+  "sortierung": 50,
+  "quelle": "https://kkservice.de/1-2m-zaune/",
+  "abschnitt": "1,2 m",
+  "liste": true,
+  "seite": true,
+  "layout": "standard",
+  "bildzuschnitt": "klein",
+  "pdf": "https://kkservice.de/download/10038.0.pdf",
+  "katalog": {
+    "slug": "bauzaun-10038-0",
+    "name": "Bauzaun Profi Round 3,5 × 1,2 m",
+    "kat": "bauzaun",
+    "gruppe": "1,2 m",
+    "lead": "Offenes Gitterfeld. Vollfeuerverzinkt. Haken und Ösen verbinden die Felder.",
+    "bild": "images/kk/bauzaun-10038-0.webp",
+    "bildSmall": "images/kk/bauzaun-10038-0-640.webp",
+    "width": 1200,
+    "height": 675,
+    "alt": "Bauzaun Profi Round 3,5 × 1,2 m",
+    "kicker": "3,5 × 1,2 m · 13 kg",
+    "specs": [
+      [
+        "Querrohr",
+        "28 x 1.1 mm"
+      ],
+      [
+        "Standrohr",
+        "40 x 1.1 mm"
+      ],
+      [
+        "horizontaler Draht",
+        "3 mm"
+      ],
+      [
+        "vertikaler Draht",
+        "3 mm"
+      ],
+      [
+        "Maschenweite",
+        "100 x 245"
+      ],
+      [
+        "Gewicht",
+        "13 kg"
+      ]
+    ],
+    "quelle": "https://kkservice.de/wp-content/uploads/2024/09/10038-1280-x-720.webp",
+    "seite": "https://kkservice.de/1-2m-zaune/",
+    "code": "10038.0",
+    "rechte": "Nutzungsrecht in Klärung",
+    "preis": null,
+    "bestand": null,
+    "shop": "bauzaune",
+    "attr": {
+      "breite": "3,5 m",
+      "hoehe": "1,2 m",
+      "masche": "100 x 245",
+      "draht": "3 mm",
+      "standrohr": "40 x 1.1 mm",
+      "oberflaeche": "Vollfeuerverzinkt"
+    },
+    "text": [
+      "Unter den 1200 mm hohen Paneelen verdient das Modell 10038.0, das sich durch ein Design mit abgerundeten Ecken auszeichnet, besondere Aufmerksamkeit. Das Profirund-Paneel ist zusätzlich mit einem Haken/Ösen ausgestattet, was die Möglichkeit der Stabilisierung des gesamten Zaunes weiter erhöht. Das Gewicht eines Paneels beträgt 13 kg."
+    ],
+    "pdf": "https://kkservice.de/download/10038.0.pdf",
+    "modi": [
+      "kauf"
+    ]
+  }
+}
