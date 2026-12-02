@@ -1,6 +1,7 @@
 # Baut nichts Neues in den Branch. Der Generator ist vorher gelaufen.
 # Die Prüfung bricht ab, wenn content/produkte und die HTML-Ausgabe auseinanderlaufen.
-# Auf main legt der Lauf das Seitenpaket ab und veröffentlicht es über GitHub Pages.
+# Veröffentlicht wird nur dieser Workflow, nicht zusätzlich der Branch-Build von GitHub Pages.
+# Auf main legt der Lauf das Seitenpaket ab. Abgelaufene Angebote fehlen in diesem Paket.
 name: Seite
 
 on:
@@ -9,9 +10,11 @@ on:
     branches:
       - main
   workflow_dispatch:
+  schedule:
+    - cron: "15 5 * * *"
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -27,7 +30,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
         with:
-          persist-credentials: false
+          persist-credentials: true
           fetch-depth: 0
 
       - name: Node.js
@@ -35,11 +38,36 @@ jobs:
         with:
           node-version: 22
 
+      - name: Bilder zuschneiden
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && (github.event_name != 'push' || !contains(github.event.head_commit.message, '[bilder]'))
+        run: |
+          if node scripts/bilder-eingang.mjs --liste | grep -q '[^[:space:]]'; then
+            npm install --prefix /tmp/amk-sharp sharp
+            NODE_PATH=/tmp/amk-sharp/node_modules node scripts/bilder-eingang.mjs --schreiben
+          fi
+
+      - name: Zugeschnittene Bilder sichern
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && (github.event_name != 'push' || !contains(github.event.head_commit.message, '[bilder]'))
+        run: |
+          if git diff --quiet; then
+            echo "keine neuen bilder"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add images/produkte images/aktuelles content/produkte data/aktuelles.json
+          git commit -m "Bilder auf WebP 4:3 ohne EXIF zugeschnitten [bilder]"
+          git push origin HEAD:main
+
       - name: Prüfen
         run: npm run verify
 
+      - name: Abgelaufene Angebote aus dem Paket nehmen
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: node scripts/angebote.mjs
+
       - name: Seitenpaket
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
         with:
           path: .
@@ -47,7 +75,7 @@ jobs:
   veroeffentlichen:
     name: GitHub Pages
     needs: pruefen
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     environment:
       name: github-pages

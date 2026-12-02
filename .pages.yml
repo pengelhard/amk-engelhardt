@@ -11,13 +11,13 @@ media:
     label: Produktbilder
     input: images/produkte
     output: images/produkte
-    extensions: [webp]
+    extensions: [webp, jpg, jpeg, png]
     categories: [image]
     rename: safe
 
 content:
   - name: aktuelles
-    label: Aktuelles & Angebote
+    label: Aktuelles
     type: file
     path: data/aktuelles.json
     format: json
@@ -102,7 +102,17 @@ content:
       - name: preis
         label: Preis
         type: string
-        description: Optional. Leer lassen, wenn der Preis erst im Angebot steht.
+        description: Älteres Feld. Gilt wie der Angebotspreis. Leer lassen, wenn der Preis erst später feststeht. Sichtbar nur beim Typ Angebot.
+      - name: angebotspreis
+        label: Angebotspreis
+        type: string
+        required: false
+        description: Nur beim Typ Angebot auf der Kachel. Sonst bleibt der Preis unsichtbar.
+      - name: streichpreis
+        label: Streichpreis
+        type: string
+        required: false
+        description: Optional. Durchgestrichener Preis neben dem Angebotspreis. Nur beim Typ Angebot.
       - name: datum
         label: Datum
         type: date
@@ -110,11 +120,18 @@ content:
         description: Für die Reihenfolge. Startseite und Aktuelles zeigen dieselben sichtbaren Einträge.
         options:
           format: yyyy-MM-dd
+      - name: von
+        label: Gültig von
+        type: date
+        default: ""
+        description: Optional. Vor diesem Tag bleibt der Eintrag unsichtbar. Zeitzone Europe/Berlin.
+        options:
+          format: yyyy-MM-dd
       - name: bis
         label: Gültig bis
         type: date
         default: ""
-        description: Optional. Der genannte Tag zählt noch, danach blendet die Seite den Eintrag aus.
+        description: Optional. Der genannte Tag zählt noch, danach blendet der Generator den Eintrag aus. Ein täglicher Lauf macht das auch ohne neuen Commit.
         options:
           format: yyyy-MM-dd
       - name: sichtbar
@@ -141,6 +158,7 @@ content:
     type: collection
     path: content/produkte
     format: json
+    filename: "{fields.slug}.json"
     view:
       fields: [name, artikelnummer, status]
       primary: name
@@ -160,7 +178,7 @@ content:
         type: string
         required: true
         pattern: '^[a-z0-9-]+$'
-        description: Ordner unter produkt/. Bestehende Adressen bleiben.
+        description: Ordner unter produkt/. Kleine Buchstaben, Ziffern, Bindestrich. Nach dem Duplizieren diese Adresse ändern, bevor du speicherst. Bestehende Adressen bleiben.
       - name: kategorie
         label: Hauptkategorie
         type: select
@@ -214,7 +232,7 @@ content:
             - verfuegbar
             - verkauft
             - ausgeblendet
-        description: verkauft und ausgeblendet erscheinen nicht in der Liste.
+        description: verkauft und ausgeblendet erscheinen nicht in der Liste. Die Adresse der Seite bleibt, solange die Produktseite erzeugt wird.
       - name: einzelstueck
         label: Einzelstück
         type: boolean
@@ -229,7 +247,39 @@ content:
         label: Preis
         type: string
         required: false
-        description: Optional. Ohne Anzeige oder Einzelstück zeigt die Seite „Preis auf Anfrage“.
+        description: Nur sichtbar bei gesetzter Preisanzeige (Angebot) oder bei einem gebrauchten Anhänger. Sonst steht „Preis auf Anfrage“.
+      - name: zgg
+        label: zGG
+        type: string
+        required: false
+        description: Nur Anhänger. Zulässiges Gesamtgewicht. Keine Fahrgestellnummer anlegen, das Repo ist öffentlich.
+      - name: nutzlast
+        label: Nutzlast
+        type: string
+        required: false
+        description: Nur Anhänger.
+      - name: ladeflaeche
+        label: Ladefläche
+        type: string
+        required: false
+        description: Nur Anhänger.
+      - name: baujahr
+        label: Baujahr
+        type: string
+        required: false
+        description: Nur Anhänger.
+      - name: tuevBis
+        label: TÜV bis
+        type: date
+        required: false
+        description: Nur Anhänger.
+        options:
+          format: yyyy-MM-dd
+      - name: zustand
+        label: Zustand
+        type: string
+        required: false
+        description: Nur Anhänger. neu oder gebraucht. Bei gebraucht und gesetztem Preis zeigt die Seite den Preis.
       - name: kurzbeschreibung
         label: Kurzbeschreibung
         type: text
@@ -241,7 +291,7 @@ content:
       - name: beschreibung
         label: Beschreibung
         type: text
-        description: Absätze mit einer Leerzeile trennen.
+        description: Absätze mit einer Leerzeile trennen. Fett mit **so**. Eine Liste ist eine Zeile je Punkt, beginnend mit „- “. Kein HTML.
       - name: technische_daten
         label: Technische Daten
         type: object
@@ -259,10 +309,13 @@ content:
         list: true
         fields:
           - name: pfad
-            label: Pfad
-            type: string
+            label: Bild
+            type: image
             required: true
-            description: Ab der Wurzel, zum Beispiel images/produkte/name.webp. Neue WebP-Dateien liegen in images/produkte.
+            description: Hineinziehen. JPG, PNG oder WebP. Die Action schneidet auf 4:3 zu und entfernt EXIF.
+            options:
+              media: produkte
+              extensions: [webp, jpg, jpeg, png]
           - name: alt
             label: Bildbeschreibung
             type: string
@@ -279,9 +332,14 @@ content:
             required: false
       - name: zubehoer
         label: Zubehör
-        type: string
-        list: true
-        description: Artikelnummern, die dazu passen.
+        type: reference
+        description: Andere Produkte. Gespeichert wird die Adresse (Slug). Bestehende Artikelnummern bleiben gültig.
+        options:
+          collection: produkte
+          multiple: true
+          value: "{fields.slug}"
+          label: "{fields.name}"
+          search: name,slug,artikelnummer
       - name: varianten
         label: Varianten
         type: string

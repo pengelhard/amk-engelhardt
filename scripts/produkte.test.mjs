@@ -32,11 +32,24 @@ test("verkauft und ausgeblendet fehlen in Liste und Katalog", () => {
   assert.equal(inDerListe(neu({ status: "verfuegbar", liste: true })), true);
 });
 
-test("Preis bleibt auf Anfrage, außer bei Einzelstück oder gesetzter Anzeige", () => {
+test("Preis nur bei Angebot oder gebrauchtem Anhänger", () => {
   assert.equal(preisText(neu({ preis: "80 €" })), "Preis auf Anfrage");
-  assert.equal(preisText(neu({ preis: "80 €", einzelstueck: true })), "80 €");
+  assert.equal(preisText(neu({ preis: "80 €", einzelstueck: true })), "Preis auf Anfrage");
   assert.equal(preisText(neu({ preis: "80 €", preisAnzeigen: true })), "80 €");
   assert.equal(preisText(neu({ einzelstueck: true })), "Preis auf Anfrage");
+  const haenger = neu({
+    slug: "haenger-probe",
+    unterkategorie: "Hochlader",
+    preis: "1.200 €",
+    einzelstueck: true,
+  });
+  assert.equal(preisText(haenger), "1.200 €");
+  assert.equal(preisText(neu({
+    slug: "haenger-zustand",
+    unterkategorie: "Hochlader",
+    preis: "900 €",
+    zustand: "gebraucht",
+  })), "900 €");
 });
 
 test("doppelte Artikelnummer fällt auf", () => {

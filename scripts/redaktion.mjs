@@ -1,0 +1,46 @@
+import fs from "node:fs";
+import path from "node:path";
+import { root } from "./lib.mjs";
+
+const VERBOTEN = /einkauf|fahrgestell|fahrgestellnummer|vin|geheimnis|passwort|api[_-]?key/i;
+
+export function feldNamen(text) {
+  return [...String(text).matchAll(/^\s*- name:\s*([A-Za-z0-9_-]+)\s*$/gm)].map((treffer) => treffer[1]);
+}
+
+export function pruefeRedaktion(start = root) {
+  const issues = [];
+  const yml = fs.readFileSync(path.join(start, ".pages.yml"), "utf8");
+  for (const name of feldNamen(yml)) {
+    if (VERBOTEN.test(name)) issues.push(`.pages.yml: Feld „${name}“ ist verboten`);
+  }
+  if (!yml.includes("type: reference") || !yml.includes("collection: produkte")) {
+    issues.push(".pages.yml: Zubehör braucht ein Referenzfeld auf Produkte");
+  }
+  for (const feld of ["angebotspreis", "streichpreis", "zgg", "nutzlast", "ladeflaeche", "baujahr", "tuevBis", "zustand"]) {
+    if (!feldNamen(yml).includes(feld)) issues.push(`.pages.yml: Feld „${feld}“ fehlt`);
+  }
+  if (!/^\s*- name: von\s*$/m.test(yml)) issues.push(".pages.yml: Feld „von“ fehlt");
+  const seite = fs.readFileSync(path.join(start, ".github/workflows/site.yml"), "utf8");
+  const pruefung = fs.readFileSync(path.join(start, ".github/workflows/verify.yml"), "utf8");
+  if (!seite.includes("actions/deploy-pages@")) issues.push("site.yml veröffentlicht nicht über die Action");
+  if (!/schedule:/.test(seite) || !/cron:/.test(seite)) issues.push("site.yml hat keinen täglichen Lauf");
+  if (pruefung.includes("deploy-pages") || pruefung.includes("upload-pages-artifact")) {
+    issues.push("verify.yml darf nicht veröffentlichen");
+  }
+  if (seite.includes("${{ secrets.") || pruefung.includes("${{ secrets.")) {
+    issues.push("Workflows dürfen keine Secrets lesen");
+  }
+  const admin = path.join(start, "admin/index.html");
+  if (!fs.existsSync(admin)) issues.push("admin/index.html fehlt");
+  else {
+    const html = fs.readFileSync(admin, "utf8");
+    if (!html.includes("https://app.pagescms.org/pengelhard/amk-engelhardt/main")) {
+      issues.push("admin/index.html verlinkt Pages CMS nicht");
+    }
+    if (!html.includes("Produkte") || !html.includes("Aktuelles")) {
+      issues.push("admin/index.html nennt die Bereiche nicht");
+    }
+  }
+  return issues;
+}

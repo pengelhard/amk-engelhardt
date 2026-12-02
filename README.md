@@ -1,6 +1,6 @@
 # AMK Engelhardt – Prototyp
 
-Statische Testseite für AMK Engelhardt (Absperrungen Mieten Kaufen), Oberer Kesselweg 2, 86744 Hainsfarth. Kein Framework. Die Produktseiten und die Kaufliste erzeugt `npm run produkte` aus `content/produkte/`. Alle Links sind relativ und funktionieren unter `/amk-engelhardt/`. GitHub Pages liefert `main` aus. Die Action `.github/workflows/site.yml` prüft den Stand und veröffentlicht ihn. Eine Vercel-Konfiguration gibt es nicht. Die Datei `.nojekyll` liegt bereit.
+Statische Testseite für AMK Engelhardt (Absperrungen Mieten Kaufen), Oberer Kesselweg 2, 86744 Hainsfarth. Kein Framework. Die Produktseiten und die Kaufliste erzeugt `npm run produkte` aus `content/produkte/`. Alle Links sind relativ und funktionieren unter `/amk-engelhardt/`. Die Action `.github/workflows/site.yml` prüft den Stand und veröffentlicht ihn. Eine Vercel-Konfiguration gibt es nicht. Die Datei `.nojekyll` liegt bereit.
 
 Suchmaschinen sind ausgesperrt: `meta name="robots" content="noindex, nofollow"` auf jeder Seite und `robots.txt` mit `Disallow: /`. Beides ist unsichtbar. Auf den Seiten steht kein „Prototyp“, kein „Beispiel“ und kein grüner Testbalken. Zoomen ist nicht gesperrt (`width=device-width, initial-scale=1, viewport-fit=cover`, ohne `maximum-scale`).
 
@@ -36,27 +36,26 @@ Darunter die vier Gruppen, jede mit Mieten und Kaufen. Neuheiten & Angebote lies
 
 ## Aktuelles und Angebote
 
-Michael Engelhardt pflegt Aktuelles über [Pages CMS](https://pagescms.org). Pages CMS schreibt in `data/aktuelles.json`. Die Startseite und `aktuelles/` lesen dieselbe Datei. `.pages.yml` gibt Aktuelles, die Produktsammlung `content/produkte/` und die Medienordner frei. Neue Produkte legt `docs/produkt-anlegen.md` an. Der Generator schreibt danach die Seiten.
+Michael Engelhardt pflegt Aktuelles und Produkte über [Pages CMS](https://pagescms.org). Der Einstieg der Testseite ist `/admin/`. Pages CMS schreibt Aktuelles nach `data/aktuelles.json` und Produkte nach `content/produkte/`. Die Action `.github/workflows/site.yml` veröffentlicht danach. Die Anleitung steht in `docs/editor-anleitung.md`.
 
-Felder: Titel, Kurztext, Bild, Bildbeschreibung, Typ (Angebot, Neuheit, Besonderes Produkt), Mieten oder kaufen (Miete, Kauf, Beides), Gruppe (Bauzaun & Absperrgitter, Verkehrsschilder, Verkehrsabsperreinrichtungen, Anhänger), Preis (leer bleibt ohne Preiszeile), Datum, Gültig bis, Sichtbar. Abgelaufene Einträge und unsichtbare Einträge verschwinden. Der genannte Gültig-bis-Tag zählt noch. Die Startseite zeigt höchstens die drei neuesten und blendet den ganzen Bereich aus, wenn nichts sichtbar ist. Ein einzelner Eintrag wird als breites Banner gezeigt. Mieten und Kaufen öffnen die gewählte Gruppe. „Anfragen“ legt den Eintrag in den Anfragekorb.
+Ein eigenes Login für AMK ist noch nicht eingerichtet. Niemand ist eingeladen. Später entweder ein GitHub-Konto mit Schreibrecht auf dieses Repository, Anmeldung unter https://app.pagescms.org/pengelhard/amk-engelhardt/main, oder eine Einladung per E-Mail in Pages CMS. Die Einladung verschickt Peter, wenn er es will. Bis dahin sieht ein Gast nichts.
 
-Die Startseite zeigt zuerst „VDE-zertifizierte Bauzäune“ (Miete und Kauf, Gruppe Bauzaun & Absperrgitter) und danach den „Fahrzeugtransporter“. Beide ohne Preis. Die Nachweise stehen im Impressum. Neue Bilder lädt Michael nach `images/aktuelles/` hoch, Querformat.
+Felder: Titel, Kurztext, Bild, Bildbeschreibung, Typ (Angebot, Neuheit, Besonderes Produkt), Mieten oder kaufen (Miete, Kauf, Beides), Gruppe, Angebotspreis und Streichpreis nur beim Typ Angebot, Datum, gültig von, gültig bis, Sichtbar, optional ein Produkt-Slug. Abgelaufene Einträge und unsichtbare Einträge verschwinden. Der genannte Gültig-bis-Tag zählt noch. Die Startseite zeigt höchstens die drei neuesten und blendet den ganzen Bereich aus, wenn nichts sichtbar ist. Ein einzelner Eintrag wird als breites Banner gezeigt.
 
-### So legt Michael einen Eintrag an
+Die Startseite zeigt zuerst „VDE-zertifizierte Bauzäune“ (Miete und Kauf, Gruppe Bauzaun & Absperrgitter) und danach den „Fahrzeugtransporter“. Beide ohne Preis. Die Nachweise stehen im Impressum.
 
-1. Den Link in der Einladungs-Mail öffnen und anmelden. Ein GitHub-Konto ist nicht nötig.
-2. „Aktuelles & Angebote“ öffnen.
-3. Einen Eintrag hinzufügen: Titel, Kurztext, Typ, Bild, Mieten oder kaufen und die Gruppe. Die Bildbeschreibung ausfüllen.
-4. Den Preis leer lassen, wenn er auf Anfrage ist. „Gültig bis“ nur setzen, wenn der Eintrag endet. „Sichtbar“ anlassen. Ein Datum setzt die Reihenfolge.
-5. Speichern. Der Eintrag steht unter Aktuelles und, wenn er zu den drei neuesten gehört, auf der Startseite.
+### So legt jemand einen Eintrag an
 
-### So lädt Peter ihn ein
+Die Schritte stehen in `docs/editor-anleitung.md`. Solange niemand eingeladen ist, macht das Peter über sein GitHub-Konto.
 
-1. Unter https://app.pagescms.org mit dem GitHub-Konto anmelden, das `pengelhard/amk-engelhardt` sieht.
+### So kommt AMK später hinein
+
+Nicht jetzt. Niemand einladen, bevor Peter es sagt.
+
+1. Unter https://app.pagescms.org mit dem GitHub-Konto anmelden, das `pengelhard/amk-engelhardt` schreiben darf.
 2. Die Pages-CMS-GitHub-App für dieses Repository freigeben, falls sie noch fehlt.
-3. Das Repository öffnen und den Branch `main` wählen.
-4. Collaborators öffnen und die E-Mail-Adresse von Michael Engelhardt eintragen.
-5. Die Einladung senden. Er erhält einen Anmeldelink, sieht nur Aktuelles und den Bilderordner und kann `.pages.yml` nicht ändern.
+3. Den Branch `main` wählen. Die Bereiche heißen Produkte und Aktuelles.
+4. Entweder das GitHub-Konto von AMK mit Schreibrecht auf das Repository legen, oder unter Collaborators die E-Mail eintragen und die Einladung senden. Ein Collaborator ohne GitHub-Konto sieht nur die Bereiche aus `.pages.yml`.
 
 ## Verkauf und Miete
 

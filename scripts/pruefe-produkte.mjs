@@ -4,6 +4,7 @@ import { pathToFileURL } from "node:url";
 import { root } from "./lib.mjs";
 import { inDerListe, ladeProdukte, pruefeProdukte } from "./produkte-lib.mjs";
 import { bildProbleme } from "./bilder.mjs";
+import { pruefeRedaktion } from "./redaktion.mjs";
 
 export function listenAbweichung(start, produkte) {
   const issues = [];
@@ -34,6 +35,7 @@ export function alleProbleme(start = root) {
     ...pruefeProdukte(produkte, start),
     ...listenAbweichung(start, produkte),
     ...bildProbleme(produkte, start),
+    ...pruefeRedaktion(start),
   ];
 }
 
