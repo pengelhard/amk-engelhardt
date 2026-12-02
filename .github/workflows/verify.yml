@@ -1,5 +1,5 @@
 # Prüft das ganze Repo. Dieser Workflow veröffentlicht nichts.
-# GitHub Pages baut den Branch main unabhängig davon.
+# Die Seite kommt nur aus .github/workflows/site.yml.
 name: Verify
 
 on:

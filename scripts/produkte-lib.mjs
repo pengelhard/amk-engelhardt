@@ -98,6 +98,22 @@ export function absatzText(value) {
   return absatzListe(value).join("\n\n");
 }
 
+/** Fett, Listen und Absätze. Roh-HTML wird escaped und nicht ausgeführt. */
+export function inlineEinfach(text) {
+  return esc(text).replace(/\*\*([^*\n]+)\*\*/g, "<strong>$1</strong>");
+}
+
+export function beschreibungHtml(value) {
+  return absatzListe(value).map((teil) => {
+    const zeilen = String(teil).split("\n").map((zeile) => zeile.trim()).filter(Boolean);
+    if (zeilen.length && zeilen.every((zeile) => /^[-*] /.test(zeile))) {
+      const items = zeilen.map((zeile) => `        <li>${inlineEinfach(zeile.replace(/^[-*] /, ""))}</li>`).join("\n");
+      return `        <ul>\n${items}\n        </ul>`;
+    }
+    return `        <p>${inlineEinfach(teil)}</p>`;
+  }).join("\n");
+}
+
 export function produktDateien(start = repoRoot) {
   const dir = path.join(start, PRODUKT_DIR);
   if (!fs.existsSync(dir)) return [];
@@ -122,7 +138,9 @@ export function inDerListe(produkt) {
 export function preisSichtbar(produkt) {
   const preis = produkt.preis == null ? "" : String(produkt.preis).trim();
   if (!preis) return false;
-  return produkt.einzelstueck === true || produkt.preisAnzeigen === true;
+  if (produkt.preisAnzeigen === true) return true;
+  const gebraucht = produkt.einzelstueck === true || String(produkt.zustand || "").trim().toLowerCase() === "gebraucht";
+  return gebraucht && produkt.kategorie === "Anhänger";
 }
 
 export function preisText(produkt) {
@@ -248,11 +266,74 @@ export function schreibeJson(file, value) {
   return text;
 }
 
+function verboteneSchluessel(value, fund = []) {
+  if (!value || typeof value !== "object") return fund;
+  if (Array.isArray(value)) {
+    for (const item of value) verboteneSchluessel(item, fund);
+    return fund;
+  }
+  for (const key of Object.keys(value)) {
+    if (key === "_datei") continue;
+    if (VERBOTENE_SCHLUESSEL.test(key)) fund.push(key);
+    verboteneSchluessel(value[key], fund);
+  }
+  return fund;
+}
+
+export function verweisZiel(produkte, wert) {
+  const roh = String(wert ?? "").trim();
+  if (!roh) return null;
+  const ausPfad = roh.replace(/^\/+/, "").replace(/^content\/produkte\//, "").replace(/\.json$/, "");
+  return produkte.find((produkt) => produkt.slug === roh || produkt.slug === ausPfad)
+    || produkte.find((produkt) => String(produkt.artikelnummer ?? "").trim() === roh)
+    || null;
+}
+
+export function zubehoerZiele(produkt, produkte) {
+  const gesehen = new Set();
+  const ziele = [];
+  for (const wert of produkt.zubehoer || []) {
+    const ziel = verweisZiel(produkte, wert);
+    if (!ziel || ziel.slug === produkt.slug || ziel.seite === false) continue;
+    if (gesehen.has(ziel.slug)) continue;
+    gesehen.add(ziel.slug);
+    ziele.push(ziel);
+  }
+  return ziele;
+}
+
+const ANHAENGER_FELDER = [
+  ["zgg", "zGG"],
+  ["nutzlast", "Nutzlast"],
+  ["ladeflaeche", "Ladefläche"],
+  ["baujahr", "Baujahr"],
+  ["tuevBis", "TÜV bis"],
+  ["zustand", "Zustand"],
+];
+
+export function anhaengerZeilen(produkt) {
+  if (produkt.kategorie !== "Anhänger") return [];
+  const vorhanden = new Set((produkt.technische_daten || []).map((zeile) => String(zeile.schluessel || "").trim().toLowerCase()));
+  const zeilen = [];
+  for (const [key, label] of ANHAENGER_FELDER) {
+    const wert = produkt[key] == null ? "" : String(produkt[key]).trim();
+    if (!wert || vorhanden.has(label.toLowerCase())) continue;
+    zeilen.push({ schluessel: label, wert });
+  }
+  return zeilen;
+}
+
 export function pruefeProdukt(produkt, index, gesehen) {
   const issues = [];
   const ort = produkt._datei || produkt.slug || `Eintrag ${index + 1}`;
-  for (const key of Object.keys(produkt)) {
-    if (VERBOTENE_SCHLUESSEL.test(key)) issues.push(`${ort}: Feld „${key}“ darf nicht im Repo stehen`);
+  for (const key of verboteneSchluessel(produkt)) {
+    issues.push(`${ort}: Feld „${key}“ darf nicht im Repo stehen`);
+  }
+  for (const zeile of produkt.technische_daten || []) {
+    const name = String(zeile.schluessel || "");
+    if (VERBOTENE_SCHLUESSEL.test(name) || /fahrgestell/i.test(String(zeile.wert || ""))) {
+      issues.push(`${ort}: Technische Daten dürfen keine Fahrgestellnummer nennen`);
+    }
   }
   if (!produkt.slug || !/^[a-z0-9-]+$/.test(produkt.slug)) issues.push(`${ort}: slug fehlt oder ist ungültig`);
   if (produkt.slug && gesehen.slug.has(produkt.slug)) issues.push(`${ort}: slug doppelt (${produkt.slug})`);
@@ -288,9 +369,8 @@ export function pruefeProdukte(produkte, start = repoRoot) {
   const issues = [];
   const gesehen = { slug: new Set(), nummer: new Set(), verweise: [] };
   produkte.forEach((produkt, index) => issues.push(...pruefeProdukt(produkt, index, gesehen)));
-  const nummern = new Set(produkte.map((produkt) => String(produkt.artikelnummer ?? "").trim()).filter(Boolean));
   for (const verweis of gesehen.verweise) {
-    if (!nummern.has(verweis.nummer)) issues.push(`${verweis.ort}: Verweis auf unbekannte Artikelnummer ${verweis.nummer}`);
+    if (!verweisZiel(produkte, verweis.nummer)) issues.push(`${verweis.ort}: Verweis auf unbekanntes Produkt ${verweis.nummer}`);
   }
   for (const produkt of produkte) {
     for (const bild of produkt.bilder || []) {
@@ -343,6 +423,12 @@ export function produktAusImport(roh, index) {
     bildzuschnitt: roh.bildzuschnitt || (bilder[0] && bilder[0].klein ? "klein" : "keins"),
   };
   if (roh.preisAnzeigen === true) produkt.preisAnzeigen = true;
+  for (const key of ["zgg", "nutzlast", "ladeflaeche", "baujahr", "tuevBis", "zustand"]) {
+    if (roh[key] != null && String(roh[key]).trim()) produkt[key] = String(roh[key]).trim();
+  }
+  produkt.technische_daten = produkt.technische_daten.filter((zeile) => (
+    !VERBOTENE_SCHLUESSEL.test(zeile.schluessel) && !/fahrgestell/i.test(zeile.wert)
+  ));
   if (roh.pdf) produkt.pdf = String(roh.pdf);
   if (roh.bestellslug) produkt.bestellslug = String(roh.bestellslug);
   if (Array.isArray(roh.skripte) && roh.skripte.length) produkt.skripte = roh.skripte;

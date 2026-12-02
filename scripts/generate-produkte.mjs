@@ -6,7 +6,8 @@ import {
   ABSCHNITTE,
   STANDARD_SKRIPTE,
   UNTERKATEGORIE,
-  absatzListe,
+  anhaengerZeilen,
+  beschreibungHtml,
   esc,
   hauptbild,
   inDerListe,
@@ -15,6 +16,7 @@ import {
   preisText,
   schreibeJson,
   srcsetWert,
+  zubehoerZiele,
 } from "./produkte-lib.mjs";
 
 function metaBeschreibung(produkt) {
@@ -63,8 +65,8 @@ function crumbs(produkt) {
 }
 
 function datenHtml(produkt) {
-  const zeilen = produkt.technische_daten || [];
-  const texte = absatzListe(produkt.beschreibung);
+  const zeilen = [...(produkt.technische_daten || []), ...anhaengerZeilen(produkt)];
+  const absatz = beschreibungHtml(produkt.beschreibung);
   const pdf = produkt.pdf || "";
   let html = "";
   if (zeilen.length || pdf) {
@@ -75,11 +77,17 @@ function datenHtml(produkt) {
     const pdfHtml = pdf ? `\n        <p class="sheet-pdf"><a href="${esc(pdf)}">Datenblatt (PDF)</a></p>` : "";
     html += `<details class="sheet">\n        <summary>Technische Daten</summary>\n        ${table}${pdfHtml}\n      </details>\n`;
   }
-  if (texte.length) {
-    const absatz = texte.map((text) => `        <p>${esc(text)}</p>`).join("\n");
+  if (absatz) {
     html += `<details class="sheet">\n        <summary>Beschreibung</summary>\n${absatz}\n      </details>\n`;
   }
   return html;
+}
+
+function zubehoerBlock(produkt, produkte) {
+  const ziele = zubehoerZiele(produkt, produkte || []);
+  if (!ziele.length) return "";
+  const items = ziele.map((ziel) => `        <li><a href="../../produkt/${esc(ziel.slug)}/">${esc(ziel.name)}</a></li>`).join("\n");
+  return `<section class="detail-block">\n        <h2>Zubehör</h2>\n        <ul class="detail-links">\n${items}\n        </ul>\n      </section>\n`;
 }
 
 function formular(produkt) {
@@ -98,7 +106,7 @@ function formular(produkt) {
     </form>`;
 }
 
-export function hauptteil(produkt) {
+export function hauptteil(produkt, produkte = []) {
   const lead = produkt.layout === "sammel" ? "" : (produkt.kurzbeschreibung || "");
   const leadHtml = lead ? `\n          <p>${esc(lead)}</p>` : "";
   const daten = produkt.layout === "sammel" ? "" : datenHtml(produkt);
@@ -110,18 +118,18 @@ export function hauptteil(produkt) {
           ${crumbs(produkt)}
           <h1>${esc(produkt.name)}</h1>${leadHtml}
           <ul class="specs"><li><span>Preis</span><strong>${esc(preisText(produkt))}</strong></li></ul>
-          ${daten}${formular(produkt)}
+          ${daten}${zubehoerBlock(produkt, produkte)}${formular(produkt)}
         </div>
       </div>
     </section>
   </main>`;
 }
 
-export function seitenHtml(produkt, vorlage) {
+export function seitenHtml(produkt, vorlage, produkte = []) {
   return vorlage
     .replaceAll("{{TITEL}}", `${esc(produkt.name)} – AMK Engelhardt`)
     .replaceAll("{{BESCHREIBUNG}}", esc(metaBeschreibung(produkt)))
-    .replaceAll("{{MAIN}}", hauptteil(produkt))
+    .replaceAll("{{MAIN}}", hauptteil(produkt, produkte))
     .replaceAll("{{SKRIPTE}}", skripteVon(produkt).map((src) => (
       src.startsWith("<script") ? `  ${src}` : `  <script src="${esc(src)}"></script>`
     )).join("\n"));
@@ -232,7 +240,7 @@ export function erzeuge(start, { pruefen = false } = {}) {
   for (const produkt of produkte) {
     if (produkt.seite === false) continue;
     const datei = path.join(start, "produkt", produkt.slug, "index.html");
-    ziel(datei, seitenHtml(produkt, vorlage), pruefen, abweichungen);
+    ziel(datei, seitenHtml(produkt, vorlage, produkte), pruefen, abweichungen);
   }
   return abweichungen;
 }

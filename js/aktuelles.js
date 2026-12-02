@@ -30,10 +30,25 @@
     return path.replace(/^\/+/, "");
   }
 
-  function stillValid(until) {
-    if (!until) return true;
-    var end = new Date(until + "T23:59:59");
-    return !isNaN(end.getTime()) && end.getTime() >= Date.now();
+  function stillValid(entry, tag) {
+    var von = String(entry.von || "").trim();
+    var bis = String(entry.bis || "").trim();
+    if (von && (!/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(von) || von > tag)) return false;
+    if (bis && (!/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(bis) || bis < tag)) return false;
+    return true;
+  }
+
+  function heute() {
+    try {
+      return new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Europe/Berlin",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit"
+      }).format(new Date());
+    } catch (error) {
+      return new Date().toISOString().slice(0, 10);
+    }
   }
 
   function visible(entry) {
@@ -48,7 +63,7 @@
 
   function liveEntries(entries) {
     return entries.filter(function (entry) {
-      return entry && entry.titel && visible(entry) && stillValid(entry.bis);
+      return entry && entry.titel && visible(entry) && stillValid(entry, heute());
     }).sort(function (a, b) {
       return stamp(b) - stamp(a);
     });
@@ -90,6 +105,17 @@
     return LABELS[entry.typ] || "";
   }
 
+  function angebotPreis(entry) {
+    if (String(entry.typ || "") !== "Angebot") return "";
+    var preis = String(entry.angebotspreis || entry.preis || "").trim();
+    var alt = String(entry.streichpreis || "").trim();
+    if (!preis && !alt) return "";
+    var html = '<p class="preis-zeile">';
+    if (alt) html += "<s>" + esc(alt) + "</s> ";
+    if (preis) html += "<strong>" + esc(preis) + "</strong>";
+    return html + "</p>";
+  }
+
   function card(entry, root) {
     var img = localPath(entry.bild);
     var small = localPath(entry.bildKlein);
@@ -110,7 +136,7 @@
     if (extra) badge += '<span class="badge">' + esc(extra) + "</span> ";
     return (
       '<article class="tile"><a href="' + esc(ziel(entry, root)) + '">' + picture +
-      "<h3>" + esc(title) + "</h3></a><p>" + badge + esc(entry.text || "") + "</p></article>"
+      "<h3>" + esc(title) + "</h3></a><p>" + badge + esc(entry.text || "") + "</p>" + angebotPreis(entry) + "</article>"
     );
   }
 

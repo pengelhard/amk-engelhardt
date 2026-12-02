@@ -18,13 +18,15 @@ Pflicht sind `name`, `slug`, `kategorie`, `unterkategorie`, `mieten`, `kaufen`, 
 | `mieten`, `kaufen` | `true` oder `false`. |
 | `status` | `verfuegbar`, `verkauft` oder `ausgeblendet`. Die beiden letzten fehlen in der Liste und in `data/katalog.json`. Die Adresse der Seite bleibt, solange `seite` wahr ist. |
 | `einzelstueck` | `true` für einen gebrauchten Hänger. |
-| `preis` | Optional. Die Seite zeigt „Preis auf Anfrage“, außer `einzelstueck` oder `preisAnzeigen` ist wahr und ein Preis steht da. |
+| `preis` | Optional. Die Seite zeigt „Preis auf Anfrage“, außer es ist ein Angebot (`preisAnzeigen`) oder ein gebrauchter Anhänger und ein Preis steht da. |
+| `zgg`, `nutzlast`, `ladeflaeche`, `baujahr`, `tuevBis`, `zustand` | Nur Anhänger. Keine Fahrgestellnummer. |
 | `kurzbeschreibung` | Satz unter der Überschrift. |
 | `kurzmass` | Zeile auf der Kachel, zum Beispiel `3,5 × 2,0 m · 14 kg`. |
-| `beschreibung` | Absätze, getrennt durch eine Leerzeile. |
-| `technische_daten` | Liste aus `schluessel` und `wert`. |
+| `beschreibung` | Absätze, getrennt durch eine Leerzeile. `**fett**` und Zeilen mit `- ` werden gesetzt. HTML wird nicht ausgeführt. |
+| `technische_daten` | Liste aus `schluessel` und `wert`. Keine Fahrgestellnummer. |
 | `bilder` | Liste aus `pfad`, `alt`, `breite`, `hoehe`, optional `klein`. Pfad ab der Wurzel. |
-| `zubehoer`, `varianten` | Artikelnummern anderer Produkte. |
+| `zubehoer` | Slugs anderer Produkte, ältere Einträge auch Artikelnummern. Die Produktseite verlinkt sie. |
+| `varianten` | Artikelnummern anderer Produkte. |
 | `sortierung` | Kleine Zahl steht weiter vorn. |
 | `quelle` | Öffentliche Herkunft, zum Beispiel eine Seite auf kkservice.de. |
 | `abschnitt` | Überschrift in der Kaufliste, zum Beispiel `2,0 m`, `Zubehör`, `Anhänger`. |
@@ -72,4 +74,4 @@ Der KK-Katalog läuft über `scripts/import-kk.mjs`. Bestehende Artikel behalten
 
 ## Pages CMS
 
-`.pages.yml` enthält die Sammlung Produkte mit denselben Feldern. Aktuelles behält zusätzlich `bildKlein`, `breite` und `hoehe`. Speichern führt die Dateien zusammen (`settings.content.merge`), damit der Katalogblock nicht verloren geht.
+Die Anmeldung steht in `docs/editor-anleitung.md`. `.pages.yml` enthält die Bereiche Produkte und Aktuelles. Aktuelles behält zusätzlich `bildKlein`, `breite` und `hoehe`. Speichern führt die Dateien zusammen (`settings.content.merge`), damit der Katalogblock nicht verloren geht. Eine Fahrgestellnummer ist kein Feld.
