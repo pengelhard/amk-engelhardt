@@ -33,6 +33,13 @@
       "breite": 610,
       "hoehe": 420,
       "klein": "images/schranke-folie-ra1-640.webp"
+    },
+    {
+      "pfad": "images/produkte/schranke-10024-1-kk-1.webp",
+      "alt": "Kunststoff Schrankenzaun mit Folie RA1, TL geprüft",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/schranke-10024-1-kk-1-640.webp"
     }
   ],
   "zubehoer": [],

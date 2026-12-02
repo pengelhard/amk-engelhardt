@@ -45,6 +45,27 @@
       "breite": 1200,
       "hoehe": 675,
       "klein": "images/kk/absperrung-10025-0-640.webp"
+    },
+    {
+      "pfad": "images/produkte/absperrung-10025-0-kk-1.webp",
+      "alt": "Absperrgitter schwer",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/absperrung-10025-0-kk-1-640.webp"
+    },
+    {
+      "pfad": "images/produkte/absperrung-10025-0-kk-2.webp",
+      "alt": "Absperrgitter schwer",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/absperrung-10025-0-kk-2-640.webp"
+    },
+    {
+      "pfad": "images/produkte/absperrung-10025-0-kk-3.webp",
+      "alt": "Absperrgitter schwer",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/absperrung-10025-0-kk-3-640.webp"
     }
   ],
   "zubehoer": [],
@@ -98,7 +119,7 @@
     "quelle": "https://kkservice.de/wp-content/uploads/2024/09/10025.0-1280-x-720.webp",
     "seite": "https://kkservice.de/absperrgitter/",
     "code": "10025.0",
-    "rechte": "Nutzungsrecht in Klärung",
+    "rechte": "freigegeben (KK Service)",
     "preis": null,
     "bestand": null,
     "shop": "gitter",

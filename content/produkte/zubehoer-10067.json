@@ -1,0 +1,36 @@
+{
+  "artikelnummer": "10067",
+  "name": "Verzinkter Rahmen / Bodenrahmen (Name aus Foto, unbestätigt)",
+  "slug": "zubehoer-10067",
+  "kategorie": "Bauzaun & Absperrgitter",
+  "unterkategorie": "Zaunzubehör",
+  "mieten": true,
+  "kaufen": true,
+  "status": "ausgeblendet",
+  "einzelstueck": false,
+  "preis": null,
+  "kurzbeschreibung": "",
+  "kurzmass": "",
+  "beschreibung": "",
+  "technische_daten": [],
+  "bilder": [
+    {
+      "pfad": "images/produkte/zubehoer-10067.webp",
+      "alt": "Verzinkter Rahmen / Bodenrahmen (Name aus Foto, unbestätigt)",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/zubehoer-10067-640.webp"
+    }
+  ],
+  "zubehoer": [],
+  "varianten": [],
+  "sortierung": 2099,
+  "quelle": "",
+  "abschnitt": "Zubehör",
+  "liste": false,
+  "seite": true,
+  "layout": "standard",
+  "bildzuschnitt": "klein",
+  "herkunft": "kk-katalog",
+  "hinweis": "Kategorie unklar, Name unbestätigt. Nur Foto"
+}

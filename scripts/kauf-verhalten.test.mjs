@@ -121,9 +121,7 @@ test("Kaufbereich, Funktionsliste", { skip, timeout: 240000 }, async () => {
       ["Schwellen", "/kaufen/?gruppe=zaun&kat=schwellen", "schwellen"],
       ["Schleusen", "/kaufen/?gruppe=zaun&kat=schleuse", "schleuse"],
       ["Bühnen", "/kaufen/?gruppe=zaun&kat=buehne", "buehne"],
-      ["Schilder", "/kaufen/?gruppe=verkehr&teil=vorschrift", "schild"],
-      ["Absperrschranken", "/kaufen/?gruppe=verkehr&teil=schranken", "schranken"],
-      ["Anhänger", "/kaufen/?gruppe=anhaenger&teil=hochlader", "anh"]
+      ["Absperrschranken", "/kaufen/?gruppe=verkehr&teil=schranken", "schranken"]
     ];
     const masse = {};
 
@@ -180,7 +178,7 @@ test("Kaufbereich, Funktionsliste", { skip, timeout: 240000 }, async () => {
         const probe = gemessen[name];
         return `${name} ${probe.kachel.w}×${probe.kachel.h} Bild ${probe.bild.w}×${probe.bild.h} ${probe.spalten} Spalten n=${probe.n}`;
       }).join("; ");
-      point(`Produktkacheln gleich ${width}`, gleich && spaltenOk && basis.n > 3 && gemessen.Schilder.n > 3, text);
+      point(`Produktkacheln gleich ${width}`, gleich && spaltenOk && basis.n > 3, text);
       point(`kein Quer-Scroll ${width}`, gruppen.every(([name]) => gemessen[name].overflow <= 1), gruppen.map(([name]) => `${name} ${gemessen[name].overflow}`).join(", "));
       point(`ein Scrollbalken ${width}`, gruppen.every(([name]) => gemessen[name].scrolls.length === 0), gruppen.map(([name]) => `${name}: ${gemessen[name].scrolls.join("|") || "—"}`).join("; "));
       point(`Konsole ${width}`, errors.length === 0, errors.join(" | "));
@@ -787,10 +785,10 @@ test("Kaufbereich, Funktionsliste", { skip, timeout: 240000 }, async () => {
     const hochlader = await namen("/kaufen/?gruppe=anhaenger&teil=hochlader");
     const zaunSeite = await namen("/kaufen/?gruppe=zaun&kat=gitter");
     const katalog = await namen("/kaufen/?gruppe=zaun&kat=bauzaune");
-    const folieNurSchranken = verkehrSeite.schranken.length === 2 && verkehrSeite.schranken.every((name) => /Folie/.test(name)) && verkehrSeite.baken.length === 1 && verkehrSeite.baken.every((name) => !/Folie/.test(name)) && verkehrSeite.schilder.length > 3 && verkehrSeite.schilder.every((name) => !/Folie/.test(name));
+    const folieNurSchranken = verkehrSeite.schranken.length === 2 && verkehrSeite.schranken.every((name) => /Folie/.test(name)) && verkehrSeite.baken.length === 1 && verkehrSeite.baken.every((name) => !/Folie/.test(name)) && verkehrSeite.schilder.length === 0;
     point("Schranken nur bei Absperrschranken", folieNurSchranken, JSON.stringify({ schranken: verkehrSeite.schranken, baken: verkehrSeite.baken, schilder: verkehrSeite.schilder.length }));
     point("Verkehr untereinander", ["Absperrschranken", "Leitbaken", "Gefahrzeichen", "Vorschriftzeichen", "Richtzeichen", "Verkehrseinrichtungen"].every((name) => verkehrSeite.ueberschriften.indexOf(name) !== -1), verkehrSeite.ueberschriften.join(", "));
-    point("Anhänger untereinander", ["Hochlader", "Planenanhänger", "Kofferanhänger", "Fahrzeugtransporter", "Kühlanhänger"].every((name) => hochlader.ueberschriften.indexOf(name) !== -1) && hochlader.geraete.some((name) => /Hochlader/.test(name)), hochlader.ueberschriften.join(", "));
+    point("Anhänger untereinander", ["Hochlader", "Planenanhänger", "Kofferanhänger", "Fahrzeugtransporter", "Kühlanhänger"].every((name) => hochlader.ueberschriften.indexOf(name) !== -1) && hochlader.geraete.length === 0, hochlader.ueberschriften.join(", "));
     point("Zaun ohne Bauzaun untereinander", ["Absperrgitter", "Bodenleitschwellen", "Schleusen", "Bühnen"].every((name) => zaunSeite.ueberschriften.indexOf(name) !== -1), zaunSeite.ueberschriften.join(", "));
     point("Bauzaun-Katalog eigenständig", katalog.ueberschriften.length === 0 && katalog.geraete.length === 0, String(katalog.ueberschriften.length));
 
@@ -916,8 +914,8 @@ test("Kaufbereich, Funktionsliste", { skip, timeout: 240000 }, async () => {
     point("Startkachel Handy", ankunftHandy.gruppe === "zaun" && ankunftHandy.current === "true" && ankunftHandy.sichtbar && ankunftHandy.zeile && ankunftHandy.quer <= 1, JSON.stringify(ankunftHandy));
     await startHandy.page.close();
 
-    const leiste = await open(390, "/kaufen/?gruppe=anhaenger&teil=hochlader");
-    await leiste.page.locator("[data-teil-karte]:not([hidden]) article.kauf-produkt .beispiel-wahl").first().click();
+    const leiste = await open(390, "/kaufen/?gruppe=zaun&kat=gitter");
+    await leiste.page.locator("#kauf-teil-gitter article.kauf-produkt .beispiel-wahl").first().click();
     const handyLeiste = await leiste.page.evaluate(() => {
       const summary = document.getElementById("kauf-verkehr-summe");
       const rect = summary.getBoundingClientRect();
@@ -929,8 +927,8 @@ test("Kaufbereich, Funktionsliste", { skip, timeout: 240000 }, async () => {
     point("Auswahl Handy unten", handyLeiste.position === "fixed" && handyLeiste.unten, JSON.stringify(handyLeiste));
     await leiste.page.close();
 
-    const pick = await open(1280, "/kaufen/?gruppe=anhaenger&teil=hochlader");
-    await pick.page.locator("[data-teil-karte]:not([hidden]) article.kauf-produkt .beispiel-wahl").first().click();
+    const pick = await open(1280, "/kaufen/?gruppe=zaun&kat=gitter");
+    await pick.page.locator("#kauf-teil-gitter article.kauf-produkt .beispiel-wahl").first().click();
     const kreis = await pick.page.evaluate(() => {
       const card = document.querySelector("[data-teil-karte]:not([hidden]) article.kauf-produkt");
       const field = card.querySelector("[data-menge]");
@@ -971,8 +969,6 @@ test("Kaufbereich, Funktionsliste", { skip, timeout: 240000 }, async () => {
 
     const rundwege = [
       ["Absperrgitter", "/kaufen/?gruppe=zaun&kat=gitter", "#kauf-teil-gitter article.kauf-produkt a"],
-      ["Schilder", "/kaufen/?gruppe=verkehr&teil=gefahr", "#kauf-teil-gefahr article.kauf-produkt a"],
-      ["Anhänger", "/kaufen/?gruppe=anhaenger&teil=hochlader", "#kauf-teil-hochlader article.kauf-produkt a"],
       ["Bauzaun", "/kaufen/?gruppe=zaun&kat=bauzaune", "#kauf-liste article.tile a"]
     ];
     for (const [name, url, selector] of rundwege) {
@@ -1343,7 +1339,8 @@ test("Kaufbereich, Funktionsliste", { skip, timeout: 240000 }, async () => {
     const anhaenger = await open(1280, "/kaufen/?modus=miete&gruppe=anhaenger");
     const anhaengerBild = await modusBild(anhaenger.page);
     const kuehl = await anhaenger.page.locator("#kauf-teil-kuehl article.kauf-produkt").count();
-    point("Miete Anhänger", anhaengerBild.sichtbarNav.filter((id) => ["hochlader", "plane", "koffer", "transporter", "kuehl"].indexOf(id) !== -1).length === 5 && kuehl === 2, JSON.stringify({ nav: anhaengerBild.sichtbarNav, kuehl }));
+    const anhHinweis = await anhaenger.page.locator("#kauf-stapel-anhaenger .sortiment-hinweis").count();
+    point("Miete Anhänger", anhaengerBild.sichtbarNav.filter((id) => ["hochlader", "plane", "koffer", "transporter", "kuehl"].indexOf(id) !== -1).length === 5 && kuehl === 0 && anhHinweis > 0, JSON.stringify({ nav: anhaengerBild.sichtbarNav, kuehl, anhHinweis }));
     await anhaenger.page.close();
     const gitter = await open(390, "/kaufen/?modus=miete&gruppe=zaun&kat=gitter");
     const gitterBild = await modusBild(gitter.page);
@@ -1437,9 +1434,9 @@ test("Kaufbereich, Funktionsliste", { skip, timeout: 240000 }, async () => {
 
     const anhMiete = await open(1280, "/kaufen/?modus=miete&gruppe=anhaenger&teil=hochlader");
     const anhFeld = await anhMiete.page.locator("#kauf-teil-hochlader [data-menge]").count();
-    await anhMiete.page.locator("#kauf-teil-hochlader input[name='typ']").check();
+    const anhText = await anhMiete.page.locator("#kauf-teil-hochlader").innerText();
     const anhKorb = await anhMiete.page.evaluate(() => JSON.parse(localStorage.getItem("amk-wunsch") || "[]").filter((item) => item.id === "miete:hochlader"));
-    point("Anhänger mieten", anhFeld === 0 && anhKorb.length === 1 && anhKorb[0].sammel === true && anhKorb[0].qty === 1, JSON.stringify(anhKorb));
+    point("Anhänger mieten", anhFeld === 0 && /Demnächst/.test(anhText) && anhKorb.length === 0, anhText.replace(/\s+/g, " ").trim());
     await anhMiete.page.close();
 
     const gitterMiete = await open(1280, "/kaufen/?modus=miete&gruppe=zaun&kat=gitter");
@@ -1493,12 +1490,15 @@ test("Kaufbereich, Funktionsliste", { skip, timeout: 240000 }, async () => {
     await standMiete.page.close();
 
     const detailAnh = await open(390, "/produkt/hochlader/?modus=miete");
-    await detailAnh.page.waitForSelector("#miete-anhaenger");
-    const detailFeld = await detailAnh.page.locator("#menge-einfach").count();
-    await detailAnh.page.locator("#miete-anhaenger").check();
-    const detailAnhKorb = await detailAnh.page.evaluate(() => JSON.parse(localStorage.getItem("amk-wunsch") || "[]").filter((item) => item.id === "miete:hochlader"));
-    const detailQuer = await detailAnh.page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
-    point("Anhänger-Detail mieten", detailFeld === 0 && detailAnhKorb.length === 1 && detailAnhKorb[0].sammel === true && detailQuer <= 1, JSON.stringify({ korb: detailAnhKorb, quer: detailQuer, fehler: detailAnh.errors }));
+    await detailAnh.page.waitForSelector("h1");
+    const detailAnhStand = await detailAnh.page.evaluate(() => ({
+      haken: document.querySelectorAll("#miete-anhaenger").length,
+      titel: document.querySelector("h1").textContent,
+      bild: !!document.querySelector("main figure img") && document.querySelector("main figure img").naturalWidth > 0,
+      korb: JSON.parse(localStorage.getItem("amk-wunsch") || "[]").filter((item) => item.id === "miete:hochlader").length,
+      quer: document.documentElement.scrollWidth - document.documentElement.clientWidth
+    }));
+    point("Anhänger-Detail mieten", detailAnhStand.haken === 0 && detailAnhStand.korb === 0 && /Hochlader/.test(detailAnhStand.titel) && detailAnhStand.bild && detailAnhStand.quer <= 1, JSON.stringify({ ...detailAnhStand, fehler: detailAnh.errors }));
     await detailAnh.page.close();
 
     const korbModus = await open(1280, "/anfrage/");
@@ -1595,6 +1595,40 @@ test("Kaufbereich, Funktionsliste", { skip, timeout: 240000 }, async () => {
     const sprungUrl = new URL(sprungAlt.page.url());
     point("Bauzaun-Adresse", sprungUrl.pathname.endsWith("/kaufen/") && sprungUrl.searchParams.get("kat") === "bauzaune" && sprungUrl.searchParams.get("modus") === "miete", sprungUrl.pathname + sprungUrl.search);
     await sprungAlt.page.close();
+
+    const mietSeite = await open(390, "/mieten/?gruppe=anhaenger");
+    const mietLeer = await mietSeite.page.evaluate(() => {
+      const box = document.getElementById("kauf-stapel-anhaenger");
+      return {
+        url: location.pathname + location.search,
+        hinweis: !!(box && box.innerText.includes("Demnächst")),
+        karten: box ? box.querySelectorAll("article.kauf-produkt").length : -1,
+        bild: box ? box.querySelectorAll("img").length : -1
+      };
+    });
+    const mietSchild = await open(1280, "/mieten/?gruppe=verkehr");
+    const schildLeer = await mietSchild.page.evaluate(() => {
+      const form = document.getElementById("schilder-bereich");
+      return {
+        url: location.search,
+        karten: form ? form.querySelectorAll("[data-schild]").length : -1,
+        versteckt: !!(form && form.hidden)
+      };
+    });
+    point("Mietseite Anhänger leer", mietLeer.url.includes("/kaufen/") && mietLeer.url.includes("modus=miete") && mietLeer.url.includes("gruppe=anhaenger") && mietLeer.hinweis && mietLeer.karten === 0 && mietLeer.bild === 0, JSON.stringify(mietLeer));
+    point("Mietseite ohne Schilderkacheln", schildLeer.url.includes("modus=miete") && schildLeer.karten === 0 && schildLeer.versteckt, JSON.stringify(schildLeer));
+    point("Konsole Mietseite", mietSeite.errors.length === 0 && mietSchild.errors.length === 0, mietSeite.errors.concat(mietSchild.errors).join(" | "));
+    const vorschau = await open(1280, "/vorschau/neue-produkte/");
+    const vorschauStand = await vorschau.page.evaluate(() => ({
+      titel: document.querySelector("h1") ? document.querySelector("h1").textContent : "",
+      kacheln: document.querySelectorAll("article.tile").length,
+      menue: !!document.querySelector('#nav a[href*="vorschau"]'),
+      robots: (document.querySelector('meta[name="robots"]') || {}).content || ""
+    }));
+    point("Vorschau neue Produkte", vorschauStand.titel === "Neue Produkte" && vorschauStand.kacheln === 53 && !vorschauStand.menue && /noindex/.test(vorschauStand.robots) && vorschau.errors.length === 0, JSON.stringify({ ...vorschauStand, fehler: vorschau.errors }));
+    await vorschau.page.close();
+    await mietSeite.page.close();
+    await mietSchild.page.close();
 
     const bad = points.filter((entry) => !entry.ok);
     console.log(points.map((entry) => `${entry.ok ? "ok" : "FEHLER"}  ${entry.name}${entry.detail ? " — " + entry.detail : ""}`).join("\n"));

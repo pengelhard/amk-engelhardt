@@ -2627,6 +2627,7 @@ input[aria-invalid="true"] { border-color: var(--danger); }
 }
 .kauf-layout { margin-top: 0.4rem; }
 .kauf-empty { margin: 1rem 0; }
+.sortiment-hinweis { margin: 1rem 0 1.5rem; }
 
 @media (prefers-reduced-motion: reduce) {
   .entry::after { transition: none; }

@@ -1,0 +1,96 @@
+{
+  "artikelnummer": "10069",
+  "name": "Mobilzaun Profi Economy (Name aus Foto, Daten fehlen)",
+  "slug": "bauzaun-10069",
+  "kategorie": "Bauzaun & Absperrgitter",
+  "unterkategorie": "Bauzaun",
+  "mieten": true,
+  "kaufen": true,
+  "status": "ausgeblendet",
+  "einzelstueck": false,
+  "preis": null,
+  "kurzbeschreibung": "",
+  "kurzmass": "",
+  "beschreibung": "",
+  "technische_daten": [],
+  "bilder": [
+    {
+      "pfad": "images/produkte/bauzaun-10069.webp",
+      "alt": "Mobilzaun Profi Economy (Name aus Foto, Daten fehlen)",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/bauzaun-10069-640.webp"
+    },
+    {
+      "pfad": "images/produkte/bauzaun-10069-2.webp",
+      "alt": "Mobilzaun Profi Economy (Name aus Foto, Daten fehlen)",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/bauzaun-10069-2-640.webp"
+    },
+    {
+      "pfad": "images/produkte/bauzaun-10069-3.webp",
+      "alt": "Mobilzaun Profi Economy (Name aus Foto, Daten fehlen)",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/bauzaun-10069-3-640.webp"
+    },
+    {
+      "pfad": "images/produkte/bauzaun-10069-4.webp",
+      "alt": "Mobilzaun Profi Economy (Name aus Foto, Daten fehlen)",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/bauzaun-10069-4-640.webp"
+    },
+    {
+      "pfad": "images/produkte/bauzaun-10069-5.webp",
+      "alt": "Mobilzaun Profi Economy (Name aus Foto, Daten fehlen)",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/bauzaun-10069-5-640.webp"
+    },
+    {
+      "pfad": "images/produkte/bauzaun-10069-6.webp",
+      "alt": "Mobilzaun Profi Economy (Name aus Foto, Daten fehlen)",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/bauzaun-10069-6-640.webp"
+    },
+    {
+      "pfad": "images/produkte/bauzaun-10069-7.webp",
+      "alt": "Mobilzaun Profi Economy (Name aus Foto, Daten fehlen)",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/bauzaun-10069-7-640.webp"
+    }
+  ],
+  "zubehoer": [
+    "10002",
+    "10003",
+    "10004",
+    "10005",
+    "10006",
+    "10008"
+  ],
+  "varianten": [
+    "10069.1",
+    "10069.3",
+    "10069.4",
+    "10069.5",
+    "10069.6",
+    "10069.7",
+    "10069.10",
+    "10069.11",
+    "10069.12",
+    "10069.13"
+  ],
+  "sortierung": 2100,
+  "quelle": "",
+  "abschnitt": "2,0 m",
+  "liste": false,
+  "seite": true,
+  "layout": "standard",
+  "bildzuschnitt": "klein",
+  "herkunft": "kk-katalog",
+  "hinweis": "Nur Foto"
+}

@@ -68,6 +68,8 @@ node tools/import-produkte.mjs liste.json --schreiben
 
 Ohne `--schreiben` ist es ein Probelauf. Vorhandene Slugs bleiben, außer mit `--ersetzen`. Einkaufspreis und Fahrgestellnummer werden verworfen. Danach `npm run produkte`.
 
+Der KK-Katalog läuft über `scripts/import-kk.mjs`. Bestehende Artikel behalten Name, Text und Hauptbild. Neue Artikel starten mit `ausgeblendet`. Was keine Artikelnummer im KK-Katalog hat, wird ebenfalls `ausgeblendet`. Dateien und Adressen bleiben. Eine leere Gruppe zeigt „Demnächst“. Die Vorschau der neuen Artikel liegt unter `vorschau/neue-produkte/` und ist nicht im Menü verlinkt.
+
 ## Pages CMS
 
 `.pages.yml` enthält die Sammlung Produkte mit denselben Feldern. Aktuelles behält zusätzlich `bildKlein`, `breite` und `hoehe`. Speichern führt die Dateien zusammen (`settings.content.merge`), damit der Katalogblock nicht verloren geht.

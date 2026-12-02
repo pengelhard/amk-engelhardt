@@ -953,7 +953,12 @@
             "height": "521",
             "alt": "Bauzaunfelder mit weißer Plane"
           },
-          "specs": [],
+          "specs": [
+            [
+              "Gewicht",
+              "1,5 kg"
+            ]
+          ],
           "texte": [],
           "pdf": "",
           "form": {
@@ -1274,7 +1279,12 @@
             "height": "576",
             "alt": "Verbindungsschelle 3 mm"
           },
-          "specs": [],
+          "specs": [
+            [
+              "Gewicht",
+              "0,5 kg"
+            ]
+          ],
           "texte": [],
           "pdf": "",
           "form": {
@@ -1297,7 +1307,12 @@
             "height": "576",
             "alt": "Verbindungsschelle 2,5 mm"
           },
-          "specs": [],
+          "specs": [
+            [
+              "Gewicht",
+              "0,5 kg"
+            ]
+          ],
           "texte": [],
           "pdf": "",
           "form": {
@@ -1320,7 +1335,12 @@
             "height": "576",
             "alt": "Sicherheitsschelle"
           },
-          "specs": [],
+          "specs": [
+            [
+              "Gewicht",
+              "0,5 kg"
+            ]
+          ],
           "texte": [],
           "pdf": "",
           "form": {
@@ -1343,7 +1363,12 @@
             "height": "576",
             "alt": "Sicherheitsschelle Security"
           },
-          "specs": [],
+          "specs": [
+            [
+              "Gewicht",
+              "0,6 kg"
+            ]
+          ],
           "texte": [],
           "pdf": "",
           "form": {
@@ -1366,7 +1391,12 @@
             "height": "576",
             "alt": "Schlüssel zur Sicherheitsschelle"
           },
-          "specs": [],
+          "specs": [
+            [
+              "Gewicht",
+              "0,2 kg"
+            ]
+          ],
           "texte": [],
           "pdf": "",
           "form": {
@@ -1389,7 +1419,12 @@
             "height": "576",
             "alt": "Verbindungsschelle aus Edelstahl"
           },
-          "specs": [],
+          "specs": [
+            [
+              "Gewicht",
+              "1 kg"
+            ]
+          ],
           "texte": [],
           "pdf": "",
           "form": {
@@ -1412,7 +1447,12 @@
             "height": "576",
             "alt": "Erdspieß"
           },
-          "specs": [],
+          "specs": [
+            [
+              "Gewicht",
+              "2,2 kg"
+            ]
+          ],
           "texte": [],
           "pdf": "",
           "form": {
@@ -1458,7 +1498,12 @@
             "height": "576",
             "alt": "Erdspieß mit Haken"
           },
-          "specs": [],
+          "specs": [
+            [
+              "Gewicht",
+              "2,5 kg"
+            ]
+          ],
           "texte": [],
           "pdf": "",
           "form": {
@@ -1481,7 +1526,12 @@
             "height": "576",
             "alt": "Erdnagel"
           },
-          "specs": [],
+          "specs": [
+            [
+              "Gewicht",
+              "1 kg"
+            ]
+          ],
           "texte": [],
           "pdf": "",
           "form": {
@@ -1504,7 +1554,12 @@
             "height": "576",
             "alt": "Erdnagel Ø20"
           },
-          "specs": [],
+          "specs": [
+            [
+              "Gewicht",
+              "1,5 kg"
+            ]
+          ],
           "texte": [],
           "pdf": "",
           "form": {
@@ -1527,7 +1582,12 @@
             "height": "576",
             "alt": "Erdhülse"
           },
-          "specs": [],
+          "specs": [
+            [
+              "Gewicht",
+              "2,5 kg"
+            ]
+          ],
           "texte": [],
           "pdf": "",
           "form": {
@@ -1550,7 +1610,12 @@
             "height": "576",
             "alt": "Bodenplatte"
           },
-          "specs": [],
+          "specs": [
+            [
+              "Gewicht",
+              "1,5 kg"
+            ]
+          ],
           "texte": [],
           "pdf": "",
           "form": {
@@ -1573,7 +1638,12 @@
             "height": "576",
             "alt": "Stützstrebe"
           },
-          "specs": [],
+          "specs": [
+            [
+              "Gewicht",
+              "3 kg"
+            ]
+          ],
           "texte": [],
           "pdf": "",
           "form": {
@@ -1596,7 +1666,12 @@
             "height": "576",
             "alt": "Stützstrebe mit großer Platte"
           },
-          "specs": [],
+          "specs": [
+            [
+              "Gewicht",
+              "3,5 kg"
+            ]
+          ],
           "texte": [],
           "pdf": "",
           "form": {
@@ -1619,7 +1694,12 @@
             "height": "576",
             "alt": "Stützstrebe klappbar"
           },
-          "specs": [],
+          "specs": [
+            [
+              "Gewicht",
+              "15 kg"
+            ]
+          ],
           "texte": [],
           "pdf": "",
           "form": {
@@ -1642,7 +1722,12 @@
             "height": "576",
             "alt": "Drehtorlaufring"
           },
-          "specs": [],
+          "specs": [
+            [
+              "Gewicht",
+              "0,2 kg"
+            ]
+          ],
           "texte": [],
           "pdf": "",
           "form": {
@@ -1665,7 +1750,12 @@
             "height": "576",
             "alt": "Aushebesicherung"
           },
-          "specs": [],
+          "specs": [
+            [
+              "Gewicht",
+              "1,5 kg"
+            ]
+          ],
           "texte": [],
           "pdf": "",
           "form": {
@@ -1688,7 +1778,12 @@
             "height": "576",
             "alt": "Kupplung für 3 m Zaun"
           },
-          "specs": [],
+          "specs": [
+            [
+              "Gewicht",
+              "0,5 kg"
+            ]
+          ],
           "texte": [],
           "pdf": "",
           "form": {
@@ -2011,30 +2106,7 @@
     {
       "id": "",
       "titel": "Schilder",
-      "kacheln": [
-        {
-          "href": "../produkt/verkehrsschilder/",
-          "name": "Verkehrsschilder",
-          "kicker": "",
-          "img": {
-            "src": "../images/verkehrsschilder.webp",
-            "srcset": "../images/verkehrsschilder.webp 600w",
-            "sizes": "(min-width: 800px) 30vw, 100vw",
-            "width": "600",
-            "height": "697",
-            "alt": "Gruppe von Verkehrsschildern"
-          },
-          "specs": [
-            [
-              "Umfang",
-              "häufig angefragte Zeichen, weitere auf Nachfrage"
-            ]
-          ],
-          "texte": [],
-          "pdf": "",
-          "form": null
-        }
-      ]
+      "kacheln": []
     },
     {
       "id": "",
@@ -2440,7 +2512,9 @@
               "13,5 kg"
             ]
           ],
-          "texte": [],
+          "texte": [
+            "Schiene mit 3 Pins zur Befestigung und Stabilisierung der Barrieresystem-Kontruktion."
+          ],
           "pdf": "",
           "form": {
             "typ": "order",
@@ -2626,149 +2700,124 @@
     {
       "id": "anhaenger",
       "titel": "Anhänger",
-      "kacheln": [
-        {
-          "href": "../produkt/hochlader/",
-          "name": "Hochlader",
-          "kicker": "",
-          "img": {
-            "src": "../images/anhaenger-offen.webp",
-            "srcset": "../images/anhaenger-offen.webp 720w",
-            "sizes": "(min-width: 800px) 30vw, 100vw",
-            "width": "720",
-            "height": "481",
-            "alt": "Offener Hochlader mit Bordwänden"
-          },
-          "specs": [],
-          "texte": [],
-          "pdf": "",
-          "form": {
-            "typ": "order",
-            "slug": "hochlader",
-            "name": "Hochlader",
-            "bild": "images/anhaenger-offen.webp",
-            "kat": "anhaenger"
-          }
-        },
-        {
-          "href": "../produkt/planenanhaenger/",
-          "name": "Planenanhänger",
-          "kicker": "",
-          "img": {
-            "src": "../images/anhaenger-plane.webp",
-            "srcset": "../images/anhaenger-plane.webp 2440w",
-            "sizes": "(min-width: 800px) 30vw, 100vw",
-            "width": "2440",
-            "height": "1580",
-            "alt": "Einachsiger Anhänger mit grauer Plane"
-          },
-          "specs": [],
-          "texte": [],
-          "pdf": "",
-          "form": {
-            "typ": "order",
-            "slug": "planenanhaenger",
-            "name": "Planenanhänger",
-            "bild": "images/anhaenger-plane.webp",
-            "kat": "anhaenger"
-          }
-        },
-        {
-          "href": "../produkt/kofferanhaenger/",
-          "name": "Kofferanhänger",
-          "kicker": "",
-          "img": {
-            "src": "../images/kofferanhaenger.webp",
-            "srcset": "../images/kofferanhaenger.webp 800w",
-            "sizes": "(min-width: 800px) 30vw, 100vw",
-            "width": "800",
-            "height": "534",
-            "alt": "Geschlossener Kofferanhänger"
-          },
-          "specs": [],
-          "texte": [],
-          "pdf": "",
-          "form": {
-            "typ": "order",
-            "slug": "kofferanhaenger",
-            "name": "Kofferanhänger",
-            "bild": "images/kofferanhaenger.webp",
-            "kat": "anhaenger"
-          }
-        },
-        {
-          "href": "../produkt/fahrzeugtransporter/",
-          "name": "Fahrzeugtransporter",
-          "kicker": "",
-          "img": {
-            "src": "../images/fahrzeugtransporter.webp",
-            "srcset": "../images/fahrzeugtransporter.webp 800w",
-            "sizes": "(min-width: 800px) 30vw, 100vw",
-            "width": "800",
-            "height": "534",
-            "alt": "Kippbarer Autotransporter mit einem Pkw auf der Ladefläche"
-          },
-          "specs": [],
-          "texte": [],
-          "pdf": "",
-          "form": {
-            "typ": "order",
-            "slug": "fahrzeugtransporter",
-            "name": "Fahrzeugtransporter",
-            "bild": "images/fahrzeugtransporter.webp",
-            "kat": "anhaenger"
-          }
-        },
-        {
-          "href": "../produkt/kuehlanhaenger/",
-          "name": "Kühlanhänger",
-          "kicker": "",
-          "img": {
-            "src": "../images/kuehlanhaenger-13.webp",
-            "srcset": "../images/kuehlanhaenger-13.webp 540w",
-            "sizes": "(min-width: 800px) 30vw, 100vw",
-            "width": "540",
-            "height": "405",
-            "alt": "Einachsiger Kühlanhänger mit Kühlaggregat über der Tür"
-          },
-          "specs": [],
-          "texte": [],
-          "pdf": "",
-          "form": {
-            "typ": "order",
-            "slug": "kuehlanhaenger",
-            "name": "Kühlanhänger",
-            "bild": "images/kuehlanhaenger-13.webp",
-            "kat": "anhaenger"
-          }
-        },
-        {
-          "href": "../produkt/kuehlanhaenger-events/",
-          "name": "Kühlanhänger für Events",
-          "kicker": "",
-          "img": {
-            "src": "../images/kuehlanhaenger-13.webp",
-            "srcset": "../images/kuehlanhaenger-13.webp 540w",
-            "sizes": "(min-width: 800px) 30vw, 100vw",
-            "width": "540",
-            "height": "405",
-            "alt": "Einachsiger Kühlanhänger mit Kühlaggregat über der Tür"
-          },
-          "specs": [],
-          "texte": [],
-          "pdf": "",
-          "form": {
-            "typ": "order",
-            "slug": "kuehlanhaenger-events",
-            "name": "Kühlanhänger für Events",
-            "bild": "images/kuehlanhaenger-13.webp",
-            "kat": "anhaenger"
-          }
-        }
-      ]
+      "kacheln": []
     }
   ],
   "seiten": {
+    "produkt/absperrung-10023/index.html": {
+      "title": "Polizeigitter klappbar – AMK Engelhardt",
+      "description": "2100mm · 1100mm · 45kg",
+      "h1": "Polizeigitter klappbar",
+      "lead": [
+        "Das Modell 10023 – Polizeigitter ist ein Zaun, der sehr häufig bei der Sicherung von städtischen Veranstaltungen, Versammlungen, Manifestationen und bei Massenveranstaltungen eingesetzt wird."
+      ],
+      "preis": "Preis auf Anfrage",
+      "crumbs": [
+        "Start",
+        "Kaufen",
+        "Polizeigitter klappbar"
+      ],
+      "img": {
+        "src": "../../images/produkte/absperrung-10023.webp",
+        "srcset": "../../images/produkte/absperrung-10023-640.webp 640w, ../../images/produkte/absperrung-10023.webp 1200w",
+        "sizes": "(min-width: 800px) 46vw, 100vw",
+        "width": "1200",
+        "height": "900",
+        "alt": "Polizeigitter klappbar"
+      },
+      "specs": [
+        [
+          "Länge",
+          "2100mm"
+        ],
+        [
+          "Höhe",
+          "1100mm"
+        ],
+        [
+          "Gewicht",
+          "45kg"
+        ]
+      ],
+      "texte": [
+        "Das Modell 10023 – Polizeigitter ist ein Zaun, der sehr häufig bei der Sicherung von städtischen Veranstaltungen, Versammlungen, Manifestationen und bei Massenveranstaltungen eingesetzt wird. Eine sehr robuste und stabile Schranke mit einem Gewicht von 45 kg, es funktioniert perfekt in allen Bedingungen."
+      ],
+      "pdf": "",
+      "form": {
+        "typ": "order",
+        "slug": "absperrung-10023",
+        "name": "Polizeigitter klappbar",
+        "bild": "images/produkte/absperrung-10023.webp",
+        "kat": "verkehrssicherung"
+      },
+      "skripte": [
+        "../../js/nav.js?v=an",
+        "../../js/merkzettel.js",
+        "../../js/zeitraum.js",
+        "../../js/galerie.js?v=af",
+        "../../js/kauf-store.js?v=au",
+        "../../js/kauf-auswahl.js?v=at",
+        "../../js/produkt.js?v=ag",
+        "../../js/bestellen.js"
+      ]
+    },
+    "produkt/absperrung-10023-2/index.html": {
+      "title": "Polizeigitter nicht klappbar – AMK Engelhardt",
+      "description": "2100mm · 1100 · 37kg",
+      "h1": "Polizeigitter nicht klappbar",
+      "lead": [
+        "Das Modell 10023 – Polizeigitter ist ein Zaun, der sehr häufig bei der Sicherung von städtischen Veranstaltungen, Versammlungen, Manifestationen und bei Massenveranstaltungen eingesetzt wird."
+      ],
+      "preis": "Preis auf Anfrage",
+      "crumbs": [
+        "Start",
+        "Kaufen",
+        "Polizeigitter nicht klappbar"
+      ],
+      "img": {
+        "src": "../../images/produkte/absperrung-10023-2.webp",
+        "srcset": "../../images/produkte/absperrung-10023-2-640.webp 640w, ../../images/produkte/absperrung-10023-2.webp 1200w",
+        "sizes": "(min-width: 800px) 46vw, 100vw",
+        "width": "1200",
+        "height": "900",
+        "alt": "Polizeigitter nicht klappbar"
+      },
+      "specs": [
+        [
+          "Länge",
+          "2100mm"
+        ],
+        [
+          "Höhe",
+          "1100"
+        ],
+        [
+          "Gewicht",
+          "37kg"
+        ]
+      ],
+      "texte": [
+        "Das Modell 10023 – Polizeigitter ist ein Zaun, der sehr häufig bei der Sicherung von städtischen Veranstaltungen, Versammlungen, Manifestationen und bei Massenveranstaltungen eingesetzt wird. Eine sehr robuste und stabile Schranke mit einem Gewicht von 45 kg, es funktioniert perfekt in allen Bedingungen."
+      ],
+      "pdf": "",
+      "form": {
+        "typ": "order",
+        "slug": "absperrung-10023-2",
+        "name": "Polizeigitter nicht klappbar",
+        "bild": "images/produkte/absperrung-10023-2.webp",
+        "kat": "verkehrssicherung"
+      },
+      "skripte": [
+        "../../js/nav.js?v=an",
+        "../../js/merkzettel.js",
+        "../../js/zeitraum.js",
+        "../../js/galerie.js?v=af",
+        "../../js/kauf-store.js?v=au",
+        "../../js/kauf-auswahl.js?v=at",
+        "../../js/produkt.js?v=ag",
+        "../../js/bestellen.js"
+      ]
+    },
     "produkt/absperrung-10025-0/index.html": {
       "title": "Absperrgitter schwer – AMK Engelhardt",
       "description": "2.500 × 1.100 mm · 19 kg",
@@ -2831,7 +2880,7 @@
         "../../js/nav.js?v=an",
         "../../js/merkzettel.js",
         "../../js/zeitraum.js",
-        "../../js/galerie.js?v=ae",
+        "../../js/galerie.js?v=af",
         "../../js/kauf-store.js?v=au",
         "../../js/kauf-auswahl.js?v=at",
         "../../js/produkt.js?v=ag",
@@ -2869,7 +2918,9 @@
           "13,5 kg"
         ]
       ],
-      "texte": [],
+      "texte": [
+        "Schiene mit 3 Pins zur Befestigung und Stabilisierung der Barrieresystem-Kontruktion."
+      ],
       "pdf": "",
       "form": {
         "typ": "order",
@@ -2882,7 +2933,7 @@
         "../../js/nav.js?v=an",
         "../../js/merkzettel.js",
         "../../js/zeitraum.js",
-        "../../js/galerie.js?v=ae",
+        "../../js/galerie.js?v=af",
         "../../js/kauf-store.js?v=au",
         "../../js/kauf-auswahl.js?v=at",
         "../../js/produkt.js?v=ag",
@@ -2943,7 +2994,7 @@
         "../../js/nav.js?v=an",
         "../../js/merkzettel.js",
         "../../js/zeitraum.js",
-        "../../js/galerie.js?v=ae",
+        "../../js/galerie.js?v=af",
         "../../js/kauf-store.js?v=au",
         "../../js/kauf-auswahl.js?v=at",
         "../../js/produkt.js?v=ag",
@@ -3000,7 +3051,51 @@
         "../../js/nav.js?v=an",
         "../../js/merkzettel.js",
         "../../js/zeitraum.js",
-        "../../js/galerie.js?v=ae",
+        "../../js/galerie.js?v=af",
+        "../../js/kauf-store.js?v=au",
+        "../../js/kauf-auswahl.js?v=at",
+        "../../js/produkt.js?v=ag",
+        "../../js/bestellen.js"
+      ]
+    },
+    "produkt/absperrung-10025-4/index.html": {
+      "title": "Eingangsschleusensystem – AMK Engelhardt",
+      "description": "Eingangsschleusensystem",
+      "h1": "Eingangsschleusensystem",
+      "lead": [
+        "1 Set = 6 x Seitenteil / 4 x Schiene / 2 x Kopfteil beiderseits 2 Gänge, 1 Zwischengang Das Modell 10025.4 ist eines der markantesten Elemente der von KK Service angebotenen Absperrsysteme."
+      ],
+      "preis": "Preis auf Anfrage",
+      "crumbs": [
+        "Start",
+        "Kaufen",
+        "Eingangsschleusensystem"
+      ],
+      "img": {
+        "src": "../../images/produkte/absperrung-10025-4.webp",
+        "srcset": "../../images/produkte/absperrung-10025-4-640.webp 640w, ../../images/produkte/absperrung-10025-4.webp 1200w",
+        "sizes": "(min-width: 800px) 46vw, 100vw",
+        "width": "1200",
+        "height": "900",
+        "alt": "Eingangsschleusensystem"
+      },
+      "specs": [],
+      "texte": [
+        "1 Set = 6 x Seitenteil / 4 x Schiene / 2 x Kopfteil beiderseits 2 Gänge, 1 Zwischengang Das Modell 10025.4 ist eines der markantesten Elemente der von KK Service angebotenen Absperrsysteme. Es sind unsere Absperrsysteme, die sehr oft bei großen Massenveranstaltungen, Konzerten und Festivals die Teilnehmer begleiten und die Verkehrsströme zu den Kassen/Eingängen entsprechend ordnen."
+      ],
+      "pdf": "",
+      "form": {
+        "typ": "order",
+        "slug": "absperrung-10025-4",
+        "name": "Eingangsschleusensystem",
+        "bild": "images/produkte/absperrung-10025-4.webp",
+        "kat": "verkehrssicherung"
+      },
+      "skripte": [
+        "../../js/nav.js?v=an",
+        "../../js/merkzettel.js",
+        "../../js/zeitraum.js",
+        "../../js/galerie.js?v=af",
         "../../js/kauf-store.js?v=au",
         "../../js/kauf-auswahl.js?v=at",
         "../../js/produkt.js?v=ag",
@@ -3069,7 +3164,7 @@
         "../../js/nav.js?v=an",
         "../../js/merkzettel.js",
         "../../js/zeitraum.js",
-        "../../js/galerie.js?v=ae",
+        "../../js/galerie.js?v=af",
         "../../js/kauf-store.js?v=au",
         "../../js/kauf-auswahl.js?v=at",
         "../../js/produkt.js?v=ag",
@@ -3130,7 +3225,7 @@
         "../../js/nav.js?v=an",
         "../../js/merkzettel.js",
         "../../js/zeitraum.js",
-        "../../js/galerie.js?v=ae",
+        "../../js/galerie.js?v=af",
         "../../js/kauf-store.js?v=au",
         "../../js/kauf-auswahl.js?v=at",
         "../../js/produkt.js?v=ag",
@@ -3179,7 +3274,7 @@
         "../../js/nav.js?v=an",
         "../../js/merkzettel.js",
         "../../js/zeitraum.js",
-        "../../js/galerie.js?v=ae",
+        "../../js/galerie.js?v=af",
         "../../js/kauf-store.js?v=au",
         "../../js/kauf-auswahl.js?v=at",
         "../../js/produkt.js?v=ag",
@@ -3228,7 +3323,7 @@
         "../../js/nav.js?v=an",
         "../../js/merkzettel.js",
         "../../js/zeitraum.js",
-        "../../js/galerie.js?v=ae",
+        "../../js/galerie.js?v=af",
         "../../js/kauf-store.js?v=au",
         "../../js/kauf-auswahl.js?v=at",
         "../../js/produkt.js?v=ag",
@@ -3272,7 +3367,148 @@
         "../../js/nav.js?v=an",
         "../../js/merkzettel.js",
         "../../js/zeitraum.js",
-        "../../js/galerie.js?v=ae",
+        "../../js/galerie.js?v=af",
+        "../../js/kauf-store.js?v=au",
+        "../../js/kauf-auswahl.js?v=at",
+        "../../js/produkt.js?v=ag",
+        "../../js/bestellen.js"
+      ]
+    },
+    "produkt/absperrung-10049/index.html": {
+      "title": "Eckelement groß, Gitter (Name aus Dateiname „Narożnik duży“) – AMK Engelhardt",
+      "description": "Eckelement groß, Gitter (Name aus Dateiname „Narożnik duży“)",
+      "h1": "Eckelement groß, Gitter (Name aus Dateiname „Narożnik duży“)",
+      "lead": [],
+      "preis": "Preis auf Anfrage",
+      "crumbs": [
+        "Start",
+        "Kaufen",
+        "Eckelement groß, Gitter (Name aus Dateiname „Narożnik duży“)"
+      ],
+      "img": {
+        "src": "../../images/produkte/absperrung-10049.webp",
+        "srcset": "../../images/produkte/absperrung-10049-640.webp 640w, ../../images/produkte/absperrung-10049.webp 1200w",
+        "sizes": "(min-width: 800px) 46vw, 100vw",
+        "width": "1200",
+        "height": "900",
+        "alt": "Eckelement groß, Gitter (Name aus Dateiname „Narożnik duży“)"
+      },
+      "specs": [],
+      "texte": [],
+      "pdf": "",
+      "form": {
+        "typ": "order",
+        "slug": "absperrung-10049",
+        "name": "Eckelement groß, Gitter (Name aus Dateiname „Narożnik duży“)",
+        "bild": "images/produkte/absperrung-10049.webp",
+        "kat": "verkehrssicherung"
+      },
+      "skripte": [
+        "../../js/nav.js?v=an",
+        "../../js/merkzettel.js",
+        "../../js/zeitraum.js",
+        "../../js/galerie.js?v=af",
+        "../../js/kauf-store.js?v=au",
+        "../../js/kauf-auswahl.js?v=at",
+        "../../js/produkt.js?v=ag",
+        "../../js/bestellen.js"
+      ]
+    },
+    "produkt/absperrung-10049-1/index.html": {
+      "title": "Eckelement klein, Gitter (Name aus Dateiname „Narożnik mały“) – AMK Engelhardt",
+      "description": "Eckelement klein, Gitter (Name aus Dateiname „Narożnik mały“)",
+      "h1": "Eckelement klein, Gitter (Name aus Dateiname „Narożnik mały“)",
+      "lead": [],
+      "preis": "Preis auf Anfrage",
+      "crumbs": [
+        "Start",
+        "Kaufen",
+        "Eckelement klein, Gitter (Name aus Dateiname „Narożnik mały“)"
+      ],
+      "img": {
+        "src": "../../images/produkte/absperrung-10049-1.webp",
+        "srcset": "../../images/produkte/absperrung-10049-1-640.webp 640w, ../../images/produkte/absperrung-10049-1.webp 1200w",
+        "sizes": "(min-width: 800px) 46vw, 100vw",
+        "width": "1200",
+        "height": "900",
+        "alt": "Eckelement klein, Gitter (Name aus Dateiname „Narożnik mały“)"
+      },
+      "specs": [],
+      "texte": [],
+      "pdf": "",
+      "form": {
+        "typ": "order",
+        "slug": "absperrung-10049-1",
+        "name": "Eckelement klein, Gitter (Name aus Dateiname „Narożnik mały“)",
+        "bild": "images/produkte/absperrung-10049-1.webp",
+        "kat": "verkehrssicherung"
+      },
+      "skripte": [
+        "../../js/nav.js?v=an",
+        "../../js/merkzettel.js",
+        "../../js/zeitraum.js",
+        "../../js/galerie.js?v=af",
+        "../../js/kauf-store.js?v=au",
+        "../../js/kauf-auswahl.js?v=at",
+        "../../js/produkt.js?v=ag",
+        "../../js/bestellen.js"
+      ]
+    },
+    "produkt/absperrung-10064/index.html": {
+      "title": "Absperrgitter diagonal vollfeuerverzinkt – AMK Engelhardt",
+      "description": "45kg",
+      "h1": "Absperrgitter diagonal vollfeuerverzinkt",
+      "lead": [
+        "10064 ist ein bei unseren Kunden sehr beliebter diagonaler Trennzaun."
+      ],
+      "preis": "Preis auf Anfrage",
+      "crumbs": [
+        "Start",
+        "Kaufen",
+        "Absperrgitter diagonal vollfeuerverzinkt"
+      ],
+      "img": {
+        "src": "../../images/produkte/absperrung-10064.webp",
+        "srcset": "../../images/produkte/absperrung-10064-640.webp 640w, ../../images/produkte/absperrung-10064.webp 1200w",
+        "sizes": "(min-width: 800px) 46vw, 100vw",
+        "width": "1200",
+        "height": "900",
+        "alt": "Absperrgitter diagonal vollfeuerverzinkt"
+      },
+      "specs": [
+        [
+          "Maße",
+          "2400mm x 1100mm"
+        ],
+        [
+          "Gitter",
+          "draht 4.0 x 4.0"
+        ],
+        [
+          "Masche",
+          "50 x 50"
+        ],
+        [
+          "Gewicht",
+          "45kg"
+        ]
+      ],
+      "texte": [
+        "10064 ist ein bei unseren Kunden sehr beliebter diagonaler Trennzaun. Die Feuerverzinkung macht ihn extrem widerstandsfähig gegen die anspruchsvollsten Wetterbedingungen. Sein Gewicht beträgt 19,5 kg."
+      ],
+      "pdf": "",
+      "form": {
+        "typ": "order",
+        "slug": "absperrung-10064",
+        "name": "Absperrgitter diagonal vollfeuerverzinkt",
+        "bild": "images/produkte/absperrung-10064.webp",
+        "kat": "verkehrssicherung"
+      },
+      "skripte": [
+        "../../js/nav.js?v=an",
+        "../../js/merkzettel.js",
+        "../../js/zeitraum.js",
+        "../../js/galerie.js?v=af",
         "../../js/kauf-store.js?v=au",
         "../../js/kauf-auswahl.js?v=at",
         "../../js/produkt.js?v=ag",
@@ -3345,7 +3581,7 @@
         "../../js/nav.js?v=an",
         "../../js/merkzettel.js",
         "../../js/zeitraum.js",
-        "../../js/galerie.js?v=ae",
+        "../../js/galerie.js?v=af",
         "../../js/kauf-store.js?v=au",
         "../../js/kauf-auswahl.js?v=at",
         "../../js/produkt.js?v=ag",
@@ -3414,7 +3650,7 @@
         "../../js/nav.js?v=an",
         "../../js/merkzettel.js",
         "../../js/zeitraum.js",
-        "../../js/galerie.js?v=ae",
+        "../../js/galerie.js?v=af",
         "../../js/kauf-store.js?v=au",
         "../../js/kauf-auswahl.js?v=at",
         "../../js/produkt.js?v=ag",
@@ -3483,7 +3719,7 @@
         "../../js/nav.js?v=an",
         "../../js/merkzettel.js",
         "../../js/zeitraum.js",
-        "../../js/galerie.js?v=ae",
+        "../../js/galerie.js?v=af",
         "../../js/kauf-store.js?v=au",
         "../../js/kauf-auswahl.js?v=at",
         "../../js/produkt.js?v=ag",
@@ -3552,7 +3788,7 @@
         "../../js/nav.js?v=an",
         "../../js/merkzettel.js",
         "../../js/zeitraum.js",
-        "../../js/galerie.js?v=ae",
+        "../../js/galerie.js?v=af",
         "../../js/kauf-store.js?v=au",
         "../../js/kauf-auswahl.js?v=at",
         "../../js/produkt.js?v=ag",
@@ -3621,7 +3857,7 @@
         "../../js/nav.js?v=an",
         "../../js/merkzettel.js",
         "../../js/zeitraum.js",
-        "../../js/galerie.js?v=ae",
+        "../../js/galerie.js?v=af",
         "../../js/kauf-store.js?v=au",
         "../../js/kauf-auswahl.js?v=at",
         "../../js/produkt.js?v=ag",
@@ -3690,7 +3926,7 @@
         "../../js/nav.js?v=an",
         "../../js/merkzettel.js",
         "../../js/zeitraum.js",
-        "../../js/galerie.js?v=ae",
+        "../../js/galerie.js?v=af",
         "../../js/kauf-store.js?v=au",
         "../../js/kauf-auswahl.js?v=at",
         "../../js/produkt.js?v=ag",
@@ -3759,7 +3995,7 @@
         "../../js/nav.js?v=an",
         "../../js/merkzettel.js",
         "../../js/zeitraum.js",
-        "../../js/galerie.js?v=ae",
+        "../../js/galerie.js?v=af",
         "../../js/kauf-store.js?v=au",
         "../../js/kauf-auswahl.js?v=at",
         "../../js/produkt.js?v=ag",
@@ -3832,7 +4068,87 @@
         "../../js/nav.js?v=an",
         "../../js/merkzettel.js",
         "../../js/zeitraum.js",
-        "../../js/galerie.js?v=ae",
+        "../../js/galerie.js?v=af",
+        "../../js/kauf-store.js?v=au",
+        "../../js/kauf-auswahl.js?v=at",
+        "../../js/produkt.js?v=ag",
+        "../../js/bestellen.js"
+      ]
+    },
+    "produkt/bauzaun-10045/index.html": {
+      "title": "Holzzaun (Holzbauzaun) – AMK Engelhardt",
+      "description": "Holzzaun (Holzbauzaun)",
+      "h1": "Holzzaun (Holzbauzaun)",
+      "lead": [],
+      "preis": "Preis auf Anfrage",
+      "crumbs": [
+        "Start",
+        "Kaufen",
+        "Holzzaun (Holzbauzaun)"
+      ],
+      "img": {
+        "src": "../../images/produkte/bauzaun-10045.webp",
+        "srcset": "../../images/produkte/bauzaun-10045-640.webp 640w, ../../images/produkte/bauzaun-10045.webp 1200w",
+        "sizes": "(min-width: 800px) 46vw, 100vw",
+        "width": "1200",
+        "height": "900",
+        "alt": "Holzzaun (Holzbauzaun)"
+      },
+      "specs": [],
+      "texte": [],
+      "pdf": "",
+      "form": {
+        "typ": "order",
+        "slug": "bauzaun-10045",
+        "name": "Holzzaun (Holzbauzaun)",
+        "bild": "images/produkte/bauzaun-10045.webp",
+        "kat": "bauzaun"
+      },
+      "skripte": [
+        "../../js/nav.js?v=an",
+        "../../js/merkzettel.js",
+        "../../js/zeitraum.js",
+        "../../js/galerie.js?v=af",
+        "../../js/kauf-store.js?v=au",
+        "../../js/kauf-auswahl.js?v=at",
+        "../../js/produkt.js?v=ag",
+        "../../js/bestellen.js"
+      ]
+    },
+    "produkt/bauzaun-10069/index.html": {
+      "title": "Mobilzaun Profi Economy (Name aus Foto, Daten fehlen) – AMK Engelhardt",
+      "description": "Mobilzaun Profi Economy (Name aus Foto, Daten fehlen)",
+      "h1": "Mobilzaun Profi Economy (Name aus Foto, Daten fehlen)",
+      "lead": [],
+      "preis": "Preis auf Anfrage",
+      "crumbs": [
+        "Start",
+        "Kaufen",
+        "Mobilzaun Profi Economy (Name aus Foto, Daten fehlen)"
+      ],
+      "img": {
+        "src": "../../images/produkte/bauzaun-10069.webp",
+        "srcset": "../../images/produkte/bauzaun-10069-640.webp 640w, ../../images/produkte/bauzaun-10069.webp 1200w",
+        "sizes": "(min-width: 800px) 46vw, 100vw",
+        "width": "1200",
+        "height": "900",
+        "alt": "Mobilzaun Profi Economy (Name aus Foto, Daten fehlen)"
+      },
+      "specs": [],
+      "texte": [],
+      "pdf": "",
+      "form": {
+        "typ": "order",
+        "slug": "bauzaun-10069",
+        "name": "Mobilzaun Profi Economy (Name aus Foto, Daten fehlen)",
+        "bild": "images/produkte/bauzaun-10069.webp",
+        "kat": "bauzaun"
+      },
+      "skripte": [
+        "../../js/nav.js?v=an",
+        "../../js/merkzettel.js",
+        "../../js/zeitraum.js",
+        "../../js/galerie.js?v=af",
         "../../js/kauf-store.js?v=au",
         "../../js/kauf-auswahl.js?v=at",
         "../../js/produkt.js?v=ag",
@@ -3901,7 +4217,7 @@
         "../../js/nav.js?v=an",
         "../../js/merkzettel.js",
         "../../js/zeitraum.js",
-        "../../js/galerie.js?v=ae",
+        "../../js/galerie.js?v=af",
         "../../js/kauf-store.js?v=au",
         "../../js/kauf-auswahl.js?v=at",
         "../../js/produkt.js?v=ag",
@@ -3970,7 +4286,7 @@
         "../../js/nav.js?v=an",
         "../../js/merkzettel.js",
         "../../js/zeitraum.js",
-        "../../js/galerie.js?v=ae",
+        "../../js/galerie.js?v=af",
         "../../js/kauf-store.js?v=au",
         "../../js/kauf-auswahl.js?v=at",
         "../../js/produkt.js?v=ag",
@@ -4039,7 +4355,7 @@
         "../../js/nav.js?v=an",
         "../../js/merkzettel.js",
         "../../js/zeitraum.js",
-        "../../js/galerie.js?v=ae",
+        "../../js/galerie.js?v=af",
         "../../js/kauf-store.js?v=au",
         "../../js/kauf-auswahl.js?v=at",
         "../../js/produkt.js?v=ag",
@@ -4108,7 +4424,7 @@
         "../../js/nav.js?v=an",
         "../../js/merkzettel.js",
         "../../js/zeitraum.js",
-        "../../js/galerie.js?v=ae",
+        "../../js/galerie.js?v=af",
         "../../js/kauf-store.js?v=au",
         "../../js/kauf-auswahl.js?v=at",
         "../../js/produkt.js?v=ag",
@@ -4177,7 +4493,7 @@
         "../../js/nav.js?v=an",
         "../../js/merkzettel.js",
         "../../js/zeitraum.js",
-        "../../js/galerie.js?v=ae",
+        "../../js/galerie.js?v=af",
         "../../js/kauf-store.js?v=au",
         "../../js/kauf-auswahl.js?v=at",
         "../../js/produkt.js?v=ag",
@@ -4250,7 +4566,7 @@
         "../../js/nav.js?v=an",
         "../../js/merkzettel.js",
         "../../js/zeitraum.js",
-        "../../js/galerie.js?v=ae",
+        "../../js/galerie.js?v=af",
         "../../js/kauf-store.js?v=au",
         "../../js/kauf-auswahl.js?v=at",
         "../../js/produkt.js?v=ag",
@@ -4319,7 +4635,7 @@
         "../../js/nav.js?v=an",
         "../../js/merkzettel.js",
         "../../js/zeitraum.js",
-        "../../js/galerie.js?v=ae",
+        "../../js/galerie.js?v=af",
         "../../js/kauf-store.js?v=au",
         "../../js/kauf-auswahl.js?v=at",
         "../../js/produkt.js?v=ag",
@@ -4388,7 +4704,7 @@
         "../../js/nav.js?v=an",
         "../../js/merkzettel.js",
         "../../js/zeitraum.js",
-        "../../js/galerie.js?v=ae",
+        "../../js/galerie.js?v=af",
         "../../js/kauf-store.js?v=au",
         "../../js/kauf-auswahl.js?v=at",
         "../../js/produkt.js?v=ag",
@@ -4457,7 +4773,76 @@
         "../../js/nav.js?v=an",
         "../../js/merkzettel.js",
         "../../js/zeitraum.js",
-        "../../js/galerie.js?v=ae",
+        "../../js/galerie.js?v=af",
+        "../../js/kauf-store.js?v=au",
+        "../../js/kauf-auswahl.js?v=at",
+        "../../js/produkt.js?v=ag",
+        "../../js/bestellen.js"
+      ]
+    },
+    "produkt/bauzaun-10069-7/index.html": {
+      "title": "Mobilzaun Profi Economy 3,5 x 1,2 m verzinkt – AMK Engelhardt",
+      "description": "10,5 kg",
+      "h1": "Mobilzaun Profi Economy 3,5 x 1,2 m verzinkt",
+      "lead": [],
+      "preis": "Preis auf Anfrage",
+      "crumbs": [
+        "Start",
+        "Kaufen",
+        "Mobilzaun Profi Economy 3,5 x 1,2 m verzinkt"
+      ],
+      "img": {
+        "src": "../../images/produkte/bauzaun-10069-7.webp",
+        "srcset": "../../images/produkte/bauzaun-10069-7-640.webp 640w, ../../images/produkte/bauzaun-10069-7.webp 1200w",
+        "sizes": "(min-width: 800px) 46vw, 100vw",
+        "width": "1200",
+        "height": "900",
+        "alt": "Mobilzaun Profi Economy 3,5 x 1,2 m verzinkt"
+      },
+      "specs": [
+        [
+          "Standrohr",
+          "40 x 1 mm"
+        ],
+        [
+          "Querrohr",
+          "25 x 1 mm"
+        ],
+        [
+          "horizontaler Draht",
+          "3 mm"
+        ],
+        [
+          "vertikaler Draht",
+          "3 mm"
+        ],
+        [
+          "Maschenweite",
+          "100 x 250"
+        ],
+        [
+          "Paket",
+          "40 / 80"
+        ],
+        [
+          "Gewicht",
+          "10,5 kg"
+        ]
+      ],
+      "texte": [],
+      "pdf": "",
+      "form": {
+        "typ": "order",
+        "slug": "bauzaun-10069-7",
+        "name": "Mobilzaun Profi Economy 3,5 x 1,2 m verzinkt",
+        "bild": "images/produkte/bauzaun-10069-7.webp",
+        "kat": "bauzaun"
+      },
+      "skripte": [
+        "../../js/nav.js?v=an",
+        "../../js/merkzettel.js",
+        "../../js/zeitraum.js",
+        "../../js/galerie.js?v=af",
         "../../js/kauf-store.js?v=au",
         "../../js/kauf-auswahl.js?v=at",
         "../../js/produkt.js?v=ag",
@@ -4526,7 +4911,7 @@
         "../../js/nav.js?v=an",
         "../../js/merkzettel.js",
         "../../js/zeitraum.js",
-        "../../js/galerie.js?v=ae",
+        "../../js/galerie.js?v=af",
         "../../js/kauf-store.js?v=au",
         "../../js/kauf-auswahl.js?v=at",
         "../../js/produkt.js?v=ag",
@@ -4596,7 +4981,7 @@
         "../../js/nav.js?v=an",
         "../../js/merkzettel.js",
         "../../js/zeitraum.js",
-        "../../js/galerie.js?v=ae",
+        "../../js/galerie.js?v=af",
         "../../js/kauf-store.js?v=au",
         "../../js/kauf-auswahl.js?v=bh",
         "../../js/produkt.js?v=ag",
@@ -4665,7 +5050,7 @@
         "../../js/nav.js?v=an",
         "../../js/merkzettel.js",
         "../../js/zeitraum.js",
-        "../../js/galerie.js?v=ae",
+        "../../js/galerie.js?v=af",
         "../../js/kauf-store.js?v=au",
         "../../js/kauf-auswahl.js?v=at",
         "../../js/produkt.js?v=ag",
@@ -4738,7 +5123,76 @@
         "../../js/nav.js?v=an",
         "../../js/merkzettel.js",
         "../../js/zeitraum.js",
-        "../../js/galerie.js?v=ae",
+        "../../js/galerie.js?v=af",
+        "../../js/kauf-store.js?v=au",
+        "../../js/kauf-auswahl.js?v=at",
+        "../../js/produkt.js?v=ag",
+        "../../js/bestellen.js"
+      ]
+    },
+    "produkt/bauzaun-10075-4/index.html": {
+      "title": "Mobilzaun Profi SUPER Business II 3,5 x 2,0 m vollfeuerverzinkt – AMK Engelhardt",
+      "description": "14,5 kg",
+      "h1": "Mobilzaun Profi SUPER Business II 3,5 x 2,0 m vollfeuerverzinkt",
+      "lead": [],
+      "preis": "Preis auf Anfrage",
+      "crumbs": [
+        "Start",
+        "Kaufen",
+        "Mobilzaun Profi SUPER Business II 3,5 x 2,0 m vollfeuerverzinkt"
+      ],
+      "img": {
+        "src": "../../images/produkte/bauzaun-10075-4.webp",
+        "srcset": "../../images/produkte/bauzaun-10075-4-640.webp 640w, ../../images/produkte/bauzaun-10075-4.webp 1200w",
+        "sizes": "(min-width: 800px) 46vw, 100vw",
+        "width": "1200",
+        "height": "900",
+        "alt": "Mobilzaun Profi SUPER Business II 3,5 x 2,0 m vollfeuerverzinkt"
+      },
+      "specs": [
+        [
+          "Standrohr",
+          "40 x 1,4 mm"
+        ],
+        [
+          "Querrohr",
+          "28 x 1,1 mm"
+        ],
+        [
+          "horizontaler Draht",
+          "3 mm"
+        ],
+        [
+          "vertikaler Draht",
+          "3 mm"
+        ],
+        [
+          "Maschenweite",
+          "100 x 300"
+        ],
+        [
+          "Paket",
+          "36 / 72"
+        ],
+        [
+          "Gewicht",
+          "14,5 kg"
+        ]
+      ],
+      "texte": [],
+      "pdf": "",
+      "form": {
+        "typ": "order",
+        "slug": "bauzaun-10075-4",
+        "name": "Mobilzaun Profi SUPER Business II 3,5 x 2,0 m vollfeuerverzinkt",
+        "bild": "images/produkte/bauzaun-10075-4.webp",
+        "kat": "bauzaun"
+      },
+      "skripte": [
+        "../../js/nav.js?v=an",
+        "../../js/merkzettel.js",
+        "../../js/zeitraum.js",
+        "../../js/galerie.js?v=af",
         "../../js/kauf-store.js?v=au",
         "../../js/kauf-auswahl.js?v=at",
         "../../js/produkt.js?v=ag",
@@ -4807,7 +5261,7 @@
         "../../js/nav.js?v=an",
         "../../js/merkzettel.js",
         "../../js/zeitraum.js",
-        "../../js/galerie.js?v=ae",
+        "../../js/galerie.js?v=af",
         "../../js/kauf-store.js?v=au",
         "../../js/kauf-auswahl.js?v=at",
         "../../js/produkt.js?v=ag",
@@ -4849,7 +5303,7 @@
         "../../js/nav.js?v=an",
         "../../js/merkzettel.js",
         "../../js/zeitraum.js",
-        "../../js/galerie.js?v=ae",
+        "../../js/galerie.js?v=af",
         "../../js/kauf-store.js?v=au",
         "../../js/kauf-auswahl.js?v=at",
         "../../js/produkt.js?v=ag",
@@ -4898,7 +5352,7 @@
         "../../js/nav.js?v=an",
         "../../js/merkzettel.js",
         "../../js/zeitraum.js",
-        "../../js/galerie.js?v=ae",
+        "../../js/galerie.js?v=af",
         "../../js/kauf-store.js?v=au",
         "../../js/kauf-auswahl.js?v=at",
         "../../js/produkt.js?v=ag",
@@ -4947,7 +5401,7 @@
         "../../js/nav.js?v=an",
         "../../js/merkzettel.js",
         "../../js/zeitraum.js",
-        "../../js/galerie.js?v=ae",
+        "../../js/galerie.js?v=af",
         "../../js/kauf-store.js?v=au",
         "../../js/kauf-auswahl.js?v=at",
         "../../js/produkt.js?v=ag",
@@ -4996,7 +5450,7 @@
         "../../js/nav.js?v=an",
         "../../js/merkzettel.js",
         "../../js/zeitraum.js",
-        "../../js/galerie.js?v=ae",
+        "../../js/galerie.js?v=af",
         "../../js/kauf-store.js?v=au",
         "../../js/kauf-auswahl.js?v=at",
         "../../js/produkt.js?v=ag",
@@ -5045,7 +5499,7 @@
         "../../js/nav.js?v=an",
         "../../js/merkzettel.js",
         "../../js/zeitraum.js",
-        "../../js/galerie.js?v=ae",
+        "../../js/galerie.js?v=af",
         "../../js/kauf-store.js?v=au",
         "../../js/kauf-auswahl.js?v=at",
         "../../js/produkt.js?v=ag",
@@ -5087,7 +5541,7 @@
         "../../js/nav.js?v=an",
         "../../js/merkzettel.js",
         "../../js/zeitraum.js",
-        "../../js/galerie.js?v=ae",
+        "../../js/galerie.js?v=af",
         "../../js/kauf-store.js?v=au",
         "../../js/kauf-auswahl.js?v=at",
         "../../js/produkt.js?v=ag",
@@ -5129,7 +5583,7 @@
         "../../js/nav.js?v=an",
         "../../js/merkzettel.js",
         "../../js/zeitraum.js",
-        "../../js/galerie.js?v=ae",
+        "../../js/galerie.js?v=af",
         "../../js/kauf-store.js?v=au",
         "../../js/kauf-auswahl.js?v=at",
         "../../js/produkt.js?v=ag",
@@ -5171,7 +5625,7 @@
         "../../js/nav.js?v=an",
         "../../js/merkzettel.js",
         "../../js/zeitraum.js",
-        "../../js/galerie.js?v=ae",
+        "../../js/galerie.js?v=af",
         "../../js/kauf-store.js?v=au",
         "../../js/kauf-auswahl.js?v=at",
         "../../js/produkt.js?v=ag",
@@ -5213,7 +5667,7 @@
         "../../js/nav.js?v=an",
         "../../js/merkzettel.js",
         "../../js/zeitraum.js",
-        "../../js/galerie.js?v=ae",
+        "../../js/galerie.js?v=af",
         "../../js/kauf-store.js?v=au",
         "../../js/kauf-auswahl.js?v=at",
         "../../js/produkt.js?v=ag",
@@ -5241,7 +5695,12 @@
         "height": "521",
         "alt": "Bauzaunfelder mit weißer Plane"
       },
-      "specs": [],
+      "specs": [
+        [
+          "Gewicht",
+          "1,5 kg"
+        ]
+      ],
       "texte": [],
       "pdf": "",
       "form": {
@@ -5255,7 +5714,7 @@
         "../../js/nav.js?v=an",
         "../../js/merkzettel.js",
         "../../js/zeitraum.js",
-        "../../js/galerie.js?v=ae",
+        "../../js/galerie.js?v=af",
         "../../js/kauf-store.js?v=au",
         "../../js/kauf-auswahl.js?v=at",
         "../../js/produkt.js?v=ag",
@@ -5297,7 +5756,7 @@
         "../../js/nav.js?v=an",
         "../../js/merkzettel.js",
         "../../js/zeitraum.js",
-        "../../js/galerie.js?v=ae",
+        "../../js/galerie.js?v=af",
         "../../js/kauf-store.js?v=au",
         "../../js/kauf-auswahl.js?v=at",
         "../../js/produkt.js?v=ag",
@@ -5340,7 +5799,7 @@
         "../../js/nav.js?v=an",
         "../../js/merkzettel.js",
         "../../js/zeitraum.js",
-        "../../js/galerie.js?v=ae",
+        "../../js/galerie.js?v=af",
         "../../js/kauf-store.js?v=au",
         "../../js/kauf-auswahl.js?v=at",
         "../../js/produkt.js?v=ag",
@@ -5383,7 +5842,7 @@
         "../../js/nav.js?v=an",
         "../../js/merkzettel.js",
         "../../js/zeitraum.js",
-        "../../js/galerie.js?v=ae",
+        "../../js/galerie.js?v=af",
         "../../js/kauf-store.js?v=au",
         "../../js/kauf-auswahl.js?v=at",
         "../../js/produkt.js?v=ag",
@@ -5426,7 +5885,7 @@
         "../../js/nav.js?v=an",
         "../../js/merkzettel.js",
         "../../js/zeitraum.js",
-        "../../js/galerie.js?v=ae",
+        "../../js/galerie.js?v=af",
         "../../js/kauf-store.js?v=au",
         "../../js/kauf-auswahl.js?v=at",
         "../../js/produkt.js?v=ag",
@@ -5469,7 +5928,7 @@
         "../../js/nav.js?v=an",
         "../../js/merkzettel.js",
         "../../js/zeitraum.js",
-        "../../js/galerie.js?v=ae",
+        "../../js/galerie.js?v=af",
         "../../js/kauf-store.js?v=au",
         "../../js/kauf-auswahl.js?v=at",
         "../../js/produkt.js?v=ag",
@@ -5512,7 +5971,7 @@
         "../../js/nav.js?v=an",
         "../../js/merkzettel.js",
         "../../js/zeitraum.js",
-        "../../js/galerie.js?v=ae",
+        "../../js/galerie.js?v=af",
         "../../js/kauf-store.js?v=au",
         "../../js/kauf-auswahl.js?v=at",
         "../../js/produkt.js?v=ag",
@@ -5555,7 +6014,7 @@
         "../../js/nav.js?v=an",
         "../../js/merkzettel.js",
         "../../js/zeitraum.js",
-        "../../js/galerie.js?v=ae",
+        "../../js/galerie.js?v=af",
         "../../js/kauf-store.js?v=au",
         "../../js/kauf-auswahl.js?v=at",
         "../../js/produkt.js?v=ag",
@@ -5598,7 +6057,7 @@
         "../../js/nav.js?v=an",
         "../../js/merkzettel.js",
         "../../js/zeitraum.js",
-        "../../js/galerie.js?v=ae",
+        "../../js/galerie.js?v=af",
         "../../js/kauf-store.js?v=au",
         "../../js/kauf-auswahl.js?v=at",
         "../../js/produkt.js?v=ag",
@@ -5641,7 +6100,7 @@
         "../../js/nav.js?v=an",
         "../../js/merkzettel.js",
         "../../js/zeitraum.js",
-        "../../js/galerie.js?v=ae",
+        "../../js/galerie.js?v=af",
         "../../js/kauf-store.js?v=au",
         "../../js/kauf-auswahl.js?v=at",
         "../../js/produkt.js?v=ag",
@@ -5684,7 +6143,7 @@
         "../../js/nav.js?v=an",
         "../../js/merkzettel.js",
         "../../js/zeitraum.js",
-        "../../js/galerie.js?v=ae",
+        "../../js/galerie.js?v=af",
         "../../js/kauf-store.js?v=au",
         "../../js/kauf-auswahl.js?v=at",
         "../../js/produkt.js?v=ag",
@@ -5727,7 +6186,7 @@
         "../../js/nav.js?v=an",
         "../../js/merkzettel.js",
         "../../js/zeitraum.js",
-        "../../js/galerie.js?v=ae",
+        "../../js/galerie.js?v=af",
         "../../js/kauf-store.js?v=au",
         "../../js/kauf-auswahl.js?v=at",
         "../../js/produkt.js?v=ag",
@@ -5770,7 +6229,7 @@
         "../../js/nav.js?v=an",
         "../../js/merkzettel.js",
         "../../js/zeitraum.js",
-        "../../js/galerie.js?v=ae",
+        "../../js/galerie.js?v=af",
         "../../js/kauf-store.js?v=au",
         "../../js/kauf-auswahl.js?v=at",
         "../../js/produkt.js?v=ag",
@@ -5813,7 +6272,7 @@
         "../../js/nav.js?v=an",
         "../../js/merkzettel.js",
         "../../js/zeitraum.js",
-        "../../js/galerie.js?v=ae",
+        "../../js/galerie.js?v=af",
         "../../js/kauf-store.js?v=au",
         "../../js/kauf-auswahl.js?v=at",
         "../../js/produkt.js?v=ag",
@@ -5856,7 +6315,7 @@
         "../../js/nav.js?v=an",
         "../../js/merkzettel.js",
         "../../js/zeitraum.js",
-        "../../js/galerie.js?v=ae",
+        "../../js/galerie.js?v=af",
         "../../js/kauf-store.js?v=au",
         "../../js/kauf-auswahl.js?v=at",
         "../../js/produkt.js?v=ag",
@@ -5899,7 +6358,7 @@
         "../../js/nav.js?v=an",
         "../../js/merkzettel.js",
         "../../js/zeitraum.js",
-        "../../js/galerie.js?v=ae",
+        "../../js/galerie.js?v=af",
         "../../js/kauf-store.js?v=au",
         "../../js/kauf-auswahl.js?v=at",
         "../../js/produkt.js?v=ag",
@@ -5942,7 +6401,7 @@
         "../../js/nav.js?v=an",
         "../../js/merkzettel.js",
         "../../js/zeitraum.js",
-        "../../js/galerie.js?v=ae",
+        "../../js/galerie.js?v=af",
         "../../js/kauf-store.js?v=au",
         "../../js/kauf-auswahl.js?v=at",
         "../../js/produkt.js?v=ag",
@@ -5985,7 +6444,7 @@
         "../../js/nav.js?v=an",
         "../../js/merkzettel.js",
         "../../js/zeitraum.js",
-        "../../js/galerie.js?v=ae",
+        "../../js/galerie.js?v=af",
         "../../js/kauf-store.js?v=au",
         "../../js/kauf-auswahl.js?v=at",
         "../../js/produkt.js?v=ag",
@@ -6028,7 +6487,7 @@
         "../../js/nav.js?v=an",
         "../../js/merkzettel.js",
         "../../js/zeitraum.js",
-        "../../js/galerie.js?v=ae",
+        "../../js/galerie.js?v=af",
         "../../js/kauf-store.js?v=au",
         "../../js/kauf-auswahl.js?v=at",
         "../../js/produkt.js?v=ag",
@@ -6071,7 +6530,7 @@
         "../../js/nav.js?v=an",
         "../../js/merkzettel.js",
         "../../js/zeitraum.js",
-        "../../js/galerie.js?v=ae",
+        "../../js/galerie.js?v=af",
         "../../js/kauf-store.js?v=au",
         "../../js/kauf-auswahl.js?v=at",
         "../../js/produkt.js?v=ag",
@@ -6114,7 +6573,7 @@
         "../../js/nav.js?v=an",
         "../../js/merkzettel.js",
         "../../js/zeitraum.js",
-        "../../js/galerie.js?v=ae",
+        "../../js/galerie.js?v=af",
         "../../js/kauf-store.js?v=au",
         "../../js/kauf-auswahl.js?v=at",
         "../../js/produkt.js?v=ag",
@@ -6157,7 +6616,7 @@
         "../../js/nav.js?v=an",
         "../../js/merkzettel.js",
         "../../js/zeitraum.js",
-        "../../js/galerie.js?v=ae",
+        "../../js/galerie.js?v=af",
         "../../js/kauf-store.js?v=au",
         "../../js/kauf-auswahl.js?v=at",
         "../../js/produkt.js?v=ag",
@@ -6200,7 +6659,7 @@
         "../../js/nav.js?v=an",
         "../../js/merkzettel.js",
         "../../js/zeitraum.js",
-        "../../js/galerie.js?v=ae",
+        "../../js/galerie.js?v=af",
         "../../js/kauf-store.js?v=au",
         "../../js/kauf-auswahl.js?v=at",
         "../../js/produkt.js?v=ag",
@@ -6243,7 +6702,52 @@
         "../../js/nav.js?v=an",
         "../../js/merkzettel.js",
         "../../js/zeitraum.js",
-        "../../js/galerie.js?v=ae",
+        "../../js/galerie.js?v=af",
+        "../../js/kauf-store.js?v=au",
+        "../../js/kauf-auswahl.js?v=at",
+        "../../js/produkt.js?v=ag",
+        "../../js/bestellen.js"
+      ]
+    },
+    "produkt/schilderstand-10051-1/index.html": {
+      "title": "Verkehrszeichenständer – AMK Engelhardt",
+      "description": "135 kg",
+      "h1": "Verkehrszeichenständer",
+      "lead": [],
+      "preis": "Preis auf Anfrage",
+      "crumbs": [
+        "Start",
+        "Kaufen",
+        "Verkehrszeichenständer"
+      ],
+      "img": {
+        "src": "../../images/produkte/kein-foto.webp",
+        "srcset": "../../images/produkte/kein-foto-640.webp 640w, ../../images/produkte/kein-foto.webp 1200w",
+        "sizes": "(min-width: 800px) 46vw, 100vw",
+        "width": "1200",
+        "height": "900",
+        "alt": "Verkehrszeichenständer"
+      },
+      "specs": [
+        [
+          "Gewicht",
+          "135 kg"
+        ]
+      ],
+      "texte": [],
+      "pdf": "",
+      "form": {
+        "typ": "order",
+        "slug": "schilderstand-10051-1",
+        "name": "Verkehrszeichenständer",
+        "bild": "images/produkte/kein-foto.webp",
+        "kat": "verkehrssicherung"
+      },
+      "skripte": [
+        "../../js/nav.js?v=an",
+        "../../js/merkzettel.js",
+        "../../js/zeitraum.js",
+        "../../js/galerie.js?v=af",
         "../../js/kauf-store.js?v=au",
         "../../js/kauf-auswahl.js?v=at",
         "../../js/produkt.js?v=ag",
@@ -6301,7 +6805,7 @@
         "../../js/nav.js?v=an",
         "../../js/merkzettel.js",
         "../../js/zeitraum.js",
-        "../../js/galerie.js?v=ae",
+        "../../js/galerie.js?v=af",
         "../../js/kauf-store.js?v=au",
         "../../js/kauf-auswahl.js?v=at",
         "../../js/produkt.js?v=ag",
@@ -6358,7 +6862,7 @@
         "../../js/nav.js?v=an",
         "../../js/merkzettel.js",
         "../../js/zeitraum.js",
-        "../../js/galerie.js?v=ae",
+        "../../js/galerie.js?v=af",
         "../../js/kauf-store.js?v=au",
         "../../js/kauf-auswahl.js?v=at",
         "../../js/produkt.js?v=ag",
@@ -6416,7 +6920,109 @@
         "../../js/nav.js?v=an",
         "../../js/merkzettel.js",
         "../../js/zeitraum.js",
-        "../../js/galerie.js?v=ae",
+        "../../js/galerie.js?v=af",
+        "../../js/kauf-store.js?v=au",
+        "../../js/kauf-auswahl.js?v=at",
+        "../../js/produkt.js?v=ag",
+        "../../js/bestellen.js"
+      ]
+    },
+    "produkt/schranke-10024-5/index.html": {
+      "title": "Leitbake dunkel RA2 – AMK Engelhardt",
+      "description": "2,7 kg",
+      "h1": "Leitbake dunkel RA2",
+      "lead": [
+        "Die dunkle Verkehrsbake RA2, Modell 10024.5, ist eine alternative Version zum Model 10024.4 – mit der dunkleren reflektierender Folie RA2."
+      ],
+      "preis": "Preis auf Anfrage",
+      "crumbs": [
+        "Start",
+        "Kaufen",
+        "Leitbake dunkel RA2"
+      ],
+      "img": {
+        "src": "../../images/produkte/schranke-10024-5.webp",
+        "srcset": "../../images/produkte/schranke-10024-5-640.webp 640w, ../../images/produkte/schranke-10024-5.webp 1200w",
+        "sizes": "(min-width: 800px) 46vw, 100vw",
+        "width": "1200",
+        "height": "900",
+        "alt": "Leitbake dunkel RA2"
+      },
+      "specs": [
+        [
+          "Das Paket",
+          "78"
+        ],
+        [
+          "Maße",
+          "1300mm x 310 mm"
+        ],
+        [
+          "Gewicht",
+          "2,7 kg"
+        ]
+      ],
+      "texte": [
+        "Die dunkle Verkehrsbake RA2, Modell 10024.5, ist eine alternative Version zum Model 10024.4 – mit der dunkleren reflektierender Folie RA2."
+      ],
+      "pdf": "",
+      "form": {
+        "typ": "order",
+        "slug": "schranke-10024-5",
+        "name": "Leitbake dunkel RA2",
+        "bild": "images/produkte/schranke-10024-5.webp",
+        "kat": "verkehrssicherung"
+      },
+      "skripte": [
+        "../../js/nav.js?v=an",
+        "../../js/merkzettel.js",
+        "../../js/zeitraum.js",
+        "../../js/galerie.js?v=af",
+        "../../js/kauf-store.js?v=au",
+        "../../js/kauf-auswahl.js?v=at",
+        "../../js/produkt.js?v=ag",
+        "../../js/bestellen.js"
+      ]
+    },
+    "produkt/schranke-10050/index.html": {
+      "title": "Reflexfolie – AMK Engelhardt",
+      "description": "0,5 kg",
+      "h1": "Reflexfolie",
+      "lead": [],
+      "preis": "Preis auf Anfrage",
+      "crumbs": [
+        "Start",
+        "Kaufen",
+        "Reflexfolie"
+      ],
+      "img": {
+        "src": "../../images/produkte/kein-foto.webp",
+        "srcset": "../../images/produkte/kein-foto-640.webp 640w, ../../images/produkte/kein-foto.webp 1200w",
+        "sizes": "(min-width: 800px) 46vw, 100vw",
+        "width": "1200",
+        "height": "900",
+        "alt": "Reflexfolie"
+      },
+      "specs": [
+        [
+          "Gewicht",
+          "0,5 kg"
+        ]
+      ],
+      "texte": [],
+      "pdf": "",
+      "form": {
+        "typ": "order",
+        "slug": "schranke-10050",
+        "name": "Reflexfolie",
+        "bild": "images/produkte/kein-foto.webp",
+        "kat": "verkehrssicherung"
+      },
+      "skripte": [
+        "../../js/nav.js?v=an",
+        "../../js/merkzettel.js",
+        "../../js/zeitraum.js",
+        "../../js/galerie.js?v=af",
         "../../js/kauf-store.js?v=au",
         "../../js/kauf-auswahl.js?v=at",
         "../../js/produkt.js?v=ag",
@@ -6469,7 +7075,7 @@
         "../../js/nav.js?v=an",
         "../../js/merkzettel.js",
         "../../js/zeitraum.js",
-        "../../js/galerie.js?v=ae",
+        "../../js/galerie.js?v=af",
         "../../js/kauf-store.js?v=au",
         "../../js/kauf-auswahl.js?v=at",
         "../../js/produkt.js?v=ag",
@@ -6522,7 +7128,7 @@
         "../../js/nav.js?v=an",
         "../../js/merkzettel.js",
         "../../js/zeitraum.js",
-        "../../js/galerie.js?v=ae",
+        "../../js/galerie.js?v=af",
         "../../js/kauf-store.js?v=au",
         "../../js/kauf-auswahl.js?v=at",
         "../../js/produkt.js?v=ag",
@@ -6575,7 +7181,92 @@
         "../../js/nav.js?v=an",
         "../../js/merkzettel.js",
         "../../js/zeitraum.js",
-        "../../js/galerie.js?v=ae",
+        "../../js/galerie.js?v=af",
+        "../../js/kauf-store.js?v=au",
+        "../../js/kauf-auswahl.js?v=at",
+        "../../js/produkt.js?v=ag",
+        "../../js/bestellen.js"
+      ]
+    },
+    "produkt/sichtschutz-10017/index.html": {
+      "title": "Tennisnetz Rolle 50m – AMK Engelhardt",
+      "description": "15 kg",
+      "h1": "Tennisnetz Rolle 50m",
+      "lead": [],
+      "preis": "Preis auf Anfrage",
+      "crumbs": [
+        "Start",
+        "Kaufen",
+        "Tennisnetz Rolle 50m"
+      ],
+      "img": {
+        "src": "../../images/produkte/sichtschutz-10017.webp",
+        "srcset": "../../images/produkte/sichtschutz-10017-640.webp 640w, ../../images/produkte/sichtschutz-10017.webp 1200w",
+        "sizes": "(min-width: 800px) 46vw, 100vw",
+        "width": "1200",
+        "height": "900",
+        "alt": "Tennisnetz Rolle 50m"
+      },
+      "specs": [
+        [
+          "Gewicht",
+          "15 kg"
+        ]
+      ],
+      "texte": [],
+      "pdf": "",
+      "form": {
+        "typ": "order",
+        "slug": "sichtschutz-10017",
+        "name": "Tennisnetz Rolle 50m",
+        "bild": "images/produkte/sichtschutz-10017.webp",
+        "kat": "bauzaun"
+      },
+      "skripte": [
+        "../../js/nav.js?v=an",
+        "../../js/merkzettel.js",
+        "../../js/zeitraum.js",
+        "../../js/galerie.js?v=af",
+        "../../js/kauf-store.js?v=au",
+        "../../js/kauf-auswahl.js?v=at",
+        "../../js/produkt.js?v=ag",
+        "../../js/bestellen.js"
+      ]
+    },
+    "produkt/sichtschutz-10033/index.html": {
+      "title": "Blech-Sichtschutzzaun auf Fuß (Name aus Foto, unbestätigt) – AMK Engelhardt",
+      "description": "Blech-Sichtschutzzaun auf Fuß (Name aus Foto, unbestätigt)",
+      "h1": "Blech-Sichtschutzzaun auf Fuß (Name aus Foto, unbestätigt)",
+      "lead": [],
+      "preis": "Preis auf Anfrage",
+      "crumbs": [
+        "Start",
+        "Kaufen",
+        "Blech-Sichtschutzzaun auf Fuß (Name aus Foto, unbestätigt)"
+      ],
+      "img": {
+        "src": "../../images/produkte/sichtschutz-10033.webp",
+        "srcset": "../../images/produkte/sichtschutz-10033-640.webp 640w, ../../images/produkte/sichtschutz-10033.webp 1200w",
+        "sizes": "(min-width: 800px) 46vw, 100vw",
+        "width": "1200",
+        "height": "900",
+        "alt": "Blech-Sichtschutzzaun auf Fuß (Name aus Foto, unbestätigt)"
+      },
+      "specs": [],
+      "texte": [],
+      "pdf": "",
+      "form": {
+        "typ": "order",
+        "slug": "sichtschutz-10033",
+        "name": "Blech-Sichtschutzzaun auf Fuß (Name aus Foto, unbestätigt)",
+        "bild": "images/produkte/sichtschutz-10033.webp",
+        "kat": "bauzaun"
+      },
+      "skripte": [
+        "../../js/nav.js?v=an",
+        "../../js/merkzettel.js",
+        "../../js/zeitraum.js",
+        "../../js/galerie.js?v=af",
         "../../js/kauf-store.js?v=au",
         "../../js/kauf-auswahl.js?v=at",
         "../../js/produkt.js?v=ag",
@@ -6640,7 +7331,7 @@
         "../../js/nav.js?v=an",
         "../../js/merkzettel.js",
         "../../js/zeitraum.js",
-        "../../js/galerie.js?v=ae",
+        "../../js/galerie.js?v=af",
         "../../js/kauf-store.js?v=au",
         "../../js/kauf-auswahl.js?v=at",
         "../../js/produkt.js?v=ag",
@@ -6709,7 +7400,7 @@
         "../../js/nav.js?v=an",
         "../../js/merkzettel.js",
         "../../js/zeitraum.js",
-        "../../js/galerie.js?v=ae",
+        "../../js/galerie.js?v=af",
         "../../js/kauf-store.js?v=au",
         "../../js/kauf-auswahl.js?v=at",
         "../../js/produkt.js?v=ag",
@@ -6778,7 +7469,60 @@
         "../../js/nav.js?v=an",
         "../../js/merkzettel.js",
         "../../js/zeitraum.js",
-        "../../js/galerie.js?v=ae",
+        "../../js/galerie.js?v=af",
+        "../../js/kauf-store.js?v=au",
+        "../../js/kauf-auswahl.js?v=at",
+        "../../js/produkt.js?v=ag",
+        "../../js/bestellen.js"
+      ]
+    },
+    "produkt/tor-10028-1/index.html": {
+      "title": "Lauftor 1,2 x 2,0 m vollfeuerverzinkt, Masche 50 x 300 – AMK Engelhardt",
+      "description": "7,5 kg",
+      "h1": "Lauftor 1,2 x 2,0 m vollfeuerverzinkt, Masche 50 x 300",
+      "lead": [],
+      "preis": "Preis auf Anfrage",
+      "crumbs": [
+        "Start",
+        "Kaufen",
+        "Lauftor 1,2 x 2,0 m vollfeuerverzinkt, Masche 50 x 300"
+      ],
+      "img": {
+        "src": "../../images/produkte/tor-10028-1.webp",
+        "srcset": "../../images/produkte/tor-10028-1-640.webp 640w, ../../images/produkte/tor-10028-1.webp 1200w",
+        "sizes": "(min-width: 800px) 46vw, 100vw",
+        "width": "1200",
+        "height": "900",
+        "alt": "Lauftor 1,2 x 2,0 m vollfeuerverzinkt, Masche 50 x 300"
+      },
+      "specs": [
+        [
+          "Maße",
+          "1,2 m x 2,0 m"
+        ],
+        [
+          "Maschenweite",
+          "50 x 300"
+        ],
+        [
+          "Gewicht",
+          "7,5 kg"
+        ]
+      ],
+      "texte": [],
+      "pdf": "",
+      "form": {
+        "typ": "order",
+        "slug": "tor-10028-1",
+        "name": "Lauftor 1,2 x 2,0 m vollfeuerverzinkt, Masche 50 x 300",
+        "bild": "images/produkte/tor-10028-1.webp",
+        "kat": "bauzaun"
+      },
+      "skripte": [
+        "../../js/nav.js?v=an",
+        "../../js/merkzettel.js",
+        "../../js/zeitraum.js",
+        "../../js/galerie.js?v=af",
         "../../js/kauf-store.js?v=au",
         "../../js/kauf-auswahl.js?v=at",
         "../../js/produkt.js?v=ag",
@@ -6827,7 +7571,7 @@
         "../../js/nav.js?v=an",
         "../../js/merkzettel.js",
         "../../js/zeitraum.js",
-        "../../js/galerie.js?v=ae",
+        "../../js/galerie.js?v=af",
         "../../js/kauf-store.js?v=au",
         "../../js/kauf-auswahl.js?v=at",
         "../../js/produkt.js?v=ag",
@@ -6876,7 +7620,47 @@
         "../../js/nav.js?v=an",
         "../../js/merkzettel.js",
         "../../js/zeitraum.js",
-        "../../js/galerie.js?v=ae",
+        "../../js/galerie.js?v=af",
+        "../../js/kauf-store.js?v=au",
+        "../../js/kauf-auswahl.js?v=at",
+        "../../js/produkt.js?v=ag",
+        "../../js/bestellen.js"
+      ]
+    },
+    "produkt/tor-10046/index.html": {
+      "title": "Holztor (Name aus Foto/Dateiname „Brama drewniana“, unbestätigt) – AMK Engelhardt",
+      "description": "Holztor (Name aus Foto/Dateiname „Brama drewniana“, unbestätigt)",
+      "h1": "Holztor (Name aus Foto/Dateiname „Brama drewniana“, unbestätigt)",
+      "lead": [],
+      "preis": "Preis auf Anfrage",
+      "crumbs": [
+        "Start",
+        "Kaufen",
+        "Holztor (Name aus Foto/Dateiname „Brama drewniana“, unbestätigt)"
+      ],
+      "img": {
+        "src": "../../images/produkte/tor-10046.webp",
+        "srcset": "../../images/produkte/tor-10046-640.webp 640w, ../../images/produkte/tor-10046.webp 1200w",
+        "sizes": "(min-width: 800px) 46vw, 100vw",
+        "width": "1200",
+        "height": "900",
+        "alt": "Holztor (Name aus Foto/Dateiname „Brama drewniana“, unbestätigt)"
+      },
+      "specs": [],
+      "texte": [],
+      "pdf": "",
+      "form": {
+        "typ": "order",
+        "slug": "tor-10046",
+        "name": "Holztor (Name aus Foto/Dateiname „Brama drewniana“, unbestätigt)",
+        "bild": "images/produkte/tor-10046.webp",
+        "kat": "bauzaun"
+      },
+      "skripte": [
+        "../../js/nav.js?v=an",
+        "../../js/merkzettel.js",
+        "../../js/zeitraum.js",
+        "../../js/galerie.js?v=af",
         "../../js/kauf-store.js?v=au",
         "../../js/kauf-auswahl.js?v=at",
         "../../js/produkt.js?v=ag",
@@ -6913,7 +7697,7 @@
         "../../js/merkzettel.js",
         "../../js/typwahl.js",
         "../../js/zeitraum.js",
-        "../../js/galerie.js?v=ae",
+        "../../js/galerie.js?v=af",
         "../../js/kauf-store.js?v=au",
         "../../js/kauf-auswahl.js?v=at",
         "../../js/produkt.js?v=ag",
@@ -6942,7 +7726,12 @@
         "height": "576",
         "alt": "Verbindungsschelle 3 mm"
       },
-      "specs": [],
+      "specs": [
+        [
+          "Gewicht",
+          "0,5 kg"
+        ]
+      ],
       "texte": [],
       "pdf": "",
       "form": {
@@ -6956,7 +7745,7 @@
         "../../js/nav.js?v=an",
         "../../js/merkzettel.js",
         "../../js/zeitraum.js",
-        "../../js/galerie.js?v=ae",
+        "../../js/galerie.js?v=af",
         "../../js/kauf-store.js?v=au",
         "../../js/kauf-auswahl.js?v=at",
         "../../js/produkt.js?v=ag",
@@ -6984,7 +7773,12 @@
         "height": "576",
         "alt": "Verbindungsschelle 2,5 mm"
       },
-      "specs": [],
+      "specs": [
+        [
+          "Gewicht",
+          "0,5 kg"
+        ]
+      ],
       "texte": [],
       "pdf": "",
       "form": {
@@ -6998,7 +7792,7 @@
         "../../js/nav.js?v=an",
         "../../js/merkzettel.js",
         "../../js/zeitraum.js",
-        "../../js/galerie.js?v=ae",
+        "../../js/galerie.js?v=af",
         "../../js/kauf-store.js?v=au",
         "../../js/kauf-auswahl.js?v=at",
         "../../js/produkt.js?v=ag",
@@ -7026,7 +7820,12 @@
         "height": "576",
         "alt": "Sicherheitsschelle"
       },
-      "specs": [],
+      "specs": [
+        [
+          "Gewicht",
+          "0,5 kg"
+        ]
+      ],
       "texte": [],
       "pdf": "",
       "form": {
@@ -7040,7 +7839,7 @@
         "../../js/nav.js?v=an",
         "../../js/merkzettel.js",
         "../../js/zeitraum.js",
-        "../../js/galerie.js?v=ae",
+        "../../js/galerie.js?v=af",
         "../../js/kauf-store.js?v=au",
         "../../js/kauf-auswahl.js?v=at",
         "../../js/produkt.js?v=ag",
@@ -7068,7 +7867,12 @@
         "height": "576",
         "alt": "Schlüssel zur Sicherheitsschelle"
       },
-      "specs": [],
+      "specs": [
+        [
+          "Gewicht",
+          "0,2 kg"
+        ]
+      ],
       "texte": [],
       "pdf": "",
       "form": {
@@ -7082,7 +7886,7 @@
         "../../js/nav.js?v=an",
         "../../js/merkzettel.js",
         "../../js/zeitraum.js",
-        "../../js/galerie.js?v=ae",
+        "../../js/galerie.js?v=af",
         "../../js/kauf-store.js?v=au",
         "../../js/kauf-auswahl.js?v=at",
         "../../js/produkt.js?v=ag",
@@ -7110,7 +7914,12 @@
         "height": "576",
         "alt": "Sicherheitsschelle Security"
       },
-      "specs": [],
+      "specs": [
+        [
+          "Gewicht",
+          "0,6 kg"
+        ]
+      ],
       "texte": [],
       "pdf": "",
       "form": {
@@ -7124,7 +7933,52 @@
         "../../js/nav.js?v=an",
         "../../js/merkzettel.js",
         "../../js/zeitraum.js",
-        "../../js/galerie.js?v=ae",
+        "../../js/galerie.js?v=af",
+        "../../js/kauf-store.js?v=au",
+        "../../js/kauf-auswahl.js?v=at",
+        "../../js/produkt.js?v=ag",
+        "../../js/bestellen.js"
+      ]
+    },
+    "produkt/zubehoer-10005-1/index.html": {
+      "title": "Betonfuß 24 kg – AMK Engelhardt",
+      "description": "24 kg",
+      "h1": "Betonfuß 24 kg",
+      "lead": [],
+      "preis": "Preis auf Anfrage",
+      "crumbs": [
+        "Start",
+        "Kaufen",
+        "Betonfuß 24 kg"
+      ],
+      "img": {
+        "src": "../../images/produkte/zubehoer-10005-1.webp",
+        "srcset": "../../images/produkte/zubehoer-10005-1-640.webp 640w, ../../images/produkte/zubehoer-10005-1.webp 1200w",
+        "sizes": "(min-width: 800px) 46vw, 100vw",
+        "width": "1200",
+        "height": "900",
+        "alt": "Betonfuß 24 kg"
+      },
+      "specs": [
+        [
+          "Gewicht",
+          "24 kg"
+        ]
+      ],
+      "texte": [],
+      "pdf": "",
+      "form": {
+        "typ": "order",
+        "slug": "zubehoer-10005-1",
+        "name": "Betonfuß 24 kg",
+        "bild": "images/produkte/zubehoer-10005-1.webp",
+        "kat": "bauzaun"
+      },
+      "skripte": [
+        "../../js/nav.js?v=an",
+        "../../js/merkzettel.js",
+        "../../js/zeitraum.js",
+        "../../js/galerie.js?v=af",
         "../../js/kauf-store.js?v=au",
         "../../js/kauf-auswahl.js?v=at",
         "../../js/produkt.js?v=ag",
@@ -7166,7 +8020,52 @@
         "../../js/nav.js?v=an",
         "../../js/merkzettel.js",
         "../../js/zeitraum.js",
-        "../../js/galerie.js?v=ae",
+        "../../js/galerie.js?v=af",
+        "../../js/kauf-store.js?v=au",
+        "../../js/kauf-auswahl.js?v=at",
+        "../../js/produkt.js?v=ag",
+        "../../js/bestellen.js"
+      ]
+    },
+    "produkt/zubehoer-10007-1/index.html": {
+      "title": "Laufrad (Gummirad) – AMK Engelhardt",
+      "description": "1,5 kg",
+      "h1": "Laufrad (Gummirad)",
+      "lead": [],
+      "preis": "Preis auf Anfrage",
+      "crumbs": [
+        "Start",
+        "Kaufen",
+        "Laufrad (Gummirad)"
+      ],
+      "img": {
+        "src": "../../images/produkte/zubehoer-10007-1.webp",
+        "srcset": "../../images/produkte/zubehoer-10007-1-640.webp 640w, ../../images/produkte/zubehoer-10007-1.webp 1200w",
+        "sizes": "(min-width: 800px) 46vw, 100vw",
+        "width": "1200",
+        "height": "900",
+        "alt": "Laufrad (Gummirad)"
+      },
+      "specs": [
+        [
+          "Gewicht",
+          "1,5 kg"
+        ]
+      ],
+      "texte": [],
+      "pdf": "",
+      "form": {
+        "typ": "order",
+        "slug": "zubehoer-10007-1",
+        "name": "Laufrad (Gummirad)",
+        "bild": "images/produkte/zubehoer-10007-1.webp",
+        "kat": "bauzaun"
+      },
+      "skripte": [
+        "../../js/nav.js?v=an",
+        "../../js/merkzettel.js",
+        "../../js/zeitraum.js",
+        "../../js/galerie.js?v=af",
         "../../js/kauf-store.js?v=au",
         "../../js/kauf-auswahl.js?v=at",
         "../../js/produkt.js?v=ag",
@@ -7194,7 +8093,12 @@
         "height": "576",
         "alt": "Stützstrebe"
       },
-      "specs": [],
+      "specs": [
+        [
+          "Gewicht",
+          "3 kg"
+        ]
+      ],
       "texte": [],
       "pdf": "",
       "form": {
@@ -7208,7 +8112,7 @@
         "../../js/nav.js?v=an",
         "../../js/merkzettel.js",
         "../../js/zeitraum.js",
-        "../../js/galerie.js?v=ae",
+        "../../js/galerie.js?v=af",
         "../../js/kauf-store.js?v=au",
         "../../js/kauf-auswahl.js?v=at",
         "../../js/produkt.js?v=ag",
@@ -7236,7 +8140,12 @@
         "height": "576",
         "alt": "Stützstrebe mit großer Platte"
       },
-      "specs": [],
+      "specs": [
+        [
+          "Gewicht",
+          "3,5 kg"
+        ]
+      ],
       "texte": [],
       "pdf": "",
       "form": {
@@ -7250,7 +8159,52 @@
         "../../js/nav.js?v=an",
         "../../js/merkzettel.js",
         "../../js/zeitraum.js",
-        "../../js/galerie.js?v=ae",
+        "../../js/galerie.js?v=af",
+        "../../js/kauf-store.js?v=au",
+        "../../js/kauf-auswahl.js?v=at",
+        "../../js/produkt.js?v=ag",
+        "../../js/bestellen.js"
+      ]
+    },
+    "produkt/zubehoer-10008-2/index.html": {
+      "title": "Stützstrebe mit großer Platte und Pin – AMK Engelhardt",
+      "description": "3,8 kg",
+      "h1": "Stützstrebe mit großer Platte und Pin",
+      "lead": [],
+      "preis": "Preis auf Anfrage",
+      "crumbs": [
+        "Start",
+        "Kaufen",
+        "Stützstrebe mit großer Platte und Pin"
+      ],
+      "img": {
+        "src": "../../images/produkte/zubehoer-10008-2.webp",
+        "srcset": "../../images/produkte/zubehoer-10008-2-640.webp 640w, ../../images/produkte/zubehoer-10008-2.webp 1200w",
+        "sizes": "(min-width: 800px) 46vw, 100vw",
+        "width": "1200",
+        "height": "900",
+        "alt": "Stützstrebe mit großer Platte und Pin"
+      },
+      "specs": [
+        [
+          "Gewicht",
+          "3,8 kg"
+        ]
+      ],
+      "texte": [],
+      "pdf": "",
+      "form": {
+        "typ": "order",
+        "slug": "zubehoer-10008-2",
+        "name": "Stützstrebe mit großer Platte und Pin",
+        "bild": "images/produkte/zubehoer-10008-2.webp",
+        "kat": "bauzaun"
+      },
+      "skripte": [
+        "../../js/nav.js?v=an",
+        "../../js/merkzettel.js",
+        "../../js/zeitraum.js",
+        "../../js/galerie.js?v=af",
         "../../js/kauf-store.js?v=au",
         "../../js/kauf-auswahl.js?v=at",
         "../../js/produkt.js?v=ag",
@@ -7278,7 +8232,12 @@
         "height": "576",
         "alt": "Stützstrebe klappbar"
       },
-      "specs": [],
+      "specs": [
+        [
+          "Gewicht",
+          "15 kg"
+        ]
+      ],
       "texte": [],
       "pdf": "",
       "form": {
@@ -7292,7 +8251,142 @@
         "../../js/nav.js?v=an",
         "../../js/merkzettel.js",
         "../../js/zeitraum.js",
-        "../../js/galerie.js?v=ae",
+        "../../js/galerie.js?v=af",
+        "../../js/kauf-store.js?v=au",
+        "../../js/kauf-auswahl.js?v=at",
+        "../../js/produkt.js?v=ag",
+        "../../js/bestellen.js"
+      ]
+    },
+    "produkt/zubehoer-10009/index.html": {
+      "title": "Stacheldrahthalter – AMK Engelhardt",
+      "description": "0,8 kg",
+      "h1": "Stacheldrahthalter",
+      "lead": [],
+      "preis": "Preis auf Anfrage",
+      "crumbs": [
+        "Start",
+        "Kaufen",
+        "Stacheldrahthalter"
+      ],
+      "img": {
+        "src": "../../images/produkte/zubehoer-10009.webp",
+        "srcset": "../../images/produkte/zubehoer-10009-640.webp 640w, ../../images/produkte/zubehoer-10009.webp 1200w",
+        "sizes": "(min-width: 800px) 46vw, 100vw",
+        "width": "1200",
+        "height": "900",
+        "alt": "Stacheldrahthalter"
+      },
+      "specs": [
+        [
+          "Gewicht",
+          "0,8 kg"
+        ]
+      ],
+      "texte": [],
+      "pdf": "",
+      "form": {
+        "typ": "order",
+        "slug": "zubehoer-10009",
+        "name": "Stacheldrahthalter",
+        "bild": "images/produkte/zubehoer-10009.webp",
+        "kat": "bauzaun"
+      },
+      "skripte": [
+        "../../js/nav.js?v=an",
+        "../../js/merkzettel.js",
+        "../../js/zeitraum.js",
+        "../../js/galerie.js?v=af",
+        "../../js/kauf-store.js?v=au",
+        "../../js/kauf-auswahl.js?v=at",
+        "../../js/produkt.js?v=ag",
+        "../../js/bestellen.js"
+      ]
+    },
+    "produkt/zubehoer-10009-1/index.html": {
+      "title": "Stacheldrahthalter V – AMK Engelhardt",
+      "description": "4,92 kg",
+      "h1": "Stacheldrahthalter V",
+      "lead": [],
+      "preis": "Preis auf Anfrage",
+      "crumbs": [
+        "Start",
+        "Kaufen",
+        "Stacheldrahthalter V"
+      ],
+      "img": {
+        "src": "../../images/produkte/zubehoer-10009-1.webp",
+        "srcset": "../../images/produkte/zubehoer-10009-1-640.webp 640w, ../../images/produkte/zubehoer-10009-1.webp 1200w",
+        "sizes": "(min-width: 800px) 46vw, 100vw",
+        "width": "1200",
+        "height": "900",
+        "alt": "Stacheldrahthalter V"
+      },
+      "specs": [
+        [
+          "Gewicht",
+          "4,92 kg"
+        ]
+      ],
+      "texte": [],
+      "pdf": "",
+      "form": {
+        "typ": "order",
+        "slug": "zubehoer-10009-1",
+        "name": "Stacheldrahthalter V",
+        "bild": "images/produkte/zubehoer-10009-1.webp",
+        "kat": "bauzaun"
+      },
+      "skripte": [
+        "../../js/nav.js?v=an",
+        "../../js/merkzettel.js",
+        "../../js/zeitraum.js",
+        "../../js/galerie.js?v=af",
+        "../../js/kauf-store.js?v=au",
+        "../../js/kauf-auswahl.js?v=at",
+        "../../js/produkt.js?v=ag",
+        "../../js/bestellen.js"
+      ]
+    },
+    "produkt/zubehoer-10009-2/index.html": {
+      "title": "Stacheldrahthalter 45° – AMK Engelhardt",
+      "description": "1,2 kg",
+      "h1": "Stacheldrahthalter 45°",
+      "lead": [],
+      "preis": "Preis auf Anfrage",
+      "crumbs": [
+        "Start",
+        "Kaufen",
+        "Stacheldrahthalter 45°"
+      ],
+      "img": {
+        "src": "../../images/produkte/zubehoer-10009-2.webp",
+        "srcset": "../../images/produkte/zubehoer-10009-2-640.webp 640w, ../../images/produkte/zubehoer-10009-2.webp 1200w",
+        "sizes": "(min-width: 800px) 46vw, 100vw",
+        "width": "1200",
+        "height": "900",
+        "alt": "Stacheldrahthalter 45°"
+      },
+      "specs": [
+        [
+          "Gewicht",
+          "1,2 kg"
+        ]
+      ],
+      "texte": [],
+      "pdf": "",
+      "form": {
+        "typ": "order",
+        "slug": "zubehoer-10009-2",
+        "name": "Stacheldrahthalter 45°",
+        "bild": "images/produkte/zubehoer-10009-2.webp",
+        "kat": "bauzaun"
+      },
+      "skripte": [
+        "../../js/nav.js?v=an",
+        "../../js/merkzettel.js",
+        "../../js/zeitraum.js",
+        "../../js/galerie.js?v=af",
         "../../js/kauf-store.js?v=au",
         "../../js/kauf-auswahl.js?v=at",
         "../../js/produkt.js?v=ag",
@@ -7320,7 +8414,12 @@
         "height": "576",
         "alt": "Drehtorlaufring"
       },
-      "specs": [],
+      "specs": [
+        [
+          "Gewicht",
+          "0,2 kg"
+        ]
+      ],
       "texte": [],
       "pdf": "",
       "form": {
@@ -7334,7 +8433,52 @@
         "../../js/nav.js?v=an",
         "../../js/merkzettel.js",
         "../../js/zeitraum.js",
-        "../../js/galerie.js?v=ae",
+        "../../js/galerie.js?v=af",
+        "../../js/kauf-store.js?v=au",
+        "../../js/kauf-auswahl.js?v=at",
+        "../../js/produkt.js?v=ag",
+        "../../js/bestellen.js"
+      ]
+    },
+    "produkt/zubehoer-10010-1/index.html": {
+      "title": "Drehgelenk SPEZIAL (Torscharnier) – AMK Engelhardt",
+      "description": "1 kg",
+      "h1": "Drehgelenk SPEZIAL (Torscharnier)",
+      "lead": [],
+      "preis": "Preis auf Anfrage",
+      "crumbs": [
+        "Start",
+        "Kaufen",
+        "Drehgelenk SPEZIAL (Torscharnier)"
+      ],
+      "img": {
+        "src": "../../images/produkte/zubehoer-10010-1.webp",
+        "srcset": "../../images/produkte/zubehoer-10010-1-640.webp 640w, ../../images/produkte/zubehoer-10010-1.webp 1200w",
+        "sizes": "(min-width: 800px) 46vw, 100vw",
+        "width": "1200",
+        "height": "900",
+        "alt": "Drehgelenk SPEZIAL (Torscharnier)"
+      },
+      "specs": [
+        [
+          "Gewicht",
+          "1 kg"
+        ]
+      ],
+      "texte": [],
+      "pdf": "",
+      "form": {
+        "typ": "order",
+        "slug": "zubehoer-10010-1",
+        "name": "Drehgelenk SPEZIAL (Torscharnier)",
+        "bild": "images/produkte/zubehoer-10010-1.webp",
+        "kat": "bauzaun"
+      },
+      "skripte": [
+        "../../js/nav.js?v=an",
+        "../../js/merkzettel.js",
+        "../../js/zeitraum.js",
+        "../../js/galerie.js?v=af",
         "../../js/kauf-store.js?v=au",
         "../../js/kauf-auswahl.js?v=at",
         "../../js/produkt.js?v=ag",
@@ -7362,7 +8506,12 @@
         "height": "576",
         "alt": "Aushebesicherung"
       },
-      "specs": [],
+      "specs": [
+        [
+          "Gewicht",
+          "1,5 kg"
+        ]
+      ],
       "texte": [],
       "pdf": "",
       "form": {
@@ -7376,7 +8525,7 @@
         "../../js/nav.js?v=an",
         "../../js/merkzettel.js",
         "../../js/zeitraum.js",
-        "../../js/galerie.js?v=ae",
+        "../../js/galerie.js?v=af",
         "../../js/kauf-store.js?v=au",
         "../../js/kauf-auswahl.js?v=at",
         "../../js/produkt.js?v=ag",
@@ -7404,7 +8553,12 @@
         "height": "576",
         "alt": "Erdhülse"
       },
-      "specs": [],
+      "specs": [
+        [
+          "Gewicht",
+          "2,5 kg"
+        ]
+      ],
       "texte": [],
       "pdf": "",
       "form": {
@@ -7418,7 +8572,7 @@
         "../../js/nav.js?v=an",
         "../../js/merkzettel.js",
         "../../js/zeitraum.js",
-        "../../js/galerie.js?v=ae",
+        "../../js/galerie.js?v=af",
         "../../js/kauf-store.js?v=au",
         "../../js/kauf-auswahl.js?v=at",
         "../../js/produkt.js?v=ag",
@@ -7446,7 +8600,12 @@
         "height": "576",
         "alt": "Bodenplatte"
       },
-      "specs": [],
+      "specs": [
+        [
+          "Gewicht",
+          "1,5 kg"
+        ]
+      ],
       "texte": [],
       "pdf": "",
       "form": {
@@ -7460,7 +8619,113 @@
         "../../js/nav.js?v=an",
         "../../js/merkzettel.js",
         "../../js/zeitraum.js",
-        "../../js/galerie.js?v=ae",
+        "../../js/galerie.js?v=af",
+        "../../js/kauf-store.js?v=au",
+        "../../js/kauf-auswahl.js?v=at",
+        "../../js/produkt.js?v=ag",
+        "../../js/bestellen.js"
+      ]
+    },
+    "produkt/zubehoer-10015/index.html": {
+      "title": "Mobilzaun- Palette TP26 – AMK Engelhardt",
+      "description": "3500mm · 88 kg",
+      "h1": "Mobilzaun- Palette TP26",
+      "lead": [
+        "Die Transportpalette für Zäune mit einer Länge von 3500 mm und einem Gewicht von 88 kg."
+      ],
+      "preis": "Preis auf Anfrage",
+      "crumbs": [
+        "Start",
+        "Kaufen",
+        "Mobilzaun- Palette TP26"
+      ],
+      "img": {
+        "src": "../../images/produkte/zubehoer-10015.webp",
+        "srcset": "../../images/produkte/zubehoer-10015-640.webp 640w, ../../images/produkte/zubehoer-10015.webp 1200w",
+        "sizes": "(min-width: 800px) 46vw, 100vw",
+        "width": "1200",
+        "height": "900",
+        "alt": "Mobilzaun- Palette TP26"
+      },
+      "specs": [
+        [
+          "Länge",
+          "3500mm"
+        ],
+        [
+          "Gewicht",
+          "88 kg"
+        ]
+      ],
+      "texte": [
+        "Die Transportpalette für Zäune mit einer Länge von 3500 mm und einem Gewicht von 88 kg. Lagerung und Transport von 26 Mobilzäunen der Länge 3,5 m / für alle Hersteller geeignet."
+      ],
+      "pdf": "",
+      "form": {
+        "typ": "order",
+        "slug": "zubehoer-10015",
+        "name": "Mobilzaun- Palette TP26",
+        "bild": "images/produkte/zubehoer-10015.webp",
+        "kat": "bauzaun"
+      },
+      "skripte": [
+        "../../js/nav.js?v=an",
+        "../../js/merkzettel.js",
+        "../../js/zeitraum.js",
+        "../../js/galerie.js?v=af",
+        "../../js/kauf-store.js?v=au",
+        "../../js/kauf-auswahl.js?v=at",
+        "../../js/produkt.js?v=ag",
+        "../../js/bestellen.js"
+      ]
+    },
+    "produkt/zubehoer-10015-1/index.html": {
+      "title": "Mobilzaun- Palette TP26 Vollprofil – AMK Engelhardt",
+      "description": "3500mm · 111 kg",
+      "h1": "Mobilzaun- Palette TP26 Vollprofil",
+      "lead": [
+        "Transportpalette TP26 – Modell 10015.1 aus Vollprofil – von allen 4 Seiten befahrbar , ideal für die Lagerung und den Transport von 26 Zaunfeldern mit der Länge 3,5m."
+      ],
+      "preis": "Preis auf Anfrage",
+      "crumbs": [
+        "Start",
+        "Kaufen",
+        "Mobilzaun- Palette TP26 Vollprofil"
+      ],
+      "img": {
+        "src": "../../images/produkte/zubehoer-10015-1.webp",
+        "srcset": "../../images/produkte/zubehoer-10015-1-640.webp 640w, ../../images/produkte/zubehoer-10015-1.webp 1200w",
+        "sizes": "(min-width: 800px) 46vw, 100vw",
+        "width": "1200",
+        "height": "900",
+        "alt": "Mobilzaun- Palette TP26 Vollprofil"
+      },
+      "specs": [
+        [
+          "Länge",
+          "3500mm"
+        ],
+        [
+          "Gewicht",
+          "111 kg"
+        ]
+      ],
+      "texte": [
+        "Transportpalette TP26 – Modell 10015.1 aus Vollprofil – von allen 4 Seiten befahrbar , ideal für die Lagerung und den Transport von 26 Zaunfeldern mit der Länge 3,5m. Das Gewicht der Palette beträgt 111 kg."
+      ],
+      "pdf": "",
+      "form": {
+        "typ": "order",
+        "slug": "zubehoer-10015-1",
+        "name": "Mobilzaun- Palette TP26 Vollprofil",
+        "bild": "images/produkte/zubehoer-10015-1.webp",
+        "kat": "bauzaun"
+      },
+      "skripte": [
+        "../../js/nav.js?v=an",
+        "../../js/merkzettel.js",
+        "../../js/zeitraum.js",
+        "../../js/galerie.js?v=af",
         "../../js/kauf-store.js?v=au",
         "../../js/kauf-auswahl.js?v=at",
         "../../js/produkt.js?v=ag",
@@ -7488,7 +8753,12 @@
         "height": "576",
         "alt": "Verbindungsschelle aus Edelstahl"
       },
-      "specs": [],
+      "specs": [
+        [
+          "Gewicht",
+          "1 kg"
+        ]
+      ],
       "texte": [],
       "pdf": "",
       "form": {
@@ -7502,7 +8772,87 @@
         "../../js/nav.js?v=an",
         "../../js/merkzettel.js",
         "../../js/zeitraum.js",
-        "../../js/galerie.js?v=ae",
+        "../../js/galerie.js?v=af",
+        "../../js/kauf-store.js?v=au",
+        "../../js/kauf-auswahl.js?v=at",
+        "../../js/produkt.js?v=ag",
+        "../../js/bestellen.js"
+      ]
+    },
+    "produkt/zubehoer-10019/index.html": {
+      "title": "Halterung mit Aufnahmerohr für Betonleitschwelle (Name aus Foto, unbestätigt) – AMK Engelhardt",
+      "description": "Halterung mit Aufnahmerohr für Betonleitschwelle (Name aus Foto, unbestätigt)",
+      "h1": "Halterung mit Aufnahmerohr für Betonleitschwelle (Name aus Foto, unbestätigt)",
+      "lead": [],
+      "preis": "Preis auf Anfrage",
+      "crumbs": [
+        "Start",
+        "Kaufen",
+        "Halterung mit Aufnahmerohr für Betonleitschwelle (Name aus Foto, unbestätigt)"
+      ],
+      "img": {
+        "src": "../../images/produkte/zubehoer-10019.webp",
+        "srcset": "../../images/produkte/zubehoer-10019-640.webp 640w, ../../images/produkte/zubehoer-10019.webp 1200w",
+        "sizes": "(min-width: 800px) 46vw, 100vw",
+        "width": "1200",
+        "height": "900",
+        "alt": "Halterung mit Aufnahmerohr für Betonleitschwelle (Name aus Foto, unbestätigt)"
+      },
+      "specs": [],
+      "texte": [],
+      "pdf": "",
+      "form": {
+        "typ": "order",
+        "slug": "zubehoer-10019",
+        "name": "Halterung mit Aufnahmerohr für Betonleitschwelle (Name aus Foto, unbestätigt)",
+        "bild": "images/produkte/zubehoer-10019.webp",
+        "kat": "bauzaun"
+      },
+      "skripte": [
+        "../../js/nav.js?v=an",
+        "../../js/merkzettel.js",
+        "../../js/zeitraum.js",
+        "../../js/galerie.js?v=af",
+        "../../js/kauf-store.js?v=au",
+        "../../js/kauf-auswahl.js?v=at",
+        "../../js/produkt.js?v=ag",
+        "../../js/bestellen.js"
+      ]
+    },
+    "produkt/zubehoer-10022/index.html": {
+      "title": "Zubehörteil 10022 (Rinnenstück/Platte, Name aus Foto, unbestätigt) – AMK Engelhardt",
+      "description": "Zubehörteil 10022 (Rinnenstück/Platte, Name aus Foto, unbestätigt)",
+      "h1": "Zubehörteil 10022 (Rinnenstück/Platte, Name aus Foto, unbestätigt)",
+      "lead": [],
+      "preis": "Preis auf Anfrage",
+      "crumbs": [
+        "Start",
+        "Kaufen",
+        "Zubehörteil 10022 (Rinnenstück/Platte, Name aus Foto, unbestätigt)"
+      ],
+      "img": {
+        "src": "../../images/produkte/zubehoer-10022.webp",
+        "srcset": "../../images/produkte/zubehoer-10022-640.webp 640w, ../../images/produkte/zubehoer-10022.webp 1200w",
+        "sizes": "(min-width: 800px) 46vw, 100vw",
+        "width": "1200",
+        "height": "900",
+        "alt": "Zubehörteil 10022 (Rinnenstück/Platte, Name aus Foto, unbestätigt)"
+      },
+      "specs": [],
+      "texte": [],
+      "pdf": "",
+      "form": {
+        "typ": "order",
+        "slug": "zubehoer-10022",
+        "name": "Zubehörteil 10022 (Rinnenstück/Platte, Name aus Foto, unbestätigt)",
+        "bild": "images/produkte/zubehoer-10022.webp",
+        "kat": "bauzaun"
+      },
+      "skripte": [
+        "../../js/nav.js?v=an",
+        "../../js/merkzettel.js",
+        "../../js/zeitraum.js",
+        "../../js/galerie.js?v=af",
         "../../js/kauf-store.js?v=au",
         "../../js/kauf-auswahl.js?v=at",
         "../../js/produkt.js?v=ag",
@@ -7530,7 +8880,12 @@
         "height": "576",
         "alt": "Kupplung für 3 m Zaun"
       },
-      "specs": [],
+      "specs": [
+        [
+          "Gewicht",
+          "0,5 kg"
+        ]
+      ],
       "texte": [],
       "pdf": "",
       "form": {
@@ -7544,7 +8899,187 @@
         "../../js/nav.js?v=an",
         "../../js/merkzettel.js",
         "../../js/zeitraum.js",
-        "../../js/galerie.js?v=ae",
+        "../../js/galerie.js?v=af",
+        "../../js/kauf-store.js?v=au",
+        "../../js/kauf-auswahl.js?v=at",
+        "../../js/produkt.js?v=ag",
+        "../../js/bestellen.js"
+      ]
+    },
+    "produkt/zubehoer-10022-3/index.html": {
+      "title": "Kupplung spezial Profi PRESS – AMK Engelhardt",
+      "description": "1 kg",
+      "h1": "Kupplung spezial Profi PRESS",
+      "lead": [],
+      "preis": "Preis auf Anfrage",
+      "crumbs": [
+        "Start",
+        "Kaufen",
+        "Kupplung spezial Profi PRESS"
+      ],
+      "img": {
+        "src": "../../images/produkte/zubehoer-10022-3.webp",
+        "srcset": "../../images/produkte/zubehoer-10022-3-640.webp 640w, ../../images/produkte/zubehoer-10022-3.webp 1200w",
+        "sizes": "(min-width: 800px) 46vw, 100vw",
+        "width": "1200",
+        "height": "900",
+        "alt": "Kupplung spezial Profi PRESS"
+      },
+      "specs": [
+        [
+          "Gewicht",
+          "1 kg"
+        ]
+      ],
+      "texte": [],
+      "pdf": "",
+      "form": {
+        "typ": "order",
+        "slug": "zubehoer-10022-3",
+        "name": "Kupplung spezial Profi PRESS",
+        "bild": "images/produkte/zubehoer-10022-3.webp",
+        "kat": "bauzaun"
+      },
+      "skripte": [
+        "../../js/nav.js?v=an",
+        "../../js/merkzettel.js",
+        "../../js/zeitraum.js",
+        "../../js/galerie.js?v=af",
+        "../../js/kauf-store.js?v=au",
+        "../../js/kauf-auswahl.js?v=at",
+        "../../js/produkt.js?v=ag",
+        "../../js/bestellen.js"
+      ]
+    },
+    "produkt/zubehoer-10022-5/index.html": {
+      "title": "Adapter – AMK Engelhardt",
+      "description": "1 kg",
+      "h1": "Adapter",
+      "lead": [],
+      "preis": "Preis auf Anfrage",
+      "crumbs": [
+        "Start",
+        "Kaufen",
+        "Adapter"
+      ],
+      "img": {
+        "src": "../../images/produkte/zubehoer-10022-5.webp",
+        "srcset": "../../images/produkte/zubehoer-10022-5-640.webp 640w, ../../images/produkte/zubehoer-10022-5.webp 1200w",
+        "sizes": "(min-width: 800px) 46vw, 100vw",
+        "width": "1200",
+        "height": "900",
+        "alt": "Adapter"
+      },
+      "specs": [
+        [
+          "Gewicht",
+          "1 kg"
+        ]
+      ],
+      "texte": [],
+      "pdf": "",
+      "form": {
+        "typ": "order",
+        "slug": "zubehoer-10022-5",
+        "name": "Adapter",
+        "bild": "images/produkte/zubehoer-10022-5.webp",
+        "kat": "bauzaun"
+      },
+      "skripte": [
+        "../../js/nav.js?v=an",
+        "../../js/merkzettel.js",
+        "../../js/zeitraum.js",
+        "../../js/galerie.js?v=af",
+        "../../js/kauf-store.js?v=au",
+        "../../js/kauf-auswahl.js?v=at",
+        "../../js/produkt.js?v=ag",
+        "../../js/bestellen.js"
+      ]
+    },
+    "produkt/zubehoer-10024-6/index.html": {
+      "title": "Lagergestell für Kunststoff-Schrankenzäune – AMK Engelhardt",
+      "description": "48 kg",
+      "h1": "Lagergestell für Kunststoff-Schrankenzäune",
+      "lead": [],
+      "preis": "Preis auf Anfrage",
+      "crumbs": [
+        "Start",
+        "Kaufen",
+        "Lagergestell für Kunststoff-Schrankenzäune"
+      ],
+      "img": {
+        "src": "../../images/produkte/zubehoer-10024-6.webp",
+        "srcset": "../../images/produkte/zubehoer-10024-6-640.webp 640w, ../../images/produkte/zubehoer-10024-6.webp 1200w",
+        "sizes": "(min-width: 800px) 46vw, 100vw",
+        "width": "1200",
+        "height": "900",
+        "alt": "Lagergestell für Kunststoff-Schrankenzäune"
+      },
+      "specs": [
+        [
+          "Gewicht",
+          "48 kg"
+        ]
+      ],
+      "texte": [],
+      "pdf": "",
+      "form": {
+        "typ": "order",
+        "slug": "zubehoer-10024-6",
+        "name": "Lagergestell für Kunststoff-Schrankenzäune",
+        "bild": "images/produkte/zubehoer-10024-6.webp",
+        "kat": "bauzaun"
+      },
+      "skripte": [
+        "../../js/nav.js?v=an",
+        "../../js/merkzettel.js",
+        "../../js/zeitraum.js",
+        "../../js/galerie.js?v=af",
+        "../../js/kauf-store.js?v=au",
+        "../../js/kauf-auswahl.js?v=at",
+        "../../js/produkt.js?v=ag",
+        "../../js/bestellen.js"
+      ]
+    },
+    "produkt/zubehoer-10024-7/index.html": {
+      "title": "Lagergestell für Leitbaken – AMK Engelhardt",
+      "description": "50 kg",
+      "h1": "Lagergestell für Leitbaken",
+      "lead": [],
+      "preis": "Preis auf Anfrage",
+      "crumbs": [
+        "Start",
+        "Kaufen",
+        "Lagergestell für Leitbaken"
+      ],
+      "img": {
+        "src": "../../images/produkte/zubehoer-10024-7.webp",
+        "srcset": "../../images/produkte/zubehoer-10024-7-640.webp 640w, ../../images/produkte/zubehoer-10024-7.webp 1200w",
+        "sizes": "(min-width: 800px) 46vw, 100vw",
+        "width": "1200",
+        "height": "900",
+        "alt": "Lagergestell für Leitbaken"
+      },
+      "specs": [
+        [
+          "Gewicht",
+          "50 kg"
+        ]
+      ],
+      "texte": [],
+      "pdf": "",
+      "form": {
+        "typ": "order",
+        "slug": "zubehoer-10024-7",
+        "name": "Lagergestell für Leitbaken",
+        "bild": "images/produkte/zubehoer-10024-7.webp",
+        "kat": "bauzaun"
+      },
+      "skripte": [
+        "../../js/nav.js?v=an",
+        "../../js/merkzettel.js",
+        "../../js/zeitraum.js",
+        "../../js/galerie.js?v=af",
         "../../js/kauf-store.js?v=au",
         "../../js/kauf-auswahl.js?v=at",
         "../../js/produkt.js?v=ag",
@@ -7572,7 +9107,12 @@
         "height": "576",
         "alt": "Erdspieß"
       },
-      "specs": [],
+      "specs": [
+        [
+          "Gewicht",
+          "2,2 kg"
+        ]
+      ],
       "texte": [],
       "pdf": "",
       "form": {
@@ -7586,7 +9126,7 @@
         "../../js/nav.js?v=an",
         "../../js/merkzettel.js",
         "../../js/zeitraum.js",
-        "../../js/galerie.js?v=ae",
+        "../../js/galerie.js?v=af",
         "../../js/kauf-store.js?v=au",
         "../../js/kauf-auswahl.js?v=at",
         "../../js/produkt.js?v=ag",
@@ -7628,7 +9168,47 @@
         "../../js/nav.js?v=an",
         "../../js/merkzettel.js",
         "../../js/zeitraum.js",
-        "../../js/galerie.js?v=ae",
+        "../../js/galerie.js?v=af",
+        "../../js/kauf-store.js?v=au",
+        "../../js/kauf-auswahl.js?v=at",
+        "../../js/produkt.js?v=ag",
+        "../../js/bestellen.js"
+      ]
+    },
+    "produkt/zubehoer-10027-2/index.html": {
+      "title": "Erdspiess Spezial (Winkel 50) – AMK Engelhardt",
+      "description": "Erdspiess Spezial (Winkel 50)",
+      "h1": "Erdspiess Spezial (Winkel 50)",
+      "lead": [],
+      "preis": "Preis auf Anfrage",
+      "crumbs": [
+        "Start",
+        "Kaufen",
+        "Erdspiess Spezial (Winkel 50)"
+      ],
+      "img": {
+        "src": "../../images/produkte/zubehoer-10027-2.webp",
+        "srcset": "../../images/produkte/zubehoer-10027-2-640.webp 640w, ../../images/produkte/zubehoer-10027-2.webp 1200w",
+        "sizes": "(min-width: 800px) 46vw, 100vw",
+        "width": "1200",
+        "height": "900",
+        "alt": "Erdspiess Spezial (Winkel 50)"
+      },
+      "specs": [],
+      "texte": [],
+      "pdf": "",
+      "form": {
+        "typ": "order",
+        "slug": "zubehoer-10027-2",
+        "name": "Erdspiess Spezial (Winkel 50)",
+        "bild": "images/produkte/zubehoer-10027-2.webp",
+        "kat": "bauzaun"
+      },
+      "skripte": [
+        "../../js/nav.js?v=an",
+        "../../js/merkzettel.js",
+        "../../js/zeitraum.js",
+        "../../js/galerie.js?v=af",
         "../../js/kauf-store.js?v=au",
         "../../js/kauf-auswahl.js?v=at",
         "../../js/produkt.js?v=ag",
@@ -7656,7 +9236,12 @@
         "height": "576",
         "alt": "Erdspieß mit Haken"
       },
-      "specs": [],
+      "specs": [
+        [
+          "Gewicht",
+          "2,5 kg"
+        ]
+      ],
       "texte": [],
       "pdf": "",
       "form": {
@@ -7670,7 +9255,47 @@
         "../../js/nav.js?v=an",
         "../../js/merkzettel.js",
         "../../js/zeitraum.js",
-        "../../js/galerie.js?v=ae",
+        "../../js/galerie.js?v=af",
+        "../../js/kauf-store.js?v=au",
+        "../../js/kauf-auswahl.js?v=at",
+        "../../js/produkt.js?v=ag",
+        "../../js/bestellen.js"
+      ]
+    },
+    "produkt/zubehoer-10032/index.html": {
+      "title": "Kunststoff-Steckplatte / Bodenplatte (Name aus Foto, unbestätigt) – AMK Engelhardt",
+      "description": "Kunststoff-Steckplatte / Bodenplatte (Name aus Foto, unbestätigt)",
+      "h1": "Kunststoff-Steckplatte / Bodenplatte (Name aus Foto, unbestätigt)",
+      "lead": [],
+      "preis": "Preis auf Anfrage",
+      "crumbs": [
+        "Start",
+        "Kaufen",
+        "Kunststoff-Steckplatte / Bodenplatte (Name aus Foto, unbestätigt)"
+      ],
+      "img": {
+        "src": "../../images/produkte/zubehoer-10032.webp",
+        "srcset": "../../images/produkte/zubehoer-10032-640.webp 640w, ../../images/produkte/zubehoer-10032.webp 1200w",
+        "sizes": "(min-width: 800px) 46vw, 100vw",
+        "width": "1200",
+        "height": "900",
+        "alt": "Kunststoff-Steckplatte / Bodenplatte (Name aus Foto, unbestätigt)"
+      },
+      "specs": [],
+      "texte": [],
+      "pdf": "",
+      "form": {
+        "typ": "order",
+        "slug": "zubehoer-10032",
+        "name": "Kunststoff-Steckplatte / Bodenplatte (Name aus Foto, unbestätigt)",
+        "bild": "images/produkte/zubehoer-10032.webp",
+        "kat": "bauzaun"
+      },
+      "skripte": [
+        "../../js/nav.js?v=an",
+        "../../js/merkzettel.js",
+        "../../js/zeitraum.js",
+        "../../js/galerie.js?v=af",
         "../../js/kauf-store.js?v=au",
         "../../js/kauf-auswahl.js?v=at",
         "../../js/produkt.js?v=ag",
@@ -7698,7 +9323,12 @@
         "height": "576",
         "alt": "Erdnagel"
       },
-      "specs": [],
+      "specs": [
+        [
+          "Gewicht",
+          "1 kg"
+        ]
+      ],
       "texte": [],
       "pdf": "",
       "form": {
@@ -7712,7 +9342,7 @@
         "../../js/nav.js?v=an",
         "../../js/merkzettel.js",
         "../../js/zeitraum.js",
-        "../../js/galerie.js?v=ae",
+        "../../js/galerie.js?v=af",
         "../../js/kauf-store.js?v=au",
         "../../js/kauf-auswahl.js?v=at",
         "../../js/produkt.js?v=ag",
@@ -7740,7 +9370,12 @@
         "height": "576",
         "alt": "Erdnagel Ø20"
       },
-      "specs": [],
+      "specs": [
+        [
+          "Gewicht",
+          "1,5 kg"
+        ]
+      ],
       "texte": [],
       "pdf": "",
       "form": {
@@ -7754,7 +9389,576 @@
         "../../js/nav.js?v=an",
         "../../js/merkzettel.js",
         "../../js/zeitraum.js",
-        "../../js/galerie.js?v=ae",
+        "../../js/galerie.js?v=af",
+        "../../js/kauf-store.js?v=au",
+        "../../js/kauf-auswahl.js?v=at",
+        "../../js/produkt.js?v=ag",
+        "../../js/bestellen.js"
+      ]
+    },
+    "produkt/zubehoer-10034-2/index.html": {
+      "title": "Erdnagel Ø24 – AMK Engelhardt",
+      "description": "2,5 kg",
+      "h1": "Erdnagel Ø24",
+      "lead": [],
+      "preis": "Preis auf Anfrage",
+      "crumbs": [
+        "Start",
+        "Kaufen",
+        "Erdnagel Ø24"
+      ],
+      "img": {
+        "src": "../../images/produkte/zubehoer-10034-2.webp",
+        "srcset": "../../images/produkte/zubehoer-10034-2-640.webp 640w, ../../images/produkte/zubehoer-10034-2.webp 1200w",
+        "sizes": "(min-width: 800px) 46vw, 100vw",
+        "width": "1200",
+        "height": "900",
+        "alt": "Erdnagel Ø24"
+      },
+      "specs": [
+        [
+          "Gewicht",
+          "2,5 kg"
+        ]
+      ],
+      "texte": [],
+      "pdf": "",
+      "form": {
+        "typ": "order",
+        "slug": "zubehoer-10034-2",
+        "name": "Erdnagel Ø24",
+        "bild": "images/produkte/zubehoer-10034-2.webp",
+        "kat": "bauzaun"
+      },
+      "skripte": [
+        "../../js/nav.js?v=an",
+        "../../js/merkzettel.js",
+        "../../js/zeitraum.js",
+        "../../js/galerie.js?v=af",
+        "../../js/kauf-store.js?v=au",
+        "../../js/kauf-auswahl.js?v=at",
+        "../../js/produkt.js?v=ag",
+        "../../js/bestellen.js"
+      ]
+    },
+    "produkt/zubehoer-10035/index.html": {
+      "title": "Rahmen mit Laufrolle (Name aus Foto, unbestätigt) – AMK Engelhardt",
+      "description": "Rahmen mit Laufrolle (Name aus Foto, unbestätigt)",
+      "h1": "Rahmen mit Laufrolle (Name aus Foto, unbestätigt)",
+      "lead": [],
+      "preis": "Preis auf Anfrage",
+      "crumbs": [
+        "Start",
+        "Kaufen",
+        "Rahmen mit Laufrolle (Name aus Foto, unbestätigt)"
+      ],
+      "img": {
+        "src": "../../images/produkte/zubehoer-10035.webp",
+        "srcset": "../../images/produkte/zubehoer-10035-640.webp 640w, ../../images/produkte/zubehoer-10035.webp 1200w",
+        "sizes": "(min-width: 800px) 46vw, 100vw",
+        "width": "1200",
+        "height": "900",
+        "alt": "Rahmen mit Laufrolle (Name aus Foto, unbestätigt)"
+      },
+      "specs": [],
+      "texte": [],
+      "pdf": "",
+      "form": {
+        "typ": "order",
+        "slug": "zubehoer-10035",
+        "name": "Rahmen mit Laufrolle (Name aus Foto, unbestätigt)",
+        "bild": "images/produkte/zubehoer-10035.webp",
+        "kat": "bauzaun"
+      },
+      "skripte": [
+        "../../js/nav.js?v=an",
+        "../../js/merkzettel.js",
+        "../../js/zeitraum.js",
+        "../../js/galerie.js?v=af",
+        "../../js/kauf-store.js?v=au",
+        "../../js/kauf-auswahl.js?v=at",
+        "../../js/produkt.js?v=ag",
+        "../../js/bestellen.js"
+      ]
+    },
+    "produkt/zubehoer-10036/index.html": {
+      "title": "Lager-/Transportgestell mit Streben (Name aus Foto, unbestätigt) – AMK Engelhardt",
+      "description": "Lager-/Transportgestell mit Streben (Name aus Foto, unbestätigt)",
+      "h1": "Lager-/Transportgestell mit Streben (Name aus Foto, unbestätigt)",
+      "lead": [],
+      "preis": "Preis auf Anfrage",
+      "crumbs": [
+        "Start",
+        "Kaufen",
+        "Lager-/Transportgestell mit Streben (Name aus Foto, unbestätigt)"
+      ],
+      "img": {
+        "src": "../../images/produkte/zubehoer-10036.webp",
+        "srcset": "../../images/produkte/zubehoer-10036-640.webp 640w, ../../images/produkte/zubehoer-10036.webp 1200w",
+        "sizes": "(min-width: 800px) 46vw, 100vw",
+        "width": "1200",
+        "height": "900",
+        "alt": "Lager-/Transportgestell mit Streben (Name aus Foto, unbestätigt)"
+      },
+      "specs": [],
+      "texte": [],
+      "pdf": "",
+      "form": {
+        "typ": "order",
+        "slug": "zubehoer-10036",
+        "name": "Lager-/Transportgestell mit Streben (Name aus Foto, unbestätigt)",
+        "bild": "images/produkte/zubehoer-10036.webp",
+        "kat": "bauzaun"
+      },
+      "skripte": [
+        "../../js/nav.js?v=an",
+        "../../js/merkzettel.js",
+        "../../js/zeitraum.js",
+        "../../js/galerie.js?v=af",
+        "../../js/kauf-store.js?v=au",
+        "../../js/kauf-auswahl.js?v=at",
+        "../../js/produkt.js?v=ag",
+        "../../js/bestellen.js"
+      ]
+    },
+    "produkt/zubehoer-10056/index.html": {
+      "title": "Metall-Flachfuß – AMK Engelhardt",
+      "description": "Metall-Flachfuß",
+      "h1": "Metall-Flachfuß",
+      "lead": [],
+      "preis": "Preis auf Anfrage",
+      "crumbs": [
+        "Start",
+        "Kaufen",
+        "Metall-Flachfuß"
+      ],
+      "img": {
+        "src": "../../images/produkte/zubehoer-10056.webp",
+        "srcset": "../../images/produkte/zubehoer-10056-640.webp 640w, ../../images/produkte/zubehoer-10056.webp 1200w",
+        "sizes": "(min-width: 800px) 46vw, 100vw",
+        "width": "1200",
+        "height": "900",
+        "alt": "Metall-Flachfuß"
+      },
+      "specs": [],
+      "texte": [],
+      "pdf": "",
+      "form": {
+        "typ": "order",
+        "slug": "zubehoer-10056",
+        "name": "Metall-Flachfuß",
+        "bild": "images/produkte/zubehoer-10056.webp",
+        "kat": "bauzaun"
+      },
+      "skripte": [
+        "../../js/nav.js?v=an",
+        "../../js/merkzettel.js",
+        "../../js/zeitraum.js",
+        "../../js/galerie.js?v=af",
+        "../../js/kauf-store.js?v=au",
+        "../../js/kauf-auswahl.js?v=at",
+        "../../js/produkt.js?v=ag",
+        "../../js/bestellen.js"
+      ]
+    },
+    "produkt/zubehoer-10057/index.html": {
+      "title": "Mobilzaun- Palette TP30 Vierkant – AMK Engelhardt",
+      "description": "3500 mm · 100 kg",
+      "h1": "Mobilzaun- Palette TP30 Vierkant",
+      "lead": [
+        "Transportpalette Modell Vierkantloch 10057, vorbereitet für die Lagerung und den Transport von 30 Zäunen, auch mit leicht beschädigten Rohren, die eingesteckt werden können, mit einer Länge von 3500m."
+      ],
+      "preis": "Preis auf Anfrage",
+      "crumbs": [
+        "Start",
+        "Kaufen",
+        "Mobilzaun- Palette TP30 Vierkant"
+      ],
+      "img": {
+        "src": "../../images/produkte/zubehoer-10057.webp",
+        "srcset": "../../images/produkte/zubehoer-10057-640.webp 640w, ../../images/produkte/zubehoer-10057.webp 1200w",
+        "sizes": "(min-width: 800px) 46vw, 100vw",
+        "width": "1200",
+        "height": "900",
+        "alt": "Mobilzaun- Palette TP30 Vierkant"
+      },
+      "specs": [
+        [
+          "Länge",
+          "3500 mm"
+        ],
+        [
+          "Gewicht",
+          "100 kg"
+        ]
+      ],
+      "texte": [
+        "Transportpalette Modell Vierkantloch 10057, vorbereitet für die Lagerung und den Transport von 30 Zäunen, auch mit leicht beschädigten Rohren, die eingesteckt werden können, mit einer Länge von 3500m. Das Gewicht der Palette beträgt 100 kg."
+      ],
+      "pdf": "",
+      "form": {
+        "typ": "order",
+        "slug": "zubehoer-10057",
+        "name": "Mobilzaun- Palette TP30 Vierkant",
+        "bild": "images/produkte/zubehoer-10057.webp",
+        "kat": "bauzaun"
+      },
+      "skripte": [
+        "../../js/nav.js?v=an",
+        "../../js/merkzettel.js",
+        "../../js/zeitraum.js",
+        "../../js/galerie.js?v=af",
+        "../../js/kauf-store.js?v=au",
+        "../../js/kauf-auswahl.js?v=at",
+        "../../js/produkt.js?v=ag",
+        "../../js/bestellen.js"
+      ]
+    },
+    "produkt/zubehoer-10058/index.html": {
+      "title": "Mobilzaun- Palette TP20 – AMK Engelhardt",
+      "description": "2200 mm · 76 kg",
+      "h1": "Mobilzaun- Palette TP20",
+      "lead": [
+        "Transportpalette TP20 Modell 10058, vorbereitet für für die Lagerung und den Transport von 20 Zäunen mit einer Länge von 2200m."
+      ],
+      "preis": "Preis auf Anfrage",
+      "crumbs": [
+        "Start",
+        "Kaufen",
+        "Mobilzaun- Palette TP20"
+      ],
+      "img": {
+        "src": "../../images/produkte/zubehoer-10058.webp",
+        "srcset": "../../images/produkte/zubehoer-10058-640.webp 640w, ../../images/produkte/zubehoer-10058.webp 1200w",
+        "sizes": "(min-width: 800px) 46vw, 100vw",
+        "width": "1200",
+        "height": "900",
+        "alt": "Mobilzaun- Palette TP20"
+      },
+      "specs": [
+        [
+          "Länge",
+          "2200 mm"
+        ],
+        [
+          "Gewicht",
+          "76 kg"
+        ]
+      ],
+      "texte": [
+        "Transportpalette TP20 Modell 10058, vorbereitet für für die Lagerung und den Transport von 20 Zäunen mit einer Länge von 2200m. Perfekt für TL-Absperrschranken. Das Gewicht der Palette beträgt 76 kg."
+      ],
+      "pdf": "",
+      "form": {
+        "typ": "order",
+        "slug": "zubehoer-10058",
+        "name": "Mobilzaun- Palette TP20",
+        "bild": "images/produkte/zubehoer-10058.webp",
+        "kat": "bauzaun"
+      },
+      "skripte": [
+        "../../js/nav.js?v=an",
+        "../../js/merkzettel.js",
+        "../../js/zeitraum.js",
+        "../../js/galerie.js?v=af",
+        "../../js/kauf-store.js?v=au",
+        "../../js/kauf-auswahl.js?v=at",
+        "../../js/produkt.js?v=ag",
+        "../../js/bestellen.js"
+      ]
+    },
+    "produkt/zubehoer-10058-3/index.html": {
+      "title": "Multifunktionspalette TP20 2,2 m – AMK Engelhardt",
+      "description": "2200 mm · 145 kg",
+      "h1": "Multifunktionspalette TP20 2,2 m",
+      "lead": [],
+      "preis": "Preis auf Anfrage",
+      "crumbs": [
+        "Start",
+        "Kaufen",
+        "Multifunktionspalette TP20 2,2 m"
+      ],
+      "img": {
+        "src": "../../images/produkte/zubehoer-10058-3.webp",
+        "srcset": "../../images/produkte/zubehoer-10058-3-640.webp 640w, ../../images/produkte/zubehoer-10058-3.webp 1200w",
+        "sizes": "(min-width: 800px) 46vw, 100vw",
+        "width": "1200",
+        "height": "900",
+        "alt": "Multifunktionspalette TP20 2,2 m"
+      },
+      "specs": [
+        [
+          "Länge",
+          "2200 mm"
+        ],
+        [
+          "Gewicht",
+          "145 kg"
+        ]
+      ],
+      "texte": [],
+      "pdf": "",
+      "form": {
+        "typ": "order",
+        "slug": "zubehoer-10058-3",
+        "name": "Multifunktionspalette TP20 2,2 m",
+        "bild": "images/produkte/zubehoer-10058-3.webp",
+        "kat": "bauzaun"
+      },
+      "skripte": [
+        "../../js/nav.js?v=an",
+        "../../js/merkzettel.js",
+        "../../js/zeitraum.js",
+        "../../js/galerie.js?v=af",
+        "../../js/kauf-store.js?v=au",
+        "../../js/kauf-auswahl.js?v=at",
+        "../../js/produkt.js?v=ag",
+        "../../js/bestellen.js"
+      ]
+    },
+    "produkt/zubehoer-10059-5/index.html": {
+      "title": "Mobilzaun- Palette TP30 3.5m Vollprofil – AMK Engelhardt",
+      "description": "3500 mm · 121 kg",
+      "h1": "Mobilzaun- Palette TP30 3.5m Vollprofil",
+      "lead": [
+        "Transportpalette TP30 – Volles Profil – von allen 4 Seiten befahrbar ."
+      ],
+      "preis": "Preis auf Anfrage",
+      "crumbs": [
+        "Start",
+        "Kaufen",
+        "Mobilzaun- Palette TP30 3.5m Vollprofil"
+      ],
+      "img": {
+        "src": "../../images/produkte/zubehoer-10059-5.webp",
+        "srcset": "../../images/produkte/zubehoer-10059-5-640.webp 640w, ../../images/produkte/zubehoer-10059-5.webp 1200w",
+        "sizes": "(min-width: 800px) 46vw, 100vw",
+        "width": "1200",
+        "height": "900",
+        "alt": "Mobilzaun- Palette TP30 3.5m Vollprofil"
+      },
+      "specs": [
+        [
+          "Länge",
+          "3500 mm"
+        ],
+        [
+          "Gewicht",
+          "121 kg"
+        ]
+      ],
+      "texte": [
+        "Transportpalette TP30 – Volles Profil – von allen 4 Seiten befahrbar . Dies ist das Modell 10059.5 für die Lagerung und den Transport von 30 Zaunelementen mit der Länge 3,5m . Das Gewicht der Palette beträgt 121 kg."
+      ],
+      "pdf": "",
+      "form": {
+        "typ": "order",
+        "slug": "zubehoer-10059-5",
+        "name": "Mobilzaun- Palette TP30 3.5m Vollprofil",
+        "bild": "images/produkte/zubehoer-10059-5.webp",
+        "kat": "bauzaun"
+      },
+      "skripte": [
+        "../../js/nav.js?v=an",
+        "../../js/merkzettel.js",
+        "../../js/zeitraum.js",
+        "../../js/galerie.js?v=af",
+        "../../js/kauf-store.js?v=au",
+        "../../js/kauf-auswahl.js?v=at",
+        "../../js/produkt.js?v=ag",
+        "../../js/bestellen.js"
+      ]
+    },
+    "produkt/zubehoer-10059-7/index.html": {
+      "title": "Multifunktionspalette TP30 – AMK Engelhardt",
+      "description": "3500 mm · 171 kg",
+      "h1": "Multifunktionspalette TP30",
+      "lead": [
+        "30 Zaunfelder + 31 Bauzaunfüße + Verbindungsschellen in einer Palette Die 10059.7 ist eine multifunktionale Transportpalette, die für die Lagerung und den Transport von Zaunfeldern mit einer Länge von 3,5 m vorbereite…"
+      ],
+      "preis": "Preis auf Anfrage",
+      "crumbs": [
+        "Start",
+        "Kaufen",
+        "Multifunktionspalette TP30"
+      ],
+      "img": {
+        "src": "../../images/produkte/zubehoer-10059-7.webp",
+        "srcset": "../../images/produkte/zubehoer-10059-7-640.webp 640w, ../../images/produkte/zubehoer-10059-7.webp 1200w",
+        "sizes": "(min-width: 800px) 46vw, 100vw",
+        "width": "1200",
+        "height": "900",
+        "alt": "Multifunktionspalette TP30"
+      },
+      "specs": [
+        [
+          "Länge",
+          "3500 mm"
+        ],
+        [
+          "Gewicht",
+          "171 kg"
+        ]
+      ],
+      "texte": [
+        "30 Zaunfelder + 31 Bauzaunfüße + Verbindungsschellen in einer Palette Die 10059.7 ist eine multifunktionale Transportpalette, die für die Lagerung und den Transport von Zaunfeldern mit einer Länge von 3,5 m vorbereitet ist. Das Gewicht einer Palette beträgt 171 kg."
+      ],
+      "pdf": "",
+      "form": {
+        "typ": "order",
+        "slug": "zubehoer-10059-7",
+        "name": "Multifunktionspalette TP30",
+        "bild": "images/produkte/zubehoer-10059-7.webp",
+        "kat": "bauzaun"
+      },
+      "skripte": [
+        "../../js/nav.js?v=an",
+        "../../js/merkzettel.js",
+        "../../js/zeitraum.js",
+        "../../js/galerie.js?v=af",
+        "../../js/kauf-store.js?v=au",
+        "../../js/kauf-auswahl.js?v=at",
+        "../../js/produkt.js?v=ag",
+        "../../js/bestellen.js"
+      ]
+    },
+    "produkt/zubehoer-10062/index.html": {
+      "title": "Mobilzaun- Palette für Absperrgitter – AMK Engelhardt",
+      "description": "69 kg",
+      "h1": "Mobilzaun- Palette für Absperrgitter",
+      "lead": [
+        "Das Modell 10062 ist Transportgestell für die Lagerung und den Transport von 80-100 Absperrgittern."
+      ],
+      "preis": "Preis auf Anfrage",
+      "crumbs": [
+        "Start",
+        "Kaufen",
+        "Mobilzaun- Palette für Absperrgitter"
+      ],
+      "img": {
+        "src": "../../images/produkte/zubehoer-10062.webp",
+        "srcset": "../../images/produkte/zubehoer-10062-640.webp 640w, ../../images/produkte/zubehoer-10062.webp 1200w",
+        "sizes": "(min-width: 800px) 46vw, 100vw",
+        "width": "1200",
+        "height": "900",
+        "alt": "Mobilzaun- Palette für Absperrgitter"
+      },
+      "specs": [
+        [
+          "Gewicht",
+          "69 kg"
+        ]
+      ],
+      "texte": [
+        "Das Modell 10062 ist Transportgestell für die Lagerung und den Transport von 80-100 Absperrgittern. Das Gewicht der Palette beträgt 69 kg"
+      ],
+      "pdf": "",
+      "form": {
+        "typ": "order",
+        "slug": "zubehoer-10062",
+        "name": "Mobilzaun- Palette für Absperrgitter",
+        "bild": "images/produkte/zubehoer-10062.webp",
+        "kat": "bauzaun"
+      },
+      "skripte": [
+        "../../js/nav.js?v=an",
+        "../../js/merkzettel.js",
+        "../../js/zeitraum.js",
+        "../../js/galerie.js?v=af",
+        "../../js/kauf-store.js?v=au",
+        "../../js/kauf-auswahl.js?v=at",
+        "../../js/produkt.js?v=ag",
+        "../../js/bestellen.js"
+      ]
+    },
+    "produkt/zubehoer-10063/index.html": {
+      "title": "Mobilzaun- Palette TP30 – AMK Engelhardt",
+      "description": "76 kg",
+      "h1": "Mobilzaun- Palette TP30",
+      "lead": [
+        "Transportpalette TP30, Modell 10063 für die Lagerung und den Transport von 30 Mobilzäunen mit einer Länge von 2,2m, Gewicht 76 kg."
+      ],
+      "preis": "Preis auf Anfrage",
+      "crumbs": [
+        "Start",
+        "Kaufen",
+        "Mobilzaun- Palette TP30"
+      ],
+      "img": {
+        "src": "../../images/produkte/zubehoer-10063.webp",
+        "srcset": "../../images/produkte/zubehoer-10063-640.webp 640w, ../../images/produkte/zubehoer-10063.webp 1200w",
+        "sizes": "(min-width: 800px) 46vw, 100vw",
+        "width": "1200",
+        "height": "900",
+        "alt": "Mobilzaun- Palette TP30"
+      },
+      "specs": [
+        [
+          "Gewicht",
+          "76 kg"
+        ]
+      ],
+      "texte": [
+        "Transportpalette TP30, Modell 10063 für die Lagerung und den Transport von 30 Mobilzäunen mit einer Länge von 2,2m, Gewicht 76 kg."
+      ],
+      "pdf": "",
+      "form": {
+        "typ": "order",
+        "slug": "zubehoer-10063",
+        "name": "Mobilzaun- Palette TP30",
+        "bild": "images/produkte/zubehoer-10063.webp",
+        "kat": "bauzaun"
+      },
+      "skripte": [
+        "../../js/nav.js?v=an",
+        "../../js/merkzettel.js",
+        "../../js/zeitraum.js",
+        "../../js/galerie.js?v=af",
+        "../../js/kauf-store.js?v=au",
+        "../../js/kauf-auswahl.js?v=at",
+        "../../js/produkt.js?v=ag",
+        "../../js/bestellen.js"
+      ]
+    },
+    "produkt/zubehoer-10066/index.html": {
+      "title": "Bodenplatte 25x50 – AMK Engelhardt",
+      "description": "11 kg",
+      "h1": "Bodenplatte 25x50",
+      "lead": [],
+      "preis": "Preis auf Anfrage",
+      "crumbs": [
+        "Start",
+        "Kaufen",
+        "Bodenplatte 25x50"
+      ],
+      "img": {
+        "src": "../../images/produkte/zubehoer-10066.webp",
+        "srcset": "../../images/produkte/zubehoer-10066-640.webp 640w, ../../images/produkte/zubehoer-10066.webp 1200w",
+        "sizes": "(min-width: 800px) 46vw, 100vw",
+        "width": "1200",
+        "height": "900",
+        "alt": "Bodenplatte 25x50"
+      },
+      "specs": [
+        [
+          "Gewicht",
+          "11 kg"
+        ]
+      ],
+      "texte": [],
+      "pdf": "",
+      "form": {
+        "typ": "order",
+        "slug": "zubehoer-10066",
+        "name": "Bodenplatte 25x50",
+        "bild": "images/produkte/zubehoer-10066.webp",
+        "kat": "bauzaun"
+      },
+      "skripte": [
+        "../../js/nav.js?v=an",
+        "../../js/merkzettel.js",
+        "../../js/zeitraum.js",
+        "../../js/galerie.js?v=af",
         "../../js/kauf-store.js?v=au",
         "../../js/kauf-auswahl.js?v=at",
         "../../js/produkt.js?v=ag",
@@ -7796,7 +10000,320 @@
         "../../js/nav.js?v=an",
         "../../js/merkzettel.js",
         "../../js/zeitraum.js",
-        "../../js/galerie.js?v=ae",
+        "../../js/galerie.js?v=af",
+        "../../js/kauf-store.js?v=au",
+        "../../js/kauf-auswahl.js?v=at",
+        "../../js/produkt.js?v=ag",
+        "../../js/bestellen.js"
+      ]
+    },
+    "produkt/zubehoer-10066-2/index.html": {
+      "title": "Mobilzaunplatte – AMK Engelhardt",
+      "description": "Mobilzaunplatte",
+      "h1": "Mobilzaunplatte",
+      "lead": [],
+      "preis": "Preis auf Anfrage",
+      "crumbs": [
+        "Start",
+        "Kaufen",
+        "Mobilzaunplatte"
+      ],
+      "img": {
+        "src": "../../images/produkte/zubehoer-10066-2.webp",
+        "srcset": "../../images/produkte/zubehoer-10066-2-640.webp 640w, ../../images/produkte/zubehoer-10066-2.webp 1200w",
+        "sizes": "(min-width: 800px) 46vw, 100vw",
+        "width": "1200",
+        "height": "900",
+        "alt": "Mobilzaunplatte"
+      },
+      "specs": [],
+      "texte": [],
+      "pdf": "",
+      "form": {
+        "typ": "order",
+        "slug": "zubehoer-10066-2",
+        "name": "Mobilzaunplatte",
+        "bild": "images/produkte/zubehoer-10066-2.webp",
+        "kat": "bauzaun"
+      },
+      "skripte": [
+        "../../js/nav.js?v=an",
+        "../../js/merkzettel.js",
+        "../../js/zeitraum.js",
+        "../../js/galerie.js?v=af",
+        "../../js/kauf-store.js?v=au",
+        "../../js/kauf-auswahl.js?v=at",
+        "../../js/produkt.js?v=ag",
+        "../../js/bestellen.js"
+      ]
+    },
+    "produkt/zubehoer-10067/index.html": {
+      "title": "Verzinkter Rahmen / Bodenrahmen (Name aus Foto, unbestätigt) – AMK Engelhardt",
+      "description": "Verzinkter Rahmen / Bodenrahmen (Name aus Foto, unbestätigt)",
+      "h1": "Verzinkter Rahmen / Bodenrahmen (Name aus Foto, unbestätigt)",
+      "lead": [],
+      "preis": "Preis auf Anfrage",
+      "crumbs": [
+        "Start",
+        "Kaufen",
+        "Verzinkter Rahmen / Bodenrahmen (Name aus Foto, unbestätigt)"
+      ],
+      "img": {
+        "src": "../../images/produkte/zubehoer-10067.webp",
+        "srcset": "../../images/produkte/zubehoer-10067-640.webp 640w, ../../images/produkte/zubehoer-10067.webp 1200w",
+        "sizes": "(min-width: 800px) 46vw, 100vw",
+        "width": "1200",
+        "height": "900",
+        "alt": "Verzinkter Rahmen / Bodenrahmen (Name aus Foto, unbestätigt)"
+      },
+      "specs": [],
+      "texte": [],
+      "pdf": "",
+      "form": {
+        "typ": "order",
+        "slug": "zubehoer-10067",
+        "name": "Verzinkter Rahmen / Bodenrahmen (Name aus Foto, unbestätigt)",
+        "bild": "images/produkte/zubehoer-10067.webp",
+        "kat": "bauzaun"
+      },
+      "skripte": [
+        "../../js/nav.js?v=an",
+        "../../js/merkzettel.js",
+        "../../js/zeitraum.js",
+        "../../js/galerie.js?v=af",
+        "../../js/kauf-store.js?v=au",
+        "../../js/kauf-auswahl.js?v=at",
+        "../../js/produkt.js?v=ag",
+        "../../js/bestellen.js"
+      ]
+    },
+    "produkt/zubehoer-10072/index.html": {
+      "title": "Mobilzaun- Palette für Bühnengitter – AMK Engelhardt",
+      "description": "40 kg",
+      "h1": "Mobilzaun- Palette für Bühnengitter",
+      "lead": [
+        "Modell 10072 ist ein Transportgestell, die für die Lagerung und den Transport von Bühnenabsperrungen bestimmt ist."
+      ],
+      "preis": "Preis auf Anfrage",
+      "crumbs": [
+        "Start",
+        "Kaufen",
+        "Mobilzaun- Palette für Bühnengitter"
+      ],
+      "img": {
+        "src": "../../images/produkte/zubehoer-10072.webp",
+        "srcset": "../../images/produkte/zubehoer-10072-640.webp 640w, ../../images/produkte/zubehoer-10072.webp 1200w",
+        "sizes": "(min-width: 800px) 46vw, 100vw",
+        "width": "1200",
+        "height": "900",
+        "alt": "Mobilzaun- Palette für Bühnengitter"
+      },
+      "specs": [
+        [
+          "Gewicht",
+          "40 kg"
+        ]
+      ],
+      "texte": [
+        "Modell 10072 ist ein Transportgestell, die für die Lagerung und den Transport von Bühnenabsperrungen bestimmt ist. Das Gewicht der Palette beträgt 40 kg."
+      ],
+      "pdf": "",
+      "form": {
+        "typ": "order",
+        "slug": "zubehoer-10072",
+        "name": "Mobilzaun- Palette für Bühnengitter",
+        "bild": "images/produkte/zubehoer-10072.webp",
+        "kat": "bauzaun"
+      },
+      "skripte": [
+        "../../js/nav.js?v=an",
+        "../../js/merkzettel.js",
+        "../../js/zeitraum.js",
+        "../../js/galerie.js?v=af",
+        "../../js/kauf-store.js?v=au",
+        "../../js/kauf-auswahl.js?v=at",
+        "../../js/produkt.js?v=ag",
+        "../../js/bestellen.js"
+      ]
+    },
+    "produkt/zubehoer-10072-1/index.html": {
+      "title": "Mobilzaun- Palette für einen Polizeizaun – AMK Engelhardt",
+      "description": "40 kg",
+      "h1": "Mobilzaun- Palette für einen Polizeizaun",
+      "lead": [
+        "Das Modell 10072 ist ein Transportgestell, das für die Lagerung und den Transport klappbarer Polizeigitter bestimmt ist."
+      ],
+      "preis": "Preis auf Anfrage",
+      "crumbs": [
+        "Start",
+        "Kaufen",
+        "Mobilzaun- Palette für einen Polizeizaun"
+      ],
+      "img": {
+        "src": "../../images/produkte/zubehoer-10072-1.webp",
+        "srcset": "../../images/produkte/zubehoer-10072-1-640.webp 640w, ../../images/produkte/zubehoer-10072-1.webp 1200w",
+        "sizes": "(min-width: 800px) 46vw, 100vw",
+        "width": "1200",
+        "height": "900",
+        "alt": "Mobilzaun- Palette für einen Polizeizaun"
+      },
+      "specs": [
+        [
+          "Gewicht",
+          "40 kg"
+        ]
+      ],
+      "texte": [
+        "Das Modell 10072 ist ein Transportgestell, das für die Lagerung und den Transport klappbarer Polizeigitter bestimmt ist. Das Gewicht der Palette beträgt 40 kg."
+      ],
+      "pdf": "",
+      "form": {
+        "typ": "order",
+        "slug": "zubehoer-10072-1",
+        "name": "Mobilzaun- Palette für einen Polizeizaun",
+        "bild": "images/produkte/zubehoer-10072-1.webp",
+        "kat": "bauzaun"
+      },
+      "skripte": [
+        "../../js/nav.js?v=an",
+        "../../js/merkzettel.js",
+        "../../js/zeitraum.js",
+        "../../js/galerie.js?v=af",
+        "../../js/kauf-store.js?v=au",
+        "../../js/kauf-auswahl.js?v=at",
+        "../../js/produkt.js?v=ag",
+        "../../js/bestellen.js"
+      ]
+    },
+    "produkt/zubehoer-10072-2/index.html": {
+      "title": "Lagergestell für Bühnengitter, horizontal – AMK Engelhardt",
+      "description": "78 kg",
+      "h1": "Lagergestell für Bühnengitter, horizontal",
+      "lead": [],
+      "preis": "Preis auf Anfrage",
+      "crumbs": [
+        "Start",
+        "Kaufen",
+        "Lagergestell für Bühnengitter, horizontal"
+      ],
+      "img": {
+        "src": "../../images/produkte/zubehoer-10072-2.webp",
+        "srcset": "../../images/produkte/zubehoer-10072-2-640.webp 640w, ../../images/produkte/zubehoer-10072-2.webp 1200w",
+        "sizes": "(min-width: 800px) 46vw, 100vw",
+        "width": "1200",
+        "height": "900",
+        "alt": "Lagergestell für Bühnengitter, horizontal"
+      },
+      "specs": [
+        [
+          "Gewicht",
+          "78 kg"
+        ]
+      ],
+      "texte": [],
+      "pdf": "",
+      "form": {
+        "typ": "order",
+        "slug": "zubehoer-10072-2",
+        "name": "Lagergestell für Bühnengitter, horizontal",
+        "bild": "images/produkte/zubehoer-10072-2.webp",
+        "kat": "bauzaun"
+      },
+      "skripte": [
+        "../../js/nav.js?v=an",
+        "../../js/merkzettel.js",
+        "../../js/zeitraum.js",
+        "../../js/galerie.js?v=af",
+        "../../js/kauf-store.js?v=au",
+        "../../js/kauf-auswahl.js?v=at",
+        "../../js/produkt.js?v=ag",
+        "../../js/bestellen.js"
+      ]
+    },
+    "produkt/zubehoer-10072-3/index.html": {
+      "title": "Mobilzaun-Palette für nicht klappbare Polizeigitter – AMK Engelhardt",
+      "description": "100 kg",
+      "h1": "Mobilzaun-Palette für nicht klappbare Polizeigitter",
+      "lead": [],
+      "preis": "Preis auf Anfrage",
+      "crumbs": [
+        "Start",
+        "Kaufen",
+        "Mobilzaun-Palette für nicht klappbare Polizeigitter"
+      ],
+      "img": {
+        "src": "../../images/produkte/zubehoer-10072-3.webp",
+        "srcset": "../../images/produkte/zubehoer-10072-3-640.webp 640w, ../../images/produkte/zubehoer-10072-3.webp 1200w",
+        "sizes": "(min-width: 800px) 46vw, 100vw",
+        "width": "1200",
+        "height": "900",
+        "alt": "Mobilzaun-Palette für nicht klappbare Polizeigitter"
+      },
+      "specs": [
+        [
+          "Gewicht",
+          "100 kg"
+        ]
+      ],
+      "texte": [],
+      "pdf": "",
+      "form": {
+        "typ": "order",
+        "slug": "zubehoer-10072-3",
+        "name": "Mobilzaun-Palette für nicht klappbare Polizeigitter",
+        "bild": "images/produkte/zubehoer-10072-3.webp",
+        "kat": "bauzaun"
+      },
+      "skripte": [
+        "../../js/nav.js?v=an",
+        "../../js/merkzettel.js",
+        "../../js/zeitraum.js",
+        "../../js/galerie.js?v=af",
+        "../../js/kauf-store.js?v=au",
+        "../../js/kauf-auswahl.js?v=at",
+        "../../js/produkt.js?v=ag",
+        "../../js/bestellen.js"
+      ]
+    },
+    "produkt/zubehoer-10077/index.html": {
+      "title": "Ständer Holzbauzaun – AMK Engelhardt",
+      "description": "14,2 kg",
+      "h1": "Ständer Holzbauzaun",
+      "lead": [],
+      "preis": "Preis auf Anfrage",
+      "crumbs": [
+        "Start",
+        "Kaufen",
+        "Ständer Holzbauzaun"
+      ],
+      "img": {
+        "src": "../../images/produkte/zubehoer-10077.webp",
+        "srcset": "../../images/produkte/zubehoer-10077-640.webp 640w, ../../images/produkte/zubehoer-10077.webp 1200w",
+        "sizes": "(min-width: 800px) 46vw, 100vw",
+        "width": "1200",
+        "height": "900",
+        "alt": "Ständer Holzbauzaun"
+      },
+      "specs": [
+        [
+          "Gewicht",
+          "14,2 kg"
+        ]
+      ],
+      "texte": [],
+      "pdf": "",
+      "form": {
+        "typ": "order",
+        "slug": "zubehoer-10077",
+        "name": "Ständer Holzbauzaun",
+        "bild": "images/produkte/zubehoer-10077.webp",
+        "kat": "bauzaun"
+      },
+      "skripte": [
+        "../../js/nav.js?v=an",
+        "../../js/merkzettel.js",
+        "../../js/zeitraum.js",
+        "../../js/galerie.js?v=af",
         "../../js/kauf-store.js?v=au",
         "../../js/kauf-auswahl.js?v=at",
         "../../js/produkt.js?v=ag",

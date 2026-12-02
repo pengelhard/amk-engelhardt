@@ -1,0 +1,64 @@
+{
+  "artikelnummer": "10046",
+  "name": "Holztor (Name aus Foto/Dateiname „Brama drewniana“, unbestätigt)",
+  "slug": "tor-10046",
+  "kategorie": "Bauzaun & Absperrgitter",
+  "unterkategorie": "Türen & Tore",
+  "mieten": true,
+  "kaufen": true,
+  "status": "ausgeblendet",
+  "einzelstueck": false,
+  "preis": null,
+  "kurzbeschreibung": "",
+  "kurzmass": "",
+  "beschreibung": "",
+  "technische_daten": [],
+  "bilder": [
+    {
+      "pfad": "images/produkte/tor-10046.webp",
+      "alt": "Holztor (Name aus Foto/Dateiname „Brama drewniana“, unbestätigt)",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/tor-10046-640.webp"
+    },
+    {
+      "pfad": "images/produkte/tor-10046-2.webp",
+      "alt": "Holztor (Name aus Foto/Dateiname „Brama drewniana“, unbestätigt)",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/tor-10046-2-640.webp"
+    },
+    {
+      "pfad": "images/produkte/tor-10046-3.webp",
+      "alt": "Holztor (Name aus Foto/Dateiname „Brama drewniana“, unbestätigt)",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/tor-10046-3-640.webp"
+    },
+    {
+      "pfad": "images/produkte/tor-10046-4.webp",
+      "alt": "Holztor (Name aus Foto/Dateiname „Brama drewniana“, unbestätigt)",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/tor-10046-4-640.webp"
+    },
+    {
+      "pfad": "images/produkte/tor-10046-5.webp",
+      "alt": "Holztor (Name aus Foto/Dateiname „Brama drewniana“, unbestätigt)",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/tor-10046-5-640.webp"
+    }
+  ],
+  "zubehoer": [],
+  "varianten": [],
+  "sortierung": 2078,
+  "quelle": "",
+  "abschnitt": "Tore",
+  "liste": false,
+  "seite": true,
+  "layout": "standard",
+  "bildzuschnitt": "klein",
+  "herkunft": "kk-katalog",
+  "hinweis": "Nur Foto"
+}

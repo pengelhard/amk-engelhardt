@@ -1,0 +1,44 @@
+{
+  "artikelnummer": "10072.3",
+  "name": "Mobilzaun-Palette für nicht klappbare Polizeigitter",
+  "slug": "zubehoer-10072-3",
+  "kategorie": "Bauzaun & Absperrgitter",
+  "unterkategorie": "Zaunzubehör",
+  "mieten": true,
+  "kaufen": true,
+  "status": "ausgeblendet",
+  "einzelstueck": false,
+  "preis": null,
+  "kurzbeschreibung": "",
+  "kurzmass": "100 kg",
+  "beschreibung": "",
+  "technische_daten": [
+    {
+      "schluessel": "Gewicht",
+      "wert": "100 kg"
+    }
+  ],
+  "bilder": [
+    {
+      "pfad": "images/produkte/zubehoer-10072-3.webp",
+      "alt": "Mobilzaun-Palette für nicht klappbare Polizeigitter",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/zubehoer-10072-3-640.webp"
+    }
+  ],
+  "zubehoer": [],
+  "varianten": [
+    "10072",
+    "10072.1",
+    "10072.2"
+  ],
+  "sortierung": 2114,
+  "quelle": "https://kkservice.pl/download/kkservice_katalog.pdf",
+  "abschnitt": "Zubehör",
+  "liste": true,
+  "seite": true,
+  "layout": "standard",
+  "bildzuschnitt": "klein",
+  "herkunft": "kk-katalog"
+}

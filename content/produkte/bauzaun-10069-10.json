@@ -45,6 +45,48 @@
       "breite": 1200,
       "hoehe": 821,
       "klein": "images/kk/bauzaun-10069-10-640.webp"
+    },
+    {
+      "pfad": "images/produkte/bauzaun-10069-10-kk-1.webp",
+      "alt": "Mobilzaun Profi Press 3.5 m x 2.0 m",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/bauzaun-10069-10-kk-1-640.webp"
+    },
+    {
+      "pfad": "images/produkte/bauzaun-10069-10-kk-2.webp",
+      "alt": "Mobilzaun Profi Press 3.5 m x 2.0 m",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/bauzaun-10069-10-kk-2-640.webp"
+    },
+    {
+      "pfad": "images/produkte/bauzaun-10069-10-kk-3.webp",
+      "alt": "Mobilzaun Profi Press 3.5 m x 2.0 m",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/bauzaun-10069-10-kk-3-640.webp"
+    },
+    {
+      "pfad": "images/produkte/bauzaun-10069-10-kk-4.webp",
+      "alt": "Mobilzaun Profi Press 3.5 m x 2.0 m",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/bauzaun-10069-10-kk-4-640.webp"
+    },
+    {
+      "pfad": "images/produkte/bauzaun-10069-10-kk-5.webp",
+      "alt": "Mobilzaun Profi Press 3.5 m x 2.0 m",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/bauzaun-10069-10-kk-5-640.webp"
+    },
+    {
+      "pfad": "images/produkte/bauzaun-10069-10-kk-6.webp",
+      "alt": "Mobilzaun Profi Press 3.5 m x 2.0 m",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/bauzaun-10069-10-kk-6-640.webp"
     }
   ],
   "zubehoer": [],
@@ -98,7 +140,7 @@
     "quelle": "https://kkservice.de/wp-content/uploads/2026/03/10069.10.webp",
     "seite": "https://kkservice.de/vorverzinkte-zaune/",
     "code": "10069.10",
-    "rechte": "Nutzungsrecht in Klärung",
+    "rechte": "freigegeben (KK Service)",
     "preis": null,
     "bestand": null,
     "shop": "bauzaune",

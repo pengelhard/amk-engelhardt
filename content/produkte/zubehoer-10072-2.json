@@ -1,0 +1,58 @@
+{
+  "artikelnummer": "10072.2",
+  "name": "Lagergestell für Bühnengitter, horizontal",
+  "slug": "zubehoer-10072-2",
+  "kategorie": "Bauzaun & Absperrgitter",
+  "unterkategorie": "Zaunzubehör",
+  "mieten": true,
+  "kaufen": true,
+  "status": "ausgeblendet",
+  "einzelstueck": false,
+  "preis": null,
+  "kurzbeschreibung": "",
+  "kurzmass": "78 kg",
+  "beschreibung": "",
+  "technische_daten": [
+    {
+      "schluessel": "Gewicht",
+      "wert": "78 kg"
+    }
+  ],
+  "bilder": [
+    {
+      "pfad": "images/produkte/zubehoer-10072-2.webp",
+      "alt": "Lagergestell für Bühnengitter, horizontal",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/zubehoer-10072-2-640.webp"
+    },
+    {
+      "pfad": "images/produkte/zubehoer-10072-2-2.webp",
+      "alt": "Lagergestell für Bühnengitter, horizontal",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/zubehoer-10072-2-2-640.webp"
+    },
+    {
+      "pfad": "images/produkte/zubehoer-10072-2-3.webp",
+      "alt": "Lagergestell für Bühnengitter, horizontal",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/zubehoer-10072-2-3-640.webp"
+    }
+  ],
+  "zubehoer": [],
+  "varianten": [
+    "10072",
+    "10072.1",
+    "10072.3"
+  ],
+  "sortierung": 2113,
+  "quelle": "https://kkservice.pl/download/kkservice_katalog.pdf",
+  "abschnitt": "Zubehör",
+  "liste": true,
+  "seite": true,
+  "layout": "standard",
+  "bildzuschnitt": "klein",
+  "herkunft": "kk-katalog"
+}

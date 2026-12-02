@@ -89,6 +89,7 @@
     buehne: "Bühne",
     schranken: "Schranken",
     baken: "Baken",
+    schilderstand: "Schilder",
     hochlader: "Hochlader",
     plane: "Planenanhänger",
     koffer: "Kofferanhänger",
@@ -198,6 +199,8 @@
     var kat = link.getAttribute("data-kat") || "";
     var teil = link.getAttribute("data-teil") || "";
     if (ZEICHEN_TEIL[teil]) return false;
+    var artName = TEIL_ART[kat || teil] || "";
+    if (artName === "Hochlader" || artName === "Planenanhänger" || artName === "Kofferanhänger" || artName === "Fahrzeugtransporter" || artName === "Kühlanhänger") return true;
     var art = TEIL_ART[kat || teil] || "";
     var i;
     for (i = 0; i < katalog.length; i++) {
@@ -635,7 +638,8 @@
       document.querySelectorAll("#kauf-stapel article.kauf-produkt, #schilder-bereich article.kauf-produkt").forEach(function (el) {
         if (!el.hidden && !elternVersteckt(el)) n += 1;
       });
-      if (empty) empty.hidden = n !== 0;
+      var hinweis = document.querySelector("#kauf-stapel [data-gruppe-stapel]:not([hidden]) .sortiment-hinweis, #schilder-bereich:not([hidden]) .sortiment-hinweis");
+      if (empty) empty.hidden = n !== 0 || !!hinweis;
     }
     maleLeiste();
     schriftSync();

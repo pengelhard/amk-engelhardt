@@ -33,6 +33,13 @@
       "breite": 500,
       "hoehe": 255,
       "klein": "images/schranke-rotweiss-640.webp"
+    },
+    {
+      "pfad": "images/produkte/schranke-10024-3-kk-1.webp",
+      "alt": "Kunststoff Schrankenzaun mit Folie RA2, TL geprüft",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/schranke-10024-3-kk-1-640.webp"
     }
   ],
   "zubehoer": [],

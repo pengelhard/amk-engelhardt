@@ -45,6 +45,13 @@
       "breite": 1200,
       "hoehe": 675,
       "klein": "images/kk/bauzaun-10074-0-640.webp"
+    },
+    {
+      "pfad": "images/produkte/bauzaun-10074-0-kk-1.webp",
+      "alt": "Mobilzaun Profi Business 2.2 x 1.2 H/Ö vollfeuerverzinkt",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/bauzaun-10074-0-kk-1-640.webp"
     }
   ],
   "zubehoer": [],
@@ -98,7 +105,7 @@
     "quelle": "https://kkservice.de/wp-content/uploads/2024/09/10074.0-1280-x-720-1.webp",
     "seite": "https://kkservice.de/1-2m-zaune/",
     "code": "10074.0",
-    "rechte": "Nutzungsrecht in Klärung",
+    "rechte": "freigegeben (KK Service)",
     "preis": null,
     "bestand": null,
     "shop": "bauzaune",

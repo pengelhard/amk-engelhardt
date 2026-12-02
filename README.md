@@ -147,7 +147,7 @@ Impressum und Datenschutz sind neu geschrieben. Eine USt-IdNr. steht auf der Sei
 
 ## Beispielpreise der Anhänger
 
-Auf den Seiten steht bei Anhängern nur „Preis auf Anfrage“. Frühere Beispielbeträge (25 € pro Tag, 79 € pro Wochenende, Kauf 1.190 €, 2.450 € und 980 €) sind erfunden und nicht mehr sichtbar. 120 € pro Woche bleibt entfallen. Maße, Zuladung, Zulassung und Lieferzeit der Anhänger stehen ebenfalls nicht auf den Seiten, solange sie nicht von AMK belegt sind. Bildrechte stehen in `docs/bildquellen.md`. Produktfotos von Bauzaun, Zubehör und Absperrgittern: Nutzungsrecht in Klärung. Preise bleiben „Preis auf Anfrage“.
+Auf den Seiten steht bei Anhängern nur „Preis auf Anfrage“. Frühere Beispielbeträge (25 € pro Tag, 79 € pro Wochenende, Kauf 1.190 €, 2.450 € und 980 €) sind erfunden und nicht mehr sichtbar. 120 € pro Woche bleibt entfallen. Maße, Zuladung, Zulassung und Lieferzeit der Anhänger stehen ebenfalls nicht auf den Seiten, solange sie nicht von AMK belegt sind. Bildrechte stehen in `docs/bildquellen.md`. Produktfotos von Bauzaun, Zubehör und Absperrgittern: freigegeben (KK Service). Preise bleiben „Preis auf Anfrage“.
 
 Ein VDE-Badge gibt es nicht. TL steht an den Schrankenzäunen nur für die Folie.
 

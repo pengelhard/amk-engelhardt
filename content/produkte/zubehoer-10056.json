@@ -1,0 +1,35 @@
+{
+  "artikelnummer": "10056",
+  "name": "Metall-Flachfuß",
+  "slug": "zubehoer-10056",
+  "kategorie": "Bauzaun & Absperrgitter",
+  "unterkategorie": "Zaunzubehör",
+  "mieten": true,
+  "kaufen": true,
+  "status": "ausgeblendet",
+  "einzelstueck": false,
+  "preis": null,
+  "kurzbeschreibung": "",
+  "kurzmass": "",
+  "beschreibung": "",
+  "technische_daten": [],
+  "bilder": [
+    {
+      "pfad": "images/produkte/zubehoer-10056.webp",
+      "alt": "Metall-Flachfuß",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/zubehoer-10056-640.webp"
+    }
+  ],
+  "zubehoer": [],
+  "varianten": [],
+  "sortierung": 2086,
+  "quelle": "https://kkservice.at/zubehor/",
+  "abschnitt": "Zubehör",
+  "liste": true,
+  "seite": true,
+  "layout": "standard",
+  "bildzuschnitt": "klein",
+  "herkunft": "kk-katalog"
+}

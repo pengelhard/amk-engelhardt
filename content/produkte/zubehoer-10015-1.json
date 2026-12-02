@@ -1,0 +1,46 @@
+{
+  "artikelnummer": "10015.1",
+  "name": "Mobilzaun- Palette TP26 Vollprofil",
+  "slug": "zubehoer-10015-1",
+  "kategorie": "Bauzaun & Absperrgitter",
+  "unterkategorie": "Zaunzubehör",
+  "mieten": true,
+  "kaufen": true,
+  "status": "ausgeblendet",
+  "einzelstueck": false,
+  "preis": null,
+  "kurzbeschreibung": "Transportpalette TP26 – Modell 10015.1 aus Vollprofil – von allen 4 Seiten befahrbar , ideal für die Lagerung und den Transport von 26 Zaunfeldern mit der Länge 3,5m.",
+  "kurzmass": "3500mm · 111 kg",
+  "beschreibung": "Transportpalette TP26 – Modell 10015.1 aus Vollprofil – von allen 4 Seiten befahrbar , ideal für die Lagerung und den Transport von 26 Zaunfeldern mit der Länge 3,5m. Das Gewicht der Palette beträgt 111 kg.",
+  "technische_daten": [
+    {
+      "schluessel": "Länge",
+      "wert": "3500mm"
+    },
+    {
+      "schluessel": "Gewicht",
+      "wert": "111 kg"
+    }
+  ],
+  "bilder": [
+    {
+      "pfad": "images/produkte/zubehoer-10015-1.webp",
+      "alt": "Mobilzaun- Palette TP26 Vollprofil",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/zubehoer-10015-1-640.webp"
+    }
+  ],
+  "zubehoer": [],
+  "varianten": [
+    "10015"
+  ],
+  "sortierung": 2029,
+  "quelle": "https://kkservice.at/mobilzaun-paletten/",
+  "abschnitt": "Zubehör",
+  "liste": true,
+  "seite": true,
+  "layout": "standard",
+  "bildzuschnitt": "klein",
+  "herkunft": "kk-katalog"
+}

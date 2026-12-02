@@ -74,7 +74,7 @@
       });
       if (stapel) {
         form.querySelectorAll(".kauf-abschnitt").forEach(function (section) {
-          section.hidden = !section.querySelector("[data-schild]:not([hidden])");
+          section.hidden = !section.querySelector("[data-schild]:not([hidden])") && !section.querySelector(".sortiment-hinweis");
         });
       }
     });
@@ -298,5 +298,45 @@
       apply();
     }
   };
-  apply();
+  document.querySelectorAll("[data-schild-liste]").forEach(function (list) { list.hidden = true; });
+  fetch(assetRoot() + "data/katalog.json")
+    .then(function (response) { return response.json(); })
+    .then(function (data) {
+      var slugs = {};
+      (Array.isArray(data) ? data : []).forEach(function (item) {
+        if (item && item.slug) slugs[item.slug] = 1;
+      });
+      document.querySelectorAll("[data-schilder]").forEach(function (form) {
+        form.querySelectorAll("[data-schild]").forEach(function (row) {
+          var id = row.getAttribute("data-schild") || "";
+          if (!slugs["schild-" + id]) row.remove();
+        });
+        form.querySelectorAll(".kauf-abschnitt").forEach(function (section) {
+          if (section.querySelector("[data-schild]")) return;
+          var heading = section.querySelector("h2");
+          var tiles = section.querySelector(".tiles");
+          if (tiles) tiles.innerHTML = '<p class="sortiment-hinweis">Demnächst</p>';
+          else section.insertAdjacentHTML("beforeend", '<p class="sortiment-hinweis">Demnächst</p>');
+          if (heading) heading.hidden = false;
+        });
+        var list = form.querySelector("[data-schild-liste]");
+        if (list) list.hidden = false;
+        if (!form.querySelector("[data-schild]")) {
+          if (list && !list.querySelector(".kauf-abschnitt") && !list.querySelector(".sortiment-hinweis")) {
+            list.innerHTML = '<p class="sortiment-hinweis">Demnächst</p>';
+          }
+          var field = form.querySelector(".field");
+          if (field) field.hidden = true;
+        }
+      });
+      apply();
+    })
+    .catch(function () {
+      document.querySelectorAll("[data-schilder]").forEach(function (form) {
+        var list = form.querySelector("[data-schild-liste]");
+        if (!list) return;
+        list.hidden = false;
+        list.innerHTML = '<p class="sortiment-hinweis">Demnächst</p>';
+      });
+    });
 })();

@@ -1,0 +1,49 @@
+{
+  "artikelnummer": "10010.1",
+  "name": "Drehgelenk SPEZIAL (Torscharnier)",
+  "slug": "zubehoer-10010-1",
+  "kategorie": "Bauzaun & Absperrgitter",
+  "unterkategorie": "Zaunzubehör",
+  "mieten": true,
+  "kaufen": true,
+  "status": "ausgeblendet",
+  "einzelstueck": false,
+  "preis": null,
+  "kurzbeschreibung": "",
+  "kurzmass": "1 kg",
+  "beschreibung": "",
+  "technische_daten": [
+    {
+      "schluessel": "Gewicht",
+      "wert": "1 kg"
+    }
+  ],
+  "bilder": [
+    {
+      "pfad": "images/produkte/zubehoer-10010-1.webp",
+      "alt": "Drehgelenk SPEZIAL (Torscharnier)",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/zubehoer-10010-1-640.webp"
+    },
+    {
+      "pfad": "images/produkte/zubehoer-10010-1-2.webp",
+      "alt": "Drehgelenk SPEZIAL (Torscharnier)",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/zubehoer-10010-1-2-640.webp"
+    }
+  ],
+  "zubehoer": [],
+  "varianten": [
+    "10010.0"
+  ],
+  "sortierung": 2023,
+  "quelle": "https://kkservice.at/zubehor/",
+  "abschnitt": "Zubehör",
+  "liste": true,
+  "seite": true,
+  "layout": "standard",
+  "bildzuschnitt": "klein",
+  "herkunft": "kk-katalog"
+}

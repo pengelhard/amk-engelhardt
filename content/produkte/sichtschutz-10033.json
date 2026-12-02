@@ -1,0 +1,36 @@
+{
+  "artikelnummer": "10033",
+  "name": "Blech-Sichtschutzzaun auf Fuß (Name aus Foto, unbestätigt)",
+  "slug": "sichtschutz-10033",
+  "kategorie": "Bauzaun & Absperrgitter",
+  "unterkategorie": "Sichtschutz & Planen",
+  "mieten": true,
+  "kaufen": true,
+  "status": "ausgeblendet",
+  "einzelstueck": false,
+  "preis": null,
+  "kurzbeschreibung": "",
+  "kurzmass": "",
+  "beschreibung": "",
+  "technische_daten": [],
+  "bilder": [
+    {
+      "pfad": "images/produkte/sichtschutz-10033.webp",
+      "alt": "Blech-Sichtschutzzaun auf Fuß (Name aus Foto, unbestätigt)",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/sichtschutz-10033-640.webp"
+    }
+  ],
+  "zubehoer": [],
+  "varianten": [],
+  "sortierung": 2065,
+  "quelle": "",
+  "abschnitt": "Sichtschutz",
+  "liste": false,
+  "seite": true,
+  "layout": "standard",
+  "bildzuschnitt": "klein",
+  "herkunft": "kk-katalog",
+  "hinweis": "Nur Foto"
+}

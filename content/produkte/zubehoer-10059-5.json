@@ -1,0 +1,47 @@
+{
+  "artikelnummer": "10059.5",
+  "name": "Mobilzaun- Palette TP30 3.5m Vollprofil",
+  "slug": "zubehoer-10059-5",
+  "kategorie": "Bauzaun & Absperrgitter",
+  "unterkategorie": "Zaunzubehör",
+  "mieten": true,
+  "kaufen": true,
+  "status": "ausgeblendet",
+  "einzelstueck": false,
+  "preis": null,
+  "kurzbeschreibung": "Transportpalette TP30 – Volles Profil – von allen 4 Seiten befahrbar .",
+  "kurzmass": "3500 mm · 121 kg",
+  "beschreibung": "Transportpalette TP30 – Volles Profil – von allen 4 Seiten befahrbar . Dies ist das Modell 10059.5 für die Lagerung und den Transport von 30 Zaunelementen mit der Länge 3,5m . Das Gewicht der Palette beträgt 121 kg.",
+  "technische_daten": [
+    {
+      "schluessel": "Länge",
+      "wert": "3500 mm"
+    },
+    {
+      "schluessel": "Gewicht",
+      "wert": "121 kg"
+    }
+  ],
+  "bilder": [
+    {
+      "pfad": "images/produkte/zubehoer-10059-5.webp",
+      "alt": "Mobilzaun- Palette TP30 3.5m Vollprofil",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/zubehoer-10059-5-640.webp"
+    }
+  ],
+  "zubehoer": [],
+  "varianten": [
+    "10059",
+    "10059.7"
+  ],
+  "sortierung": 2091,
+  "quelle": "https://kkservice.at/mobilzaun-paletten/",
+  "abschnitt": "Zubehör",
+  "liste": true,
+  "seite": true,
+  "layout": "standard",
+  "bildzuschnitt": "klein",
+  "herkunft": "kk-katalog"
+}

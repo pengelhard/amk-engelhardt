@@ -1,0 +1,66 @@
+{
+  "artikelnummer": "10049.1",
+  "name": "Eckelement klein, Gitter (Name aus Dateiname „Narożnik mały“)",
+  "slug": "absperrung-10049-1",
+  "kategorie": "Bauzaun & Absperrgitter",
+  "unterkategorie": "Bühnen",
+  "mieten": true,
+  "kaufen": true,
+  "status": "ausgeblendet",
+  "einzelstueck": false,
+  "preis": null,
+  "kurzbeschreibung": "",
+  "kurzmass": "",
+  "beschreibung": "",
+  "technische_daten": [],
+  "bilder": [
+    {
+      "pfad": "images/produkte/absperrung-10049-1.webp",
+      "alt": "Eckelement klein, Gitter (Name aus Dateiname „Narożnik mały“)",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/absperrung-10049-1-640.webp"
+    },
+    {
+      "pfad": "images/produkte/absperrung-10049-1-2.webp",
+      "alt": "Eckelement klein, Gitter (Name aus Dateiname „Narożnik mały“)",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/absperrung-10049-1-2-640.webp"
+    },
+    {
+      "pfad": "images/produkte/absperrung-10049-1-3.webp",
+      "alt": "Eckelement klein, Gitter (Name aus Dateiname „Narożnik mały“)",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/absperrung-10049-1-3-640.webp"
+    },
+    {
+      "pfad": "images/produkte/absperrung-10049-1-4.webp",
+      "alt": "Eckelement klein, Gitter (Name aus Dateiname „Narożnik mały“)",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/absperrung-10049-1-4-640.webp"
+    },
+    {
+      "pfad": "images/produkte/absperrung-10049-1-5.webp",
+      "alt": "Eckelement klein, Gitter (Name aus Dateiname „Narożnik mały“)",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/absperrung-10049-1-5-640.webp"
+    }
+  ],
+  "zubehoer": [],
+  "varianten": [
+    "10049"
+  ],
+  "sortierung": 2083,
+  "quelle": "",
+  "abschnitt": "Bühnen",
+  "liste": false,
+  "seite": true,
+  "layout": "standard",
+  "bildzuschnitt": "klein",
+  "herkunft": "kk-katalog",
+  "hinweis": "Nur Foto"
+}

@@ -25,6 +25,34 @@
       "breite": 1024,
       "hoehe": 576,
       "klein": "images/kk/absperrung-10047-640.webp"
+    },
+    {
+      "pfad": "images/produkte/absperrung-10047-kk-1.webp",
+      "alt": "Bühnengeländer",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/absperrung-10047-kk-1-640.webp"
+    },
+    {
+      "pfad": "images/produkte/absperrung-10047-kk-2.webp",
+      "alt": "Bühnengeländer",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/absperrung-10047-kk-2-640.webp"
+    },
+    {
+      "pfad": "images/produkte/absperrung-10047-kk-3.webp",
+      "alt": "Bühnengeländer",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/absperrung-10047-kk-3-640.webp"
+    },
+    {
+      "pfad": "images/produkte/absperrung-10047-kk-4.webp",
+      "alt": "Bühnengeländer",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/absperrung-10047-kk-4-640.webp"
     }
   ],
   "zubehoer": [],
@@ -58,7 +86,7 @@
     "quelle": "https://kkservice.de/wp-content/uploads/2024/09/buhne_10023-1280-x-720-1024x576-1.webp",
     "seite": "https://kkservice.de/absperrgitter/",
     "code": "10047",
-    "rechte": "Nutzungsrecht in Klärung",
+    "rechte": "freigegeben (KK Service)",
     "preis": null,
     "bestand": null,
     "shop": "verkehr",

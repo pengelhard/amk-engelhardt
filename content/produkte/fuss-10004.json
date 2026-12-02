@@ -25,6 +25,27 @@
       "breite": 1200,
       "hoehe": 675,
       "klein": "images/kk/fuss-10004-640.webp"
+    },
+    {
+      "pfad": "images/produkte/fuss-10004-kk-1.webp",
+      "alt": "Kunststofffuß leicht",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/fuss-10004-kk-1-640.webp"
+    },
+    {
+      "pfad": "images/produkte/fuss-10004-kk-2.webp",
+      "alt": "Kunststofffuß leicht",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/fuss-10004-kk-2-640.webp"
+    },
+    {
+      "pfad": "images/produkte/fuss-10004-kk-3.webp",
+      "alt": "Kunststofffuß leicht",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/fuss-10004-kk-3-640.webp"
     }
   ],
   "zubehoer": [],
@@ -58,7 +79,7 @@
     "quelle": "https://kkservice.de/wp-content/uploads/2024/09/10004-1280-x-720.webp",
     "seite": "https://kkservice.de/betonfuse-und-betonleitschwellen/",
     "code": "10004",
-    "rechte": "Nutzungsrecht in Klärung",
+    "rechte": "freigegeben (KK Service)",
     "preis": null,
     "bestand": null,
     "shop": "zubehoer",

@@ -1,0 +1,82 @@
+{
+  "artikelnummer": "10069.7",
+  "name": "Mobilzaun Profi Economy 3,5 x 1,2 m verzinkt",
+  "slug": "bauzaun-10069-7",
+  "kategorie": "Bauzaun & Absperrgitter",
+  "unterkategorie": "Bauzaun",
+  "mieten": true,
+  "kaufen": true,
+  "status": "ausgeblendet",
+  "einzelstueck": false,
+  "preis": null,
+  "kurzbeschreibung": "",
+  "kurzmass": "10,5 kg",
+  "beschreibung": "",
+  "technische_daten": [
+    {
+      "schluessel": "Standrohr",
+      "wert": "40 x 1 mm"
+    },
+    {
+      "schluessel": "Querrohr",
+      "wert": "25 x 1 mm"
+    },
+    {
+      "schluessel": "horizontaler Draht",
+      "wert": "3 mm"
+    },
+    {
+      "schluessel": "vertikaler Draht",
+      "wert": "3 mm"
+    },
+    {
+      "schluessel": "Maschenweite",
+      "wert": "100 x 250"
+    },
+    {
+      "schluessel": "Paket",
+      "wert": "40 / 80"
+    },
+    {
+      "schluessel": "Gewicht",
+      "wert": "10,5 kg"
+    }
+  ],
+  "bilder": [
+    {
+      "pfad": "images/produkte/bauzaun-10069-7.webp",
+      "alt": "Mobilzaun Profi Economy 3,5 x 1,2 m verzinkt",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/bauzaun-10069-7-640.webp"
+    }
+  ],
+  "zubehoer": [
+    "10002",
+    "10003",
+    "10004",
+    "10005",
+    "10006",
+    "10008"
+  ],
+  "varianten": [
+    "10069",
+    "10069.1",
+    "10069.3",
+    "10069.4",
+    "10069.5",
+    "10069.6",
+    "10069.10",
+    "10069.11",
+    "10069.12",
+    "10069.13"
+  ],
+  "sortierung": 2106,
+  "quelle": "https://kkservice.pl/download/kkservice_katalog.pdf",
+  "abschnitt": "2,0 m",
+  "liste": true,
+  "seite": true,
+  "layout": "standard",
+  "bildzuschnitt": "klein",
+  "herkunft": "kk-katalog"
+}

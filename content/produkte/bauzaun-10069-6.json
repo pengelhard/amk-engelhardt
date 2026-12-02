@@ -45,6 +45,13 @@
       "breite": 1200,
       "hoehe": 821,
       "klein": "images/kk/bauzaun-10069-6-640.webp"
+    },
+    {
+      "pfad": "images/produkte/bauzaun-10069-6-kk-1.webp",
+      "alt": "Mobilzaun Round 3.5 x 1.2 m H/Ö verzinkt",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/bauzaun-10069-6-kk-1-640.webp"
     }
   ],
   "zubehoer": [],
@@ -97,7 +104,7 @@
     "quelle": "https://kkservice.de/wp-content/uploads/2024/09/10069.6-Panel-Round-3.5-x-1.2-ocynkowany-HU-10069.6.webp",
     "seite": "https://kkservice.de/1-2m-zaune/",
     "code": "10069.6",
-    "rechte": "Nutzungsrecht in Klärung",
+    "rechte": "freigegeben (KK Service)",
     "preis": null,
     "bestand": null,
     "shop": "bauzaune",

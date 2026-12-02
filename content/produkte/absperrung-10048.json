@@ -20,6 +20,76 @@
       "breite": 1024,
       "hoehe": 701,
       "klein": "images/kk/absperrung-10048-640.webp"
+    },
+    {
+      "pfad": "images/produkte/absperrung-10048-kk-1.webp",
+      "alt": "Bühnenabsperrung Ecke",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/absperrung-10048-kk-1-640.webp"
+    },
+    {
+      "pfad": "images/produkte/absperrung-10048-kk-2.webp",
+      "alt": "Bühnenabsperrung Ecke",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/absperrung-10048-kk-2-640.webp"
+    },
+    {
+      "pfad": "images/produkte/absperrung-10048-kk-3.webp",
+      "alt": "Bühnenabsperrung Ecke",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/absperrung-10048-kk-3-640.webp"
+    },
+    {
+      "pfad": "images/produkte/absperrung-10048-kk-4.webp",
+      "alt": "Bühnenabsperrung Ecke",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/absperrung-10048-kk-4-640.webp"
+    },
+    {
+      "pfad": "images/produkte/absperrung-10048-kk-5.webp",
+      "alt": "Bühnenabsperrung Ecke",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/absperrung-10048-kk-5-640.webp"
+    },
+    {
+      "pfad": "images/produkte/absperrung-10048-kk-6.webp",
+      "alt": "Bühnenabsperrung Ecke",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/absperrung-10048-kk-6-640.webp"
+    },
+    {
+      "pfad": "images/produkte/absperrung-10048-kk-7.webp",
+      "alt": "Bühnenabsperrung Ecke",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/absperrung-10048-kk-7-640.webp"
+    },
+    {
+      "pfad": "images/produkte/absperrung-10048-kk-8.webp",
+      "alt": "Bühnenabsperrung Ecke",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/absperrung-10048-kk-8-640.webp"
+    },
+    {
+      "pfad": "images/produkte/absperrung-10048-kk-9.webp",
+      "alt": "Bühnenabsperrung Ecke",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/absperrung-10048-kk-9-640.webp"
+    },
+    {
+      "pfad": "images/produkte/absperrung-10048-kk-10.webp",
+      "alt": "Bühnenabsperrung Ecke",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/absperrung-10048-kk-10-640.webp"
     }
   ],
   "zubehoer": [],
@@ -47,7 +117,7 @@
     "quelle": "https://kkservice.de/wp-content/uploads/2024/09/10049-ecke-10048-1024x701-1.webp",
     "seite": "https://kkservice.de/absperrgitter/",
     "code": "10048",
-    "rechte": "Nutzungsrecht in Klärung",
+    "rechte": "freigegeben (KK Service)",
     "preis": null,
     "bestand": null,
     "shop": "verkehr",

@@ -6,7 +6,7 @@
   "unterkategorie": "Gefahrzeichen",
   "mieten": true,
   "kaufen": true,
-  "status": "verfuegbar",
+  "status": "ausgeblendet",
   "einzelstueck": false,
   "preis": null,
   "kurzbeschreibung": "Gefahrzeichen",

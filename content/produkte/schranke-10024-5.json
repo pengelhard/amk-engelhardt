@@ -1,0 +1,63 @@
+{
+  "artikelnummer": "10024.5",
+  "name": "Leitbake dunkel RA2",
+  "slug": "schranke-10024-5",
+  "kategorie": "Verkehrsabsicherung & Schilder",
+  "unterkategorie": "Leitbaken",
+  "mieten": true,
+  "kaufen": true,
+  "status": "ausgeblendet",
+  "einzelstueck": false,
+  "preis": null,
+  "kurzbeschreibung": "Die dunkle Verkehrsbake RA2, Modell 10024.5, ist eine alternative Version zum Model 10024.4 – mit der dunkleren reflektierender Folie RA2.",
+  "kurzmass": "2,7 kg",
+  "beschreibung": "Die dunkle Verkehrsbake RA2, Modell 10024.5, ist eine alternative Version zum Model 10024.4 – mit der dunkleren reflektierender Folie RA2.",
+  "technische_daten": [
+    {
+      "schluessel": "Das Paket",
+      "wert": "78"
+    },
+    {
+      "schluessel": "Maße",
+      "wert": "1300mm x 310 mm"
+    },
+    {
+      "schluessel": "Gewicht",
+      "wert": "2,7 kg"
+    }
+  ],
+  "bilder": [
+    {
+      "pfad": "images/produkte/schranke-10024-5.webp",
+      "alt": "Leitbake dunkel RA2",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/schranke-10024-5-640.webp"
+    },
+    {
+      "pfad": "images/produkte/schranke-10024-5-2.webp",
+      "alt": "Leitbake dunkel RA2",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/schranke-10024-5-2-640.webp"
+    }
+  ],
+  "zubehoer": [
+    "10006.2"
+  ],
+  "varianten": [
+    "10024.1",
+    "10024.3",
+    "10024.4",
+    "10024.6",
+    "10024.7"
+  ],
+  "sortierung": 2043,
+  "quelle": "https://kkservice.at/absperrgitter/",
+  "abschnitt": "Schranken",
+  "liste": true,
+  "seite": true,
+  "layout": "standard",
+  "bildzuschnitt": "klein",
+  "herkunft": "kk-katalog"
+}

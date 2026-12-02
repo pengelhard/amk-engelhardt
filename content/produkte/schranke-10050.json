@@ -1,0 +1,41 @@
+{
+  "artikelnummer": "10050",
+  "name": "Reflexfolie",
+  "slug": "schranke-10050",
+  "kategorie": "Verkehrsabsicherung & Schilder",
+  "unterkategorie": "Absperrschranken",
+  "mieten": true,
+  "kaufen": true,
+  "status": "ausgeblendet",
+  "einzelstueck": false,
+  "preis": null,
+  "kurzbeschreibung": "",
+  "kurzmass": "0,5 kg",
+  "beschreibung": "",
+  "technische_daten": [
+    {
+      "schluessel": "Gewicht",
+      "wert": "0,5 kg"
+    }
+  ],
+  "bilder": [
+    {
+      "pfad": "images/produkte/kein-foto.webp",
+      "alt": "Reflexfolie",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/kein-foto-640.webp"
+    }
+  ],
+  "zubehoer": [],
+  "varianten": [],
+  "sortierung": 2084,
+  "quelle": "https://kkservice.pl/download/kkservice_katalog.pdf",
+  "abschnitt": "Schranken",
+  "liste": true,
+  "seite": true,
+  "layout": "standard",
+  "bildzuschnitt": "klein",
+  "herkunft": "kk-katalog",
+  "hinweis": "Foto folgt"
+}

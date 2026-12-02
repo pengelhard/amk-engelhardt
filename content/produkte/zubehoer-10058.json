@@ -1,0 +1,67 @@
+{
+  "artikelnummer": "10058",
+  "name": "Mobilzaun- Palette TP20",
+  "slug": "zubehoer-10058",
+  "kategorie": "Bauzaun & Absperrgitter",
+  "unterkategorie": "Zaunzubehör",
+  "mieten": true,
+  "kaufen": true,
+  "status": "ausgeblendet",
+  "einzelstueck": false,
+  "preis": null,
+  "kurzbeschreibung": "Transportpalette TP20 Modell 10058, vorbereitet für für die Lagerung und den Transport von 20 Zäunen mit einer Länge von 2200m.",
+  "kurzmass": "2200 mm · 76 kg",
+  "beschreibung": "Transportpalette TP20 Modell 10058, vorbereitet für für die Lagerung und den Transport von 20 Zäunen mit einer Länge von 2200m. Perfekt für TL-Absperrschranken. Das Gewicht der Palette beträgt 76 kg.",
+  "technische_daten": [
+    {
+      "schluessel": "Länge",
+      "wert": "2200 mm"
+    },
+    {
+      "schluessel": "Gewicht",
+      "wert": "76 kg"
+    }
+  ],
+  "bilder": [
+    {
+      "pfad": "images/produkte/zubehoer-10058.webp",
+      "alt": "Mobilzaun- Palette TP20",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/zubehoer-10058-640.webp"
+    },
+    {
+      "pfad": "images/produkte/zubehoer-10058-2.webp",
+      "alt": "Mobilzaun- Palette TP20",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/zubehoer-10058-2-640.webp"
+    },
+    {
+      "pfad": "images/produkte/zubehoer-10058-3.webp",
+      "alt": "Mobilzaun- Palette TP20",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/zubehoer-10058-3-640.webp"
+    },
+    {
+      "pfad": "images/produkte/zubehoer-10058-4.webp",
+      "alt": "Mobilzaun- Palette TP20",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/zubehoer-10058-4-640.webp"
+    }
+  ],
+  "zubehoer": [],
+  "varianten": [
+    "10058.3"
+  ],
+  "sortierung": 2088,
+  "quelle": "https://kkservice.at/mobilzaun-paletten/",
+  "abschnitt": "Zubehör",
+  "liste": true,
+  "seite": true,
+  "layout": "standard",
+  "bildzuschnitt": "klein",
+  "herkunft": "kk-katalog"
+}

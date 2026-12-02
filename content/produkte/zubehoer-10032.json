@@ -1,0 +1,43 @@
+{
+  "artikelnummer": "10032",
+  "name": "Kunststoff-Steckplatte / Bodenplatte (Name aus Foto, unbestätigt)",
+  "slug": "zubehoer-10032",
+  "kategorie": "Bauzaun & Absperrgitter",
+  "unterkategorie": "Zaunzubehör",
+  "mieten": true,
+  "kaufen": true,
+  "status": "ausgeblendet",
+  "einzelstueck": false,
+  "preis": null,
+  "kurzbeschreibung": "",
+  "kurzmass": "",
+  "beschreibung": "",
+  "technische_daten": [],
+  "bilder": [
+    {
+      "pfad": "images/produkte/zubehoer-10032.webp",
+      "alt": "Kunststoff-Steckplatte / Bodenplatte (Name aus Foto, unbestätigt)",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/zubehoer-10032-640.webp"
+    },
+    {
+      "pfad": "images/produkte/zubehoer-10032-2.webp",
+      "alt": "Kunststoff-Steckplatte / Bodenplatte (Name aus Foto, unbestätigt)",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/zubehoer-10032-2-640.webp"
+    }
+  ],
+  "zubehoer": [],
+  "varianten": [],
+  "sortierung": 2064,
+  "quelle": "",
+  "abschnitt": "Zubehör",
+  "liste": false,
+  "seite": true,
+  "layout": "standard",
+  "bildzuschnitt": "klein",
+  "herkunft": "kk-katalog",
+  "hinweis": "Kategorie unklar, Name unbestätigt. Nur Foto"
+}

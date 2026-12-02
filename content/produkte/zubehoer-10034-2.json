@@ -1,0 +1,43 @@
+{
+  "artikelnummer": "10034.2",
+  "name": "Erdnagel Ø24",
+  "slug": "zubehoer-10034-2",
+  "kategorie": "Bauzaun & Absperrgitter",
+  "unterkategorie": "Zaunzubehör",
+  "mieten": true,
+  "kaufen": true,
+  "status": "ausgeblendet",
+  "einzelstueck": false,
+  "preis": null,
+  "kurzbeschreibung": "",
+  "kurzmass": "2,5 kg",
+  "beschreibung": "",
+  "technische_daten": [
+    {
+      "schluessel": "Gewicht",
+      "wert": "2,5 kg"
+    }
+  ],
+  "bilder": [
+    {
+      "pfad": "images/produkte/zubehoer-10034-2.webp",
+      "alt": "Erdnagel Ø24",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/zubehoer-10034-2-640.webp"
+    }
+  ],
+  "zubehoer": [],
+  "varianten": [
+    "10034",
+    "10034.1"
+  ],
+  "sortierung": 2068,
+  "quelle": "https://kkservice.at/zubehor/",
+  "abschnitt": "Zubehör",
+  "liste": true,
+  "seite": true,
+  "layout": "standard",
+  "bildzuschnitt": "klein",
+  "herkunft": "kk-katalog"
+}

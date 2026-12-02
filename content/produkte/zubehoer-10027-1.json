@@ -20,6 +20,13 @@
       "breite": 1024,
       "hoehe": 576,
       "klein": "images/kk/zubehoer-10027-1-640.webp"
+    },
+    {
+      "pfad": "images/produkte/zubehoer-10027-1-kk-1.webp",
+      "alt": "Erdspiess Spezial (Winkel 40)",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/zubehoer-10027-1-kk-1-640.webp"
     }
   ],
   "zubehoer": [],
@@ -47,7 +54,7 @@
     "quelle": "https://kkservice.de/wp-content/uploads/2024/09/10027.2-.webp",
     "seite": "https://kkservice.de/zubehor/",
     "code": "10027.1",
-    "rechte": "Nutzungsrecht in Klärung",
+    "rechte": "freigegeben (KK Service)",
     "preis": null,
     "bestand": null,
     "shop": "zubehoer",

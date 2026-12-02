@@ -33,6 +33,20 @@
       "breite": 429,
       "hoehe": 1024,
       "klein": "images/leitbake-hell-640.webp"
+    },
+    {
+      "pfad": "images/produkte/schranke-10024-4-kk-1.webp",
+      "alt": "Leitbake hell RA1",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/schranke-10024-4-kk-1-640.webp"
+    },
+    {
+      "pfad": "images/produkte/schranke-10024-4-kk-2.webp",
+      "alt": "Leitbake hell RA1",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/schranke-10024-4-kk-2-640.webp"
     }
   ],
   "zubehoer": [],

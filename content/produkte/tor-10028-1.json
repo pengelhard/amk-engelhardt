@@ -1,0 +1,57 @@
+{
+  "artikelnummer": "10028.1",
+  "name": "Lauftor 1,2 x 2,0 m vollfeuerverzinkt, Masche 50 x 300",
+  "slug": "tor-10028-1",
+  "kategorie": "Bauzaun & Absperrgitter",
+  "unterkategorie": "Türen & Tore",
+  "mieten": true,
+  "kaufen": true,
+  "status": "ausgeblendet",
+  "einzelstueck": false,
+  "preis": null,
+  "kurzbeschreibung": "",
+  "kurzmass": "7,5 kg",
+  "beschreibung": "",
+  "technische_daten": [
+    {
+      "schluessel": "Maße",
+      "wert": "1,2 m x 2,0 m"
+    },
+    {
+      "schluessel": "Maschenweite",
+      "wert": "50 x 300"
+    },
+    {
+      "schluessel": "Gewicht",
+      "wert": "7,5 kg"
+    }
+  ],
+  "bilder": [
+    {
+      "pfad": "images/produkte/tor-10028-1.webp",
+      "alt": "Lauftor 1,2 x 2,0 m vollfeuerverzinkt, Masche 50 x 300",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/tor-10028-1-640.webp"
+    }
+  ],
+  "zubehoer": [
+    "10010.0",
+    "10010.1",
+    "10011"
+  ],
+  "varianten": [
+    "10028",
+    "10028.0",
+    "10028.2",
+    "10028.3"
+  ],
+  "sortierung": 2058,
+  "quelle": "https://kkservice.pl/download/kkservice_katalog.pdf",
+  "abschnitt": "Tore",
+  "liste": true,
+  "seite": true,
+  "layout": "standard",
+  "bildzuschnitt": "klein",
+  "herkunft": "kk-katalog"
+}

@@ -1,0 +1,44 @@
+{
+  "artikelnummer": "10045",
+  "name": "Holzzaun (Holzbauzaun)",
+  "slug": "bauzaun-10045",
+  "kategorie": "Bauzaun & Absperrgitter",
+  "unterkategorie": "Bauzaun",
+  "mieten": true,
+  "kaufen": true,
+  "status": "ausgeblendet",
+  "einzelstueck": false,
+  "preis": null,
+  "kurzbeschreibung": "",
+  "kurzmass": "",
+  "beschreibung": "",
+  "technische_daten": [],
+  "bilder": [
+    {
+      "pfad": "images/produkte/bauzaun-10045.webp",
+      "alt": "Holzzaun (Holzbauzaun)",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/bauzaun-10045-640.webp"
+    },
+    {
+      "pfad": "images/produkte/bauzaun-10045-2.webp",
+      "alt": "Holzzaun (Holzbauzaun)",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/bauzaun-10045-2-640.webp"
+    }
+  ],
+  "zubehoer": [
+    "10077"
+  ],
+  "varianten": [],
+  "sortierung": 2077,
+  "quelle": "https://kkservice.pl/download/kkservice_katalog.pdf",
+  "abschnitt": "2,0 m",
+  "liste": true,
+  "seite": true,
+  "layout": "standard",
+  "bildzuschnitt": "klein",
+  "herkunft": "kk-katalog"
+}

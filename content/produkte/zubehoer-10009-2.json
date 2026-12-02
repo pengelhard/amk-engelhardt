@@ -1,0 +1,43 @@
+{
+  "artikelnummer": "10009.2",
+  "name": "Stacheldrahthalter 45°",
+  "slug": "zubehoer-10009-2",
+  "kategorie": "Bauzaun & Absperrgitter",
+  "unterkategorie": "Zaunzubehör",
+  "mieten": true,
+  "kaufen": true,
+  "status": "ausgeblendet",
+  "einzelstueck": false,
+  "preis": null,
+  "kurzbeschreibung": "",
+  "kurzmass": "1,2 kg",
+  "beschreibung": "",
+  "technische_daten": [
+    {
+      "schluessel": "Gewicht",
+      "wert": "1,2 kg"
+    }
+  ],
+  "bilder": [
+    {
+      "pfad": "images/produkte/zubehoer-10009-2.webp",
+      "alt": "Stacheldrahthalter 45°",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/zubehoer-10009-2-640.webp"
+    }
+  ],
+  "zubehoer": [],
+  "varianten": [
+    "10009",
+    "10009.1"
+  ],
+  "sortierung": 2021,
+  "quelle": "https://kkservice.at/zubehor/",
+  "abschnitt": "Zubehör",
+  "liste": true,
+  "seite": true,
+  "layout": "standard",
+  "bildzuschnitt": "klein",
+  "herkunft": "kk-katalog"
+}

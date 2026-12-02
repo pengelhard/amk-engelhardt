@@ -1,0 +1,59 @@
+{
+  "artikelnummer": "10064",
+  "name": "Absperrgitter diagonal vollfeuerverzinkt",
+  "slug": "absperrung-10064",
+  "kategorie": "Bauzaun & Absperrgitter",
+  "unterkategorie": "Absperrgitter",
+  "mieten": true,
+  "kaufen": true,
+  "status": "ausgeblendet",
+  "einzelstueck": false,
+  "preis": null,
+  "kurzbeschreibung": "10064 ist ein bei unseren Kunden sehr beliebter diagonaler Trennzaun.",
+  "kurzmass": "45kg",
+  "beschreibung": "10064 ist ein bei unseren Kunden sehr beliebter diagonaler Trennzaun. Die Feuerverzinkung macht ihn extrem widerstandsfähig gegen die anspruchsvollsten Wetterbedingungen. Sein Gewicht beträgt 19,5 kg.",
+  "technische_daten": [
+    {
+      "schluessel": "Maße",
+      "wert": "2400mm x 1100mm"
+    },
+    {
+      "schluessel": "Gitter",
+      "wert": "draht 4.0 x 4.0"
+    },
+    {
+      "schluessel": "Masche",
+      "wert": "50 x 50"
+    },
+    {
+      "schluessel": "Gewicht",
+      "wert": "45kg"
+    }
+  ],
+  "bilder": [
+    {
+      "pfad": "images/produkte/absperrung-10064.webp",
+      "alt": "Absperrgitter diagonal vollfeuerverzinkt",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/absperrung-10064-640.webp"
+    },
+    {
+      "pfad": "images/produkte/absperrung-10064-2.webp",
+      "alt": "Absperrgitter diagonal vollfeuerverzinkt",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/absperrung-10064-2-640.webp"
+    }
+  ],
+  "zubehoer": [],
+  "varianten": [],
+  "sortierung": 2095,
+  "quelle": "https://kkservice.at/absperrgitter/",
+  "abschnitt": "Gitter",
+  "liste": true,
+  "seite": true,
+  "layout": "standard",
+  "bildzuschnitt": "klein",
+  "herkunft": "kk-katalog"
+}

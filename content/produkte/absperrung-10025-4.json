@@ -1,0 +1,40 @@
+{
+  "artikelnummer": "10025.4",
+  "name": "Eingangsschleusensystem",
+  "slug": "absperrung-10025-4",
+  "kategorie": "Bauzaun & Absperrgitter",
+  "unterkategorie": "Schleusen",
+  "mieten": true,
+  "kaufen": true,
+  "status": "ausgeblendet",
+  "einzelstueck": false,
+  "preis": null,
+  "kurzbeschreibung": "1 Set = 6 x Seitenteil / 4 x Schiene / 2 x Kopfteil beiderseits 2 Gänge, 1 Zwischengang Das Modell 10025.4 ist eines der markantesten Elemente der von KK Service angebotenen Absperrsysteme.",
+  "kurzmass": "",
+  "beschreibung": "1 Set = 6 x Seitenteil / 4 x Schiene / 2 x Kopfteil beiderseits 2 Gänge, 1 Zwischengang Das Modell 10025.4 ist eines der markantesten Elemente der von KK Service angebotenen Absperrsysteme. Es sind unsere Absperrsysteme, die sehr oft bei großen Massenveranstaltungen, Konzerten und Festivals die Teilnehmer begleiten und die Verkehrsströme zu den Kassen/Eingängen entsprechend ordnen.",
+  "technische_daten": [],
+  "bilder": [
+    {
+      "pfad": "images/produkte/absperrung-10025-4.webp",
+      "alt": "Eingangsschleusensystem",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/absperrung-10025-4-640.webp"
+    }
+  ],
+  "zubehoer": [],
+  "varianten": [
+    "10025.0",
+    "10025.1",
+    "10025.2",
+    "10025.3"
+  ],
+  "sortierung": 2050,
+  "quelle": "https://kkservice.at/absperrgitter/",
+  "abschnitt": "Schleusen",
+  "liste": true,
+  "seite": true,
+  "layout": "standard",
+  "bildzuschnitt": "klein",
+  "herkunft": "kk-katalog"
+}

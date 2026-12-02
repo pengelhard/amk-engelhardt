@@ -24,7 +24,21 @@ function metaBeschreibung(produkt) {
 }
 
 function skripteVon(produkt) {
-  return produkt.skripte && produkt.skripte.length ? produkt.skripte : STANDARD_SKRIPTE;
+  const liste = produkt.skripte && produkt.skripte.length ? produkt.skripte : STANDARD_SKRIPTE;
+  const extra = galerieJson(produkt);
+  return extra ? [...liste, extra] : liste;
+}
+
+function galerieJson(produkt) {
+  if (produkt.status === "verfuegbar" || (produkt.bilder || []).length < 2) return "";
+  const daten = (produkt.bilder || []).map((bild) => ({
+    src: bild.pfad,
+    small: bild.klein || "",
+    w: bild.breite,
+    h: bild.hoehe,
+    alt: bild.alt || produkt.name || "",
+  }));
+  return `<script type="application/json" id="amk-galerie">${JSON.stringify(daten).replace(/</g, "\\u003c")}</script>`;
 }
 
 function kategorieKat(produkt) {
@@ -108,7 +122,9 @@ export function seitenHtml(produkt, vorlage) {
     .replaceAll("{{TITEL}}", `${esc(produkt.name)} – AMK Engelhardt`)
     .replaceAll("{{BESCHREIBUNG}}", esc(metaBeschreibung(produkt)))
     .replaceAll("{{MAIN}}", hauptteil(produkt))
-    .replaceAll("{{SKRIPTE}}", skripteVon(produkt).map((src) => `  <script src="${esc(src)}"></script>`).join("\n"));
+    .replaceAll("{{SKRIPTE}}", skripteVon(produkt).map((src) => (
+      src.startsWith("<script") ? `  ${src}` : `  <script src="${esc(src)}"></script>`
+    )).join("\n"));
 }
 
 function kachelHtml(produkt) {
@@ -139,7 +155,10 @@ export function kaufAbschnitte(produkte) {
     const titel = `<h2${id}>${esc(abschnitt.titel)}</h2>`;
     if (abschnitt.nurTitel) return `<section class="copy"><div class="wrap">${titel}</div></section>`;
     const kacheln = produkte.filter((produkt) => produkt.abschnitt === abschnitt.titel && inDerListe(produkt));
-    return `<section class="copy"><div class="wrap">${titel}<div class="tiles">${kacheln.map(kachelHtml).join("")}</div></div></section>`;
+    const inhalt = kacheln.length
+      ? `<div class="tiles">${kacheln.map(kachelHtml).join("")}</div>`
+      : `<p class="sortiment-hinweis">Demnächst</p>`;
+    return `<section class="copy"><div class="wrap">${titel}${inhalt}</div></section>`;
   }).join("\n");
 }
 
@@ -161,6 +180,46 @@ function ziel(datei, text, pruefen, abweichungen) {
   fs.writeFileSync(datei, text);
 }
 
+function vorschauKachel(produkt) {
+  const bild = hauptbild(produkt);
+  const hinweis = produkt.hinweis ? `\n        <p>${esc(produkt.hinweis)}</p>` : "";
+  const bildHtml = bild
+    ? `<span class="frame"><img loading="lazy" src="../../${esc(bild.pfad)}" width="${bild.breite}" height="${bild.hoehe}" alt="${esc(bild.alt || produkt.name)}" decoding="async"></span>`
+    : "";
+  return `<article class="tile">
+      <a href="../../produkt/${esc(produkt.slug)}/">
+        ${bildHtml}
+        <h3>${esc(produkt.name)}</h3>
+      </a>
+      <p>${esc(produkt.artikelnummer || "")}</p>${hinweis}
+    </article>`;
+}
+
+export function vorschauHtml(produkte, vorlage) {
+  const neu = produkte.filter((produkt) => produkt.herkunft === "kk-katalog" && produkt.status !== "verfuegbar");
+  const gruppen = new Map();
+  for (const produkt of neu) {
+    const titel = `${produkt.kategorie} · ${produkt.unterkategorie || "ohne Unterkategorie"}`;
+    if (!gruppen.has(titel)) gruppen.set(titel, []);
+    gruppen.get(titel).push(produkt);
+  }
+  const bloecke = [...gruppen.entries()].map(([titel, liste]) => (
+    `<section class="copy"><div class="wrap"><h2>${esc(titel)}</h2><div class="tiles">${liste.map(vorschauKachel).join("")}</div></div></section>`
+  )).join("\n");
+  const main = `  <main id="inhalt">
+    <section class="copy"><div class="wrap">
+      <h1>Neue Produkte</h1>
+      <p>Vorschau. Diese Artikel sind auf der Testseite ausgeblendet und nicht im Menü verlinkt.</p>
+    </div></section>
+${bloecke || '    <section class="copy"><div class="wrap"><p class="sortiment-hinweis">Demnächst</p></div></section>'}
+  </main>`;
+  return vorlage
+    .replaceAll("{{TITEL}}", "Neue Produkte – AMK Engelhardt")
+    .replaceAll("{{BESCHREIBUNG}}", "Vorschau der noch ausgeblendeten Produkte.")
+    .replaceAll("{{MAIN}}", main)
+    .replaceAll("{{SKRIPTE}}", "  <script src=\"../../js/nav.js?v=an\"></script>\n  <script src=\"../../js/merkzettel.js\"></script>");
+}
+
 export function erzeuge(start, { pruefen = false } = {}) {
   const produkte = ladeProdukte(start);
   const vorlage = fs.readFileSync(path.join(start, "scripts/vorlagen/produkt.html"), "utf8");
@@ -169,6 +228,7 @@ export function erzeuge(start, { pruefen = false } = {}) {
   const katalogText = `${JSON.stringify(katalogListe(produkte), null, 2)}\n`;
   ziel(path.join(start, "data/katalog.json"), katalogText, pruefen, abweichungen);
   ziel(path.join(start, "kaufen/index.html"), kaufenHtml(kaufen, produkte), pruefen, abweichungen);
+  ziel(path.join(start, "vorschau/neue-produkte/index.html"), vorschauHtml(produkte, vorlage), pruefen, abweichungen);
   for (const produkt of produkte) {
     if (produkt.seite === false) continue;
     const datei = path.join(start, "produkt", produkt.slug, "index.html");

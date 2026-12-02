@@ -12,19 +12,49 @@
   "kurzbeschreibung": "Platzhalter. Die Mobilzaun-Palette TP30, Artikel 10059, ist im Katalog nicht vorhanden.",
   "kurzmass": "Platzhalter · Palette TP30, 10059",
   "beschreibung": "Platzhalter. Im Katalog liegt kein Artikel Mobilzaun-Palette TP30, 10059. Es sind keine Maße, kein Gewicht und kein Produktbild hinterlegt.",
-  "technische_daten": [],
+  "technische_daten": [
+    {
+      "schluessel": "Länge",
+      "wert": "3500mm"
+    },
+    {
+      "schluessel": "Gewicht",
+      "wert": "95 kg"
+    }
+  ],
   "bilder": [
     {
       "pfad": "images/beispiel/transportstaender.svg",
       "alt": "Platzhalter ohne Produktbild für den Transportständer",
       "breite": 800,
       "hoehe": 600
+    },
+    {
+      "pfad": "images/produkte/transportstaender-10059-kk-1.webp",
+      "alt": "Mobilzaun- Palette TP30",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/transportstaender-10059-kk-1-640.webp"
+    },
+    {
+      "pfad": "images/produkte/transportstaender-10059-kk-2.webp",
+      "alt": "Mobilzaun- Palette TP30",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/transportstaender-10059-kk-2-640.webp"
+    },
+    {
+      "pfad": "images/produkte/transportstaender-10059-kk-3.webp",
+      "alt": "Mobilzaun- Palette TP30",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/transportstaender-10059-kk-3-640.webp"
     }
   ],
   "zubehoer": [],
   "varianten": [],
   "sortierung": 75,
-  "quelle": "",
+  "quelle": "https://kkservice.at/mobilzaun-paletten/",
   "abschnitt": "",
   "liste": false,
   "seite": false,

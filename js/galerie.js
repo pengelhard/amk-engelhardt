@@ -258,6 +258,18 @@
     show(0);
   }
 
+  function slidesFromDom() {
+    var node = document.getElementById("amk-galerie");
+    if (!node) return [];
+    try {
+      var data = JSON.parse(node.textContent || "[]");
+      if (!Array.isArray(data)) return [];
+      return data.map(function (item) { return asSlide(item, null); }).filter(Boolean);
+    } catch (err) {
+      return [];
+    }
+  }
+
   function slideFromFigure(figure, root) {
     var img = figure.querySelector("img");
     if (!img) return [];
@@ -290,6 +302,7 @@
           if (item.slug === slug) product = item;
         });
         var slides = slidesFrom(product);
+        if (!slides.length) slides = slidesFromDom();
         if (!slides.length) slides = slideFromFigure(figure, root);
         mount(figure, slides, root);
       })

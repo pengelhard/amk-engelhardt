@@ -12,7 +12,12 @@
   "kurzbeschreibung": "Zubehör zum Zaun.",
   "kurzmass": "",
   "beschreibung": "",
-  "technische_daten": [],
+  "technische_daten": [
+    {
+      "schluessel": "Gewicht",
+      "wert": "0,5 kg"
+    }
+  ],
   "bilder": [
     {
       "pfad": "images/kk/zubehoer-10022-1.webp",
@@ -20,6 +25,13 @@
       "breite": 1024,
       "hoehe": 576,
       "klein": "images/kk/zubehoer-10022-1-640.webp"
+    },
+    {
+      "pfad": "images/produkte/zubehoer-10022-1-kk-1.webp",
+      "alt": "Kupplung für 3m Zaun",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/zubehoer-10022-1-kk-1-640.webp"
     }
   ],
   "zubehoer": [],
@@ -47,7 +59,7 @@
     "quelle": "https://kkservice.de/wp-content/uploads/2024/09/10077-.webp",
     "seite": "https://kkservice.de/zubehor/",
     "code": "10022.1",
-    "rechte": "Nutzungsrecht in Klärung",
+    "rechte": "freigegeben (KK Service)",
     "preis": null,
     "bestand": null,
     "shop": "zubehoer",

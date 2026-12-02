@@ -1,0 +1,38 @@
+{
+  "artikelnummer": "10049",
+  "name": "Eckelement groß, Gitter (Name aus Dateiname „Narożnik duży“)",
+  "slug": "absperrung-10049",
+  "kategorie": "Bauzaun & Absperrgitter",
+  "unterkategorie": "Bühnen",
+  "mieten": true,
+  "kaufen": true,
+  "status": "ausgeblendet",
+  "einzelstueck": false,
+  "preis": null,
+  "kurzbeschreibung": "",
+  "kurzmass": "",
+  "beschreibung": "",
+  "technische_daten": [],
+  "bilder": [
+    {
+      "pfad": "images/produkte/absperrung-10049.webp",
+      "alt": "Eckelement groß, Gitter (Name aus Dateiname „Narożnik duży“)",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/absperrung-10049-640.webp"
+    }
+  ],
+  "zubehoer": [],
+  "varianten": [
+    "10049.1"
+  ],
+  "sortierung": 2082,
+  "quelle": "",
+  "abschnitt": "Bühnen",
+  "liste": false,
+  "seite": true,
+  "layout": "standard",
+  "bildzuschnitt": "klein",
+  "herkunft": "kk-katalog",
+  "hinweis": "Nur Foto"
+}

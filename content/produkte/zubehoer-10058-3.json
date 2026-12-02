@@ -1,0 +1,67 @@
+{
+  "artikelnummer": "10058.3",
+  "name": "Multifunktionspalette TP20 2,2 m",
+  "slug": "zubehoer-10058-3",
+  "kategorie": "Bauzaun & Absperrgitter",
+  "unterkategorie": "Zaunzubehör",
+  "mieten": true,
+  "kaufen": true,
+  "status": "ausgeblendet",
+  "einzelstueck": false,
+  "preis": null,
+  "kurzbeschreibung": "",
+  "kurzmass": "2200 mm · 145 kg",
+  "beschreibung": "",
+  "technische_daten": [
+    {
+      "schluessel": "Länge",
+      "wert": "2200 mm"
+    },
+    {
+      "schluessel": "Gewicht",
+      "wert": "145 kg"
+    }
+  ],
+  "bilder": [
+    {
+      "pfad": "images/produkte/zubehoer-10058-3.webp",
+      "alt": "Multifunktionspalette TP20 2,2 m",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/zubehoer-10058-3-640.webp"
+    },
+    {
+      "pfad": "images/produkte/zubehoer-10058-3-2.webp",
+      "alt": "Multifunktionspalette TP20 2,2 m",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/zubehoer-10058-3-2-640.webp"
+    },
+    {
+      "pfad": "images/produkte/zubehoer-10058-3-3.webp",
+      "alt": "Multifunktionspalette TP20 2,2 m",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/zubehoer-10058-3-3-640.webp"
+    },
+    {
+      "pfad": "images/produkte/zubehoer-10058-3-4.webp",
+      "alt": "Multifunktionspalette TP20 2,2 m",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/zubehoer-10058-3-4-640.webp"
+    }
+  ],
+  "zubehoer": [],
+  "varianten": [
+    "10058"
+  ],
+  "sortierung": 2089,
+  "quelle": "https://kkservice.pl/download/kkservice_katalog.pdf",
+  "abschnitt": "Zubehör",
+  "liste": true,
+  "seite": true,
+  "layout": "standard",
+  "bildzuschnitt": "klein",
+  "herkunft": "kk-katalog"
+}

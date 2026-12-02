@@ -1,0 +1,51 @@
+{
+  "artikelnummer": "10072",
+  "name": "Mobilzaun- Palette für Bühnengitter",
+  "slug": "zubehoer-10072",
+  "kategorie": "Bauzaun & Absperrgitter",
+  "unterkategorie": "Zaunzubehör",
+  "mieten": true,
+  "kaufen": true,
+  "status": "ausgeblendet",
+  "einzelstueck": false,
+  "preis": null,
+  "kurzbeschreibung": "Modell 10072 ist ein Transportgestell, die für die Lagerung und den Transport von Bühnenabsperrungen bestimmt ist.",
+  "kurzmass": "40 kg",
+  "beschreibung": "Modell 10072 ist ein Transportgestell, die für die Lagerung und den Transport von Bühnenabsperrungen bestimmt ist. Das Gewicht der Palette beträgt 40 kg.",
+  "technische_daten": [
+    {
+      "schluessel": "Gewicht",
+      "wert": "40 kg"
+    }
+  ],
+  "bilder": [
+    {
+      "pfad": "images/produkte/zubehoer-10072.webp",
+      "alt": "Mobilzaun- Palette für Bühnengitter",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/zubehoer-10072-640.webp"
+    },
+    {
+      "pfad": "images/produkte/zubehoer-10072-2.webp",
+      "alt": "Mobilzaun- Palette für Bühnengitter",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/zubehoer-10072-2-640.webp"
+    }
+  ],
+  "zubehoer": [],
+  "varianten": [
+    "10072.1",
+    "10072.2",
+    "10072.3"
+  ],
+  "sortierung": 2111,
+  "quelle": "https://kkservice.at/mobilzaun-paletten/",
+  "abschnitt": "Zubehör",
+  "liste": true,
+  "seite": true,
+  "layout": "standard",
+  "bildzuschnitt": "klein",
+  "herkunft": "kk-katalog"
+}

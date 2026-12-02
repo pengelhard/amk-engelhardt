@@ -1,0 +1,46 @@
+{
+  "artikelnummer": "10024.7",
+  "name": "Lagergestell für Leitbaken",
+  "slug": "zubehoer-10024-7",
+  "kategorie": "Bauzaun & Absperrgitter",
+  "unterkategorie": "Zaunzubehör",
+  "mieten": true,
+  "kaufen": true,
+  "status": "ausgeblendet",
+  "einzelstueck": false,
+  "preis": null,
+  "kurzbeschreibung": "",
+  "kurzmass": "50 kg",
+  "beschreibung": "",
+  "technische_daten": [
+    {
+      "schluessel": "Gewicht",
+      "wert": "50 kg"
+    }
+  ],
+  "bilder": [
+    {
+      "pfad": "images/produkte/zubehoer-10024-7.webp",
+      "alt": "Lagergestell für Leitbaken",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/zubehoer-10024-7-640.webp"
+    }
+  ],
+  "zubehoer": [],
+  "varianten": [
+    "10024.1",
+    "10024.3",
+    "10024.4",
+    "10024.5",
+    "10024.6"
+  ],
+  "sortierung": 2045,
+  "quelle": "https://kkservice.pl/download/kkservice_katalog.pdf",
+  "abschnitt": "Zubehör",
+  "liste": true,
+  "seite": true,
+  "layout": "standard",
+  "bildzuschnitt": "klein",
+  "herkunft": "kk-katalog"
+}

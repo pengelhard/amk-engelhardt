@@ -1,0 +1,40 @@
+{
+  "artikelnummer": "10017",
+  "name": "Tennisnetz Rolle 50m",
+  "slug": "sichtschutz-10017",
+  "kategorie": "Bauzaun & Absperrgitter",
+  "unterkategorie": "Sichtschutz & Planen",
+  "mieten": true,
+  "kaufen": true,
+  "status": "ausgeblendet",
+  "einzelstueck": false,
+  "preis": null,
+  "kurzbeschreibung": "",
+  "kurzmass": "15 kg",
+  "beschreibung": "",
+  "technische_daten": [
+    {
+      "schluessel": "Gewicht",
+      "wert": "15 kg"
+    }
+  ],
+  "bilder": [
+    {
+      "pfad": "images/produkte/sichtschutz-10017.webp",
+      "alt": "Tennisnetz Rolle 50m",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/sichtschutz-10017-640.webp"
+    }
+  ],
+  "zubehoer": [],
+  "varianten": [],
+  "sortierung": 2030,
+  "quelle": "https://kkservice.at/zubehor/",
+  "abschnitt": "Sichtschutz",
+  "liste": true,
+  "seite": true,
+  "layout": "standard",
+  "bildzuschnitt": "klein",
+  "herkunft": "kk-katalog"
+}

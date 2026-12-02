@@ -1,0 +1,38 @@
+{
+  "artikelnummer": "10066.2",
+  "name": "Mobilzaunplatte",
+  "slug": "zubehoer-10066-2",
+  "kategorie": "Bauzaun & Absperrgitter",
+  "unterkategorie": "Zaunzubehör",
+  "mieten": true,
+  "kaufen": true,
+  "status": "ausgeblendet",
+  "einzelstueck": false,
+  "preis": null,
+  "kurzbeschreibung": "",
+  "kurzmass": "",
+  "beschreibung": "",
+  "technische_daten": [],
+  "bilder": [
+    {
+      "pfad": "images/produkte/zubehoer-10066-2.webp",
+      "alt": "Mobilzaunplatte",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/zubehoer-10066-2-640.webp"
+    }
+  ],
+  "zubehoer": [],
+  "varianten": [
+    "10066",
+    "10066.1"
+  ],
+  "sortierung": 2098,
+  "quelle": "https://kkservice.at/zubehor/",
+  "abschnitt": "Zubehör",
+  "liste": true,
+  "seite": true,
+  "layout": "standard",
+  "bildzuschnitt": "klein",
+  "herkunft": "kk-katalog"
+}

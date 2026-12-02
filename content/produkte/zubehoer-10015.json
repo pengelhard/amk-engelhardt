@@ -1,0 +1,46 @@
+{
+  "artikelnummer": "10015",
+  "name": "Mobilzaun- Palette TP26",
+  "slug": "zubehoer-10015",
+  "kategorie": "Bauzaun & Absperrgitter",
+  "unterkategorie": "Zaunzubehör",
+  "mieten": true,
+  "kaufen": true,
+  "status": "ausgeblendet",
+  "einzelstueck": false,
+  "preis": null,
+  "kurzbeschreibung": "Die Transportpalette für Zäune mit einer Länge von 3500 mm und einem Gewicht von 88 kg.",
+  "kurzmass": "3500mm · 88 kg",
+  "beschreibung": "Die Transportpalette für Zäune mit einer Länge von 3500 mm und einem Gewicht von 88 kg. Lagerung und Transport von 26 Mobilzäunen der Länge 3,5 m / für alle Hersteller geeignet.",
+  "technische_daten": [
+    {
+      "schluessel": "Länge",
+      "wert": "3500mm"
+    },
+    {
+      "schluessel": "Gewicht",
+      "wert": "88 kg"
+    }
+  ],
+  "bilder": [
+    {
+      "pfad": "images/produkte/zubehoer-10015.webp",
+      "alt": "Mobilzaun- Palette TP26",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/zubehoer-10015-640.webp"
+    }
+  ],
+  "zubehoer": [],
+  "varianten": [
+    "10015.1"
+  ],
+  "sortierung": 2028,
+  "quelle": "https://kkservice.at/mobilzaun-paletten/",
+  "abschnitt": "Zubehör",
+  "liste": true,
+  "seite": true,
+  "layout": "standard",
+  "bildzuschnitt": "klein",
+  "herkunft": "kk-katalog"
+}

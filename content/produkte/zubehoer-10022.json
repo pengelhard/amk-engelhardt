@@ -1,0 +1,54 @@
+{
+  "artikelnummer": "10022",
+  "name": "Zubehörteil 10022 (Rinnenstück/Platte, Name aus Foto, unbestätigt)",
+  "slug": "zubehoer-10022",
+  "kategorie": "Bauzaun & Absperrgitter",
+  "unterkategorie": "Zaunzubehör",
+  "mieten": true,
+  "kaufen": true,
+  "status": "ausgeblendet",
+  "einzelstueck": false,
+  "preis": null,
+  "kurzbeschreibung": "",
+  "kurzmass": "",
+  "beschreibung": "",
+  "technische_daten": [],
+  "bilder": [
+    {
+      "pfad": "images/produkte/zubehoer-10022.webp",
+      "alt": "Zubehörteil 10022 (Rinnenstück/Platte, Name aus Foto, unbestätigt)",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/zubehoer-10022-640.webp"
+    },
+    {
+      "pfad": "images/produkte/zubehoer-10022-2.webp",
+      "alt": "Zubehörteil 10022 (Rinnenstück/Platte, Name aus Foto, unbestätigt)",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/zubehoer-10022-2-640.webp"
+    },
+    {
+      "pfad": "images/produkte/zubehoer-10022-3.webp",
+      "alt": "Zubehörteil 10022 (Rinnenstück/Platte, Name aus Foto, unbestätigt)",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/zubehoer-10022-3-640.webp"
+    }
+  ],
+  "zubehoer": [],
+  "varianten": [
+    "10022.1",
+    "10022.3",
+    "10022.5"
+  ],
+  "sortierung": 2034,
+  "quelle": "",
+  "abschnitt": "Zubehör",
+  "liste": false,
+  "seite": true,
+  "layout": "standard",
+  "bildzuschnitt": "klein",
+  "herkunft": "kk-katalog",
+  "hinweis": "Nur Foto"
+}

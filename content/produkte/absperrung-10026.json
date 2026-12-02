@@ -45,6 +45,27 @@
       "breite": 1200,
       "hoehe": 821,
       "klein": "images/kk/absperrung-10026-640.webp"
+    },
+    {
+      "pfad": "images/produkte/absperrung-10026-kk-1.webp",
+      "alt": "Absperrgitter leicht",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/absperrung-10026-kk-1-640.webp"
+    },
+    {
+      "pfad": "images/produkte/absperrung-10026-kk-2.webp",
+      "alt": "Absperrgitter leicht",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/absperrung-10026-kk-2-640.webp"
+    },
+    {
+      "pfad": "images/produkte/absperrung-10026-kk-3.webp",
+      "alt": "Absperrgitter leicht",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/absperrung-10026-kk-3-640.webp"
     }
   ],
   "zubehoer": [],
@@ -98,7 +119,7 @@
     "quelle": "https://kkservice.de/wp-content/uploads/2024/09/10026-_1.webp",
     "seite": "https://kkservice.de/absperrgitter/",
     "code": "10026",
-    "rechte": "Nutzungsrecht in Klärung",
+    "rechte": "freigegeben (KK Service)",
     "preis": null,
     "bestand": null,
     "shop": "gitter",

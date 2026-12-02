@@ -37,6 +37,13 @@
       "breite": 1024,
       "hoehe": 701,
       "klein": "images/kk/absperrung-10025-2-640.webp"
+    },
+    {
+      "pfad": "images/produkte/absperrung-10025-2-kk-1.webp",
+      "alt": "Eingangsschleusensystem - Seitenteil",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/absperrung-10025-2-kk-1-640.webp"
     }
   ],
   "zubehoer": [],
@@ -82,7 +89,7 @@
     "quelle": "https://kkservice.de/wp-content/uploads/2024/09/10025.2-seitliche-10025.2-1024x701-1.webp",
     "seite": "https://kkservice.de/absperrgitter/",
     "code": "10025.2",
-    "rechte": "Nutzungsrecht in Klärung",
+    "rechte": "freigegeben (KK Service)",
     "preis": null,
     "bestand": null,
     "shop": "verkehr",

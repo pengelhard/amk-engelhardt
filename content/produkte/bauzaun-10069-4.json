@@ -45,6 +45,13 @@
       "breite": 1200,
       "hoehe": 675,
       "klein": "images/kk/bauzaun-10069-4-640.webp"
+    },
+    {
+      "pfad": "images/produkte/bauzaun-10069-4-kk-1.webp",
+      "alt": "Mobilzaun Round 3.5 m x 2.0 m Maschenweite 100 x 300 verzinkt",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/bauzaun-10069-4-kk-1-640.webp"
     }
   ],
   "zubehoer": [],
@@ -97,7 +104,7 @@
     "quelle": "https://kkservice.de/wp-content/uploads/2024/09/10069.4-1280-x-720.webp",
     "seite": "https://kkservice.de/vorverzinkte-zaune/",
     "code": "10069.4",
-    "rechte": "Nutzungsrecht in Klärung",
+    "rechte": "freigegeben (KK Service)",
     "preis": null,
     "bestand": null,
     "shop": "bauzaune",

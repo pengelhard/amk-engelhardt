@@ -25,6 +25,13 @@
       "breite": 1200,
       "hoehe": 675,
       "klein": "images/kk/fuss-10006-2-640.webp"
+    },
+    {
+      "pfad": "images/produkte/fuss-10006-2-kk-1.webp",
+      "alt": "K1 Bakenfuß",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/fuss-10006-2-kk-1-640.webp"
     }
   ],
   "zubehoer": [],
@@ -57,7 +64,7 @@
     "quelle": "https://kkservice.de/wp-content/uploads/2024/09/10006.2-1280-x-720.webp",
     "seite": "https://kkservice.de/betonfuse-und-betonleitschwellen/",
     "code": "10006.2",
-    "rechte": "Nutzungsrecht in Klärung",
+    "rechte": "freigegeben (KK Service)",
     "preis": null,
     "bestand": null,
     "shop": "zubehoer",

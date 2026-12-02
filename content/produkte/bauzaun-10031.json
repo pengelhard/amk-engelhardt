@@ -45,6 +45,13 @@
       "breite": 1200,
       "hoehe": 821,
       "klein": "images/kk/bauzaun-10031-640.webp"
+    },
+    {
+      "pfad": "images/produkte/bauzaun-10031-kk-1.webp",
+      "alt": "Mobilzaun Handlauf Paneel 3.5 x 1.2 m H/Ö vollfeuerverzinkt",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/bauzaun-10031-kk-1-640.webp"
     }
   ],
   "zubehoer": [],
@@ -97,7 +104,7 @@
     "quelle": "https://kkservice.de/wp-content/uploads/2024/09/10031-Panel-Azurowy-niski-3.5-x-1.2-cynk.-ogniowo-HU-10031.webp",
     "seite": "https://kkservice.de/1-2m-zaune/",
     "code": "10031",
-    "rechte": "Nutzungsrecht in Klärung",
+    "rechte": "freigegeben (KK Service)",
     "preis": null,
     "bestand": null,
     "shop": "bauzaune",

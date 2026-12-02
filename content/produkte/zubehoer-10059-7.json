@@ -1,0 +1,47 @@
+{
+  "artikelnummer": "10059.7",
+  "name": "Multifunktionspalette TP30",
+  "slug": "zubehoer-10059-7",
+  "kategorie": "Bauzaun & Absperrgitter",
+  "unterkategorie": "Zaunzubehör",
+  "mieten": true,
+  "kaufen": true,
+  "status": "ausgeblendet",
+  "einzelstueck": false,
+  "preis": null,
+  "kurzbeschreibung": "30 Zaunfelder + 31 Bauzaunfüße + Verbindungsschellen in einer Palette Die 10059.7 ist eine multifunktionale Transportpalette, die für die Lagerung und den Transport von Zaunfeldern mit einer Länge von 3,5 m vorbereite…",
+  "kurzmass": "3500 mm · 171 kg",
+  "beschreibung": "30 Zaunfelder + 31 Bauzaunfüße + Verbindungsschellen in einer Palette Die 10059.7 ist eine multifunktionale Transportpalette, die für die Lagerung und den Transport von Zaunfeldern mit einer Länge von 3,5 m vorbereitet ist. Das Gewicht einer Palette beträgt 171 kg.",
+  "technische_daten": [
+    {
+      "schluessel": "Länge",
+      "wert": "3500 mm"
+    },
+    {
+      "schluessel": "Gewicht",
+      "wert": "171 kg"
+    }
+  ],
+  "bilder": [
+    {
+      "pfad": "images/produkte/zubehoer-10059-7.webp",
+      "alt": "Multifunktionspalette TP30",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/zubehoer-10059-7-640.webp"
+    }
+  ],
+  "zubehoer": [],
+  "varianten": [
+    "10059",
+    "10059.5"
+  ],
+  "sortierung": 2092,
+  "quelle": "https://kkservice.at/mobilzaun-paletten/",
+  "abschnitt": "Zubehör",
+  "liste": true,
+  "seite": true,
+  "layout": "standard",
+  "bildzuschnitt": "klein",
+  "herkunft": "kk-katalog"
+}

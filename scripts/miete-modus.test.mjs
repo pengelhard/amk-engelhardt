@@ -14,13 +14,7 @@ const miete = [
   ["10006", "fuss-10006", "Kunststofffuß schwer 23 kg"],
   ["10024.1", "schranke-10024-1", "Kunststoff Schrankenzaun mit Folie RA1"],
   ["10024.3", "schranke-10024-3", "Kunststoff Schrankenzaun mit Folie RA2"],
-  ["10026", "absperrung-10026", "Absperrgitter leicht"],
-  ["", "hochlader", "Hochlader"],
-  ["", "planenanhaenger", "Planenanhänger"],
-  ["", "kofferanhaenger", "Kofferanhänger"],
-  ["", "fahrzeugtransporter", "Fahrzeugtransporter"],
-  ["", "kuehlanhaenger", "Kühlanhänger"],
-  ["", "kuehlanhaenger-events", "Kühlanhänger für Events"]
+  ["10026", "absperrung-10026", "Absperrgitter leicht"]
 ];
 
 test("jedes Katalogprodukt ist kaufbar, die Testauswahl zusätzlich mietbar", () => {

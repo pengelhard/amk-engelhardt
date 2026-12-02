@@ -1,0 +1,50 @@
+{
+  "artikelnummer": "10023",
+  "name": "Polizeigitter klappbar",
+  "slug": "absperrung-10023",
+  "kategorie": "Bauzaun & Absperrgitter",
+  "unterkategorie": "Absperrgitter",
+  "mieten": true,
+  "kaufen": true,
+  "status": "ausgeblendet",
+  "einzelstueck": false,
+  "preis": null,
+  "kurzbeschreibung": "Das Modell 10023 – Polizeigitter ist ein Zaun, der sehr häufig bei der Sicherung von städtischen Veranstaltungen, Versammlungen, Manifestationen und bei Massenveranstaltungen eingesetzt wird.",
+  "kurzmass": "2100mm · 1100mm · 45kg",
+  "beschreibung": "Das Modell 10023 – Polizeigitter ist ein Zaun, der sehr häufig bei der Sicherung von städtischen Veranstaltungen, Versammlungen, Manifestationen und bei Massenveranstaltungen eingesetzt wird. Eine sehr robuste und stabile Schranke mit einem Gewicht von 45 kg, es funktioniert perfekt in allen Bedingungen.",
+  "technische_daten": [
+    {
+      "schluessel": "Länge",
+      "wert": "2100mm"
+    },
+    {
+      "schluessel": "Höhe",
+      "wert": "1100mm"
+    },
+    {
+      "schluessel": "Gewicht",
+      "wert": "45kg"
+    }
+  ],
+  "bilder": [
+    {
+      "pfad": "images/produkte/absperrung-10023.webp",
+      "alt": "Polizeigitter klappbar",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/absperrung-10023-640.webp"
+    }
+  ],
+  "zubehoer": [],
+  "varianten": [
+    "10023.2"
+  ],
+  "sortierung": 2038,
+  "quelle": "https://kkservice.at/absperrgitter/",
+  "abschnitt": "Gitter",
+  "liste": true,
+  "seite": true,
+  "layout": "standard",
+  "bildzuschnitt": "klein",
+  "herkunft": "kk-katalog"
+}

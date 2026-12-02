@@ -40,7 +40,7 @@
     "quelle": "https://kkservice.de/wp-content/uploads/2024/09/10075-1280x720-1.webp",
     "seite": "https://kkservice.de/2m-zaune/",
     "code": "10075",
-    "rechte": "Nutzungsrecht in Klärung",
+    "rechte": "freigegeben (KK Service)",
     "preis": null,
     "bestand": null,
     "shop": "bauzaune",
@@ -60,6 +60,22 @@
     "modi": [
       "kauf",
       "miete"
+    ],
+    "bilder": [
+      {
+        "src": "images/kk/bauzaun-10075.webp",
+        "small": "images/kk/bauzaun-10075-640.webp",
+        "w": 1200,
+        "h": 675,
+        "alt": "Bauzaun Profi 3,5 × 2,0 m"
+      },
+      {
+        "src": "images/produkte/bauzaun-10075-kk-1.webp",
+        "small": "images/produkte/bauzaun-10075-kk-1-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Mobilzaun Profi Business 3.5 x 2.0 vollfeuerverzinkt"
+      }
     ]
   },
   {
@@ -103,7 +119,7 @@
     "quelle": "https://kkservice.de/wp-content/uploads/2024/09/10051.1-1280x720-1.webp",
     "seite": "https://kkservice.de/2m-zaune/",
     "code": "10075.1",
-    "rechte": "Nutzungsrecht in Klärung",
+    "rechte": "freigegeben (KK Service)",
     "preis": null,
     "bestand": null,
     "shop": "bauzaune",
@@ -121,6 +137,22 @@
     "pdf": "https://kkservice.de/download/10075.1.pdf",
     "modi": [
       "kauf"
+    ],
+    "bilder": [
+      {
+        "src": "images/kk/bauzaun-10075-1.webp",
+        "small": "images/kk/bauzaun-10075-1-640.webp",
+        "w": 1200,
+        "h": 675,
+        "alt": "Bauzaun Profi engmaschig 3,5 × 2,0 m"
+      },
+      {
+        "src": "images/produkte/bauzaun-10075-1-kk-1.webp",
+        "small": "images/produkte/bauzaun-10075-1-kk-1-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Mobilzaun Profi Business engmaschig 3.5 m x 2.0 m vollfeuerverzinkt"
+      }
     ]
   },
   {
@@ -168,7 +200,7 @@
     "quelle": "https://kkservice.de/wp-content/uploads/2024/09/10075.2-1280-x-720.webp",
     "seite": "https://kkservice.de/2m-zaune/",
     "code": "10075.3",
-    "rechte": "Nutzungsrecht in Klärung",
+    "rechte": "freigegeben (KK Service)",
     "preis": null,
     "bestand": null,
     "shop": "bauzaune",
@@ -186,6 +218,22 @@
     "pdf": "https://kkservice.de/download/10075.3.pdf",
     "modi": [
       "kauf"
+    ],
+    "bilder": [
+      {
+        "src": "images/kk/bauzaun-10075-3.webp",
+        "small": "images/kk/bauzaun-10075-3-640.webp",
+        "w": 1200,
+        "h": 675,
+        "alt": "Bauzaun Profi 3,5 × 2,0 m mit Mittelrohr"
+      },
+      {
+        "src": "images/produkte/bauzaun-10075-3-kk-1.webp",
+        "small": "images/produkte/bauzaun-10075-3-kk-1-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Mobilzaun Profi Business 3.5 m x 2.0 m mit Mittelrohr vollfeuerverzinkt"
+      }
     ]
   },
   {
@@ -229,7 +277,7 @@
     "quelle": "https://kkservice.de/wp-content/uploads/2024/09/10029.0.png",
     "seite": "https://kkservice.de/2m-zaune/",
     "code": "10029",
-    "rechte": "Nutzungsrecht in Klärung",
+    "rechte": "freigegeben (KK Service)",
     "preis": null,
     "bestand": null,
     "shop": "bauzaune",
@@ -247,6 +295,29 @@
     "pdf": null,
     "modi": [
       "kauf"
+    ],
+    "bilder": [
+      {
+        "src": "images/kk/bauzaun-10029.webp",
+        "small": "images/kk/bauzaun-10029-640.webp",
+        "w": 1200,
+        "h": 800,
+        "alt": "Bauzaun Profi 2,2 × 2,0 m Ausgleichselement"
+      },
+      {
+        "src": "images/produkte/bauzaun-10029-kk-1.webp",
+        "small": "images/produkte/bauzaun-10029-kk-1-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Mobilzaun Profi 2.2 m x 2.0 m Ausgleichselement, vollfeuerverzinkt"
+      },
+      {
+        "src": "images/produkte/bauzaun-10029-kk-2.webp",
+        "small": "images/produkte/bauzaun-10029-kk-2-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Mobilzaun Profi 2.2 m x 2.0 m Ausgleichselement, vollfeuerverzinkt"
+      }
     ]
   },
   {
@@ -290,7 +361,7 @@
     "quelle": "https://kkservice.de/wp-content/uploads/2024/09/10029.1-1280x720-1.webp",
     "seite": "https://kkservice.de/2m-zaune/",
     "code": "10029.1",
-    "rechte": "Nutzungsrecht in Klärung",
+    "rechte": "freigegeben (KK Service)",
     "preis": null,
     "bestand": null,
     "shop": "bauzaune",
@@ -308,6 +379,22 @@
     "pdf": null,
     "modi": [
       "kauf"
+    ],
+    "bilder": [
+      {
+        "src": "images/kk/bauzaun-10029-1.webp",
+        "small": "images/kk/bauzaun-10029-1-640.webp",
+        "w": 1200,
+        "h": 675,
+        "alt": "Bauzaun Profi engmaschig 2,2 × 2,0 m Ausgleichselement"
+      },
+      {
+        "src": "images/produkte/bauzaun-10029-1-kk-1.webp",
+        "small": "images/produkte/bauzaun-10029-1-kk-1-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Mobilzaun Profi engmaschig 2.2 m x 2.0 m Ausgleichselement vollfeuerverzinkt"
+      }
     ]
   },
   {
@@ -355,7 +442,7 @@
     "quelle": "https://kkservice.de/wp-content/uploads/2024/09/10020-1280x720-1.webp",
     "seite": "https://kkservice.de/2m-zaune/",
     "code": "10020",
-    "rechte": "Nutzungsrecht in Klärung",
+    "rechte": "freigegeben (KK Service)",
     "preis": null,
     "bestand": null,
     "shop": "bauzaune",
@@ -373,6 +460,22 @@
     "pdf": "https://kkservice.de/download/10020.pdf",
     "modi": [
       "kauf"
+    ],
+    "bilder": [
+      {
+        "src": "images/kk/bauzaun-10020.webp",
+        "small": "images/kk/bauzaun-10020-640.webp",
+        "w": 1200,
+        "h": 675,
+        "alt": "Bauzaun Profi 2,2 × 2,0 m mit Mittelrohr Ausgleichselement"
+      },
+      {
+        "src": "images/produkte/bauzaun-10020-kk-1.webp",
+        "small": "images/produkte/bauzaun-10020-kk-1-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Mobilzaun Profi 2.2 m x 2.0 m mit Mittelrohr Ausgleichselement vollfeuerverzinkt"
+      }
     ]
   },
   {
@@ -416,7 +519,7 @@
     "quelle": "https://kkservice.de/wp-content/uploads/2024/09/10076-1280-x-720.webp",
     "seite": "https://kkservice.de/2m-zaune/",
     "code": "10076.0",
-    "rechte": "Nutzungsrecht in Klärung",
+    "rechte": "freigegeben (KK Service)",
     "preis": null,
     "bestand": null,
     "shop": "bauzaune",
@@ -434,6 +537,36 @@
     "pdf": "https://kkservice.de/download/10076.pdf",
     "modi": [
       "kauf"
+    ],
+    "bilder": [
+      {
+        "src": "images/kk/bauzaun-10076-0.webp",
+        "small": "images/kk/bauzaun-10076-0-640.webp",
+        "w": 1200,
+        "h": 675,
+        "alt": "Bauzaun Profi Exklusiv 3,5 × 2,0 m"
+      },
+      {
+        "src": "images/produkte/bauzaun-10076-0-kk-1.webp",
+        "small": "images/produkte/bauzaun-10076-0-kk-1-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Mobilzaun Profi Exklusiv 3.5 m x 2.0 m H/Ö vollfeuerverzinkt"
+      },
+      {
+        "src": "images/produkte/bauzaun-10076-0-kk-2.webp",
+        "small": "images/produkte/bauzaun-10076-0-kk-2-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Mobilzaun Profi Exklusiv 3.5 m x 2.0 m H/Ö vollfeuerverzinkt"
+      },
+      {
+        "src": "images/produkte/bauzaun-10076-0-kk-3.webp",
+        "small": "images/produkte/bauzaun-10076-0-kk-3-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Mobilzaun Profi Exklusiv 3.5 m x 2.0 m H/Ö vollfeuerverzinkt"
+      }
     ]
   },
   {
@@ -477,7 +610,7 @@
     "quelle": "https://kkservice.de/wp-content/uploads/2024/09/10039.3-1280-x-720.webp",
     "seite": "https://kkservice.de/2m-zaune/",
     "code": "10039.3",
-    "rechte": "Nutzungsrecht in Klärung",
+    "rechte": "freigegeben (KK Service)",
     "preis": null,
     "bestand": null,
     "shop": "bauzaune",
@@ -495,6 +628,36 @@
     "pdf": "https://kkservice.de/download/10039.3.pdf",
     "modi": [
       "kauf"
+    ],
+    "bilder": [
+      {
+        "src": "images/kk/bauzaun-10039-3.webp",
+        "small": "images/kk/bauzaun-10039-3-640.webp",
+        "w": 1200,
+        "h": 675,
+        "alt": "Bauzaun Profi Round 3,5 × 2,0 m"
+      },
+      {
+        "src": "images/produkte/bauzaun-10039-3-kk-1.webp",
+        "small": "images/produkte/bauzaun-10039-3-kk-1-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Mobilzaun Profi Round 3.5 m x 2.0 m H/Ö vollfeuerverzinkt"
+      },
+      {
+        "src": "images/produkte/bauzaun-10039-3-kk-2.webp",
+        "small": "images/produkte/bauzaun-10039-3-kk-2-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Mobilzaun Profi Round 3.5 m x 2.0 m H/Ö vollfeuerverzinkt"
+      },
+      {
+        "src": "images/produkte/bauzaun-10039-3-kk-3.webp",
+        "small": "images/produkte/bauzaun-10039-3-kk-3-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Mobilzaun Profi Round 3.5 m x 2.0 m H/Ö vollfeuerverzinkt"
+      }
     ]
   },
   {
@@ -538,7 +701,7 @@
     "quelle": "https://kkservice.de/wp-content/uploads/2024/09/10069.5-1280-x-720.webp",
     "seite": "https://kkservice.de/2m-zaune/",
     "code": "10069.5",
-    "rechte": "Nutzungsrecht in Klärung",
+    "rechte": "freigegeben (KK Service)",
     "preis": null,
     "bestand": null,
     "shop": "bauzaune",
@@ -556,6 +719,22 @@
     "pdf": null,
     "modi": [
       "kauf"
+    ],
+    "bilder": [
+      {
+        "src": "images/kk/bauzaun-10069-5.webp",
+        "small": "images/kk/bauzaun-10069-5-640.webp",
+        "w": 1200,
+        "h": 675,
+        "alt": "Bauzaun Round 3,5 × 2,0 m"
+      },
+      {
+        "src": "images/produkte/bauzaun-10069-5-kk-1.webp",
+        "small": "images/produkte/bauzaun-10069-5-kk-1-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Mobilzaun Round 3.5 m x 2.0 m H/Ö verzinkt"
+      }
     ]
   },
   {
@@ -603,7 +782,7 @@
     "quelle": "https://kkservice.de/wp-content/uploads/2024/09/1044.2-1280-x-720.webp",
     "seite": "https://kkservice.de/2-5m-zaune/",
     "code": "10044.2",
-    "rechte": "Nutzungsrecht in Klärung",
+    "rechte": "freigegeben (KK Service)",
     "preis": null,
     "bestand": null,
     "shop": "bauzaune",
@@ -621,6 +800,22 @@
     "pdf": "https://kkservice.de/download/10044.2.pdf",
     "modi": [
       "kauf"
+    ],
+    "bilder": [
+      {
+        "src": "images/kk/bauzaun-10044-2.webp",
+        "small": "images/kk/bauzaun-10044-2-640.webp",
+        "w": 1200,
+        "h": 675,
+        "alt": "Bauzaun Profi Exklusiv 3,5 × 2,5 m"
+      },
+      {
+        "src": "images/produkte/bauzaun-10044-2-kk-1.webp",
+        "small": "images/produkte/bauzaun-10044-2-kk-1-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Mobilzaun Profi Exklusiv 3.5 m x 2.5 m vollfeuerverzinkt"
+      }
     ]
   },
   {
@@ -664,7 +859,7 @@
     "quelle": "https://kkservice.de/wp-content/uploads/2026/03/10069.10.webp",
     "seite": "https://kkservice.de/vorverzinkte-zaune/",
     "code": "10069.10",
-    "rechte": "Nutzungsrecht in Klärung",
+    "rechte": "freigegeben (KK Service)",
     "preis": null,
     "bestand": null,
     "shop": "bauzaune",
@@ -682,6 +877,57 @@
     "pdf": "https://kkservice.pl/download/10069.10.pdf",
     "modi": [
       "kauf"
+    ],
+    "bilder": [
+      {
+        "src": "images/kk/bauzaun-10069-10.webp",
+        "small": "images/kk/bauzaun-10069-10-640.webp",
+        "w": 1200,
+        "h": 821,
+        "alt": "Bauzaun Press 3,5 × 2,0 m, 11,5 kg"
+      },
+      {
+        "src": "images/produkte/bauzaun-10069-10-kk-1.webp",
+        "small": "images/produkte/bauzaun-10069-10-kk-1-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Mobilzaun Profi Press 3.5 m x 2.0 m"
+      },
+      {
+        "src": "images/produkte/bauzaun-10069-10-kk-2.webp",
+        "small": "images/produkte/bauzaun-10069-10-kk-2-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Mobilzaun Profi Press 3.5 m x 2.0 m"
+      },
+      {
+        "src": "images/produkte/bauzaun-10069-10-kk-3.webp",
+        "small": "images/produkte/bauzaun-10069-10-kk-3-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Mobilzaun Profi Press 3.5 m x 2.0 m"
+      },
+      {
+        "src": "images/produkte/bauzaun-10069-10-kk-4.webp",
+        "small": "images/produkte/bauzaun-10069-10-kk-4-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Mobilzaun Profi Press 3.5 m x 2.0 m"
+      },
+      {
+        "src": "images/produkte/bauzaun-10069-10-kk-5.webp",
+        "small": "images/produkte/bauzaun-10069-10-kk-5-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Mobilzaun Profi Press 3.5 m x 2.0 m"
+      },
+      {
+        "src": "images/produkte/bauzaun-10069-10-kk-6.webp",
+        "small": "images/produkte/bauzaun-10069-10-kk-6-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Mobilzaun Profi Press 3.5 m x 2.0 m"
+      }
     ]
   },
   {
@@ -725,7 +971,7 @@
     "quelle": "https://kkservice.de/wp-content/uploads/2026/03/10069.10.webp",
     "seite": "https://kkservice.de/vorverzinkte-zaune/",
     "code": "10069.11",
-    "rechte": "Nutzungsrecht in Klärung",
+    "rechte": "freigegeben (KK Service)",
     "preis": null,
     "bestand": null,
     "shop": "bauzaune",
@@ -786,7 +1032,7 @@
     "quelle": "https://kkservice.de/wp-content/uploads/2026/03/10069.10.webp",
     "seite": "https://kkservice.de/vorverzinkte-zaune/",
     "code": "10069.12",
-    "rechte": "Nutzungsrecht in Klärung",
+    "rechte": "freigegeben (KK Service)",
     "preis": null,
     "bestand": null,
     "shop": "bauzaune",
@@ -847,7 +1093,7 @@
     "quelle": "https://kkservice.de/wp-content/uploads/2026/03/10069.10.webp",
     "seite": "https://kkservice.de/vorverzinkte-zaune/",
     "code": "10069.13",
-    "rechte": "Nutzungsrecht in Klärung",
+    "rechte": "freigegeben (KK Service)",
     "preis": null,
     "bestand": null,
     "shop": "bauzaune",
@@ -912,7 +1158,7 @@
     "quelle": "https://kkservice.de/wp-content/uploads/2024/09/10069.3-1280-x-720.webp",
     "seite": "https://kkservice.de/vorverzinkte-zaune/",
     "code": "10069.3",
-    "rechte": "Nutzungsrecht in Klärung",
+    "rechte": "freigegeben (KK Service)",
     "preis": null,
     "bestand": null,
     "shop": "bauzaune",
@@ -930,6 +1176,22 @@
     "pdf": "https://kkservice.de/download/10069.3.pdf",
     "modi": [
       "kauf"
+    ],
+    "bilder": [
+      {
+        "src": "images/kk/bauzaun-10069-3.webp",
+        "small": "images/kk/bauzaun-10069-3-640.webp",
+        "w": 1200,
+        "h": 675,
+        "alt": "Bauzaun Profi Press 3,5 × 2,0 m mit Mittelrohr"
+      },
+      {
+        "src": "images/produkte/bauzaun-10069-3-kk-1.webp",
+        "small": "images/produkte/bauzaun-10069-3-kk-1-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Mobilzaun Profi PRESS 3.5m x 2.0m (mit einem dritten Rohr)"
+      }
     ]
   },
   {
@@ -973,7 +1235,7 @@
     "quelle": "https://kkservice.de/wp-content/uploads/2024/09/10069.1-1280-x-720.webp",
     "seite": "https://kkservice.de/vorverzinkte-zaune/",
     "code": "10069.1",
-    "rechte": "Nutzungsrecht in Klärung",
+    "rechte": "freigegeben (KK Service)",
     "preis": null,
     "bestand": null,
     "shop": "bauzaune",
@@ -991,6 +1253,22 @@
     "pdf": "https://kkservice.de/download/10069.1.pdf",
     "modi": [
       "kauf"
+    ],
+    "bilder": [
+      {
+        "src": "images/kk/bauzaun-10069-1.webp",
+        "small": "images/kk/bauzaun-10069-1-640.webp",
+        "w": 1200,
+        "h": 675,
+        "alt": "Bauzaun Profi Press engmaschig 3,5 × 2,0 m"
+      },
+      {
+        "src": "images/produkte/bauzaun-10069-1-kk-1.webp",
+        "small": "images/produkte/bauzaun-10069-1-kk-1-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Mobilzaun Profi PRESS Plus Antyclimb 3.5 m x 2.0 m"
+      }
     ]
   },
   {
@@ -1034,7 +1312,7 @@
     "quelle": "https://kkservice.de/wp-content/uploads/2024/09/10069.4-1280-x-720.webp",
     "seite": "https://kkservice.de/vorverzinkte-zaune/",
     "code": "10069.4",
-    "rechte": "Nutzungsrecht in Klärung",
+    "rechte": "freigegeben (KK Service)",
     "preis": null,
     "bestand": null,
     "shop": "bauzaune",
@@ -1052,6 +1330,22 @@
     "pdf": null,
     "modi": [
       "kauf"
+    ],
+    "bilder": [
+      {
+        "src": "images/kk/bauzaun-10069-4.webp",
+        "small": "images/kk/bauzaun-10069-4-640.webp",
+        "w": 1200,
+        "h": 675,
+        "alt": "Bauzaun Round 3,5 × 2,0 m Masche 100 × 300 mm"
+      },
+      {
+        "src": "images/produkte/bauzaun-10069-4-kk-1.webp",
+        "small": "images/produkte/bauzaun-10069-4-kk-1-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Mobilzaun Round 3.5 m x 2.0 m Maschenweite 100 x 300 verzinkt"
+      }
     ]
   },
   {
@@ -1091,7 +1385,7 @@
     "quelle": "https://kkservice.de/wp-content/uploads/2024/09/10037.2-1280-x-720.webp",
     "seite": "https://kkservice.de/geschlossene-zaune/",
     "code": "10037.2",
-    "rechte": "Nutzungsrecht in Klärung",
+    "rechte": "freigegeben (KK Service)",
     "preis": null,
     "bestand": null,
     "shop": "sichtschutz",
@@ -1122,9 +1416,14 @@
     "height": 521,
     "alt": "Bauzaunfelder mit weißer Plane",
     "kicker": "",
-    "specs": [],
+    "specs": [
+      [
+        "Gewicht",
+        "1,5 kg"
+      ]
+    ],
     "quelle": "",
-    "seite": "",
+    "seite": "https://kkservice.at/zubehor/",
     "code": "10012",
     "rechte": "Vorhandenes Foto im Repo. Das Lieferantenbild 100022 ist ein Rinnenstück und wird nicht mehr gezeigt.",
     "preis": null,
@@ -1148,6 +1447,27 @@
         "w": 1280,
         "h": 720,
         "alt": "Bauzaunfelder mit grüner Plane vor einem Rohbau"
+      },
+      {
+        "src": "images/produkte/plane-10012-kk-1.webp",
+        "small": "images/produkte/plane-10012-kk-1-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Sichtschutzplane"
+      },
+      {
+        "src": "images/produkte/plane-10012-kk-2.webp",
+        "small": "images/produkte/plane-10012-kk-2-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Sichtschutzplane"
+      },
+      {
+        "src": "images/produkte/plane-10012-kk-3.webp",
+        "small": "images/produkte/plane-10012-kk-3-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Sichtschutzplane"
       }
     ],
     "modi": [
@@ -1196,7 +1516,7 @@
     "quelle": "https://kkservice.de/wp-content/uploads/2024/09/10028-1.2-x-2.0-10028-1024x701-1.webp",
     "seite": "https://kkservice.de/lauftore/",
     "code": "10028",
-    "rechte": "Nutzungsrecht in Klärung",
+    "rechte": "freigegeben (KK Service)",
     "preis": null,
     "bestand": null,
     "shop": "tore",
@@ -1257,7 +1577,7 @@
     "quelle": "https://kkservice.de/wp-content/uploads/2024/09/10028.0-1.2-x-1.2-10028.0-1024x701-1.webp",
     "seite": "https://kkservice.de/lauftore/",
     "code": "10028.0",
-    "rechte": "Nutzungsrecht in Klärung",
+    "rechte": "freigegeben (KK Service)",
     "preis": null,
     "bestand": null,
     "shop": "tore",
@@ -1275,6 +1595,22 @@
     "pdf": null,
     "modi": [
       "kauf"
+    ],
+    "bilder": [
+      {
+        "src": "images/kk/tor-10028-0.webp",
+        "small": "images/kk/tor-10028-0-640.webp",
+        "w": 1024,
+        "h": 701,
+        "alt": "Tor 1,2 × 1,2 m"
+      },
+      {
+        "src": "images/produkte/tor-10028-0-kk-1.webp",
+        "small": "images/produkte/tor-10028-0-kk-1-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Tor 1,2 m x1,2 m vollfeuerverzinkt"
+      }
     ]
   },
   {
@@ -1298,7 +1634,7 @@
     "quelle": "https://kkservice.de/wp-content/uploads/2024/09/10028.2-10028.2-1024x701-1.webp",
     "seite": "https://kkservice.de/lauftore/",
     "code": "10028.2",
-    "rechte": "Nutzungsrecht in Klärung",
+    "rechte": "freigegeben (KK Service)",
     "preis": null,
     "bestand": null,
     "shop": "tore",
@@ -1309,6 +1645,22 @@
     "pdf": null,
     "modi": [
       "kauf"
+    ],
+    "bilder": [
+      {
+        "src": "images/kk/tor-10028-2.webp",
+        "small": "images/kk/tor-10028-2-640.webp",
+        "w": 1024,
+        "h": 701,
+        "alt": "Lauftor mit Rahmen und Schloss schwer"
+      },
+      {
+        "src": "images/produkte/tor-10028-2-kk-1.webp",
+        "small": "images/produkte/tor-10028-2-kk-1-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Lauftor mit Rahmen und Schloss schwer"
+      }
     ]
   },
   {
@@ -1332,7 +1684,7 @@
     "quelle": "https://kkservice.de/wp-content/uploads/2024/09/10028.3-50-10028.3-1024x701-1.webp",
     "seite": "https://kkservice.de/lauftore/",
     "code": "10028.3",
-    "rechte": "Nutzungsrecht in Klärung",
+    "rechte": "freigegeben (KK Service)",
     "preis": null,
     "bestand": null,
     "shop": "tore",
@@ -1366,7 +1718,7 @@
     "quelle": "https://kkservice.de/wp-content/uploads/2024/09/10005-1280-x-720.webp",
     "seite": "https://kkservice.de/betonfuse-und-betonleitschwellen/",
     "code": "10005",
-    "rechte": "Nutzungsrecht in Klärung",
+    "rechte": "freigegeben (KK Service)",
     "preis": null,
     "bestand": null,
     "shop": "zubehoer",
@@ -1403,7 +1755,7 @@
     "quelle": "https://kkservice.de/wp-content/uploads/2024/09/10004-1280-x-720.webp",
     "seite": "https://kkservice.de/betonfuse-und-betonleitschwellen/",
     "code": "10004",
-    "rechte": "Nutzungsrecht in Klärung",
+    "rechte": "freigegeben (KK Service)",
     "preis": null,
     "bestand": null,
     "shop": "zubehoer",
@@ -1417,6 +1769,36 @@
     "pdf": "https://kkservice.de/download/10004.pdf",
     "modi": [
       "kauf"
+    ],
+    "bilder": [
+      {
+        "src": "images/kk/fuss-10004.webp",
+        "small": "images/kk/fuss-10004-640.webp",
+        "w": 1200,
+        "h": 675,
+        "alt": "Kunststofffuß leicht"
+      },
+      {
+        "src": "images/produkte/fuss-10004-kk-1.webp",
+        "small": "images/produkte/fuss-10004-kk-1-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Kunststofffuß leicht"
+      },
+      {
+        "src": "images/produkte/fuss-10004-kk-2.webp",
+        "small": "images/produkte/fuss-10004-kk-2-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Kunststofffuß leicht"
+      },
+      {
+        "src": "images/produkte/fuss-10004-kk-3.webp",
+        "small": "images/produkte/fuss-10004-kk-3-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Kunststofffuß leicht"
+      }
     ]
   },
   {
@@ -1440,7 +1822,7 @@
     "quelle": "https://kkservice.de/wp-content/uploads/2024/09/10006-1280-x-720.webp",
     "seite": "https://kkservice.de/betonfuse-und-betonleitschwellen/",
     "code": "10006",
-    "rechte": "Nutzungsrecht in Klärung",
+    "rechte": "freigegeben (KK Service)",
     "preis": null,
     "bestand": null,
     "shop": "zubehoer",
@@ -1455,6 +1837,22 @@
     "modi": [
       "kauf",
       "miete"
+    ],
+    "bilder": [
+      {
+        "src": "images/kk/fuss-10006.webp",
+        "small": "images/kk/fuss-10006-640.webp",
+        "w": 1200,
+        "h": 675,
+        "alt": "Kunststofffuß schwer 23 kg"
+      },
+      {
+        "src": "images/produkte/fuss-10006-kk-1.webp",
+        "small": "images/produkte/fuss-10006-kk-1-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Kunststofffuß schwer 23kg"
+      }
     ]
   },
   {
@@ -1478,7 +1876,7 @@
     "quelle": "https://kkservice.de/wp-content/uploads/2024/09/10006.2-1280-x-720.webp",
     "seite": "https://kkservice.de/betonfuse-und-betonleitschwellen/",
     "code": "10006.2",
-    "rechte": "Nutzungsrecht in Klärung",
+    "rechte": "freigegeben (KK Service)",
     "preis": null,
     "bestand": null,
     "shop": "zubehoer",
@@ -1491,6 +1889,22 @@
     "pdf": null,
     "modi": [
       "kauf"
+    ],
+    "bilder": [
+      {
+        "src": "images/kk/fuss-10006-2.webp",
+        "small": "images/kk/fuss-10006-2-640.webp",
+        "w": 1200,
+        "h": 675,
+        "alt": "K1 Bakenfuß"
+      },
+      {
+        "src": "images/produkte/fuss-10006-2-kk-1.webp",
+        "small": "images/produkte/fuss-10006-2-kk-1-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "K1 Bakenfuß"
+      }
     ]
   },
   {
@@ -1505,11 +1919,16 @@
     "height": 576,
     "alt": "Verbindungsschelle 3 mm",
     "kicker": "",
-    "specs": [],
+    "specs": [
+      [
+        "Gewicht",
+        "0,5 kg"
+      ]
+    ],
     "quelle": "https://kkservice.de/wp-content/uploads/2024/09/10002.1-.webp",
     "seite": "https://kkservice.de/zubehor/",
     "code": "10002",
-    "rechte": "Nutzungsrecht in Klärung",
+    "rechte": "freigegeben (KK Service)",
     "preis": null,
     "bestand": null,
     "shop": "zubehoer",
@@ -1520,6 +1939,22 @@
     "pdf": null,
     "modi": [
       "kauf"
+    ],
+    "bilder": [
+      {
+        "src": "images/kk/zubehoer-10002.webp",
+        "small": "images/kk/zubehoer-10002-640.webp",
+        "w": 1024,
+        "h": 576,
+        "alt": "Verbindungsschelle 3 mm"
+      },
+      {
+        "src": "images/produkte/zubehoer-10002-kk-1.webp",
+        "small": "images/produkte/zubehoer-10002-kk-1-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Verbindungsschelle 3mm"
+      }
     ]
   },
   {
@@ -1534,11 +1969,16 @@
     "height": 576,
     "alt": "Verbindungsschelle 2,5 mm",
     "kicker": "",
-    "specs": [],
+    "specs": [
+      [
+        "Gewicht",
+        "0,5 kg"
+      ]
+    ],
     "quelle": "https://kkservice.de/wp-content/uploads/2024/09/10002.1-.webp",
     "seite": "https://kkservice.de/zubehor/",
     "code": "10002.1",
-    "rechte": "Nutzungsrecht in Klärung",
+    "rechte": "freigegeben (KK Service)",
     "preis": null,
     "bestand": null,
     "shop": "zubehoer",
@@ -1550,6 +1990,22 @@
     "modi": [
       "kauf",
       "miete"
+    ],
+    "bilder": [
+      {
+        "src": "images/kk/zubehoer-10002.webp",
+        "small": "images/kk/zubehoer-10002-640.webp",
+        "w": 1024,
+        "h": 576,
+        "alt": "Verbindungsschelle 2,5 mm"
+      },
+      {
+        "src": "images/produkte/zubehoer-10002-1-kk-1.webp",
+        "small": "images/produkte/zubehoer-10002-1-kk-1-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Verbindungsschelle 2,5mm"
+      }
     ]
   },
   {
@@ -1564,11 +2020,16 @@
     "height": 576,
     "alt": "Sicherheitsschelle",
     "kicker": "",
-    "specs": [],
+    "specs": [
+      [
+        "Gewicht",
+        "0,5 kg"
+      ]
+    ],
     "quelle": "https://kkservice.de/wp-content/uploads/2024/09/10003.3-.webp",
     "seite": "https://kkservice.de/zubehor/",
     "code": "10003",
-    "rechte": "Nutzungsrecht in Klärung",
+    "rechte": "freigegeben (KK Service)",
     "preis": null,
     "bestand": null,
     "shop": "zubehoer",
@@ -1579,6 +2040,22 @@
     "pdf": null,
     "modi": [
       "kauf"
+    ],
+    "bilder": [
+      {
+        "src": "images/kk/zubehoer-10003.webp",
+        "small": "images/kk/zubehoer-10003-640.webp",
+        "w": 1024,
+        "h": 576,
+        "alt": "Sicherheitsschelle"
+      },
+      {
+        "src": "images/produkte/zubehoer-10003-kk-1.webp",
+        "small": "images/produkte/zubehoer-10003-kk-1-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Sicherheitsschelle"
+      }
     ]
   },
   {
@@ -1593,11 +2070,16 @@
     "height": 576,
     "alt": "Sicherheitsschelle Security",
     "kicker": "",
-    "specs": [],
+    "specs": [
+      [
+        "Gewicht",
+        "0,6 kg"
+      ]
+    ],
     "quelle": "https://kkservice.de/wp-content/uploads/2024/09/10018-.webp",
     "seite": "https://kkservice.de/zubehor/",
     "code": "10003.3",
-    "rechte": "Nutzungsrecht in Klärung",
+    "rechte": "freigegeben (KK Service)",
     "preis": null,
     "bestand": null,
     "shop": "zubehoer",
@@ -1608,6 +2090,22 @@
     "pdf": null,
     "modi": [
       "kauf"
+    ],
+    "bilder": [
+      {
+        "src": "images/kk/zubehoer-10003-3.webp",
+        "small": "images/kk/zubehoer-10003-3-640.webp",
+        "w": 1024,
+        "h": 576,
+        "alt": "Sicherheitsschelle Security"
+      },
+      {
+        "src": "images/produkte/zubehoer-10003-3-kk-1.webp",
+        "small": "images/produkte/zubehoer-10003-3-kk-1-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Sicherheitsschelle Security"
+      }
     ]
   },
   {
@@ -1622,11 +2120,16 @@
     "height": 576,
     "alt": "Schlüssel zur Sicherheitsschelle",
     "kicker": "",
-    "specs": [],
+    "specs": [
+      [
+        "Gewicht",
+        "0,2 kg"
+      ]
+    ],
     "quelle": "https://kkservice.de/wp-content/uploads/2024/09/10027-.webp",
     "seite": "https://kkservice.de/zubehor/",
     "code": "10003.1",
-    "rechte": "Nutzungsrecht in Klärung",
+    "rechte": "freigegeben (KK Service)",
     "preis": null,
     "bestand": null,
     "shop": "zubehoer",
@@ -1637,6 +2140,29 @@
     "pdf": null,
     "modi": [
       "kauf"
+    ],
+    "bilder": [
+      {
+        "src": "images/kk/zubehoer-10003-1.webp",
+        "small": "images/kk/zubehoer-10003-1-640.webp",
+        "w": 1024,
+        "h": 576,
+        "alt": "Schlüssel zur Sicherheitsschelle"
+      },
+      {
+        "src": "images/produkte/zubehoer-10003-1-kk-1.webp",
+        "small": "images/produkte/zubehoer-10003-1-kk-1-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Schlüssel für Sicherheitsschelle"
+      },
+      {
+        "src": "images/produkte/zubehoer-10003-1-kk-2.webp",
+        "small": "images/produkte/zubehoer-10003-1-kk-2-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Schlüssel für Sicherheitsschelle"
+      }
     ]
   },
   {
@@ -1651,11 +2177,16 @@
     "height": 576,
     "alt": "Verbindungsschelle aus Edelstahl",
     "kicker": "",
-    "specs": [],
+    "specs": [
+      [
+        "Gewicht",
+        "1 kg"
+      ]
+    ],
     "quelle": "https://kkservice.de/wp-content/uploads/2024/09/10010.1-.webp",
     "seite": "https://kkservice.de/zubehor/",
     "code": "10018",
-    "rechte": "Nutzungsrecht in Klärung",
+    "rechte": "freigegeben (KK Service)",
     "preis": null,
     "bestand": null,
     "shop": "zubehoer",
@@ -1667,6 +2198,36 @@
     "pdf": null,
     "modi": [
       "kauf"
+    ],
+    "bilder": [
+      {
+        "src": "images/kk/zubehoer-10018.webp",
+        "small": "images/kk/zubehoer-10018-640.webp",
+        "w": 1024,
+        "h": 576,
+        "alt": "Verbindungsschelle aus Edelstahl"
+      },
+      {
+        "src": "images/produkte/zubehoer-10018-kk-1.webp",
+        "small": "images/produkte/zubehoer-10018-kk-1-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Verbindungsschelle aus Edelstahl"
+      },
+      {
+        "src": "images/produkte/zubehoer-10018-kk-2.webp",
+        "small": "images/produkte/zubehoer-10018-kk-2-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Verbindungsschelle aus Edelstahl"
+      },
+      {
+        "src": "images/produkte/zubehoer-10018-kk-3.webp",
+        "small": "images/produkte/zubehoer-10018-kk-3-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Verbindungsschelle aus Edelstahl"
+      }
     ]
   },
   {
@@ -1681,11 +2242,16 @@
     "height": 576,
     "alt": "Erdspieß",
     "kicker": "",
-    "specs": [],
+    "specs": [
+      [
+        "Gewicht",
+        "2,2 kg"
+      ]
+    ],
     "quelle": "https://kkservice.de/wp-content/uploads/2024/09/10027-.webp",
     "seite": "https://kkservice.de/zubehor/",
     "code": "10027",
-    "rechte": "Nutzungsrecht in Klärung",
+    "rechte": "freigegeben (KK Service)",
     "preis": null,
     "bestand": null,
     "shop": "zubehoer",
@@ -1696,6 +2262,22 @@
     "pdf": null,
     "modi": [
       "kauf"
+    ],
+    "bilder": [
+      {
+        "src": "images/kk/zubehoer-10003-1.webp",
+        "small": "images/kk/zubehoer-10003-1-640.webp",
+        "w": 1024,
+        "h": 576,
+        "alt": "Erdspieß"
+      },
+      {
+        "src": "images/produkte/zubehoer-10027-kk-1.webp",
+        "small": "images/produkte/zubehoer-10027-kk-1-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Erdspieß"
+      }
     ]
   },
   {
@@ -1714,7 +2296,7 @@
     "quelle": "https://kkservice.de/wp-content/uploads/2024/09/10027.2-.webp",
     "seite": "https://kkservice.de/zubehor/",
     "code": "10027.1",
-    "rechte": "Nutzungsrecht in Klärung",
+    "rechte": "freigegeben (KK Service)",
     "preis": null,
     "bestand": null,
     "shop": "zubehoer",
@@ -1725,6 +2307,22 @@
     "pdf": null,
     "modi": [
       "kauf"
+    ],
+    "bilder": [
+      {
+        "src": "images/kk/zubehoer-10027-1.webp",
+        "small": "images/kk/zubehoer-10027-1-640.webp",
+        "w": 1024,
+        "h": 576,
+        "alt": "Erdspieß, Winkel 40°"
+      },
+      {
+        "src": "images/produkte/zubehoer-10027-1-kk-1.webp",
+        "small": "images/produkte/zubehoer-10027-1-kk-1-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Erdspiess Spezial (Winkel 40)"
+      }
     ]
   },
   {
@@ -1739,11 +2337,16 @@
     "height": 576,
     "alt": "Erdspieß mit Haken",
     "kicker": "",
-    "specs": [],
+    "specs": [
+      [
+        "Gewicht",
+        "2,5 kg"
+      ]
+    ],
     "quelle": "https://kkservice.de/wp-content/uploads/2024/09/10034.1-.webp",
     "seite": "https://kkservice.de/zubehor/",
     "code": "10027.3",
-    "rechte": "Nutzungsrecht in Klärung",
+    "rechte": "freigegeben (KK Service)",
     "preis": null,
     "bestand": null,
     "shop": "zubehoer",
@@ -1754,6 +2357,22 @@
     "pdf": null,
     "modi": [
       "kauf"
+    ],
+    "bilder": [
+      {
+        "src": "images/kk/zubehoer-10027-3.webp",
+        "small": "images/kk/zubehoer-10027-3-640.webp",
+        "w": 1024,
+        "h": 576,
+        "alt": "Erdspieß mit Haken"
+      },
+      {
+        "src": "images/produkte/zubehoer-10027-3-kk-1.webp",
+        "small": "images/produkte/zubehoer-10027-3-kk-1-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Erdspiess Spezial mit Haken"
+      }
     ]
   },
   {
@@ -1768,11 +2387,16 @@
     "height": 576,
     "alt": "Erdnagel",
     "kicker": "",
-    "specs": [],
+    "specs": [
+      [
+        "Gewicht",
+        "1 kg"
+      ]
+    ],
     "quelle": "https://kkservice.de/wp-content/uploads/2024/09/10027.1-Sledz-specjalny-katownik-40-blaszka-u-gory-1024x576-1.webp",
     "seite": "https://kkservice.de/zubehor/",
     "code": "10034",
-    "rechte": "Nutzungsrecht in Klärung",
+    "rechte": "freigegeben (KK Service)",
     "preis": null,
     "bestand": null,
     "shop": "zubehoer",
@@ -1783,6 +2407,22 @@
     "pdf": null,
     "modi": [
       "kauf"
+    ],
+    "bilder": [
+      {
+        "src": "images/kk/zubehoer-10034.webp",
+        "small": "images/kk/zubehoer-10034-640.webp",
+        "w": 1024,
+        "h": 576,
+        "alt": "Erdnagel"
+      },
+      {
+        "src": "images/produkte/zubehoer-10034-kk-1.webp",
+        "small": "images/produkte/zubehoer-10034-kk-1-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Erdnagel"
+      }
     ]
   },
   {
@@ -1797,11 +2437,16 @@
     "height": 576,
     "alt": "Erdnagel Ø20",
     "kicker": "",
-    "specs": [],
+    "specs": [
+      [
+        "Gewicht",
+        "1,5 kg"
+      ]
+    ],
     "quelle": "https://kkservice.de/wp-content/uploads/2024/09/10034.2-.webp",
     "seite": "https://kkservice.de/zubehor/",
     "code": "10034.1",
-    "rechte": "Nutzungsrecht in Klärung",
+    "rechte": "freigegeben (KK Service)",
     "preis": null,
     "bestand": null,
     "shop": "zubehoer",
@@ -1812,6 +2457,22 @@
     "pdf": null,
     "modi": [
       "kauf"
+    ],
+    "bilder": [
+      {
+        "src": "images/kk/zubehoer-10034-1.webp",
+        "small": "images/kk/zubehoer-10034-1-640.webp",
+        "w": 1024,
+        "h": 576,
+        "alt": "Erdnagel Ø20"
+      },
+      {
+        "src": "images/produkte/zubehoer-10034-1-kk-1.webp",
+        "small": "images/produkte/zubehoer-10034-1-kk-1-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Erdnagel Ø20"
+      }
     ]
   },
   {
@@ -1826,11 +2487,16 @@
     "height": 576,
     "alt": "Erdhülse",
     "kicker": "",
-    "specs": [],
+    "specs": [
+      [
+        "Gewicht",
+        "2,5 kg"
+      ]
+    ],
     "quelle": "https://kkservice.de/wp-content/uploads/2024/09/10014-.webp",
     "seite": "https://kkservice.de/zubehor/",
     "code": "10013",
-    "rechte": "Nutzungsrecht in Klärung",
+    "rechte": "freigegeben (KK Service)",
     "preis": null,
     "bestand": null,
     "shop": "zubehoer",
@@ -1841,6 +2507,36 @@
     "pdf": null,
     "modi": [
       "kauf"
+    ],
+    "bilder": [
+      {
+        "src": "images/kk/zubehoer-10013.webp",
+        "small": "images/kk/zubehoer-10013-640.webp",
+        "w": 1024,
+        "h": 576,
+        "alt": "Erdhülse"
+      },
+      {
+        "src": "images/produkte/zubehoer-10013-kk-1.webp",
+        "small": "images/produkte/zubehoer-10013-kk-1-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Erdhülse"
+      },
+      {
+        "src": "images/produkte/zubehoer-10013-kk-2.webp",
+        "small": "images/produkte/zubehoer-10013-kk-2-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Erdhülse"
+      },
+      {
+        "src": "images/produkte/zubehoer-10013-kk-3.webp",
+        "small": "images/produkte/zubehoer-10013-kk-3-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Erdhülse"
+      }
     ]
   },
   {
@@ -1855,11 +2551,16 @@
     "height": 576,
     "alt": "Bodenplatte",
     "kicker": "",
-    "specs": [],
+    "specs": [
+      [
+        "Gewicht",
+        "1,5 kg"
+      ]
+    ],
     "quelle": "https://kkservice.de/wp-content/uploads/2024/09/10066-.webp",
     "seite": "https://kkservice.de/zubehor/",
     "code": "10014",
-    "rechte": "Nutzungsrecht in Klärung",
+    "rechte": "freigegeben (KK Service)",
     "preis": null,
     "bestand": null,
     "shop": "zubehoer",
@@ -1870,6 +2571,22 @@
     "pdf": null,
     "modi": [
       "kauf"
+    ],
+    "bilder": [
+      {
+        "src": "images/kk/zubehoer-10014.webp",
+        "small": "images/kk/zubehoer-10014-640.webp",
+        "w": 1024,
+        "h": 576,
+        "alt": "Bodenplatte"
+      },
+      {
+        "src": "images/produkte/zubehoer-10014-kk-1.webp",
+        "small": "images/produkte/zubehoer-10014-kk-1-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Bodenplatte"
+      }
     ]
   },
   {
@@ -1884,11 +2601,16 @@
     "height": 576,
     "alt": "Stützstrebe",
     "kicker": "",
-    "specs": [],
+    "specs": [
+      [
+        "Gewicht",
+        "3 kg"
+      ]
+    ],
     "quelle": "https://kkservice.de/wp-content/uploads/2024/09/10008.1-.webp",
     "seite": "https://kkservice.de/zubehor/",
     "code": "10008",
-    "rechte": "Nutzungsrecht in Klärung",
+    "rechte": "freigegeben (KK Service)",
     "preis": null,
     "bestand": null,
     "shop": "zubehoer",
@@ -1900,6 +2622,22 @@
     "pdf": null,
     "modi": [
       "kauf"
+    ],
+    "bilder": [
+      {
+        "src": "images/kk/zubehoer-10008.webp",
+        "small": "images/kk/zubehoer-10008-640.webp",
+        "w": 1024,
+        "h": 576,
+        "alt": "Stützstrebe"
+      },
+      {
+        "src": "images/produkte/zubehoer-10008-kk-1.webp",
+        "small": "images/produkte/zubehoer-10008-kk-1-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Stützstrebe verzinkt"
+      }
     ]
   },
   {
@@ -1914,11 +2652,16 @@
     "height": 576,
     "alt": "Stützstrebe mit großer Platte",
     "kicker": "",
-    "specs": [],
+    "specs": [
+      [
+        "Gewicht",
+        "3,5 kg"
+      ]
+    ],
     "quelle": "https://kkservice.de/wp-content/uploads/2024/09/10008.2-.webp",
     "seite": "https://kkservice.de/zubehor/",
     "code": "10008.1",
-    "rechte": "Nutzungsrecht in Klärung",
+    "rechte": "freigegeben (KK Service)",
     "preis": null,
     "bestand": null,
     "shop": "zubehoer",
@@ -1929,6 +2672,22 @@
     "pdf": null,
     "modi": [
       "kauf"
+    ],
+    "bilder": [
+      {
+        "src": "images/kk/zubehoer-10008-1.webp",
+        "small": "images/kk/zubehoer-10008-1-640.webp",
+        "w": 1024,
+        "h": 576,
+        "alt": "Stützstrebe mit großer Platte"
+      },
+      {
+        "src": "images/produkte/zubehoer-10008-1-kk-1.webp",
+        "small": "images/produkte/zubehoer-10008-1-kk-1-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Stützstrebe mit großer Platte"
+      }
     ]
   },
   {
@@ -1943,11 +2702,16 @@
     "height": 576,
     "alt": "Stützstrebe klappbar",
     "kicker": "",
-    "specs": [],
+    "specs": [
+      [
+        "Gewicht",
+        "15 kg"
+      ]
+    ],
     "quelle": "https://kkservice.de/wp-content/uploads/2024/09/10009-.webp",
     "seite": "https://kkservice.de/zubehor/",
     "code": "10008.3",
-    "rechte": "Nutzungsrecht in Klärung",
+    "rechte": "freigegeben (KK Service)",
     "preis": null,
     "bestand": null,
     "shop": "zubehoer",
@@ -1958,6 +2722,22 @@
     "pdf": null,
     "modi": [
       "kauf"
+    ],
+    "bilder": [
+      {
+        "src": "images/kk/zubehoer-10008-3.webp",
+        "small": "images/kk/zubehoer-10008-3-640.webp",
+        "w": 1024,
+        "h": 576,
+        "alt": "Stützstrebe klappbar"
+      },
+      {
+        "src": "images/produkte/zubehoer-10008-3-kk-1.webp",
+        "small": "images/produkte/zubehoer-10008-3-kk-1-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Stützstrebe SPEZIAL klappbar"
+      }
     ]
   },
   {
@@ -1972,11 +2752,16 @@
     "height": 576,
     "alt": "Drehtorlaufring",
     "kicker": "",
-    "specs": [],
+    "specs": [
+      [
+        "Gewicht",
+        "0,2 kg"
+      ]
+    ],
     "quelle": "https://kkservice.de/wp-content/uploads/2024/09/10010.1-1-1.webp",
     "seite": "https://kkservice.de/zubehor/",
     "code": "10010.0",
-    "rechte": "Nutzungsrecht in Klärung",
+    "rechte": "freigegeben (KK Service)",
     "preis": null,
     "bestand": null,
     "shop": "zubehoer",
@@ -1987,6 +2772,22 @@
     "pdf": null,
     "modi": [
       "kauf"
+    ],
+    "bilder": [
+      {
+        "src": "images/kk/zubehoer-10010-0.webp",
+        "small": "images/kk/zubehoer-10010-0-640.webp",
+        "w": 1024,
+        "h": 576,
+        "alt": "Drehtorlaufring"
+      },
+      {
+        "src": "images/produkte/zubehoer-10010-0-kk-1.webp",
+        "small": "images/produkte/zubehoer-10010-0-kk-1-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Drehtorlaufring"
+      }
     ]
   },
   {
@@ -2001,11 +2802,16 @@
     "height": 576,
     "alt": "Aushebesicherung",
     "kicker": "",
-    "specs": [],
+    "specs": [
+      [
+        "Gewicht",
+        "1,5 kg"
+      ]
+    ],
     "quelle": "https://kkservice.de/wp-content/uploads/2024/09/10022.1-.webp",
     "seite": "https://kkservice.de/zubehor/",
     "code": "10011",
-    "rechte": "Nutzungsrecht in Klärung",
+    "rechte": "freigegeben (KK Service)",
     "preis": null,
     "bestand": null,
     "shop": "zubehoer",
@@ -2016,6 +2822,36 @@
     "pdf": null,
     "modi": [
       "kauf"
+    ],
+    "bilder": [
+      {
+        "src": "images/kk/zubehoer-10011.webp",
+        "small": "images/kk/zubehoer-10011-640.webp",
+        "w": 1024,
+        "h": 576,
+        "alt": "Aushebesicherung"
+      },
+      {
+        "src": "images/produkte/zubehoer-10011-kk-1.webp",
+        "small": "images/produkte/zubehoer-10011-kk-1-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Aushebesicherung"
+      },
+      {
+        "src": "images/produkte/zubehoer-10011-kk-2.webp",
+        "small": "images/produkte/zubehoer-10011-kk-2-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Aushebesicherung"
+      },
+      {
+        "src": "images/produkte/zubehoer-10011-kk-3.webp",
+        "small": "images/produkte/zubehoer-10011-kk-3-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Aushebesicherung"
+      }
     ]
   },
   {
@@ -2030,11 +2866,16 @@
     "height": 576,
     "alt": "Kupplung für 3 m Zaun",
     "kicker": "",
-    "specs": [],
+    "specs": [
+      [
+        "Gewicht",
+        "0,5 kg"
+      ]
+    ],
     "quelle": "https://kkservice.de/wp-content/uploads/2024/09/10077-.webp",
     "seite": "https://kkservice.de/zubehor/",
     "code": "10022.1",
-    "rechte": "Nutzungsrecht in Klärung",
+    "rechte": "freigegeben (KK Service)",
     "preis": null,
     "bestand": null,
     "shop": "zubehoer",
@@ -2045,6 +2886,22 @@
     "pdf": null,
     "modi": [
       "kauf"
+    ],
+    "bilder": [
+      {
+        "src": "images/kk/zubehoer-10022-1.webp",
+        "small": "images/kk/zubehoer-10022-1-640.webp",
+        "w": 1024,
+        "h": 576,
+        "alt": "Kupplung für 3 m Zaun"
+      },
+      {
+        "src": "images/produkte/zubehoer-10022-1-kk-1.webp",
+        "small": "images/produkte/zubehoer-10022-1-kk-1-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Kupplung für 3m Zaun"
+      }
     ]
   },
   {
@@ -2063,7 +2920,7 @@
     "quelle": "https://kkservice.de/wp-content/uploads/2024/09/10066.1-.webp",
     "seite": "https://kkservice.de/zubehor/",
     "code": "10007",
-    "rechte": "Nutzungsrecht in Klärung",
+    "rechte": "freigegeben (KK Service)",
     "preis": null,
     "bestand": null,
     "shop": "zubehoer",
@@ -2074,6 +2931,29 @@
     "pdf": null,
     "modi": [
       "kauf"
+    ],
+    "bilder": [
+      {
+        "src": "images/kk/zubehoer-10007.webp",
+        "small": "images/kk/zubehoer-10007-640.webp",
+        "w": 1024,
+        "h": 576,
+        "alt": "Laufrad"
+      },
+      {
+        "src": "images/produkte/zubehoer-10007-kk-1.webp",
+        "small": "images/produkte/zubehoer-10007-kk-1-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Laufrad"
+      },
+      {
+        "src": "images/produkte/zubehoer-10007-kk-2.webp",
+        "small": "images/produkte/zubehoer-10007-kk-2-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Laufrad"
+      }
     ]
   },
   {
@@ -2092,7 +2972,7 @@
     "quelle": "https://kkservice.de/wp-content/uploads/2024/09/10066.2-.webp",
     "seite": "https://kkservice.de/zubehor/",
     "code": "10066.1",
-    "rechte": "Nutzungsrecht in Klärung",
+    "rechte": "freigegeben (KK Service)",
     "preis": null,
     "bestand": null,
     "shop": "zubehoer",
@@ -2105,6 +2985,22 @@
     "pdf": null,
     "modi": [
       "kauf"
+    ],
+    "bilder": [
+      {
+        "src": "images/kk/zubehoer-10066-1.webp",
+        "small": "images/kk/zubehoer-10066-1-640.webp",
+        "w": 1024,
+        "h": 576,
+        "alt": "Platte 25 × 50 cm"
+      },
+      {
+        "src": "images/produkte/zubehoer-10066-1-kk-1.webp",
+        "small": "images/produkte/zubehoer-10066-1-kk-1-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Mobilzaunplatte 25cm x 50cm"
+      }
     ]
   },
   {
@@ -2148,7 +3044,7 @@
     "quelle": "https://kkservice.de/wp-content/uploads/2024/09/10074.0-1280-x-720-1.webp",
     "seite": "https://kkservice.de/1-2m-zaune/",
     "code": "10074.0",
-    "rechte": "Nutzungsrecht in Klärung",
+    "rechte": "freigegeben (KK Service)",
     "preis": null,
     "bestand": null,
     "shop": "bauzaune",
@@ -2166,6 +3062,22 @@
     "pdf": "https://kkservice.de/download/10074.0.pdf",
     "modi": [
       "kauf"
+    ],
+    "bilder": [
+      {
+        "src": "images/kk/bauzaun-10074-0.webp",
+        "small": "images/kk/bauzaun-10074-0-640.webp",
+        "w": 1200,
+        "h": 675,
+        "alt": "Bauzaun Profi 2,2 × 1,2 m"
+      },
+      {
+        "src": "images/produkte/bauzaun-10074-0-kk-1.webp",
+        "small": "images/produkte/bauzaun-10074-0-kk-1-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Mobilzaun Profi Business 2.2 x 1.2 H/Ö vollfeuerverzinkt"
+      }
     ]
   },
   {
@@ -2209,7 +3121,7 @@
     "quelle": "https://kkservice.de/wp-content/uploads/2024/09/10042.0-1280-x-720.webp",
     "seite": "https://kkservice.de/1-2m-zaune/",
     "code": "10042.0",
-    "rechte": "Nutzungsrecht in Klärung",
+    "rechte": "freigegeben (KK Service)",
     "preis": null,
     "bestand": null,
     "shop": "bauzaune",
@@ -2227,6 +3139,22 @@
     "pdf": "https://kkservice.de/download/10042.0.pdf",
     "modi": [
       "kauf"
+    ],
+    "bilder": [
+      {
+        "src": "images/kk/bauzaun-10042-0.webp",
+        "small": "images/kk/bauzaun-10042-0-640.webp",
+        "w": 1200,
+        "h": 675,
+        "alt": "Bauzaun Profi 3,5 × 1,2 m"
+      },
+      {
+        "src": "images/produkte/bauzaun-10042-0-kk-1.webp",
+        "small": "images/produkte/bauzaun-10042-0-kk-1-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Mobilzaun Profi Business 3.5 x 1.2 m H/Ö vollfeuerverzinkt"
+      }
     ]
   },
   {
@@ -2270,7 +3198,7 @@
     "quelle": "https://kkservice.de/wp-content/uploads/2024/09/10038-1280-x-720.webp",
     "seite": "https://kkservice.de/1-2m-zaune/",
     "code": "10038.0",
-    "rechte": "Nutzungsrecht in Klärung",
+    "rechte": "freigegeben (KK Service)",
     "preis": null,
     "bestand": null,
     "shop": "bauzaune",
@@ -2288,6 +3216,22 @@
     "pdf": "https://kkservice.de/download/10038.0.pdf",
     "modi": [
       "kauf"
+    ],
+    "bilder": [
+      {
+        "src": "images/kk/bauzaun-10038-0.webp",
+        "small": "images/kk/bauzaun-10038-0-640.webp",
+        "w": 1200,
+        "h": 675,
+        "alt": "Bauzaun Profi Round 3,5 × 1,2 m"
+      },
+      {
+        "src": "images/produkte/bauzaun-10038-0-kk-1.webp",
+        "small": "images/produkte/bauzaun-10038-0-kk-1-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Mobilzaun Profi Round 3.5 x 1.2 m H/Ö vollfeuerverzinkt"
+      }
     ]
   },
   {
@@ -2331,7 +3275,7 @@
     "quelle": "https://kkservice.de/wp-content/uploads/2024/09/10069.6-Panel-Round-3.5-x-1.2-ocynkowany-HU-10069.6.webp",
     "seite": "https://kkservice.de/1-2m-zaune/",
     "code": "10069.6",
-    "rechte": "Nutzungsrecht in Klärung",
+    "rechte": "freigegeben (KK Service)",
     "preis": null,
     "bestand": null,
     "shop": "bauzaune",
@@ -2349,6 +3293,22 @@
     "pdf": null,
     "modi": [
       "kauf"
+    ],
+    "bilder": [
+      {
+        "src": "images/kk/bauzaun-10069-6.webp",
+        "small": "images/kk/bauzaun-10069-6-640.webp",
+        "w": 1200,
+        "h": 821,
+        "alt": "Bauzaun Round 3,5 × 1,2 m"
+      },
+      {
+        "src": "images/produkte/bauzaun-10069-6-kk-1.webp",
+        "small": "images/produkte/bauzaun-10069-6-kk-1-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Mobilzaun Round 3.5 x 1.2 m H/Ö verzinkt"
+      }
     ]
   },
   {
@@ -2392,7 +3352,7 @@
     "quelle": "https://kkservice.de/wp-content/uploads/2024/09/10031-Panel-Azurowy-niski-3.5-x-1.2-cynk.-ogniowo-HU-10031.webp",
     "seite": "https://kkservice.de/1-2m-zaune/",
     "code": "10031",
-    "rechte": "Nutzungsrecht in Klärung",
+    "rechte": "freigegeben (KK Service)",
     "preis": null,
     "bestand": null,
     "shop": "bauzaune",
@@ -2410,181 +3370,22 @@
     "pdf": null,
     "modi": [
       "kauf"
-    ]
-  },
-  {
-    "slug": "verkehrsschilder",
-    "name": "Verkehrsschilder",
-    "kat": "verkehrssicherung",
-    "gruppe": "Schilder",
-    "lead": "Verkehrsschilder zur Absperrung.",
-    "bild": "images/verkehrsschilder.webp",
-    "bildSmall": "",
-    "width": 600,
-    "height": 697,
-    "alt": "Gruppe von Verkehrsschildern",
-    "kicker": "",
-    "specs": [
-      [
-        "Umfang",
-        "häufig angefragte Zeichen, weitere auf Nachfrage"
-      ]
     ],
-    "quelle": "https://www.schwarzfeller.de/wp-content/uploads/verkehrsschilder600.jpg",
-    "seite": "https://www.schwarzfeller.de/verkehr/verkehrsschilder/",
-    "code": "",
-    "rechte": "bisherige Quelle, Nutzungsrecht weiter offen",
-    "sammel": true,
-    "preis": null,
-    "bestand": null,
-    "shop": "schilder",
-    "attr": {
-      "art": "Schilder"
-    },
-    "text": [],
-    "pdf": null,
     "bilder": [
       {
-        "src": "images/verkehrsschilder.webp",
-        "w": 600,
-        "h": 697,
-        "alt": "Gruppe von Verkehrsschildern"
+        "src": "images/kk/bauzaun-10031.webp",
+        "small": "images/kk/bauzaun-10031-640.webp",
+        "w": 1200,
+        "h": 821,
+        "alt": "Bauzaun Handlauf 3,5 × 1,2 m"
       },
       {
-        "src": "images/schilder/z123.svg",
-        "w": 200,
-        "h": 200,
-        "alt": "Z 123 Arbeitsstelle"
-      },
-      {
-        "src": "images/schilder/z120.svg",
-        "w": 200,
-        "h": 200,
-        "alt": "Z 120 Verengte Fahrbahn"
-      },
-      {
-        "src": "images/schilder/z121-10.svg",
-        "w": 200,
-        "h": 200,
-        "alt": "Z 121-10 Einseitig verengte Fahrbahn, rechts"
-      },
-      {
-        "src": "images/schilder/z121-20.svg",
-        "w": 200,
-        "h": 200,
-        "alt": "Z 121-20 Einseitig verengte Fahrbahn, links"
-      },
-      {
-        "src": "images/schilder/z208.svg",
-        "w": 200,
-        "h": 200,
-        "alt": "Z 208 Dem Gegenverkehr Vorrang gewähren"
-      },
-      {
-        "src": "images/schilder/z308.svg",
-        "w": 200,
-        "h": 200,
-        "alt": "Z 308 Vorrang vor dem Gegenverkehr"
-      },
-      {
-        "src": "images/schilder/z222.svg",
-        "w": 200,
-        "h": 200,
-        "alt": "Z 222 Rechts vorbei"
-      },
-      {
-        "src": "images/schilder/z250.svg",
-        "w": 200,
-        "h": 200,
-        "alt": "Z 250 Verbot für Fahrzeuge aller Art"
-      },
-      {
-        "src": "images/schilder/z255.svg",
-        "w": 200,
-        "h": 200,
-        "alt": "Z 255 Verbot für Krafträder"
-      },
-      {
-        "src": "images/schilder/z267.svg",
-        "w": 200,
-        "h": 200,
-        "alt": "Z 267 Verbot der Einfahrt"
-      },
-      {
-        "src": "images/schilder/z274-30.svg",
-        "w": 200,
-        "h": 200,
-        "alt": "Z 274-30 Zulässige Höchstgeschwindigkeit 30"
-      },
-      {
-        "src": "images/schilder/z274-50.svg",
-        "w": 200,
-        "h": 200,
-        "alt": "Z 274-50 Zulässige Höchstgeschwindigkeit 50"
-      },
-      {
-        "src": "images/schilder/z274-70.svg",
-        "w": 200,
-        "h": 200,
-        "alt": "Z 274-70 Zulässige Höchstgeschwindigkeit 70"
-      },
-      {
-        "src": "images/schilder/z276.svg",
-        "w": 200,
-        "h": 200,
-        "alt": "Z 276 Überholverbot"
-      },
-      {
-        "src": "images/schilder/z283.svg",
-        "w": 200,
-        "h": 200,
-        "alt": "Z 283 Absolutes Haltverbot"
-      },
-      {
-        "src": "images/schilder/z286.svg",
-        "w": 200,
-        "h": 200,
-        "alt": "Z 286 Eingeschränktes Haltverbot"
-      },
-      {
-        "src": "images/schilder/z259.svg",
-        "w": 200,
-        "h": 200,
-        "alt": "Z 259 Verbot für Fußgänger"
-      },
-      {
-        "src": "images/schilder/z454.svg",
-        "w": 200,
-        "h": 200,
-        "alt": "Z 454-20 Umleitungswegweiser"
-      },
-      {
-        "src": "images/schilder/z455.svg",
-        "w": 200,
-        "h": 200,
-        "alt": "Z 455.1 Ankündigung der Umleitung"
-      },
-      {
-        "src": "images/schilder/z457.svg",
-        "w": 200,
-        "h": 200,
-        "alt": "Z 457.1 Umleitungsankündigung"
-      },
-      {
-        "src": "images/schilder/z600.svg",
-        "w": 200,
-        "h": 200,
-        "alt": "Z 600-30 Absperrschranke"
-      },
-      {
-        "src": "images/schilder/z605.svg",
-        "w": 200,
-        "h": 200,
-        "alt": "Z 605-10 Leitbake"
+        "src": "images/produkte/bauzaun-10031-kk-1.webp",
+        "small": "images/produkte/bauzaun-10031-kk-1-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Mobilzaun Handlauf Paneel 3.5 x 1.2 m H/Ö vollfeuerverzinkt"
       }
-    ],
-    "modi": [
-      "kauf"
     ]
   },
   {
@@ -2633,6 +3434,22 @@
     "modi": [
       "kauf",
       "miete"
+    ],
+    "bilder": [
+      {
+        "src": "images/schranke-folie-ra1.webp",
+        "small": "images/schranke-folie-ra1-640.webp",
+        "w": 610,
+        "h": 420,
+        "alt": "Kunststoff Schrankenzaun mit Folie RA1"
+      },
+      {
+        "src": "images/produkte/schranke-10024-1-kk-1.webp",
+        "small": "images/produkte/schranke-10024-1-kk-1-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Kunststoff Schrankenzaun mit Folie RA1, TL geprüft"
+      }
     ]
   },
   {
@@ -2680,6 +3497,22 @@
     "modi": [
       "kauf",
       "miete"
+    ],
+    "bilder": [
+      {
+        "src": "images/schranke-rotweiss.webp",
+        "small": "images/schranke-rotweiss-640.webp",
+        "w": 500,
+        "h": 255,
+        "alt": "Kunststoff Schrankenzaun mit Folie RA2"
+      },
+      {
+        "src": "images/produkte/schranke-10024-3-kk-1.webp",
+        "small": "images/produkte/schranke-10024-3-kk-1-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Kunststoff Schrankenzaun mit Folie RA2, TL geprüft"
+      }
     ]
   },
   {
@@ -2727,6 +3560,29 @@
     "pdf": null,
     "modi": [
       "kauf"
+    ],
+    "bilder": [
+      {
+        "src": "images/leitbake-hell.webp",
+        "small": "images/leitbake-hell-640.webp",
+        "w": 429,
+        "h": 1024,
+        "alt": "Leitbake hell RA1"
+      },
+      {
+        "src": "images/produkte/schranke-10024-4-kk-1.webp",
+        "small": "images/produkte/schranke-10024-4-kk-1-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Leitbake hell RA1"
+      },
+      {
+        "src": "images/produkte/schranke-10024-4-kk-2.webp",
+        "small": "images/produkte/schranke-10024-4-kk-2-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Leitbake hell RA1"
+      }
     ]
   },
   {
@@ -2770,7 +3626,7 @@
     "quelle": "https://kkservice.de/wp-content/uploads/2024/09/10026-_1.webp",
     "seite": "https://kkservice.de/absperrgitter/",
     "code": "10026",
-    "rechte": "Nutzungsrecht in Klärung",
+    "rechte": "freigegeben (KK Service)",
     "preis": null,
     "bestand": null,
     "shop": "gitter",
@@ -2786,6 +3642,36 @@
     "modi": [
       "kauf",
       "miete"
+    ],
+    "bilder": [
+      {
+        "src": "images/kk/absperrung-10026.webp",
+        "small": "images/kk/absperrung-10026-640.webp",
+        "w": 1200,
+        "h": 821,
+        "alt": "Absperrgitter leicht"
+      },
+      {
+        "src": "images/produkte/absperrung-10026-kk-1.webp",
+        "small": "images/produkte/absperrung-10026-kk-1-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Absperrgitter leicht"
+      },
+      {
+        "src": "images/produkte/absperrung-10026-kk-2.webp",
+        "small": "images/produkte/absperrung-10026-kk-2-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Absperrgitter leicht"
+      },
+      {
+        "src": "images/produkte/absperrung-10026-kk-3.webp",
+        "small": "images/produkte/absperrung-10026-kk-3-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Absperrgitter leicht"
+      }
     ]
   },
   {
@@ -2829,7 +3715,7 @@
     "quelle": "https://kkservice.de/wp-content/uploads/2024/09/10025.0-1280-x-720.webp",
     "seite": "https://kkservice.de/absperrgitter/",
     "code": "10025.0",
-    "rechte": "Nutzungsrecht in Klärung",
+    "rechte": "freigegeben (KK Service)",
     "preis": null,
     "bestand": null,
     "shop": "gitter",
@@ -2844,6 +3730,36 @@
     "pdf": "https://kkservice.de/download/10025.0.pdf",
     "modi": [
       "kauf"
+    ],
+    "bilder": [
+      {
+        "src": "images/kk/absperrung-10025-0.webp",
+        "small": "images/kk/absperrung-10025-0-640.webp",
+        "w": 1200,
+        "h": 675,
+        "alt": "Absperrgitter schwer"
+      },
+      {
+        "src": "images/produkte/absperrung-10025-0-kk-1.webp",
+        "small": "images/produkte/absperrung-10025-0-kk-1-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Absperrgitter schwer"
+      },
+      {
+        "src": "images/produkte/absperrung-10025-0-kk-2.webp",
+        "small": "images/produkte/absperrung-10025-0-kk-2-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Absperrgitter schwer"
+      },
+      {
+        "src": "images/produkte/absperrung-10025-0-kk-3.webp",
+        "small": "images/produkte/absperrung-10025-0-kk-3-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Absperrgitter schwer"
+      }
     ]
   },
   {
@@ -2879,7 +3795,7 @@
     "quelle": "https://kkservice.de/wp-content/uploads/2024/09/10041-Absperrgitter-NORDIC-2.5m-x-1.1m-10041-1024x701-1.webp",
     "seite": "https://kkservice.de/absperrgitter/",
     "code": "10041",
-    "rechte": "Nutzungsrecht in Klärung",
+    "rechte": "freigegeben (KK Service)",
     "preis": null,
     "bestand": null,
     "shop": "gitter",
@@ -2894,6 +3810,22 @@
     "pdf": "https://kkservice.de/download/10041.pdf",
     "modi": [
       "kauf"
+    ],
+    "bilder": [
+      {
+        "src": "images/kk/absperrung-10041.webp",
+        "small": "images/kk/absperrung-10041-640.webp",
+        "w": 1024,
+        "h": 701,
+        "alt": "Absperrgitter Nordic 2,5 × 1,1 m"
+      },
+      {
+        "src": "images/produkte/absperrung-10041-kk-1.webp",
+        "small": "images/produkte/absperrung-10041-kk-1-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Absperrgitter NORDIC 2.5m x 1.1m"
+      }
     ]
   },
   {
@@ -2921,7 +3853,7 @@
     "quelle": "https://kkservice.de/wp-content/uploads/2024/09/10005.4-1280-x-720.webp",
     "seite": "https://kkservice.de/betonfuse-und-betonleitschwellen/",
     "code": "10005.4",
-    "rechte": "Nutzungsrecht in Klärung",
+    "rechte": "freigegeben (KK Service)",
     "preis": null,
     "bestand": null,
     "shop": "verkehr",
@@ -2935,6 +3867,22 @@
     "pdf": null,
     "modi": [
       "kauf"
+    ],
+    "bilder": [
+      {
+        "src": "images/kk/schwelle-10005-4.webp",
+        "small": "images/kk/schwelle-10005-4-640.webp",
+        "w": 1200,
+        "h": 675,
+        "alt": "Betonleitschwelle 500 kg, 2,5 m"
+      },
+      {
+        "src": "images/produkte/schwelle-10005-4-kk-1.webp",
+        "small": "images/produkte/schwelle-10005-4-kk-1-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Betonleitschwelle 500kg 2.5m"
+      }
     ]
   },
   {
@@ -2962,7 +3910,7 @@
     "quelle": "https://kkservice.de/wp-content/uploads/2024/09/10005.2-_2-1280-x-720.webp",
     "seite": "https://kkservice.de/betonfuse-und-betonleitschwellen/",
     "code": "10005.2",
-    "rechte": "Nutzungsrecht in Klärung",
+    "rechte": "freigegeben (KK Service)",
     "preis": null,
     "bestand": null,
     "shop": "verkehr",
@@ -2976,6 +3924,29 @@
     "pdf": "https://kkservice.de/download/10005.2.pdf",
     "modi": [
       "kauf"
+    ],
+    "bilder": [
+      {
+        "src": "images/kk/schwelle-10005-2.webp",
+        "small": "images/kk/schwelle-10005-2-640.webp",
+        "w": 1200,
+        "h": 675,
+        "alt": "Betonleitschwelle 900 kg, 3,5 m"
+      },
+      {
+        "src": "images/produkte/schwelle-10005-2-kk-1.webp",
+        "small": "images/produkte/schwelle-10005-2-kk-1-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Betonleitschwelle 900kg 3.5m"
+      },
+      {
+        "src": "images/produkte/schwelle-10005-2-kk-2.webp",
+        "small": "images/produkte/schwelle-10005-2-kk-2-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Betonleitschwelle 900kg 3.5m"
+      }
     ]
   },
   {
@@ -3003,7 +3974,7 @@
     "quelle": "https://kkservice.de/wp-content/uploads/2024/09/10005.3-_2-1280-x-720.webp",
     "seite": "https://kkservice.de/betonfuse-und-betonleitschwellen/",
     "code": "10005.3",
-    "rechte": "Nutzungsrecht in Klärung",
+    "rechte": "freigegeben (KK Service)",
     "preis": null,
     "bestand": null,
     "shop": "verkehr",
@@ -3017,6 +3988,36 @@
     "pdf": "https://kkservice.de/download/10005.3.pdf",
     "modi": [
       "kauf"
+    ],
+    "bilder": [
+      {
+        "src": "images/kk/schwelle-10005-3.webp",
+        "small": "images/kk/schwelle-10005-3-640.webp",
+        "w": 1200,
+        "h": 675,
+        "alt": "Betonleitschwelle 1000 kg, 2,5 m"
+      },
+      {
+        "src": "images/produkte/schwelle-10005-3-kk-1.webp",
+        "small": "images/produkte/schwelle-10005-3-kk-1-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Betonleitschwelle 1000kg 2.5m"
+      },
+      {
+        "src": "images/produkte/schwelle-10005-3-kk-2.webp",
+        "small": "images/produkte/schwelle-10005-3-kk-2-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Betonleitschwelle 1000kg 2.5m"
+      },
+      {
+        "src": "images/produkte/schwelle-10005-3-kk-3.webp",
+        "small": "images/produkte/schwelle-10005-3-kk-3-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Betonleitschwelle 1000kg 2.5m"
+      }
     ]
   },
   {
@@ -3044,7 +4045,7 @@
     "quelle": "https://kkservice.de/wp-content/uploads/2024/12/10025.1.jpg",
     "seite": "https://kkservice.de/absperrgitter/",
     "code": "10025.1",
-    "rechte": "Nutzungsrecht in Klärung",
+    "rechte": "freigegeben (KK Service)",
     "preis": null,
     "bestand": null,
     "shop": "verkehr",
@@ -3052,7 +4053,9 @@
       "laenge": "1,45 m",
       "art": "Schleuse"
     },
-    "text": [],
+    "text": [
+      "Schiene mit 3 Pins zur Befestigung und Stabilisierung der Barrieresystem-Kontruktion."
+    ],
     "pdf": null,
     "modi": [
       "kauf"
@@ -3091,7 +4094,7 @@
     "quelle": "https://kkservice.de/wp-content/uploads/2024/09/10025.2-seitliche-10025.2-1024x701-1.webp",
     "seite": "https://kkservice.de/absperrgitter/",
     "code": "10025.2",
-    "rechte": "Nutzungsrecht in Klärung",
+    "rechte": "freigegeben (KK Service)",
     "preis": null,
     "bestand": null,
     "shop": "verkehr",
@@ -3106,6 +4109,22 @@
     "pdf": "https://kkservice.de/download/10025.2.pdf",
     "modi": [
       "kauf"
+    ],
+    "bilder": [
+      {
+        "src": "images/kk/absperrung-10025-2.webp",
+        "small": "images/kk/absperrung-10025-2-640.webp",
+        "w": 1024,
+        "h": 701,
+        "alt": "Eingangsschleusensystem - Seitenteil"
+      },
+      {
+        "src": "images/produkte/absperrung-10025-2-kk-1.webp",
+        "small": "images/produkte/absperrung-10025-2-kk-1-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Eingangsschleusensystem - Seitenteil"
+      }
     ]
   },
   {
@@ -3137,7 +4156,7 @@
     "quelle": "https://kkservice.de/wp-content/uploads/2024/09/10025.3-frontal-10025.3-1024x701-1.webp",
     "seite": "https://kkservice.de/absperrgitter/",
     "code": "10025.3",
-    "rechte": "Nutzungsrecht in Klärung",
+    "rechte": "freigegeben (KK Service)",
     "preis": null,
     "bestand": null,
     "shop": "verkehr",
@@ -3152,6 +4171,22 @@
     "pdf": "https://kkservice.de/download/10025.3.pdf",
     "modi": [
       "kauf"
+    ],
+    "bilder": [
+      {
+        "src": "images/kk/absperrung-10025-3.webp",
+        "small": "images/kk/absperrung-10025-3-640.webp",
+        "w": 1024,
+        "h": 701,
+        "alt": "Eingangsschleusensystem – Kopfteil"
+      },
+      {
+        "src": "images/produkte/absperrung-10025-3-kk-1.webp",
+        "small": "images/produkte/absperrung-10025-3-kk-1-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Eingangsschleusensystem – Kopfteil"
+      }
     ]
   },
   {
@@ -3175,7 +4210,7 @@
     "quelle": "https://kkservice.de/wp-content/uploads/2024/09/buhne_10023-1280-x-720-1024x576-1.webp",
     "seite": "https://kkservice.de/absperrgitter/",
     "code": "10047",
-    "rechte": "Nutzungsrecht in Klärung",
+    "rechte": "freigegeben (KK Service)",
     "preis": null,
     "bestand": null,
     "shop": "verkehr",
@@ -3188,6 +4223,43 @@
     "pdf": "https://kkservice.de/download/10047.pdf",
     "modi": [
       "kauf"
+    ],
+    "bilder": [
+      {
+        "src": "images/kk/absperrung-10047.webp",
+        "small": "images/kk/absperrung-10047-640.webp",
+        "w": 1024,
+        "h": 576,
+        "alt": "Bühnengeländer"
+      },
+      {
+        "src": "images/produkte/absperrung-10047-kk-1.webp",
+        "small": "images/produkte/absperrung-10047-kk-1-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Bühnengeländer"
+      },
+      {
+        "src": "images/produkte/absperrung-10047-kk-2.webp",
+        "small": "images/produkte/absperrung-10047-kk-2-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Bühnengeländer"
+      },
+      {
+        "src": "images/produkte/absperrung-10047-kk-3.webp",
+        "small": "images/produkte/absperrung-10047-kk-3-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Bühnengeländer"
+      },
+      {
+        "src": "images/produkte/absperrung-10047-kk-4.webp",
+        "small": "images/produkte/absperrung-10047-kk-4-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Bühnengeländer"
+      }
     ]
   },
   {
@@ -3211,7 +4283,7 @@
     "quelle": "https://kkservice.de/wp-content/uploads/2024/09/buhne-eingang10047.1-1280-x-720-1024x576-1.webp",
     "seite": "https://kkservice.de/absperrgitter/",
     "code": "10047.1",
-    "rechte": "Nutzungsrecht in Klärung",
+    "rechte": "freigegeben (KK Service)",
     "preis": null,
     "bestand": null,
     "shop": "verkehr",
@@ -3242,7 +4314,7 @@
     "quelle": "https://kkservice.de/wp-content/uploads/2024/09/10049-ecke-10048-1024x701-1.webp",
     "seite": "https://kkservice.de/absperrgitter/",
     "code": "10048",
-    "rechte": "Nutzungsrecht in Klärung",
+    "rechte": "freigegeben (KK Service)",
     "preis": null,
     "bestand": null,
     "shop": "verkehr",
@@ -3255,180 +4327,85 @@
     "pdf": null,
     "modi": [
       "kauf"
-    ]
-  },
-  {
-    "slug": "hochlader",
-    "name": "Hochlader",
-    "kat": "anhaenger",
-    "gruppe": "Anhänger",
-    "lead": "Offener Anhänger mit Bordwänden.",
-    "bild": "images/anhaenger-offen.webp",
-    "bildSmall": "",
-    "width": 720,
-    "height": 481,
-    "alt": "Offener Hochlader mit Bordwänden",
-    "kicker": "",
-    "specs": [],
-    "quelle": "",
-    "seite": "",
-    "code": "",
-    "preis": null,
-    "bestand": null,
-    "shop": "anhaenger",
-    "attr": {
-      "art": "Hochlader"
-    },
-    "text": [],
-    "pdf": null,
-    "modi": [
-      "kauf",
-      "miete"
-    ]
-  },
-  {
-    "slug": "planenanhaenger",
-    "name": "Planenanhänger",
-    "kat": "anhaenger",
-    "gruppe": "Anhänger",
-    "lead": "Anhänger mit Plane über der Ladefläche.",
-    "bild": "images/anhaenger-plane.webp",
-    "bildSmall": "",
-    "width": 2440,
-    "height": 1580,
-    "alt": "Einachsiger Anhänger mit grauer Plane",
-    "kicker": "",
-    "specs": [],
-    "quelle": "",
-    "seite": "",
-    "code": "",
-    "preis": null,
-    "bestand": null,
-    "shop": "anhaenger",
-    "attr": {
-      "art": "Planenanhänger"
-    },
-    "text": [],
-    "pdf": null,
-    "modi": [
-      "kauf",
-      "miete"
-    ]
-  },
-  {
-    "slug": "kofferanhaenger",
-    "name": "Kofferanhänger",
-    "kat": "anhaenger",
-    "gruppe": "Anhänger",
-    "lead": "Geschlossener Kofferanhänger.",
-    "bild": "images/kofferanhaenger.webp",
-    "bildSmall": "",
-    "width": 800,
-    "height": 534,
-    "alt": "Geschlossener Kofferanhänger",
-    "kicker": "",
-    "specs": [],
-    "quelle": "",
-    "seite": "",
-    "code": "",
-    "preis": null,
-    "bestand": null,
-    "shop": "anhaenger",
-    "attr": {
-      "art": "Kofferanhänger"
-    },
-    "text": [],
-    "pdf": null,
-    "modi": [
-      "kauf",
-      "miete"
-    ]
-  },
-  {
-    "slug": "fahrzeugtransporter",
-    "name": "Fahrzeugtransporter",
-    "kat": "anhaenger",
-    "gruppe": "Anhänger",
-    "lead": "Transporter, wenn ein Fahrzeug auf der Ladefläche steht.",
-    "bild": "images/fahrzeugtransporter.webp",
-    "bildSmall": "",
-    "width": 800,
-    "height": 534,
-    "alt": "Kippbarer Autotransporter mit einem Pkw auf der Ladefläche",
-    "kicker": "",
-    "specs": [],
-    "quelle": "",
-    "seite": "",
-    "code": "",
-    "preis": null,
-    "bestand": null,
-    "shop": "anhaenger",
-    "attr": {
-      "art": "Fahrzeugtransporter"
-    },
-    "text": [],
-    "pdf": null,
-    "modi": [
-      "kauf",
-      "miete"
-    ]
-  },
-  {
-    "slug": "kuehlanhaenger",
-    "name": "Kühlanhänger",
-    "kat": "anhaenger",
-    "gruppe": "Anhänger",
-    "lead": "Kühlanhänger für Events.",
-    "bild": "images/kuehlanhaenger-13.webp",
-    "bildSmall": "",
-    "width": 540,
-    "height": 405,
-    "alt": "Einachsiger Kühlanhänger mit Kühlaggregat über der Tür",
-    "kicker": "",
-    "specs": [],
-    "quelle": "",
-    "seite": "",
-    "code": "",
-    "preis": null,
-    "bestand": null,
-    "shop": "anhaenger",
-    "attr": {
-      "art": "Kühlanhänger"
-    },
-    "text": [],
-    "pdf": null,
-    "modi": [
-      "kauf",
-      "miete"
-    ]
-  },
-  {
-    "slug": "kuehlanhaenger-events",
-    "name": "Kühlanhänger für Events",
-    "kat": "anhaenger",
-    "gruppe": "Anhänger",
-    "lead": "Kühlanhänger für Märkte und Feiern.",
-    "bild": "images/kuehlanhaenger-13.webp",
-    "bildSmall": "",
-    "width": 540,
-    "height": 405,
-    "alt": "Einachsiger Kühlanhänger mit Kühlaggregat über der Tür",
-    "kicker": "",
-    "specs": [],
-    "quelle": "",
-    "seite": "",
-    "code": "",
-    "preis": null,
-    "bestand": null,
-    "shop": "anhaenger",
-    "attr": {
-      "art": "Kühlanhänger"
-    },
-    "text": [],
-    "pdf": null,
-    "modi": [
-      "kauf",
-      "miete"
+    ],
+    "bilder": [
+      {
+        "src": "images/kk/absperrung-10048.webp",
+        "small": "images/kk/absperrung-10048-640.webp",
+        "w": 1024,
+        "h": 701,
+        "alt": "Bühnenabsperrung Ecke"
+      },
+      {
+        "src": "images/produkte/absperrung-10048-kk-1.webp",
+        "small": "images/produkte/absperrung-10048-kk-1-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Bühnenabsperrung Ecke"
+      },
+      {
+        "src": "images/produkte/absperrung-10048-kk-2.webp",
+        "small": "images/produkte/absperrung-10048-kk-2-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Bühnenabsperrung Ecke"
+      },
+      {
+        "src": "images/produkte/absperrung-10048-kk-3.webp",
+        "small": "images/produkte/absperrung-10048-kk-3-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Bühnenabsperrung Ecke"
+      },
+      {
+        "src": "images/produkte/absperrung-10048-kk-4.webp",
+        "small": "images/produkte/absperrung-10048-kk-4-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Bühnenabsperrung Ecke"
+      },
+      {
+        "src": "images/produkte/absperrung-10048-kk-5.webp",
+        "small": "images/produkte/absperrung-10048-kk-5-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Bühnenabsperrung Ecke"
+      },
+      {
+        "src": "images/produkte/absperrung-10048-kk-6.webp",
+        "small": "images/produkte/absperrung-10048-kk-6-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Bühnenabsperrung Ecke"
+      },
+      {
+        "src": "images/produkte/absperrung-10048-kk-7.webp",
+        "small": "images/produkte/absperrung-10048-kk-7-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Bühnenabsperrung Ecke"
+      },
+      {
+        "src": "images/produkte/absperrung-10048-kk-8.webp",
+        "small": "images/produkte/absperrung-10048-kk-8-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Bühnenabsperrung Ecke"
+      },
+      {
+        "src": "images/produkte/absperrung-10048-kk-9.webp",
+        "small": "images/produkte/absperrung-10048-kk-9-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Bühnenabsperrung Ecke"
+      },
+      {
+        "src": "images/produkte/absperrung-10048-kk-10.webp",
+        "small": "images/produkte/absperrung-10048-kk-10-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Bühnenabsperrung Ecke"
+      }
     ]
   },
   {
@@ -3443,9 +4420,18 @@
     "height": 600,
     "alt": "Platzhalter ohne Produktbild für den Transportständer",
     "kicker": "Platzhalter · Palette TP30, 10059",
-    "specs": [],
+    "specs": [
+      [
+        "Länge",
+        "3500mm"
+      ],
+      [
+        "Gewicht",
+        "95 kg"
+      ]
+    ],
     "quelle": "",
-    "seite": "",
+    "seite": "https://kkservice.at/mobilzaun-paletten/",
     "code": "10059",
     "platzhalter": true,
     "preis": null,
@@ -3458,6 +4444,35 @@
     "pdf": null,
     "modi": [
       "kauf"
+    ],
+    "bilder": [
+      {
+        "src": "images/beispiel/transportstaender.svg",
+        "w": 800,
+        "h": 600,
+        "alt": "Platzhalter ohne Produktbild für den Transportständer"
+      },
+      {
+        "src": "images/produkte/transportstaender-10059-kk-1.webp",
+        "small": "images/produkte/transportstaender-10059-kk-1-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Mobilzaun- Palette TP30"
+      },
+      {
+        "src": "images/produkte/transportstaender-10059-kk-2.webp",
+        "small": "images/produkte/transportstaender-10059-kk-2-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Mobilzaun- Palette TP30"
+      },
+      {
+        "src": "images/produkte/transportstaender-10059-kk-3.webp",
+        "small": "images/produkte/transportstaender-10059-kk-3-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Mobilzaun- Palette TP30"
+      }
     ]
   }
 ]

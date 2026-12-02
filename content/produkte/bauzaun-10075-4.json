@@ -1,0 +1,96 @@
+{
+  "artikelnummer": "10075.4",
+  "name": "Mobilzaun Profi SUPER Business II 3,5 x 2,0 m vollfeuerverzinkt",
+  "slug": "bauzaun-10075-4",
+  "kategorie": "Bauzaun & Absperrgitter",
+  "unterkategorie": "Bauzaun",
+  "mieten": true,
+  "kaufen": true,
+  "status": "ausgeblendet",
+  "einzelstueck": false,
+  "preis": null,
+  "kurzbeschreibung": "",
+  "kurzmass": "14,5 kg",
+  "beschreibung": "",
+  "technische_daten": [
+    {
+      "schluessel": "Standrohr",
+      "wert": "40 x 1,4 mm"
+    },
+    {
+      "schluessel": "Querrohr",
+      "wert": "28 x 1,1 mm"
+    },
+    {
+      "schluessel": "horizontaler Draht",
+      "wert": "3 mm"
+    },
+    {
+      "schluessel": "vertikaler Draht",
+      "wert": "3 mm"
+    },
+    {
+      "schluessel": "Maschenweite",
+      "wert": "100 x 300"
+    },
+    {
+      "schluessel": "Paket",
+      "wert": "36 / 72"
+    },
+    {
+      "schluessel": "Gewicht",
+      "wert": "14,5 kg"
+    }
+  ],
+  "bilder": [
+    {
+      "pfad": "images/produkte/bauzaun-10075-4.webp",
+      "alt": "Mobilzaun Profi SUPER Business II 3,5 x 2,0 m vollfeuerverzinkt",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/bauzaun-10075-4-640.webp"
+    },
+    {
+      "pfad": "images/produkte/bauzaun-10075-4-2.webp",
+      "alt": "Mobilzaun Profi SUPER Business II 3,5 x 2,0 m vollfeuerverzinkt",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/bauzaun-10075-4-2-640.webp"
+    },
+    {
+      "pfad": "images/produkte/bauzaun-10075-4-3.webp",
+      "alt": "Mobilzaun Profi SUPER Business II 3,5 x 2,0 m vollfeuerverzinkt",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/bauzaun-10075-4-3-640.webp"
+    },
+    {
+      "pfad": "images/produkte/bauzaun-10075-4-4.webp",
+      "alt": "Mobilzaun Profi SUPER Business II 3,5 x 2,0 m vollfeuerverzinkt",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/bauzaun-10075-4-4-640.webp"
+    }
+  ],
+  "zubehoer": [
+    "10002",
+    "10003",
+    "10004",
+    "10005",
+    "10006",
+    "10008"
+  ],
+  "varianten": [
+    "10075",
+    "10075.1",
+    "10075.3"
+  ],
+  "sortierung": 2119,
+  "quelle": "https://kkservice.pl/download/kkservice_katalog.pdf",
+  "abschnitt": "2,0 m",
+  "liste": true,
+  "seite": true,
+  "layout": "standard",
+  "bildzuschnitt": "klein",
+  "herkunft": "kk-katalog"
+}

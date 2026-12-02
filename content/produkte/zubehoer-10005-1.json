@@ -1,0 +1,45 @@
+{
+  "artikelnummer": "10005.1",
+  "name": "Betonfuß 24 kg",
+  "slug": "zubehoer-10005-1",
+  "kategorie": "Bauzaun & Absperrgitter",
+  "unterkategorie": "Zaunzubehör",
+  "mieten": true,
+  "kaufen": true,
+  "status": "ausgeblendet",
+  "einzelstueck": false,
+  "preis": null,
+  "kurzbeschreibung": "",
+  "kurzmass": "24 kg",
+  "beschreibung": "",
+  "technische_daten": [
+    {
+      "schluessel": "Gewicht",
+      "wert": "24 kg"
+    }
+  ],
+  "bilder": [
+    {
+      "pfad": "images/produkte/zubehoer-10005-1.webp",
+      "alt": "Betonfuß 24 kg",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/zubehoer-10005-1-640.webp"
+    }
+  ],
+  "zubehoer": [],
+  "varianten": [
+    "10005",
+    "10005.2",
+    "10005.3",
+    "10005.4"
+  ],
+  "sortierung": 2007,
+  "quelle": "https://kkservice.pl/download/kkservice_katalog.pdf",
+  "abschnitt": "Zubehör",
+  "liste": true,
+  "seite": true,
+  "layout": "standard",
+  "bildzuschnitt": "klein",
+  "herkunft": "kk-katalog"
+}

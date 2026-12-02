@@ -1,0 +1,51 @@
+{
+  "artikelnummer": "10008.2",
+  "name": "Stützstrebe mit großer Platte und Pin",
+  "slug": "zubehoer-10008-2",
+  "kategorie": "Bauzaun & Absperrgitter",
+  "unterkategorie": "Zaunzubehör",
+  "mieten": true,
+  "kaufen": true,
+  "status": "ausgeblendet",
+  "einzelstueck": false,
+  "preis": null,
+  "kurzbeschreibung": "",
+  "kurzmass": "3,8 kg",
+  "beschreibung": "",
+  "technische_daten": [
+    {
+      "schluessel": "Gewicht",
+      "wert": "3,8 kg"
+    }
+  ],
+  "bilder": [
+    {
+      "pfad": "images/produkte/zubehoer-10008-2.webp",
+      "alt": "Stützstrebe mit großer Platte und Pin",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/zubehoer-10008-2-640.webp"
+    },
+    {
+      "pfad": "images/produkte/zubehoer-10008-2-2.webp",
+      "alt": "Stützstrebe mit großer Platte und Pin",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/zubehoer-10008-2-2-640.webp"
+    }
+  ],
+  "zubehoer": [],
+  "varianten": [
+    "10008",
+    "10008.1",
+    "10008.3"
+  ],
+  "sortierung": 2017,
+  "quelle": "https://kkservice.at/zubehor/",
+  "abschnitt": "Zubehör",
+  "liste": true,
+  "seite": true,
+  "layout": "standard",
+  "bildzuschnitt": "klein",
+  "herkunft": "kk-katalog"
+}

@@ -6,7 +6,7 @@
   "unterkategorie": "Kühlanhänger",
   "mieten": true,
   "kaufen": true,
-  "status": "verfuegbar",
+  "status": "ausgeblendet",
   "einzelstueck": false,
   "preis": null,
   "kurzbeschreibung": "Kühlanhänger für Märkte und Feiern.",

@@ -12,7 +12,12 @@
   "kurzbeschreibung": "Plane vor dem Gitterfeld.",
   "kurzmass": "",
   "beschreibung": "",
-  "technische_daten": [],
+  "technische_daten": [
+    {
+      "schluessel": "Gewicht",
+      "wert": "1,5 kg"
+    }
+  ],
   "bilder": [
     {
       "pfad": "images/bauzaun-plane.webp",
@@ -26,12 +31,33 @@
       "breite": 1280,
       "hoehe": 720,
       "klein": "images/start/kat-bauzaun-768.webp"
+    },
+    {
+      "pfad": "images/produkte/plane-10012-kk-1.webp",
+      "alt": "Sichtschutzplane",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/plane-10012-kk-1-640.webp"
+    },
+    {
+      "pfad": "images/produkte/plane-10012-kk-2.webp",
+      "alt": "Sichtschutzplane",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/plane-10012-kk-2-640.webp"
+    },
+    {
+      "pfad": "images/produkte/plane-10012-kk-3.webp",
+      "alt": "Sichtschutzplane",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/plane-10012-kk-3-640.webp"
     }
   ],
   "zubehoer": [],
   "varianten": [],
   "sortierung": 18,
-  "quelle": "",
+  "quelle": "https://kkservice.at/zubehor/",
   "abschnitt": "Sichtschutz",
   "liste": true,
   "seite": true,

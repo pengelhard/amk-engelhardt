@@ -1,0 +1,43 @@
+{
+  "artikelnummer": "10009",
+  "name": "Stacheldrahthalter",
+  "slug": "zubehoer-10009",
+  "kategorie": "Bauzaun & Absperrgitter",
+  "unterkategorie": "Zaunzubehör",
+  "mieten": true,
+  "kaufen": true,
+  "status": "ausgeblendet",
+  "einzelstueck": false,
+  "preis": null,
+  "kurzbeschreibung": "",
+  "kurzmass": "0,8 kg",
+  "beschreibung": "",
+  "technische_daten": [
+    {
+      "schluessel": "Gewicht",
+      "wert": "0,8 kg"
+    }
+  ],
+  "bilder": [
+    {
+      "pfad": "images/produkte/zubehoer-10009.webp",
+      "alt": "Stacheldrahthalter",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/zubehoer-10009-640.webp"
+    }
+  ],
+  "zubehoer": [],
+  "varianten": [
+    "10009.1",
+    "10009.2"
+  ],
+  "sortierung": 2019,
+  "quelle": "https://kkservice.at/zubehor/",
+  "abschnitt": "Zubehör",
+  "liste": true,
+  "seite": true,
+  "layout": "standard",
+  "bildzuschnitt": "klein",
+  "herkunft": "kk-katalog"
+}

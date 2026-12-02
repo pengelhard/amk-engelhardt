@@ -16,7 +16,8 @@
     ],
     absperrung: [
       { id: "schranken", label: "Absperrschranken", shop: "verkehr", art: "Schranken" },
-      { id: "baken", label: "Leitbaken", shop: "verkehr", art: "Baken" }
+      { id: "baken", label: "Leitbaken", shop: "verkehr", art: "Baken" },
+      { id: "schilderstand", label: "Verkehrszeichenständer", shop: "verkehr", art: "Schilder" }
     ],
     anhaenger: [
       { id: "hochlader", label: "Hochlader", shop: "anhaenger", art: "Hochlader" },
@@ -287,9 +288,12 @@
     var gleiche = node.hasAttribute("data-gleiche-kachel");
     var kachel = vorgang === "kauf" || gleiche;
     var key = gruppe + ":" + vorgang + ":" + modus + ":" + bare + ":" + pillsOff + ":" + stapel;
+    var live = liveTeile(gruppe);
+    if (stapel === "1" && !live.length) teile = TEILE[gruppe] || [];
     if (!teile.length) {
-      node.innerHTML = "";
+      node.innerHTML = node.hasAttribute("data-leer-ok") ? '<p class="sortiment-hinweis">Demnächst</p>' : "";
       delete node.dataset.key;
+      document.dispatchEvent(new CustomEvent("amk-auswahl"));
       return;
     }
     if (node.dataset.key === key && node.querySelector("form")) {
@@ -335,6 +339,9 @@
         }) + (kachel ? daten : "") + "</div>";
       });
       cards += teilKarten;
+      if (stapel === "1" && !teilKarten) {
+        bloecke += '<section class="kauf-abschnitt" data-abschnitt="' + esc(entry.id) + '" id="kauf-teil-' + esc(entry.id) + '"><h2>' + esc(entry.label || entry.id) + '</h2><div class="tiles"><p class="sortiment-hinweis">Demnächst</p></div></section>';
+      }
       if (stapel === "1" && teilKarten) {
         bloecke += '<section class="kauf-abschnitt" data-abschnitt="' + esc(entry.id) + '" id="kauf-teil-' + esc(entry.id) + '"><h2>' + esc(entry.label || entry.id) + '</h2><div class="tiles">' + teilKarten + '</div></section>';
       }

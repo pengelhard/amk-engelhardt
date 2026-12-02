@@ -1,0 +1,40 @@
+{
+  "artikelnummer": "10062",
+  "name": "Mobilzaun- Palette für Absperrgitter",
+  "slug": "zubehoer-10062",
+  "kategorie": "Bauzaun & Absperrgitter",
+  "unterkategorie": "Zaunzubehör",
+  "mieten": true,
+  "kaufen": true,
+  "status": "ausgeblendet",
+  "einzelstueck": false,
+  "preis": null,
+  "kurzbeschreibung": "Das Modell 10062 ist Transportgestell für die Lagerung und den Transport von 80-100 Absperrgittern.",
+  "kurzmass": "69 kg",
+  "beschreibung": "Das Modell 10062 ist Transportgestell für die Lagerung und den Transport von 80-100 Absperrgittern. Das Gewicht der Palette beträgt 69 kg",
+  "technische_daten": [
+    {
+      "schluessel": "Gewicht",
+      "wert": "69 kg"
+    }
+  ],
+  "bilder": [
+    {
+      "pfad": "images/produkte/zubehoer-10062.webp",
+      "alt": "Mobilzaun- Palette für Absperrgitter",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/zubehoer-10062-640.webp"
+    }
+  ],
+  "zubehoer": [],
+  "varianten": [],
+  "sortierung": 2093,
+  "quelle": "https://kkservice.at/mobilzaun-paletten/",
+  "abschnitt": "Zubehör",
+  "liste": true,
+  "seite": true,
+  "layout": "standard",
+  "bildzuschnitt": "klein",
+  "herkunft": "kk-katalog"
+}

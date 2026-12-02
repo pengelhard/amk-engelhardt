@@ -45,6 +45,13 @@
       "breite": 1200,
       "hoehe": 675,
       "klein": "images/kk/bauzaun-10075-640.webp"
+    },
+    {
+      "pfad": "images/produkte/bauzaun-10075-kk-1.webp",
+      "alt": "Mobilzaun Profi Business 3.5 x 2.0 vollfeuerverzinkt",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/bauzaun-10075-kk-1-640.webp"
     }
   ],
   "zubehoer": [],
@@ -60,7 +67,7 @@
     "../../js/nav.js?v=an",
     "../../js/merkzettel.js",
     "../../js/zeitraum.js",
-    "../../js/galerie.js?v=ae",
+    "../../js/galerie.js?v=af",
     "../../js/kauf-store.js?v=au",
     "../../js/kauf-auswahl.js?v=bh",
     "../../js/produkt.js?v=ag",
@@ -107,7 +114,7 @@
     "quelle": "https://kkservice.de/wp-content/uploads/2024/09/10075-1280x720-1.webp",
     "seite": "https://kkservice.de/2m-zaune/",
     "code": "10075",
-    "rechte": "Nutzungsrecht in Klärung",
+    "rechte": "freigegeben (KK Service)",
     "preis": null,
     "bestand": null,
     "shop": "bauzaune",

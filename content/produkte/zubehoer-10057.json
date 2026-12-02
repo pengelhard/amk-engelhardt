@@ -1,0 +1,44 @@
+{
+  "artikelnummer": "10057",
+  "name": "Mobilzaun- Palette TP30 Vierkant",
+  "slug": "zubehoer-10057",
+  "kategorie": "Bauzaun & Absperrgitter",
+  "unterkategorie": "Zaunzubehör",
+  "mieten": true,
+  "kaufen": true,
+  "status": "ausgeblendet",
+  "einzelstueck": false,
+  "preis": null,
+  "kurzbeschreibung": "Transportpalette Modell Vierkantloch 10057, vorbereitet für die Lagerung und den Transport von 30 Zäunen, auch mit leicht beschädigten Rohren, die eingesteckt werden können, mit einer Länge von 3500m.",
+  "kurzmass": "3500 mm · 100 kg",
+  "beschreibung": "Transportpalette Modell Vierkantloch 10057, vorbereitet für die Lagerung und den Transport von 30 Zäunen, auch mit leicht beschädigten Rohren, die eingesteckt werden können, mit einer Länge von 3500m. Das Gewicht der Palette beträgt 100 kg.",
+  "technische_daten": [
+    {
+      "schluessel": "Länge",
+      "wert": "3500 mm"
+    },
+    {
+      "schluessel": "Gewicht",
+      "wert": "100 kg"
+    }
+  ],
+  "bilder": [
+    {
+      "pfad": "images/produkte/zubehoer-10057.webp",
+      "alt": "Mobilzaun- Palette TP30 Vierkant",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/zubehoer-10057-640.webp"
+    }
+  ],
+  "zubehoer": [],
+  "varianten": [],
+  "sortierung": 2087,
+  "quelle": "https://kkservice.at/mobilzaun-paletten/",
+  "abschnitt": "Zubehör",
+  "liste": true,
+  "seite": true,
+  "layout": "standard",
+  "bildzuschnitt": "klein",
+  "herkunft": "kk-katalog"
+}

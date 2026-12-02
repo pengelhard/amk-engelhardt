@@ -49,6 +49,13 @@
       "breite": 1200,
       "hoehe": 675,
       "klein": "images/kk/bauzaun-10020-640.webp"
+    },
+    {
+      "pfad": "images/produkte/bauzaun-10020-kk-1.webp",
+      "alt": "Mobilzaun Profi 2.2 m x 2.0 m mit Mittelrohr Ausgleichselement vollfeuerverzinkt",
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/bauzaun-10020-kk-1-640.webp"
     }
   ],
   "zubehoer": [],
@@ -106,7 +113,7 @@
     "quelle": "https://kkservice.de/wp-content/uploads/2024/09/10020-1280x720-1.webp",
     "seite": "https://kkservice.de/2m-zaune/",
     "code": "10020",
-    "rechte": "Nutzungsrecht in Klärung",
+    "rechte": "freigegeben (KK Service)",
     "preis": null,
     "bestand": null,
     "shop": "bauzaune",
