@@ -4,6 +4,24 @@ import { root } from "./lib.mjs";
 
 const VERBOTEN = /einkauf|fahrgestell|fahrgestellnummer|vin|geheimnis|passwort|api[_-]?key/i;
 
+export const CMS_URL = "https://app.pagescms.org/github/pengelhard/amk-engelhardt/main";
+const CMS_OHNE_GITHUB = ["https://app.pagescms.org", "/pengelhard/"].join("");
+
+function textDateien(start) {
+  const aus = new Set([".git", "node_modules"]);
+  const liste = [];
+  const geh = (dir) => {
+    for (const name of fs.readdirSync(dir)) {
+      if (aus.has(name)) continue;
+      const abs = path.join(dir, name);
+      if (fs.statSync(abs).isDirectory()) geh(abs);
+      else liste.push(abs);
+    }
+  };
+  geh(start);
+  return liste;
+}
+
 export function feldNamen(text) {
   return [...String(text).matchAll(/^\s*- name:\s*([A-Za-z0-9_-]+)\s*$/gm)].map((treffer) => treffer[1]);
 }
@@ -35,11 +53,23 @@ export function pruefeRedaktion(start = root) {
   if (!fs.existsSync(admin)) issues.push("admin/index.html fehlt");
   else {
     const html = fs.readFileSync(admin, "utf8");
-    if (!html.includes("https://app.pagescms.org/pengelhard/amk-engelhardt/main")) {
-      issues.push("admin/index.html verlinkt Pages CMS nicht");
-    }
+    if (!html.includes(CMS_URL)) issues.push("admin/index.html verlinkt Pages CMS nicht");
     if (!html.includes("Produkte") || !html.includes("Aktuelles")) {
       issues.push("admin/index.html nennt die Bereiche nicht");
+    }
+  }
+  for (const datei of textDateien(start)) {
+    if (path.extname(datei).toLowerCase().match(/\.(webp|png|jpg|jpeg|gif|avif|woff2|ico)$/)) continue;
+    let text;
+    try {
+      const buf = fs.readFileSync(datei);
+      if (buf.includes(0)) continue;
+      text = buf.toString("utf8");
+    } catch {
+      continue;
+    }
+    if (text.includes(CMS_OHNE_GITHUB)) {
+      issues.push(`${path.relative(start, datei).split(path.sep).join("/")}: Pages-CMS-Adresse ohne /github/`);
     }
   }
   return issues;

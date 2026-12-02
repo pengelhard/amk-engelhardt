@@ -9,7 +9,7 @@ import {
   pruefeProdukte,
   produktAusImport,
 } from "./produkte-lib.mjs";
-import { feldNamen, pruefeRedaktion } from "./redaktion.mjs";
+import { CMS_URL, feldNamen, pruefeRedaktion } from "./redaktion.mjs";
 
 test("Beschreibung bleibt Absatz, Markdown wird escaped", () => {
   const plain = "Ein Satz.\n\nZweiter Satz.";
@@ -87,6 +87,16 @@ test("Rohbild wird im Produkt auf WebP gezeigt", () => {
   assert.equal(daten.bilder[0].pfad, "images/produkte/neu.webp");
   assert.equal(daten.bilder[0].breite, 1200);
   assert.equal(daten.bilder[0].hoehe, 900);
+});
+
+test("Pages-CMS-Link enthält /github/", () => {
+  assert.equal(CMS_URL, "https://app.pagescms.org/github/pengelhard/amk-engelhardt/main");
+  for (const datei of ["admin/index.html", "docs/editor-anleitung.md", "README.md", "AGENTS.md"]) {
+    const text = fs.readFileSync(datei, "utf8");
+    assert.ok(text.includes(CMS_URL), datei);
+    assert.equal(text.includes(["https://app.pagescms.org", "/pengelhard/"].join("")), false, datei);
+  }
+  assert.deepEqual(pruefeRedaktion().filter((issue) => issue.includes("Pages")), []);
 });
 
 test("Redaktion bleibt ohne VIN-Feld und mit einem Veröffentlichungs-Workflow", () => {
