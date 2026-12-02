@@ -1,6 +1,6 @@
 # Redaktion
 
-Die Anmeldung liegt unter `/admin/` und öffnet [Pages CMS](https://app.pagescms.org/pengelhard/amk-engelhardt/main) für den Branch `main`. In der Seitenleiste stehen **Produkte** und **Aktuelles**. Speichern macht einen Commit. Die Action `.github/workflows/site.yml` prüft den Stand und veröffentlicht die Testseite. Ein zweiter Build direkt aus dem Branch ist nicht vorgesehen.
+Die Anmeldung liegt unter `/admin/` und öffnet [Pages CMS](https://app.pagescms.org/github/pengelhard/amk-engelhardt/main) für den Branch `main`. In der Seitenleiste stehen **Produkte** und **Aktuelles**. Speichern macht einen Commit. Die Action `.github/workflows/site.yml` prüft den Stand und veröffentlicht die Testseite. Ein zweiter Build direkt aus dem Branch ist nicht vorgesehen.
 
 Bilder lassen sich ins Bildfeld ziehen. JPG und PNG schneidet die Action auf WebP im Verhältnis 4:3 zu und entfernt EXIF. Bis der Lauf durch ist, kann das kurz dauern.
 

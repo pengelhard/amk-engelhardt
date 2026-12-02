@@ -38,7 +38,7 @@ Darunter die vier Gruppen, jede mit Mieten und Kaufen. Neuheiten & Angebote lies
 
 Michael Engelhardt pflegt Aktuelles und Produkte über [Pages CMS](https://pagescms.org). Der Einstieg der Testseite ist `/admin/`. Pages CMS schreibt Aktuelles nach `data/aktuelles.json` und Produkte nach `content/produkte/`. Die Action `.github/workflows/site.yml` veröffentlicht danach. Die Anleitung steht in `docs/editor-anleitung.md`.
 
-Ein eigenes Login für AMK ist noch nicht eingerichtet. Niemand ist eingeladen. Später entweder ein GitHub-Konto mit Schreibrecht auf dieses Repository, Anmeldung unter https://app.pagescms.org/pengelhard/amk-engelhardt/main, oder eine Einladung per E-Mail in Pages CMS. Die Einladung verschickt Peter, wenn er es will. Bis dahin sieht ein Gast nichts.
+Ein eigenes Login für AMK ist noch nicht eingerichtet. Niemand ist eingeladen. Später entweder ein GitHub-Konto mit Schreibrecht auf dieses Repository, Anmeldung unter https://app.pagescms.org/github/pengelhard/amk-engelhardt/main, oder eine Einladung per E-Mail in Pages CMS. Die Einladung verschickt Peter, wenn er es will. Bis dahin sieht ein Gast nichts.
 
 Felder: Titel, Kurztext, Bild, Bildbeschreibung, Typ (Angebot, Neuheit, Besonderes Produkt), Mieten oder kaufen (Miete, Kauf, Beides), Gruppe, Angebotspreis und Streichpreis nur beim Typ Angebot, Datum, gültig von, gültig bis, Sichtbar, optional ein Produkt-Slug. Abgelaufene Einträge und unsichtbare Einträge verschwinden. Der genannte Gültig-bis-Tag zählt noch. Die Startseite zeigt höchstens die drei neuesten und blendet den ganzen Bereich aus, wenn nichts sichtbar ist. Ein einzelner Eintrag wird als breites Banner gezeigt.
 
