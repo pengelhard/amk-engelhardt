@@ -2,46 +2,53 @@
 
 Die Anmeldung liegt unter `/admin/` und öffnet [Pages CMS](https://app.pagescms.org/github/pengelhard/amk-engelhardt/main) für den Branch `main`. In der Seitenleiste stehen **Produkte** und **Aktuelles**. Speichern macht einen Commit. Die Action `.github/workflows/site.yml` prüft den Stand und veröffentlicht die Testseite. Ein zweiter Build direkt aus dem Branch ist nicht vorgesehen.
 
-Bilder lassen sich ins Bildfeld ziehen. JPG und PNG schneidet die Action auf WebP im Verhältnis 4:3 zu und entfernt EXIF. Bis der Lauf durch ist, kann das kurz dauern.
-
 Keine Einkaufspreise und keine Fahrgestellnummer. Beides hat kein Feld. Das Repository ist öffentlich.
 
 ## Produkt anlegen
 
 1. Anmelden, Bereich Produkte, neuer Eintrag.
-2. Name, Adresse (kleine Buchstaben, Ziffern, Bindestrich), Kategorie, Unterkategorie, Status `verfuegbar`.
-3. Bild hineinziehen, Bildbeschreibung ausfüllen.
-4. Speichern. Die Adresse wird die Datei `content/produkte/<adresse>.json` und die Seite `produkt/<adresse>/`.
+2. **Name**, **Seitenadresse** (hinterer Teil der Adresse, kleine Buchstaben, Ziffern, Bindestrich, zum Beispiel `bauzaun-10075`), **Hauptkategorie** und **Unterkategorie**. Die **Sichtbarkeit** steht bei einem neuen Produkt auf Ausgeblendet. Auf Verfügbar stellen, wenn der Artikel in der Liste erscheinen soll.
+3. Bild hochladen, wie unten in drei Schritten.
+4. Speichern. Die Seitenadresse wird die Datei `content/produkte/<adresse>.json` und die Seite `produkt/<adresse>/`. Nach dem ersten Speichern die Seitenadresse nicht mehr ändern.
 
-Beschreibung: Absätze durch eine Leerzeile. Fett als `**so**`. Eine Liste ist eine Zeile je Punkt und beginnt mit `- `.
+**Satz unter der Überschrift** ist ein kurzer Satz auf der Produktseite. **Zeile auf der Kachel** ist das kurze Maß, zum Beispiel 3,5 × 2,0 m · 14 kg. **Ausführliche Beschreibung:** Absätze durch eine Leerzeile. Fett als `**so**`. Eine Liste ist eine Zeile je Punkt und beginnt mit `- `.
 
-Zubehör: im Feld Zubehör die anderen Produkte aus der Liste wählen. Auf der Produktseite werden das Links. Ältere Einträge dürfen noch Artikelnummern enthalten.
+**Passendes Zubehör:** andere Produkte aus der Liste wählen. Auf der Produktseite werden das Links. Ältere Einträge dürfen noch Artikelnummern enthalten. **Andere Größen oder Varianten** sind Artikelnummern, nicht der Anzeigename.
+
+**Zum Mieten anbieten** und **Zum Kaufen anbieten** sind zwei getrennte Schalter. Kaufen ist meist an.
+
+## Bild hochladen
+
+1. Produkt öffnen. Bei **Bilder** auf **Eintrag hinzufügen**. Ohne diesen Eintrag gibt es kein Feld zum Hineinziehen.
+2. Die Datei (JPG, PNG oder WebP) ins Feld **Bild** ziehen oder über Auswählen aus der Mediathek **Produktbilder** wählen. Bei **Bildbeschreibung** kurz schreiben, was auf dem Bild zu sehen ist.
+3. Speichern. Die Datei liegt in `images/produkte/`. Der Lauf danach schneidet auf WebP im Verhältnis 4:3 zu, entfernt EXIF und trägt Breite, Höhe und die kleine Datei ein. Das kann kurz dauern. Diese drei Angaben nicht selbst ausfüllen.
 
 ## Produkt kopieren
 
-In der Liste oder im geöffneten Produkt **Duplizieren** wählen. Pages CMS legt einen Entwurf mit demselben Inhalt an. Vor dem Speichern die Adresse ändern, sonst kollidiert sie mit dem Original. Name und Artikelnummer anpassen. Status zuerst `ausgeblendet` lassen, bis Bild und Text stimmen. Dann speichern.
+In der Liste oder im geöffneten Produkt **Duplizieren** wählen. Pages CMS legt einen Entwurf mit demselben Inhalt an. Vor dem Speichern die **Seitenadresse** neu vergeben, sonst kollidiert sie mit dem Original. Name und Artikelnummer anpassen. **Sichtbarkeit** auf Ausgeblendet lassen, bis Bild und Text stimmen. Dann speichern.
 
 ## Verkauft markieren
 
-Produkt öffnen, Status `verkauft`, speichern. Der Artikel verschwindet aus der Kaufliste. `ausgeblendet` nimmt ihn ebenfalls aus der Liste, ohne ihn als verkauft zu führen.
+Produkt öffnen, **Sichtbarkeit** auf Verkauft, speichern. Der Artikel verschwindet aus der Kaufliste. Ausgeblendet nimmt ihn ebenfalls aus der Liste, ohne ihn als verkauft zu führen.
 
 ## Angebot anlegen
 
 Bereich Aktuelles, neuer Eintrag.
 
 - Typ `Angebot`
-- Angebotspreis, optional Streichpreis
+- **Auf der Kachel zeigen:** Nur Miete, Nur Kauf oder Miete und Kauf
+- Angebotspreis, optional Streichpreis. Beides nur bei Angebot ausfüllen
 - Badge-Text und Freitext
-- optional das verknüpfte Produkt (Adresse, zum Beispiel `bauzaun-10075`)
-- Gültig von und gültig bis. Der letzte Tag zählt noch. Danach blendet die Seite den Eintrag aus. Ein täglicher Lauf räumt das auch ohne neuen Commit auf.
+- optional das verknüpfte Produkt (Seitenadresse, zum Beispiel `bauzaun-10075`)
+- Gültig von und gültig bis, nur bei Angebot ausfüllen. Der letzte Tag zählt noch. Danach blendet die Seite den Eintrag aus. Ein täglicher Lauf räumt das auch ohne neuen Commit auf.
 - Bild und Bildbeschreibung
 - Sichtbar anlassen
 
-Der Preis steht nur auf Kacheln vom Typ Angebot. Bei anderen Typen das Preisfeld leer lassen.
+Der Preis steht nur auf Kacheln vom Typ Angebot.
 
 ## Anhänger
 
-Am Produkt, Kategorie Anhänger: zGG, Nutzlast, Ladefläche, Baujahr, TÜV bis, Zustand (`neu` oder `gebraucht`) und Preis. Der Preis erscheint bei `gebraucht` oder wenn „Preis anzeigen“ gesetzt ist. Sonst steht „Preis auf Anfrage“. Die Fahrgestellnummer wird nicht erfasst.
+Ganz unten am Produkt, nur bei Anhängern ausfüllen, sonst leer lassen: **Gebraucht und einzeln**, **Zustand** (`neu` oder `gebraucht`), **zGG**, **Nutzlast**, **Ladefläche**, **Baujahr**, **TÜV bis**. Der Preis erscheint bei gebraucht, bei Gebraucht und einzeln, oder wenn **Preis auf der Seite zeigen** gesetzt ist. Sonst steht „Preis auf Anfrage“. Die Fahrgestellnummer wird nicht erfasst.
 
 ## Eigenes Login für AMK
 

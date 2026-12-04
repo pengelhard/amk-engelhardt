@@ -11,6 +11,7 @@ import {
 } from "./produkte-lib.mjs";
 import { CMS_URL, feldNamen, pruefeRedaktion } from "./redaktion.mjs";
 import { pagesCmsFehler, PAGESCMS_STAND } from "./pages-cms-konfiguration.mjs";
+import { parseConfigurationSource } from "./vendor/pagescms-konfiguration.mjs";
 
 test("Beschreibung bleibt Absatz, Markdown wird escaped", () => {
   const plain = "Ein Satz.\n\nZweiter Satz.";
@@ -88,6 +89,79 @@ test("Rohbild wird im Produkt auf WebP gezeigt", () => {
   assert.equal(daten.bilder[0].pfad, "images/produkte/neu.webp");
   assert.equal(daten.bilder[0].breite, 1200);
   assert.equal(daten.bilder[0].hoehe, 900);
+});
+
+test("Editor versteckt Technikfelder und hält die Pflichtfelder", () => {
+  const text = fs.readFileSync(".pages.yml", "utf8");
+  const { configuration, diagnostics } = parseConfigurationSource(text);
+  assert.deepEqual(diagnostics, []);
+  assert.equal(configuration.settings.content.merge, true);
+  const inhalt = (name) => configuration.content.find((eintrag) => eintrag.name === name);
+  const feld = (felder, name) => felder.find((eintrag) => eintrag.name === name);
+
+  const aktuell = inhalt("aktuelles").fields;
+  const weg = feld(aktuell, "weg");
+  assert.equal(weg.hidden, true);
+  assert.notEqual(weg.required, true);
+  for (const name of ["preis", "bildKlein", "breite", "hoehe"]) {
+    assert.equal(feld(aktuell, name).hidden, true, name);
+    assert.notEqual(feld(aktuell, name).required, true, name);
+  }
+  assert.deepEqual(
+    aktuell.filter((eintrag) => eintrag.required === true).map((eintrag) => eintrag.name),
+    ["titel", "text", "bild", "alt", "typ", "art", "gruppe"],
+  );
+  const art = feld(aktuell, "art");
+  assert.notEqual(art.hidden, true);
+  assert.deepEqual(art.options.values, [
+    { value: "miete", label: "Nur Miete" },
+    { value: "kauf", label: "Nur Kauf" },
+    { value: "beides", label: "Miete und Kauf" },
+  ]);
+  for (const name of ["angebotspreis", "streichpreis", "von", "bis"]) {
+    const eintrag = feld(aktuell, name);
+    assert.notEqual(eintrag.hidden, true, name);
+    assert.match(eintrag.description, /Nur bei Angebot ausfüllen/);
+  }
+
+  const produkte = inhalt("produkte").fields;
+  for (const name of ["quelle", "liste", "seite", "layout", "bildzuschnitt", "bestellslug"]) {
+    assert.equal(feld(produkte, name).hidden, true, name);
+  }
+  assert.equal(feld(produkte, "liste").default, true);
+  assert.equal(feld(produkte, "seite").default, true);
+  const bilder = feld(produkte, "bilder").fields;
+  for (const name of ["breite", "hoehe", "klein"]) {
+    assert.equal(feld(bilder, name).hidden, true, name);
+    assert.notEqual(feld(bilder, name).required, true, name);
+  }
+  assert.equal(feld(bilder, "pfad").required, true);
+  assert.notEqual(feld(bilder, "pfad").hidden, true);
+  assert.equal(feld(bilder, "alt").required, true);
+  assert.match(feld(bilder, "alt").description, /Was ist auf dem Bild zu sehen/);
+  assert.deepEqual(
+    produkte.filter((eintrag) => eintrag.required === true).map((eintrag) => eintrag.name),
+    ["name", "slug", "kategorie", "unterkategorie", "status"],
+  );
+  const status = feld(produkte, "status");
+  assert.equal(status.default, "ausgeblendet");
+  assert.deepEqual(status.options.values.map((wert) => wert.value), ["verfuegbar", "verkauft", "ausgeblendet"]);
+  assert.deepEqual(
+    produkte.filter((eintrag) => eintrag.hidden !== true).map((eintrag) => eintrag.name),
+    [
+      "name", "artikelnummer", "slug", "kategorie", "unterkategorie", "mieten", "kaufen", "status",
+      "kurzbeschreibung", "kurzmass", "beschreibung", "technische_daten", "bilder",
+      "preisAnzeigen", "preis", "zubehoer", "varianten", "abschnitt", "sortierung", "pdf",
+      "einzelstueck", "zustand", "zgg", "nutzlast", "ladeflaeche", "baujahr", "tuevBis",
+    ],
+  );
+  for (const name of ["einzelstueck", "zustand", "zgg", "nutzlast", "ladeflaeche", "baujahr", "tuevBis"]) {
+    assert.match(feld(produkte, name).description, /Nur bei Anhängern ausfüllen, sonst leer lassen/);
+  }
+  assert.deepEqual(
+    produkte.filter((eintrag) => eintrag.type === "object").map((eintrag) => eintrag.name),
+    ["technische_daten", "bilder"],
+  );
 });
 
 test("Pages-CMS-Schema von hunvreus/pagescms lässt .pages.yml durch", () => {
