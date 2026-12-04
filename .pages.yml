@@ -1,4 +1,5 @@
 # Nur dieser Bereich ist im CMS sichtbar. Übrige Dateien stehen hier nicht.
+# Versteckte Felder bleiben in den Dateien, weil settings.content.merge wahr ist.
 media:
   - name: aktuelles
     label: Bilder für Aktuelles
@@ -33,7 +34,7 @@ content:
         label: Produkt
         type: string
         required: false
-        description: Katalog-Slug, zum Beispiel bauzaun-10075. Die Kachel öffnet diese Produktseite.
+        description: "Seitenadresse des Artikels, zum Beispiel bauzaun-10075. Die Kachel öffnet diese Produktseite."
       - name: titel
         label: Titel
         type: string
@@ -42,12 +43,12 @@ content:
         label: Kurztext
         type: text
         required: true
-        description: Ein oder zwei Sätze.
+        description: "Ein oder zwei Sätze."
       - name: bild
         label: Bild
         type: image
         required: true
-        description: Querformat. Die Seite zeigt es im Verhältnis 4:3.
+        description: "Querformat. Die Seite zeigt es im Verhältnis 4:3."
         options:
           media: aktuelles
           extensions: [webp, jpg, jpeg, png]
@@ -55,7 +56,7 @@ content:
         label: Bildbeschreibung
         type: string
         required: true
-        description: Was auf dem Bild zu sehen ist.
+        description: "Was ist auf dem Bild zu sehen?"
       - name: typ
         label: Typ
         type: select
@@ -66,94 +67,102 @@ content:
             - Neu
             - Neuheit
             - Besonderes Produkt
-      - name: weg
-        label: Mieten oder kaufen
-        type: select
-        required: true
-        options:
-          values:
-            - Miete
-            - Kauf
-            - Beides
       - name: art
-        label: Miet- oder Kaufangebot
+        label: Auf der Kachel zeigen
         type: select
         required: true
-        description: miete nur, wenn der Artikel mietbar ist. kauf für ein reines Kaufangebot. beides, wenn beides gilt. Die Kachel zeigt die Kennzeichnung und öffnet die passende Ansicht.
+        description: "Nur Miete, nur Kauf oder beides. Die Kachel zeigt das und öffnet die passende Ansicht."
         options:
           values:
-            - miete
-            - kauf
-            - beides
+            - value: miete
+              label: Nur Miete
+            - value: kauf
+              label: Nur Kauf
+            - value: beides
+              label: Miete und Kauf
       - name: badge
         label: Zusatz-Badge
         type: string
         required: false
-        description: Optional. Kurzer Hinweis auf der Kachel, zum Beispiel VDE-zertifiziert. Leer lassen, wenn keiner nötig ist.
+        description: "Optional. Kurzer Hinweis auf der Kachel, zum Beispiel VDE-zertifiziert. Leer lassen, wenn keiner nötig ist."
       - name: gruppe
         label: Gruppe
         type: select
         required: true
-        description: Mieten und Kaufen öffnen diese Gruppe.
+        description: "Mieten und Kaufen öffnen diese Gruppe."
         options:
           values:
             - Bauzaun & Absperrgitter
             - Verkehrsschilder
             - Verkehrsabsperreinrichtungen
             - Anhänger
-      - name: preis
-        label: Preis
-        type: string
-        description: Älteres Feld. Gilt wie der Angebotspreis. Leer lassen, wenn der Preis erst später feststeht. Sichtbar nur beim Typ Angebot.
       - name: angebotspreis
         label: Angebotspreis
         type: string
         required: false
-        description: Nur beim Typ Angebot auf der Kachel. Sonst bleibt der Preis unsichtbar.
+        description: "Nur bei Angebot ausfüllen. Steht dann auf der Kachel."
       - name: streichpreis
         label: Streichpreis
         type: string
         required: false
-        description: Optional. Durchgestrichener Preis neben dem Angebotspreis. Nur beim Typ Angebot.
+        description: "Nur bei Angebot ausfüllen. Durchgestrichener Preis neben dem Angebotspreis. Sonst leer lassen."
       - name: datum
         label: Datum
         type: date
         default: ""
-        description: Für die Reihenfolge. Startseite und Aktuelles zeigen dieselben sichtbaren Einträge.
+        description: "Für die Reihenfolge. Startseite und Aktuelles zeigen dieselben sichtbaren Einträge."
         options:
           format: yyyy-MM-dd
       - name: von
         label: Gültig von
         type: date
         default: ""
-        description: Optional. Vor diesem Tag bleibt der Eintrag unsichtbar. Zeitzone Europe/Berlin.
+        description: "Nur bei Angebot ausfüllen. Vor diesem Tag bleibt der Eintrag unsichtbar. Der Tag gilt in Berlin."
         options:
           format: yyyy-MM-dd
       - name: bis
         label: Gültig bis
         type: date
         default: ""
-        description: Optional. Der genannte Tag zählt noch, danach blendet der Generator den Eintrag aus. Ein täglicher Lauf macht das auch ohne neuen Commit.
+        description: "Nur bei Angebot ausfüllen. Dieser Tag zählt noch. Danach verschwindet der Eintrag von allein."
         options:
           format: yyyy-MM-dd
       - name: sichtbar
         label: Sichtbar
         type: boolean
         default: true
-        description: Ausblenden, ohne den Eintrag zu löschen.
+        description: "Ausblenden, ohne den Eintrag zu löschen."
+      - name: weg
+        label: Mieten oder kaufen
+        type: select
+        required: false
+        hidden: true
+        options:
+          values:
+            - Miete
+            - Kauf
+            - Beides
+      - name: preis
+        label: Preis
+        type: string
+        required: false
+        hidden: true
+        description: "Älteres Feld. Bleibt erhalten, wird im Editor nicht mehr gezeigt."
       - name: bildKlein
         label: Kleines Bild
         type: string
         required: false
-        description: Kleinere Datei zur selben Meldung. Leer lassen, wenn es keine gibt.
+        hidden: true
       - name: breite
         label: Bildbreite
         type: number
         required: false
+        hidden: true
       - name: hoehe
         label: Bildhöhe
         type: number
         required: false
+        hidden: true
 
   - name: produkte
     label: Produkte
@@ -169,24 +178,26 @@ content:
         sort: sortierung
         order: asc
     fields:
-      - name: artikelnummer
-        label: Artikelnummer
-        type: string
-        description: Leer nur bei Sammelposten und Anhänger-Typen ohne Lieferantennummer. Sonst eindeutig.
       - name: name
         label: Name
         type: string
         required: true
+        description: "So steht er als Überschrift auf der Seite und auf der Kachel."
+      - name: artikelnummer
+        label: Artikelnummer
+        type: string
+        description: "Nummer vom Lieferanten. Leer nur bei Anhängern oder Sammelposten ohne Nummer."
       - name: slug
-        label: Adresse
+        label: Seitenadresse
         type: string
         required: true
         pattern: '^[a-z0-9-]+$'
-        description: Ordner unter produkt/. Kleine Buchstaben, Ziffern, Bindestrich. Nach dem Duplizieren diese Adresse ändern, bevor du speicherst. Bestehende Adressen bleiben.
+        description: "Hinterer Teil der Adresse, zum Beispiel produkt/bauzaun-10075/. Nach dem ersten Speichern nicht ändern. Beim Duplizieren neu vergeben."
       - name: kategorie
         label: Hauptkategorie
         type: select
         required: true
+        description: "Eine der drei Gruppen: Bauzaun & Absperrgitter, Verkehrsabsicherung & Schilder oder Anhänger."
         options:
           values:
             - Bauzaun & Absperrgitter
@@ -196,6 +207,7 @@ content:
         label: Unterkategorie
         type: select
         required: true
+        description: "Passend zur Hauptkategorie. Bauzaun & Absperrgitter: Bauzaun, Absperrgitter, Bodenleitschwellen, Schleusen, Bühnen, Zaunzubehör, Türen & Tore, Sichtschutz & Planen. Verkehrsabsicherung & Schilder: Verkehrsschilder, Absperrschranken, Leitbaken, Schilder, Gefahrzeichen, Vorschriftzeichen, Richtzeichen, Verkehrseinrichtungen. Anhänger: Hochlader, Planenanhänger, Kofferanhänger, Fahrzeugtransporter, Kühlanhänger."
         options:
           values:
             - Bauzaun
@@ -220,86 +232,46 @@ content:
             - Fahrzeugtransporter
             - Kühlanhänger
       - name: mieten
-        label: Mieten
+        label: Zum Mieten anbieten
         type: boolean
         default: false
+        description: "Einschalten, wenn Kunden den Artikel mieten können."
       - name: kaufen
-        label: Kaufen
+        label: Zum Kaufen anbieten
         type: boolean
         default: true
+        description: "Einschalten, wenn Kunden den Artikel kaufen können. Ist meist an."
       - name: status
-        label: Status
+        label: Sichtbarkeit
         type: select
         required: true
+        default: ausgeblendet
+        description: "Verfügbar erscheint in der Liste. Ausgeblendet oder Verkauft nicht. Die Seitenadresse bleibt erreichbar. Neue Produkte starten ausgeblendet, bis Text und Bild stimmen."
         options:
           values:
-            - verfuegbar
-            - verkauft
-            - ausgeblendet
-        description: verkauft und ausgeblendet erscheinen nicht in der Liste. Die Adresse der Seite bleibt, solange die Produktseite erzeugt wird.
-      - name: einzelstueck
-        label: Einzelstück
-        type: boolean
-        default: false
-        description: Gebrauchte Hänger. Nur dann, oder bei gesetzter Preisanzeige, steht der Preis auf der Seite.
-      - name: preisAnzeigen
-        label: Preis anzeigen
-        type: boolean
-        default: false
-        description: Für ein Angebot am Produkt. Neuheiten und Angebote bleiben sonst in Aktuelles.
-      - name: preis
-        label: Preis
-        type: string
-        required: false
-        description: Nur sichtbar bei gesetzter Preisanzeige (Angebot) oder bei einem gebrauchten Anhänger. Sonst steht „Preis auf Anfrage“.
-      - name: zgg
-        label: zGG
-        type: string
-        required: false
-        description: Nur Anhänger. Zulässiges Gesamtgewicht. Keine Fahrgestellnummer anlegen, das Repo ist öffentlich.
-      - name: nutzlast
-        label: Nutzlast
-        type: string
-        required: false
-        description: Nur Anhänger.
-      - name: ladeflaeche
-        label: Ladefläche
-        type: string
-        required: false
-        description: Nur Anhänger.
-      - name: baujahr
-        label: Baujahr
-        type: string
-        required: false
-        description: Nur Anhänger.
-      - name: tuevBis
-        label: TÜV bis
-        type: date
-        required: false
-        description: Nur Anhänger.
-        options:
-          format: yyyy-MM-dd
-      - name: zustand
-        label: Zustand
-        type: string
-        required: false
-        description: Nur Anhänger. neu oder gebraucht. Bei gebraucht und gesetztem Preis zeigt die Seite den Preis.
+            - value: verfuegbar
+              label: Verfügbar
+            - value: verkauft
+              label: Verkauft
+            - value: ausgeblendet
+              label: Ausgeblendet
       - name: kurzbeschreibung
-        label: Kurzbeschreibung
+        label: Satz unter der Überschrift
         type: text
-        description: Satz unter der Überschrift.
+        description: "Ein kurzer Satz unter dem Namen auf der Produktseite."
       - name: kurzmass
-        label: Kurzmaß
+        label: Zeile auf der Kachel
         type: string
-        description: Zeile auf der Kachel, zum Beispiel 3,5 × 2,0 m · 14 kg.
+        description: "Kurzes Maß oder Gewicht, zum Beispiel 3,5 × 2,0 m · 14 kg."
       - name: beschreibung
-        label: Beschreibung
+        label: Ausführliche Beschreibung
         type: text
-        description: Absätze mit einer Leerzeile trennen. Fett mit **so**. Eine Liste ist eine Zeile je Punkt, beginnend mit „- “. Kein HTML.
+        description: "Längerer Text. Absätze mit einer Leerzeile. Fett mit **so**. Eine Liste ist eine Zeile je Punkt, beginnend mit - . Kein HTML."
       - name: technische_daten
         label: Technische Daten
         type: object
         list: true
+        description: "Tabelle aus Bezeichnung und Wert, zum Beispiel Gewicht und 14 kg. Keine Fahrgestellnummer."
         fields:
           - name: schluessel
             label: Bezeichnung
@@ -311,12 +283,13 @@ content:
         label: Bilder
         type: object
         list: true
+        description: "Erst auf Eintrag hinzufügen, dann das Bild hineinziehen. Querformat. Den Zuschnitt auf 4:3 macht die Seite selbst."
         fields:
           - name: pfad
             label: Bild
             type: image
             required: true
-            description: Hineinziehen. JPG, PNG oder WebP. Die Action schneidet auf 4:3 zu und entfernt EXIF.
+            description: "JPG, PNG oder WebP hineinziehen oder aus den Produktbildern wählen."
             options:
               media: produkte
               extensions: [webp, jpg, jpeg, png]
@@ -324,20 +297,34 @@ content:
             label: Bildbeschreibung
             type: string
             required: true
+            description: "Was ist auf dem Bild zu sehen?"
           - name: breite
             label: Breite
             type: number
+            hidden: true
           - name: hoehe
             label: Höhe
             type: number
+            hidden: true
           - name: klein
             label: Kleine Datei
             type: string
             required: false
+            hidden: true
+      - name: preisAnzeigen
+        label: Preis auf der Seite zeigen
+        type: boolean
+        default: false
+        description: "Nur einschalten, wenn der Preis öffentlich stehen soll. Sonst steht Preis auf Anfrage."
+      - name: preis
+        label: Preis
+        type: string
+        required: false
+        description: "Als Text, zum Beispiel 129,00 €. Sichtbar nur mit dem Schalter oder bei einem gebrauchten Anhänger."
       - name: zubehoer
-        label: Zubehör
+        label: Passendes Zubehör
         type: reference
-        description: Andere Produkte. Gespeichert wird die Adresse (Slug). Bestehende Artikelnummern bleiben gültig.
+        description: "Andere Produkte, die auf der Seite verlinkt werden. Gespeichert wird die Seitenadresse. Bestehende Artikelnummern bleiben gültig."
         options:
           collection: produkte
           multiple: true
@@ -345,34 +332,81 @@ content:
           label: "{fields.name}"
           search: name,slug,artikelnummer
       - name: varianten
-        label: Varianten
+        label: Andere Größen oder Varianten
         type: string
         list: true
-        description: Artikelnummern der Varianten.
+        description: "Artikelnummern verwandter Ausführungen, nicht der Anzeigename."
+      - name: abschnitt
+        label: Überschrift in der Kaufliste
+        type: string
+        description: "Unter welcher Überschrift der Artikel steht, zum Beispiel 2,0 m oder Zubehör."
       - name: sortierung
-        label: Sortierung
+        label: Reihenfolge
         type: number
         default: 1000
+        description: "Kleine Zahl steht weiter vorn in der Liste."
+      - name: pdf
+        label: Datenblatt
+        type: string
+        required: false
+        description: "Link zum PDF, oder leer lassen."
+      - name: einzelstueck
+        label: Gebraucht und einzeln
+        type: boolean
+        default: false
+        description: "Nur bei Anhängern ausfüllen, sonst leer lassen. Einschalten bei einem bestimmten gebrauchten Anhänger. Dann darf der Preis auf der Seite stehen."
+      - name: zustand
+        label: Zustand
+        type: string
+        required: false
+        description: "Nur bei Anhängern ausfüllen, sonst leer lassen. neu oder gebraucht."
+      - name: zgg
+        label: zGG
+        type: string
+        required: false
+        description: "Nur bei Anhängern ausfüllen, sonst leer lassen. Zulässiges Gesamtgewicht. Keine Fahrgestellnummer."
+      - name: nutzlast
+        label: Nutzlast
+        type: string
+        required: false
+        description: "Nur bei Anhängern ausfüllen, sonst leer lassen."
+      - name: ladeflaeche
+        label: Ladefläche
+        type: string
+        required: false
+        description: "Nur bei Anhängern ausfüllen, sonst leer lassen. Zum Beispiel 3,00 × 1,80 m."
+      - name: baujahr
+        label: Baujahr
+        type: string
+        required: false
+        description: "Nur bei Anhängern ausfüllen, sonst leer lassen."
+      - name: tuevBis
+        label: TÜV bis
+        type: date
+        required: false
+        description: "Nur bei Anhängern ausfüllen, sonst leer lassen."
+        options:
+          format: yyyy-MM-dd
       - name: quelle
         label: Quelle
         type: string
         required: false
-        description: Zum Beispiel die Seite bei kkservice.de. Keine Einkaufspreise.
-      - name: abschnitt
-        label: Abschnitt in der Kaufliste
-        type: string
-        description: Überschrift in der versteckten Liste, zum Beispiel 2,0 m oder Zubehör.
+        hidden: true
+        description: "Zum Beispiel die Seite beim Lieferanten. Keine Einkaufspreise."
       - name: liste
         label: In der Kaufliste
         type: boolean
         default: true
+        hidden: true
       - name: seite
         label: Produktseite erzeugen
         type: boolean
         default: true
+        hidden: true
       - name: layout
         label: Seitenart
         type: select
+        hidden: true
         options:
           values:
             - standard
@@ -381,20 +415,18 @@ content:
       - name: bildzuschnitt
         label: Bildzuschnitt in der Liste
         type: select
+        hidden: true
         options:
           values:
             - klein
             - einzeln
             - keins
-      - name: pdf
-        label: Datenblatt
-        type: string
-        required: false
       - name: bestellslug
         label: Bestellkürzel
         type: string
         required: false
-        description: Nur für Schilder, zum Beispiel schild:z123.
+        hidden: true
+        description: "Nur für Schilder, zum Beispiel schild:z123."
 
 settings:
   content:
