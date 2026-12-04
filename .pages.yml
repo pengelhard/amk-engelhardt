@@ -24,8 +24,10 @@ content:
     list: true
     view:
       primary: titel
-      sort: datum
-      order: desc
+      sort: [datum]
+      default:
+        sort: datum
+        order: desc
     fields:
       - name: slug
         label: Produkt
@@ -162,8 +164,10 @@ content:
     view:
       fields: [name, artikelnummer, status]
       primary: name
-      sort: sortierung
-      order: asc
+      sort: [sortierung]
+      default:
+        sort: sortierung
+        order: asc
     fields:
       - name: artikelnummer
         label: Artikelnummer
