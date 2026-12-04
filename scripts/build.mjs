@@ -11,7 +11,7 @@ if (fs.existsSync(path.join(root, "_config.yml"))) {
   issues.push("Build: _config.yml darf nicht liegen");
 }
 
-for (const script of ["generate-produkte.mjs", "pruefe-produkte.mjs"]) {
+for (const script of ["generate-produkte.mjs", "pruefe-produkte.mjs", "pruefe-produkt.mjs"]) {
   const result = spawnSync(process.execPath, [path.join(root, "scripts", script), ...(script.startsWith("generate") ? ["--check"] : [])], {
     cwd: root,
     encoding: "utf8",
