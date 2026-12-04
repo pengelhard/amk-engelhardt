@@ -10,6 +10,7 @@ import {
   produktAusImport,
 } from "./produkte-lib.mjs";
 import { CMS_URL, feldNamen, pruefeRedaktion } from "./redaktion.mjs";
+import { pagesCmsFehler, PAGESCMS_STAND } from "./pages-cms-konfiguration.mjs";
 
 test("Beschreibung bleibt Absatz, Markdown wird escaped", () => {
   const plain = "Ein Satz.\n\nZweiter Satz.";
@@ -87,6 +88,14 @@ test("Rohbild wird im Produkt auf WebP gezeigt", () => {
   assert.equal(daten.bilder[0].pfad, "images/produkte/neu.webp");
   assert.equal(daten.bilder[0].breite, 1200);
   assert.equal(daten.bilder[0].hoehe, 900);
+});
+
+test("Pages-CMS-Schema von hunvreus/pagescms lässt .pages.yml durch", () => {
+  assert.match(PAGESCMS_STAND, /^[0-9a-f]{40}$/);
+  assert.deepEqual(pagesCmsFehler(fs.readFileSync(".pages.yml", "utf8")), []);
+  const kaputt = "content:\n  - name: beitrag\n    type: collection\n    path: content/beitrag\n    view:\n      sort: datum\n";
+  const fehler = pagesCmsFehler(kaputt);
+  assert.ok(fehler.some((zeile) => zeile.includes("'sort' must be an array of strings.")), fehler.join("\n"));
 });
 
 test("Pages-CMS-Link enthält /github/", () => {

@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { root } from "./lib.mjs";
+import { pruefePagesCms } from "./pages-cms-konfiguration.mjs";
 
 const VERBOTEN = /einkauf|fahrgestell|fahrgestellnummer|vin|geheimnis|passwort|api[_-]?key/i;
 
@@ -28,6 +29,7 @@ export function feldNamen(text) {
 
 export function pruefeRedaktion(start = root) {
   const issues = [];
+  issues.push(...pruefePagesCms(start));
   const yml = fs.readFileSync(path.join(start, ".pages.yml"), "utf8");
   for (const name of feldNamen(yml)) {
     if (VERBOTEN.test(name)) issues.push(`.pages.yml: Feld „${name}“ ist verboten`);
