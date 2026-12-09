@@ -99,23 +99,36 @@ button:active,
 .crumbs {
   display: flex;
   flex-wrap: nowrap;
+  align-items: center;
   gap: 0;
   overflow: hidden;
   font-size: var(--type-small);
   line-height: var(--leading-small);
   white-space: nowrap;
 }
-.crumbs > * { min-width: 0; }
+.crumbs > * { flex: 0 0 auto; min-width: auto; }
 .crumbs a,
 .crumbs span {
   min-height: 0;
   white-space: nowrap;
 }
 .crumbs [aria-current="page"] {
+  flex: 0 1 auto;
+  min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.crumbs span[aria-hidden="true"] { margin-inline: 0.35em; flex: 0 0 auto; }
+.crumbs span[aria-hidden="true"] {
+  flex: 0 0 auto;
+  width: auto;
+  min-width: 0.75em;
+  margin-inline: 0.35em;
+  overflow: visible;
+  color: inherit;
+  font-size: 16px;
+  line-height: 1;
+}
+#crumb-wahl { display: contents; }
 .beispiel-kauf { box-shadow: none; }
 
 @media (hover: none) {
@@ -137,8 +150,20 @@ button:active,
 }
 
 .hero .welt-schalter a { color: var(--ink); }
-html[data-welt="miete"] .hero .welt-schalter a[data-modus="miete"] { color: var(--welt-miete-ink); }
-html[data-welt="kauf"] .hero .welt-schalter a[data-modus="kauf"] { color: #fff; }
+.welt-schalter a[data-modus="miete"] { box-shadow: inset 0 0 0 2px var(--welt-miete); }
+.welt-schalter a[data-modus="kauf"] { box-shadow: inset 0 0 0 2px var(--welt-kauf); }
+html[data-welt="miete"] .welt-schalter a[data-modus="miete"],
+html[data-welt="miete"] .hero .welt-schalter a[data-modus="miete"] {
+  background: var(--welt-miete);
+  color: var(--welt-miete-ink);
+  box-shadow: none;
+}
+html[data-welt="kauf"] .welt-schalter a[data-modus="kauf"],
+html[data-welt="kauf"] .hero .welt-schalter a[data-modus="kauf"] {
+  background: var(--welt-kauf);
+  color: #fff;
+  box-shadow: none;
+}
 .welt-schalter a,
 .welt-schalter a[aria-current="true"] {
   min-height: var(--btn-h);
@@ -321,26 +346,92 @@ html[data-welt="kauf"] .hero .welt-schalter a[data-modus="kauf"] { color: #fff; 
   [data-zur-anfrage][aria-disabled="true"] { opacity: 0.45; }
 }
 
-.filter-sheet { padding-bottom: 76px; }
+.filter-sheet { padding-bottom: 12px; }
 .filter-fuss {
   position: sticky;
-  bottom: 0;
+  bottom: calc(var(--tabbar, 72px) + 8px);
   display: flex;
-  align-items: center;
-  gap: 12px;
-  min-height: 64px;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  min-height: 0;
   margin-top: 12px;
+  padding-top: 8px;
   background: #fff;
 }
-.filter-fuss .btn { flex: 1 1 auto; }
-.filter-fuss .btn-line { flex: 0 0 auto; background: transparent; }
+.filter-fuss .btn {
+  flex: 0 0 auto;
+  width: 100%;
+  height: 48px;
+  min-height: 48px;
+  max-height: 48px;
+  padding: 0 16px;
+  white-space: nowrap;
+  line-height: 1;
+}
+.filter-fuss .btn-line {
+  color: var(--ink);
+  background: #fff;
+  border: 2px solid var(--ink);
+}
 .bauzaun-rechner label { display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-weight: 700; line-height: 20px; }
-.bauzaun-rechner input { width: 100%; min-height: 48px; font-size: 16px; }
+.bauzaun-rechner input { width: 100%; min-height: 48px; font-size: 16px; box-sizing: border-box; }
+@media (max-width: 767px) {
+  .bauzaun-rechner form { flex-direction: column; align-items: stretch; }
+  .bauzaun-rechner label,
+  .bauzaun-rechner .btn,
+  .bauzaun-rechner .rechner-ergebnis { width: 100%; min-width: 0; flex: 1 1 auto; }
+  .bauzaun-rechner input { width: 100%; min-width: 0; }
+}
 #miete-anhaenger .kontakt-block { display: flex; flex-direction: column; gap: 8px; }
-#miete-anhaenger .kontakt-block .btn-line {
+.cart-empty .btn-line,
+.cart-empty .btn-line:hover,
+.filter-fuss .btn-line,
+.filter-fuss .btn-line:hover,
+.menu-actions .btn-line,
+.menu-actions .btn-line:hover,
+.kontakt-block .btn-line,
+.kontakt-block .btn-line:hover,
+.leistung-karte .btn-line,
+.leistung-karte .btn-line:hover,
+html.js-kauf .cart-empty .btn.btn-line,
+html.js-kauf .cart-empty .btn.btn-line:hover,
+html.js-kauf .filter-fuss .btn.btn-line,
+html.js-kauf .filter-fuss .btn.btn-line:hover,
+html.js-kauf .menu-actions .btn.btn-line,
+html.js-kauf .menu-actions .btn.btn-line:hover,
+html.js-kauf .kontakt-block .btn.btn-line,
+html.js-kauf .kontakt-block .btn.btn-line:hover,
+html.js-kauf .leistung-karte .btn.btn-line,
+html.js-kauf .leistung-karte .btn.btn-line:hover {
+  color: var(--ink);
   background: transparent;
-  color: #1a1a18;
+  border: 2px solid var(--ink);
   box-shadow: none;
+}
+.produkt-modus button[data-modus="miete"] { border-color: var(--welt-miete); }
+.produkt-modus button[data-modus="kauf"] { border-color: var(--welt-kauf); }
+.produkt-modus button[data-modus="miete"][aria-pressed="true"] {
+  background: var(--welt-miete);
+  color: var(--welt-miete-ink);
+  border-color: var(--welt-miete);
+}
+.produkt-modus button[data-modus="kauf"][aria-pressed="true"] {
+  background: var(--welt-kauf);
+  color: #fff;
+  border-color: var(--welt-kauf);
+}
+a.suche-welt.ist-miete,
+a.suche-welt.ist-miete:hover {
+  background: #f5b400;
+  color: #1a1a18;
+  border-color: #f5b400;
+}
+a.suche-welt.ist-kauf,
+a.suche-welt.ist-kauf:hover {
+  background: #2e3236;
+  color: #fff;
+  border-color: #2e3236;
 }
 .anhaenger-hinweis { margin: 0 0 16px; }
 @media (min-width: 980px) {

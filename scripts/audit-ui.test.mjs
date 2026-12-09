@@ -36,7 +36,7 @@ function linie(farbe) {
   return 0.2126 * kanal[0] + 0.7152 * kanal[1] + 0.0722 * kanal[2];
 }
 
-test("Audit Mobil: Kontrast, Sticky, Kataloghöhe, Aktionsleiste", { skip, timeout: 180000 }, async () => {
+test("Audit Mobil: Kontrast, Sticky, Kataloghöhe, Aktionsleiste", { skip, timeout: 300000 }, async () => {
   const { chromium } = createRequire(playwrightPkg)("playwright-core");
   const port = 8917;
   const server = spawn("python3", ["-m", "http.server", String(port), "--bind", "127.0.0.1"], { cwd: root, stdio: "ignore" });
@@ -178,7 +178,132 @@ test("Audit Mobil: Kontrast, Sticky, Kataloghöhe, Aktionsleiste", { skip, timeo
     assert.ok(leiste.knopfLinks >= 0 && leiste.knopfRechts <= 391, JSON.stringify(leiste));
     assert.ok(leiste.hoehe >= 48 && leiste.hoehe <= 96, "Leistenhöhe " + leiste.hoehe);
     assert.equal(leiste.zeile, true, "Button umbricht");
+    const brot = await produkt.locator(".crumbs span[aria-hidden='true']").evaluateAll((els) => els.map((el) => Math.round(el.getBoundingClientRect().width)));
+    const brotText = await produkt.locator(".crumbs").innerText();
+    assert.ok(brot.length >= 2 && brot.every((breite) => breite >= 8), "Trenner " + brot.join(",") + " " + brotText);
+    assert.match(brotText, /Bauzäune/);
+    assert.match(brotText, /Bauzäune\s+›\s+Bauzaun/);
     await produkt.close();
+
+    const anfrageLeer = await seite("/anfrage/");
+    await anfrageLeer.waitForSelector("#anfrage-leer:not([hidden])");
+    for (const name of ["Kaufen", "Individuelle Beratung anfragen"]) {
+      const knopf = anfrageLeer.locator("#anfrage-leer a.btn-line", { hasText: name });
+      const probe = await knopf.evaluate((el) => {
+        const stil = getComputedStyle(el);
+        let knoten = el;
+        let hintergrund = "rgba(0, 0, 0, 0)";
+        while (knoten) {
+          const farbe = getComputedStyle(knoten).backgroundColor;
+          if (farbe && farbe !== "rgba(0, 0, 0, 0)" && farbe !== "transparent") {
+            hintergrund = farbe;
+            break;
+          }
+          knoten = knoten.parentElement;
+        }
+        return { farbe: stil.color, hintergrund, rand: stil.borderTopColor, randBreite: parseFloat(stil.borderTopWidth) };
+      });
+      const vorn = linie(probe.farbe);
+      const hinten = linie(probe.hintergrund);
+      const hell = Math.max(vorn, hinten);
+      const dunkel = Math.min(vorn, hinten);
+      const ratio = (hell + 0.05) / (dunkel + 0.05);
+      assert.ok(ratio >= 4.5, name + " " + ratio.toFixed(2) + " " + JSON.stringify(probe));
+      assert.ok(probe.randBreite >= 1, name + " Rand");
+      const randHell = Math.max(linie(probe.rand), hinten);
+      const randDunkel = Math.min(linie(probe.rand), hinten);
+      assert.ok((randHell + 0.05) / (randDunkel + 0.05) >= 3, name + " Randkontrast");
+    }
+    await anfrageLeer.close();
+
+    const filterSeite = await seite("/kaufen/?gruppe=zaun");
+    await filterSeite.locator("[data-filter-auf]").click();
+    await filterSeite.locator(".filter-fuss .btn-line").waitFor({ state: "visible" });
+    const reset = await filterSeite.locator(".filter-fuss .btn-line").evaluate((el) => {
+      const stil = getComputedStyle(el);
+      let knoten = el;
+      let hintergrund = "rgba(0, 0, 0, 0)";
+      while (knoten) {
+        const farbe = getComputedStyle(knoten).backgroundColor;
+        if (farbe && farbe !== "rgba(0, 0, 0, 0)" && farbe !== "transparent") {
+          hintergrund = farbe;
+          break;
+        }
+        knoten = knoten.parentElement;
+      }
+      return { farbe: stil.color, hintergrund, rand: stil.borderTopWidth };
+    });
+    const resetRatio = (Math.max(linie(reset.farbe), linie(reset.hintergrund)) + 0.05) / (Math.min(linie(reset.farbe), linie(reset.hintergrund)) + 0.05);
+    assert.ok(resetRatio >= 4.5, "Zurücksetzen " + resetRatio.toFixed(2) + " " + JSON.stringify(reset));
+    assert.ok(parseFloat(reset.rand) >= 1, "Zurücksetzen Rand");
+    const ergebnis = await filterSeite.locator(".filter-fuss .btn").first().evaluate((el) => {
+      const box = el.getBoundingClientRect();
+      return { h: box.height, w: box.width, zeilen: el.scrollHeight <= el.clientHeight + 1, text: el.textContent.trim() };
+    });
+    assert.ok(ergebnis.h <= 56, "Ergebnis-Höhe " + JSON.stringify(ergebnis));
+    assert.ok(ergebnis.h >= 44, "Ergebnis-Höhe klein " + JSON.stringify(ergebnis));
+    assert.equal(ergebnis.zeilen, true, JSON.stringify(ergebnis));
+    await filterSeite.close();
+
+    for (const pfad of ["/", "/aktuelles/"]) {
+      const liste = await seite(pfad);
+      await liste.waitForTimeout(400);
+      const filter = await liste.evaluate(() => ({
+        knopf: document.querySelectorAll(".katalog-filter, [data-filter-auf]").length,
+        text: document.body.innerText.includes("0 Ergebnisse anzeigen")
+      }));
+      assert.equal(filter.knopf, 0, pfad + " Filter");
+      assert.equal(filter.text, false, pfad + " 0 Ergebnisse");
+      await liste.close();
+    }
+
+    const anhaenger = await seite("/mieten/?gruppe=anhaenger");
+    await anhaenger.waitForSelector("#miete-anhaenger .kontakt-block a");
+    const cta = await anhaenger.locator("#miete-anhaenger .kontakt-block").innerText();
+    assert.match(cta, /Anfrage senden/);
+    assert.match(cta, /WhatsApp/);
+    assert.match(cta, /Anrufen/);
+    const ctaBox = await anhaenger.locator("#miete-anhaenger .kontakt-block a").first().boundingBox();
+    assert.ok(ctaBox && ctaBox.height >= 44 && ctaBox.width > 40, JSON.stringify(ctaBox));
+    assert.equal(await anhaenger.locator("#miete-anhaenger [data-menge]").count(), 0);
+    await anhaenger.close();
+
+    const verkehrCrumb = await seite("/kaufen/?gruppe=verkehr");
+    await verkehrCrumb.waitForFunction(() => /Verkehrsabsicherung/.test(document.querySelector(".crumbs").innerText));
+    const verkehrText = (await verkehrCrumb.locator(".crumbs").innerText()).replace(/\s+/g, " ");
+    assert.match(verkehrText, /Kaufen\s+›\s+Verkehrsabsicherung/);
+    const verkehrSep = await verkehrCrumb.locator(".crumbs span[aria-hidden='true']").evaluateAll((els) => els.map((el) => Math.round(el.getBoundingClientRect().width)));
+    assert.ok(verkehrSep.length >= 1 && verkehrSep.every((breite) => breite >= 8), verkehrSep.join(","));
+    await verkehrCrumb.close();
+
+    const sucheSeite = await seite("/suche/?q=bauzaun");
+    await sucheSeite.waitForSelector(".suche-karte");
+    const klar = await sucheSeite.evaluate(() => {
+      const feld = document.getElementById("suche-eingabe");
+      const eigen = [...document.querySelectorAll(".suche-zu")].filter((el) => {
+        const box = el.getBoundingClientRect();
+        const stil = getComputedStyle(el);
+        return box.width > 8 && stil.display !== "none" && stil.visibility !== "hidden";
+      });
+      return { typ: feld.type, eigen: eigen.length, offen: !feld.closest("form").hidden };
+    });
+    assert.equal(klar.offen, true, JSON.stringify(klar));
+    assert.equal(klar.typ, "text");
+    assert.equal(klar.eigen, 1, JSON.stringify(klar));
+    await sucheSeite.locator("[data-suche-modus='alle']").click();
+    await sucheSeite.waitForSelector(".suche-karte .ist-miete");
+    const sucheKarte = sucheSeite.locator(".suche-karte", { hasText: "10075" }).first();
+    const aktion = await sucheKarte.locator(".suche-karte-aktion a").evaluateAll((els) => els.map((el) => ({
+      text: el.textContent.trim(),
+      bg: getComputedStyle(el).backgroundColor
+    })));
+    assert.deepEqual(aktion.map((eintrag) => eintrag.text), ["Mieten", "Kaufen"]);
+    assert.equal(aktion[0].bg, "rgb(245, 180, 0)");
+    assert.equal(aktion[1].bg, "rgb(46, 50, 54)");
+    const meta = await sucheKarte.locator(".suche-karte-meta").innerText();
+    assert.match(meta, /10075/);
+    assert.match(meta, /Bauzaun/);
+    await sucheSeite.close();
   } finally {
     await browser.close();
     server.kill();

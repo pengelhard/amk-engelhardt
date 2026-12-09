@@ -2,10 +2,10 @@
   var form = document.getElementById("bauzaun-konfig");
   if (form && window.AMK_WUNSCH && typeof window.AMK_WUNSCH.add === "function") {
     var ART = {
-      standard: "Bauzaun Profi 3,5 × 2,0 m",
-      f1: "Bauzaun Profi 3,5 × 1,2 m",
-      secure: "Bauzaun Profi engmaschig 3,5 × 2,0 m",
-      xxl: "Bauzaun Profi Exklusiv 3,5 × 2,5 m"
+      standard: "Bauzaun Profi 3,5 × 2,0\u00a0m",
+      f1: "Bauzaun Profi 3,5 × 1,2\u00a0m",
+      secure: "Bauzaun Profi engmaschig 3,5 × 2,0\u00a0m",
+      xxl: "Bauzaun Profi Exklusiv 3,5 × 2,5\u00a0m"
     };
     var BILD = {
       standard: "images/kk/bauzaun-10075.webp",

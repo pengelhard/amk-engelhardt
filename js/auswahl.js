@@ -47,6 +47,16 @@
       .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
 
+  function anhaengerKontakt(vorgang, gruppe, root) {
+    if (vorgang !== "miete" || gruppe !== "anhaenger") return "";
+    var text = encodeURIComponent("Guten Tag, ich habe eine Frage zu einem Anhänger.");
+    return '<div class="kontakt-block">'
+      + '<a class="btn" href="' + esc(root) + 'anfrage/">Anfrage senden</a>'
+      + '<a class="btn btn-line" href="https://wa.me/4915114803644?text=' + text + '">WhatsApp</a>'
+      + '<a class="btn btn-line" href="tel:+499082921777">Anrufen</a>'
+      + "</div>";
+  }
+
   function ids(gruppe) {
     return (TEILE[gruppe] || []).map(function (teil) { return teil.id; });
   }
@@ -291,7 +301,9 @@
     var live = liveTeile(gruppe);
     if (stapel === "1" && !live.length) teile = TEILE[gruppe] || [];
     if (!teile.length) {
-      node.innerHTML = node.hasAttribute("data-leer-ok") ? '<p class="sortiment-hinweis">Demnächst</p>' : "";
+      node.innerHTML = node.hasAttribute("data-leer-ok")
+        ? '<p class="sortiment-hinweis">Demnächst</p>' + anhaengerKontakt(vorgang, gruppe, root)
+        : "";
       delete node.dataset.key;
       document.dispatchEvent(new CustomEvent("amk-auswahl"));
       return;
@@ -359,6 +371,7 @@
     var formClass = bare === "1" ? "" : ' class="konfig-layout"';
     var mainClass = bare === "1" ? "" : ' class="konfig-main"';
     node.innerHTML = pills +
+      anhaengerKontakt(vorgang, gruppe, root) +
       "<form" + formClass + ">" +
       "<div" + mainClass + ">" +
       (kachel

@@ -61,7 +61,14 @@
     return meter(roh);
   }
 
+  function katalogPfad() {
+    var pfad = location.pathname || "";
+    return /\/mieten\/$/.test(pfad) || /\/mieten\/index\.html$/.test(pfad)
+      || /\/kaufen\/$/.test(pfad) || /\/kaufen\/index\.html$/.test(pfad);
+  }
+
   function zaunOderGitter() {
+    if (!katalogPfad()) return false;
     var params = new URLSearchParams(location.search);
     var gruppe = params.get("gruppe") || "";
     var kat = params.get("kat") || "";
