@@ -172,7 +172,14 @@
   background: var(--white);
 }
 .suche-karte-haupt strong { font-size: 1rem; }
-.suche-karte-haupt span { color: var(--green-text); font-weight: 700; }
+.suche-karte-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 0.55rem;
+  color: var(--green-text);
+  font-weight: 700;
+}
+.suche-karte-meta .suche-gruppe { color: #555; font-weight: 600; }
 .suche-karte-aktion {
   display: flex;
   flex-wrap: wrap;
@@ -195,6 +202,12 @@
     max-width: calc(100vw - 1.5rem);
   }
   #suche-eingabe { width: 100%; padding-right: 3rem; }
+  #suche-eingabe::-webkit-search-cancel-button,
+  #suche-eingabe::-webkit-search-decoration {
+    -webkit-appearance: none;
+    appearance: none;
+    display: none;
+  }
   #suche-vorschlaege { left: 0; right: 0; width: auto; }
 }
 

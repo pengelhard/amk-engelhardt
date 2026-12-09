@@ -104,7 +104,19 @@
   if (tabLeiste && !tabLeiste.querySelector(".tab-wa")) {
     tabLeiste.insertBefore(whatsappLink("tab-wa"), tabLeiste.firstChild);
   }
-  document.querySelectorAll("form.order button.btn, .menu-actions a.btn").forEach(function (knopf) {
+  document.querySelectorAll(".menu-actions a").forEach(function (knopf) {
+    var href = knopf.getAttribute("href") || "";
+    if (href.indexOf("tel:") === 0) {
+      knopf.className = "btn btn-line";
+      knopf.textContent = "Anrufen";
+      return;
+    }
+    if (href.indexOf("anfrage") !== -1) {
+      knopf.className = "btn";
+      knopf.textContent = "Anfrage starten";
+    }
+  });
+  document.querySelectorAll("form.order button.btn").forEach(function (knopf) {
     var text = knopf.textContent.replace(/\s+/g, " ").trim();
     if (text === "In den Anfragekorb" || text === "Anfrage stellen") knopf.textContent = "Angebot anfordern";
   });

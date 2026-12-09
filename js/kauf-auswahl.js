@@ -92,6 +92,7 @@
     var figure = host.querySelector("figure.scene");
     var crumbs = host.querySelector(".crumbs");
     var heading = host.querySelector("h1");
+    var modusSchalter = host.querySelector(".produkt-modus");
     var specs = host.querySelector("ul.specs");
     var leads = [];
     if (column) {
@@ -123,6 +124,7 @@
     body.className = "beispiel-kauf-body";
     if (crumbs) body.appendChild(crumbs);
     if (heading) body.appendChild(heading);
+    if (modusSchalter) body.appendChild(modusSchalter);
     leads.forEach(function (node) { body.appendChild(node); });
     if (specs) body.appendChild(specs);
     var arten = document.createElement("div");

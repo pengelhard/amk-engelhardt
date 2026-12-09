@@ -65,9 +65,17 @@
   font: inherit;
   font-weight: 700;
 }
-.panel-modus button[aria-pressed="true"] {
-  background: var(--welt, #1a1a18);
-  color: var(--welt-ink, #fff);
+.panel-modus button[data-panel-modus="miete"] { border-color: #f5b400; }
+.panel-modus button[data-panel-modus="kauf"] { border-color: #2e3236; }
+.panel-modus button[data-panel-modus="miete"][aria-pressed="true"] {
+  background: #f5b400;
+  color: #1a1a18;
+  border-color: #f5b400;
+}
+.panel-modus button[data-panel-modus="kauf"][aria-pressed="true"] {
+  background: #2e3236;
+  color: #fff;
+  border-color: #2e3236;
 }
 .panel-inhalt {
   flex: 1 1 auto;

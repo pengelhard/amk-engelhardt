@@ -63,7 +63,7 @@ function kopf() {
     + "</button>"
     + '<form class="kopf-suche-feld" id="suche-feld" role="search" hidden>'
     + '<label class="suche-label" for="suche-eingabe">Artikel suchen</label>'
-    + '<input id="suche-eingabe" type="search" name="q" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="suche-vorschlaege" autocomplete="off" enterkeyhint="search" placeholder="Artikel, Nummer">'
+    + '<input id="suche-eingabe" type="text" inputmode="search" name="q" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="suche-vorschlaege" autocomplete="off" enterkeyhint="search" placeholder="Artikel, Nummer">'
     + '<button type="button" class="suche-zu" aria-label="Suche schließen">×</button>'
     + '<ul id="suche-vorschlaege" role="listbox" hidden></ul>'
     + "</form>";
@@ -99,7 +99,10 @@ function karte(eintrag) {
   var knoepfe = "";
   if (knopf.miete) knoepfe += '<a class="btn suche-welt ist-miete" href="' + esc(adresse(knopf.miete)) + '">Mieten</a>';
   if (knopf.kauf) knoepfe += '<a class="btn suche-welt ist-kauf" href="' + esc(adresse(knopf.kauf)) + '">Kaufen</a>';
-  var nummer = eintrag.nr ? '<span>' + esc(eintrag.nr) + "</span>" : "";
+  var meta = "";
+  if (eintrag.nr) meta += '<span class="suche-nr">' + esc(eintrag.nr) + "</span>";
+  if (eintrag.gruppe) meta += '<span class="suche-gruppe">' + esc(eintrag.gruppe) + "</span>";
+  var nummer = meta ? '<span class="suche-karte-meta">' + meta + "</span>" : "";
   return '<article class="suche-karte">'
     + '<a class="suche-karte-haupt" href="' + esc(adresse(titelZiel)) + '">' + bild
     + "<strong>" + esc(eintrag.name) + "</strong>" + nummer + "</a>"
