@@ -74,7 +74,9 @@ test("Handy-Regression aus dem Audit", { skip, timeout: 180000 }, async () => {
     const viewports = [
       { width: 360, height: 740 },
       { width: 390, height: 844 },
+      { width: 1024, height: 800 },
       { width: 1280, height: 800 },
+      { width: 1920, height: 1080 },
     ];
 
     for (const viewport of viewports) {
@@ -96,6 +98,32 @@ test("Handy-Regression aus dem Audit", { skip, timeout: 180000 }, async () => {
         }));
         assert.ok(breit.scroll <= breit.view + 1, pfad + " " + viewport.width + " scroll " + breit.scroll + " view " + breit.view);
         assert.equal(breit.inner, Math.round(breit.view), pfad + " innerWidth");
+        const logo = await page.evaluate(() => {
+          const img = document.querySelector(".site-header .brand img");
+          const link = img ? img.closest("a") : null;
+          const rect = img ? img.getBoundingClientRect() : { width: 0, height: 0 };
+          const teile = Array.from(document.querySelectorAll(".header-bar > *")).flatMap((el) => {
+            const stil = getComputedStyle(el);
+            const box = el.getBoundingClientRect();
+            if (stil.display === "none" || stil.visibility === "hidden" || box.width < 1 || box.height < 1) return [];
+            return [{ name: String(el.className), x: box.x, y: box.y, r: box.right, b: box.bottom }];
+          });
+          const ueber = [];
+          for (let i = 0; i < teile.length; i += 1) {
+            for (let j = i + 1; j < teile.length; j += 1) {
+              const a = teile[i];
+              const c = teile[j];
+              const kreuz = a.x < c.r - 1 && c.x < a.r - 1 && a.y < c.b - 1 && c.y < a.b - 1;
+              if (kreuz) ueber.push(a.name + " / " + c.name);
+            }
+          }
+          const href = link ? new URL(link.getAttribute("href") || "", location.href).pathname : "";
+          return { w: rect.width, h: rect.height, href, ueber };
+        });
+        assert.ok(logo.h >= 32, pfad + " " + viewport.width + " Logo-Höhe " + logo.h);
+        assert.ok(logo.w >= 80, pfad + " " + viewport.width + " Logo-Breite " + logo.w);
+        assert.deepEqual(logo.ueber, [], pfad + " " + viewport.width + " Kopf-Überlappung " + logo.ueber.join(", "));
+        assert.equal(logo.href.replace(/index\.html$/, ""), "/", pfad + " Logo-Ziel " + logo.href);
       }
       assert.deepEqual(fehler, [], viewport.width + " " + fehler.join(" | "));
       await page.close();

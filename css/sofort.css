@@ -1,9 +1,17 @@
 /* Ergänzungen zum Sofort-Paket. Liegt nach styles.css, damit Höhen stabil bleiben. */
 
 .site-header { padding-top: 0.35rem; }
-.header-bar { min-height: 4.6rem; transition: none; }
-.brand img { height: 72px; transition: none; }
-html.logo-klein .brand img { height: 72px; }
+.header-bar { min-height: 4.6rem; transition: none; flex-wrap: nowrap; }
+.brand { flex: 0 0 auto; max-width: none; }
+.brand img,
+html.logo-klein .brand img {
+  height: 40px;
+  width: auto;
+  max-width: none;
+  aspect-ratio: 401 / 120;
+  flex: 0 0 auto;
+  transition: none;
+}
 
 .tab-wa {
   display: inline-flex;
@@ -166,8 +174,20 @@ body:has(#anfrage-leer:not([hidden])) .hero--band {
 @media (min-width: 980px) {
   .kopf-telefon,
   .kopf-wa { display: inline-flex; }
-  .kopf-wa { margin-left: 0.15rem; }
+  .kopf-wa { margin-left: 0; }
+  .brand img,
+  html.logo-klein .brand img { height: 48px; }
+  .header-bar { gap: 0.5rem; }
+  .nav { flex: 0 0 auto; }
+  .nav ul { gap: 0.5rem; }
+  .nav a { font-size: 0.9rem; }
+  .header-bar .inquiry { margin-left: 0; flex: 0 0 auto; white-space: nowrap; }
 }
-@media (min-width: 1100px) {
+@media (min-width: 1280px) {
+  .brand img,
+  html.logo-klein .brand img { height: 52px; }
+  .header-bar { gap: 0.75rem; }
+  .nav ul { gap: 1.05rem; }
+  .nav a { font-size: 0.95rem; }
   .kopf-telefon .kopf-nr { display: inline; }
 }
