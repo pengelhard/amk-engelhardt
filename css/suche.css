@@ -170,6 +170,20 @@
 }
 
 @media (min-width: 980px) {
-  .suche-auf { display: none; }
+  .suche-auf,
+  .suche-zu { display: none; }
   .kopf-suche-feld { display: block !important; }
+  .kopf-suche {
+    flex: 1 1 9rem;
+    min-width: 8.25rem;
+    max-width: 16rem;
+    margin-left: 0;
+  }
+  #suche-eingabe {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    padding-right: 0.75rem;
+    padding-left: 0.75rem;
+  }
 }
