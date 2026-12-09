@@ -1,4 +1,21 @@
 (function () {
+  var navQuelle = "";
+  var skripte = document.getElementsByTagName("script");
+  for (var i = skripte.length - 1; i >= 0; i -= 1) {
+    var quelle = skripte[i].getAttribute("src") || "";
+    if (quelle.indexOf("js/nav.js") !== -1) {
+      navQuelle = quelle;
+      break;
+    }
+  }
+  var navSchnitt = navQuelle.indexOf("js/nav.js");
+  if (navSchnitt >= 0 && !document.querySelector("script[src*='js/suche.js']")) {
+    var sucheSkript = document.createElement("script");
+    sucheSkript.type = "module";
+    sucheSkript.src = navQuelle.slice(0, navSchnitt) + "js/suche.js";
+    document.head.appendChild(sucheSkript);
+  }
+
   var tab = document.querySelector(".tabbar");
 
   function pinTab() {
