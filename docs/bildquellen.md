@@ -106,7 +106,7 @@ Die drei Oberkacheln auf der Startseite, bei Mieten und bei Kaufen stehen nur in
 | --- | --- | --- | --- | --- |
 | `images/hero/leuchten-*` | Rot-weiße Schranken mit Warnleuchten, 5619×3161 | Wolfgang Weiser | https://www.pexels.com/photo/38733801/ | https://www.pexels.com/license/ |
 | `images/hero/schranke2-*` | Rot-weiße Schranken an einer Baustelle, auch die Kachel Verkehrsabsperreinrichtungen | Wolfgang Weiser | https://www.pexels.com/photo/39142590/ | https://www.pexels.com/license/ |
-| `images/kk/zaun-einsatz.webp` | Aufgestellte Zaunfelder, nicht mehr die Oberkachel | KK Service | https://kkservice.at/wp-content/uploads/2026/02/1-Zaunsysteme-790x527.webp | Rechte in Klärung |
+| `images/kk/zaun-einsatz.webp` | Aufgestellte Zaunfelder, nicht mehr die Oberkachel | KK Service | https://kkservice.at/wp-content/uploads/2026/02/1-Zaunsysteme-790x527.webp | freigegeben durch KK Service |
 
 ## Datenblätter
 

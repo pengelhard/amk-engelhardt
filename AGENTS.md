@@ -1,6 +1,6 @@
 # AMK Engelhardt
 
-Statische Testseite für AMK Engelhardt, Oberer Kesselweg 2, 86744 Hainsfarth. Kein Build, kein Framework. Ein Merge auf `main` startet `.github/workflows/site.yml`. Die Action veröffentlicht die Testseite unter https://pengelhard.github.io/amk-engelhardt/. `.nojekyll` liegt im Wurzelverzeichnis. In diesen Dateien stehen keine Zugangsdaten.
+Statische Testseite für AMK Engelhardt, Oberer Kesselweg 1, 86744 Hainsfarth. Kein Build, kein Framework. Ein Merge auf `main` startet `.github/workflows/site.yml`. Die Action veröffentlicht die Testseite unter https://pengelhard.github.io/amk-engelhardt/. `.nojekyll` liegt im Wurzelverzeichnis. In diesen Dateien stehen keine Zugangsdaten.
 
 ## Feature-Karte
 

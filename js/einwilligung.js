@@ -67,8 +67,8 @@
     L.marker([48.9541035, 10.6229489], {
       icon: L.divIcon({ className: "leaflet-div-icon map-pin", iconSize: [18, 18], iconAnchor: [9, 9], html: "" }),
       keyboard: false,
-      alt: "AMK Engelhardt, Oberer Kesselweg 2, 86744 Hainsfarth"
-    }).addTo(map).bindPopup("AMK Engelhardt<br>Oberer Kesselweg 2<br>86744 Hainsfarth").openPopup();
+      alt: "AMK Engelhardt, Oberer Kesselweg 1, 86744 Hainsfarth"
+    }).addTo(map).bindPopup("AMK Engelhardt<br>Oberer Kesselweg 1<br>86744 Hainsfarth").openPopup();
     bindPinch(map);
     setTimeout(function () {
       if (map) map.invalidateSize();

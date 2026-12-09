@@ -41,6 +41,15 @@ test("unbelegte Kennzahlen und der Beispielhinweis sind weg, die Sperre bleibt",
   assert.doesNotMatch(home, /200\+/);
   assert.doesNotMatch(home, /Beispiel aus dem Katalog/);
   assert.match(home, /data-produktzahl/);
+  assert.match(home, /Seit 2011/);
+  assert.match(home, /gegründet von Michael Engelhardt/);
+  assert.doesNotMatch(home, /Antwortzeit|innerhalb von \d+|melden uns innerhalb/);
+  for (const datei of ["index.html", "impressum/index.html", "kontakt/index.html", "datenschutz/index.html", "js/einwilligung.js"]) {
+    assert.equal(text(datei).includes("Kesselweg 2"), false, datei);
+    assert.match(text(datei), /Kesselweg 1/);
+  }
+  assert.match(text("impressum/index.html"), /freigegeben durch KK Service/);
+  assert.doesNotMatch(text("impressum/index.html"), /Rechte in Klärung/);
   assert.match(home, /LocalBusiness/);
   assert.match(home, /noindex, nofollow/);
   assert.match(text("robots.txt"), /Disallow: \//);
