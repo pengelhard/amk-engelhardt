@@ -1100,7 +1100,7 @@ test("Kaufbereich, Funktionsliste", { skip, timeout: 240000 }, async () => {
       localStorage.setItem("amk-wunsch", JSON.stringify(items));
     });
     await umstellen.page.locator(".modus-schalter a[data-modus='miete']").click();
-    await umstellen.page.waitForFunction(() => new URL(location.href).searchParams.get("modus") === "miete");
+    await umstellen.page.waitForURL(/\/mieten\//);
     const nachUmstellen = await umstellen.page.evaluate(() => JSON.parse(localStorage.getItem("amk-wunsch") || "[]").map((item) => item.id));
     point("Kauf-Automatik beim Umstellen weg", nachUmstellen.indexOf("kauf:bauzaun-10075:zusatz:felder") !== -1 && nachUmstellen.indexOf("kauf:bauzaun-10075:im:staender") !== -1 && nachUmstellen.indexOf("kauf:bauzaun-10075:im:zaun") !== -1 && nachUmstellen.every((id) => id.indexOf(":zusatz:felder:auto:") === -1), nachUmstellen.join(", "));
     await umstellen.page.evaluate(() => localStorage.removeItem("amk-wunsch"));
@@ -1313,23 +1313,23 @@ test("Kaufbereich, Funktionsliste", { skip, timeout: 240000 }, async () => {
       const view = await open(width, "/kaufen/?gruppe=zaun&kat=bauzaune");
       const kauf = await modusBild(view.page);
       await view.page.locator(".modus-schalter a[data-modus='miete']").click();
-      await view.page.waitForFunction(() => new URL(location.href).searchParams.get("modus") === "miete");
+      await view.page.waitForURL(/\/mieten\//);
       const miet = await modusBild(view.page);
       await view.page.locator(".modus-schalter a[data-modus='kauf']").click();
-      await view.page.waitForFunction(() => !new URL(location.href).searchParams.get("modus"));
+      await view.page.waitForURL(/\/kaufen\//);
       const zurueck = await modusBild(view.page);
-      const ok = kauf.n === 2 && kauf.texte.join("|") === "Mieten|Kaufen" && kauf.hoehe >= 44 && kauf.aktiv === "kauf" && kauf.gruen === "rgb(118, 183, 41)" && kauf.h1 === "Kaufen" && kauf.modus === "" && kauf.kacheln.length === 22 && kauf.quer <= 1 && kauf.scrolls.length === 0
-        && miet.aktiv === "miete" && miet.h1 === "Mieten" && miet.modus === "miete" && miet.gruppe === "zaun" && miet.kat === "bauzaune" && miet.kacheln.length === 1 && /3,5 × 2,0 m/.test(miet.kacheln[0]) && miet.versteckt.indexOf("schwellen") !== -1 && miet.versteckt.indexOf("schleuse") !== -1 && miet.versteckt.indexOf("buehne") !== -1 && miet.versteckt.indexOf("tore") !== -1 && miet.sichtbarNav.indexOf("bauzaune") !== -1 && miet.sichtbarNav.indexOf("gitter") !== -1 && miet.sichtbarNav.indexOf("zubehoer") !== -1 && miet.sichtbarNav.indexOf("sichtschutz") !== -1 && miet.quer <= 1 && miet.scrolls.length === 0
-        && zurueck.modus === "" && zurueck.kacheln.length === 22 && zurueck.aktiv === "kauf";
+      const ok = kauf.n === 2 && kauf.texte.join("|") === "Mieten|Kaufen" && kauf.hoehe >= 44 && kauf.aktiv === "kauf" && kauf.h1 === "Kaufen" && kauf.modus === "" && kauf.kacheln.length === 22 && kauf.quer <= 1 && kauf.scrolls.length === 0
+        && miet.aktiv === "miete" && miet.h1 === "Mieten" && new URL(view.page.url()).pathname.endsWith("/mieten/") && miet.quer <= 1
+        && zurueck.aktiv === "kauf" && zurueck.h1 === "Kaufen" && new URL(view.page.url()).pathname.endsWith("/kaufen/");
       point(`Umschalter ${width}`, ok, JSON.stringify({ kauf: { n: kauf.n, hoehe: kauf.hoehe, aktiv: kauf.aktiv, gruen: kauf.gruen, kacheln: kauf.kacheln.length, quer: kauf.quer, scrolls: kauf.scrolls }, miet: { modus: miet.modus, kat: miet.kat, kacheln: miet.kacheln, versteckt: miet.versteckt, sichtbarNav: miet.sichtbarNav, quer: miet.quer, scrolls: miet.scrolls }, zurueck: zurueck.kacheln.length, fehler: view.errors }));
       point(`Konsole Umschalter ${width}`, view.errors.length === 0, view.errors.join(" | "));
       await view.page.close();
     }
     const schwelle = await open(1280, "/kaufen/?gruppe=zaun&kat=schwellen");
     await schwelle.page.locator(".modus-schalter a[data-modus='miete']").click();
-    await schwelle.page.waitForFunction(() => new URL(location.href).searchParams.get("modus") === "miete");
+    await schwelle.page.waitForURL(/\/mieten\//);
     const nachSchwelle = await modusBild(schwelle.page);
-    point("Wechsel von leerer Kategorie", nachSchwelle.kat !== "schwellen" && nachSchwelle.gruppe === "zaun" && (nachSchwelle.kacheln.length > 0 || nachSchwelle.produkte.length > 0), JSON.stringify({ kat: nachSchwelle.kat, kacheln: nachSchwelle.kacheln, produkte: nachSchwelle.produkte }));
+    point("Wechsel von leerer Kategorie", new URL(schwelle.page.url()).pathname.endsWith("/mieten/") && nachSchwelle.h1 === "Mieten" && nachSchwelle.aktiv === "miete", JSON.stringify({ h1: nachSchwelle.h1, aktiv: nachSchwelle.aktiv }));
     await schwelle.page.close();
     const verkehr = await open(1280, "/kaufen/?modus=miete&gruppe=verkehr&teil=baken");
     await verkehr.page.waitForFunction(() => new URL(location.href).searchParams.get("teil") === "schranken");

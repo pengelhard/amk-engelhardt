@@ -22,6 +22,17 @@
     sofortStil.href = navQuelle.slice(0, navSchnitt) + "css/sofort.css";
     document.head.appendChild(sofortStil);
   }
+  if (navSchnitt >= 0 && !document.querySelector("link[href*='css/design.css']")) {
+    var designStil = document.createElement("link");
+    designStil.rel = "stylesheet";
+    designStil.href = navQuelle.slice(0, navSchnitt) + "css/design.css";
+    document.head.appendChild(designStil);
+  }
+  if (navSchnitt >= 0 && !document.querySelector("script[src*='js/design.js']")) {
+    var designSkript = document.createElement("script");
+    designSkript.src = navQuelle.slice(0, navSchnitt) + "js/design.js";
+    document.body.appendChild(designSkript);
+  }
   if (navSchnitt >= 0 && !document.querySelector("script[src*='js/katalog-liste.js']")) {
     var listeSkript = document.createElement("script");
     listeSkript.src = navQuelle.slice(0, navSchnitt) + "js/katalog-liste.js";

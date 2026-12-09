@@ -1,0 +1,294 @@
+/* Design-Paket: zwei Welten, Karten mit Tiefe, kurze Übergänge.
+   Markengrün bleibt an Logo und Hauptknöpfen. Die Weltfarbe sitzt nur
+   am Schalter, an der Leiste, am Kartenrand und an den Badges. */
+
+:root {
+  --welt-miete: #f5b400;
+  --welt-miete-ink: #1a1a18;
+  --welt-kauf: #2e3236;
+  --welt-kauf-ink: #fff;
+  --bild-grund: #e7e4dc;
+  --dauer: 260ms;
+}
+
+html[data-welt="miete"] {
+  --welt: var(--welt-miete);
+  --welt-ink: var(--welt-miete-ink);
+}
+html[data-welt="kauf"] {
+  --welt: var(--welt-kauf);
+  --welt-ink: var(--welt-kauf-ink);
+}
+
+html[data-welt]::before {
+  content: "";
+  position: fixed;
+  z-index: 80;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--welt);
+  pointer-events: none;
+}
+
+@view-transition {
+  navigation: auto;
+}
+
+.kauf-board,
+.start-kat {
+  view-transition-name: katalog;
+}
+
+::view-transition-old(katalog) {
+  animation: vt-weg var(--dauer) ease both;
+}
+::view-transition-new(katalog) {
+  animation: vt-da var(--dauer) ease both;
+}
+@keyframes vt-weg { to { opacity: 0; } }
+@keyframes vt-da { from { opacity: 0; } }
+
+.welt-schalter {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  max-width: 36rem;
+  margin: 0.85rem 0 0.2rem;
+  padding: 0.3rem;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: #fff;
+}
+.welt-schieber {
+  position: absolute;
+  top: 0.3rem;
+  bottom: 0.3rem;
+  left: 0.3rem;
+  width: calc(50% - 0.3rem);
+  border-radius: 999px;
+  background: var(--welt-kauf);
+  transform: translateX(100%);
+  transition: transform var(--dauer) ease, background-color var(--dauer) ease, opacity var(--dauer) ease;
+}
+html[data-welt="miete"] .welt-schieber {
+  transform: translateX(0);
+  background: var(--welt-miete);
+}
+html[data-welt="kauf"] .welt-schieber {
+  transform: translateX(100%);
+  background: var(--welt-kauf);
+}
+html:not([data-welt]) .welt-schalter .welt-schieber { opacity: 0; }
+html:not([data-welt]) .welt-schalter:has(a[data-modus="miete"]:hover) .welt-schieber,
+html:not([data-welt]) .welt-schalter:has(a[data-modus="miete"]:focus-visible) .welt-schieber {
+  opacity: 1;
+  transform: translateX(0);
+  background: var(--welt-miete);
+}
+html:not([data-welt]) .welt-schalter:has(a[data-modus="kauf"]:hover) .welt-schieber,
+html:not([data-welt]) .welt-schalter:has(a[data-modus="kauf"]:focus-visible) .welt-schieber {
+  opacity: 1;
+  transform: translateX(100%);
+  background: var(--welt-kauf);
+}
+.welt-schalter a,
+.welt-schalter a[aria-current="true"] {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0.55rem 0.8rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: clamp(1.45rem, 3vw, 1.9rem);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  text-decoration: none;
+}
+html[data-welt="miete"] .welt-schalter a[data-modus="miete"],
+html:not([data-welt]) .welt-schalter:has(a[data-modus="miete"]:hover) a[data-modus="miete"],
+html:not([data-welt]) .welt-schalter:has(a[data-modus="miete"]:focus-visible) a[data-modus="miete"] {
+  color: var(--welt-miete-ink);
+}
+html[data-welt="kauf"] .welt-schalter a[data-modus="kauf"],
+html:not([data-welt]) .welt-schalter:has(a[data-modus="kauf"]:hover) a[data-modus="kauf"],
+html:not([data-welt]) .welt-schalter:has(a[data-modus="kauf"]:focus-visible) a[data-modus="kauf"] {
+  color: var(--welt-kauf-ink);
+}
+
+.badge--miete { background: var(--welt-miete); color: var(--welt-miete-ink); }
+.badge--kauf { background: var(--welt-kauf); color: var(--welt-kauf-ink); }
+
+.kauf-board .tile .frame,
+.kachel--produkt .frame {
+  position: relative;
+  background: var(--bild-grund);
+}
+.kauf-board .tile .frame::before,
+.kachel--produkt .frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  transform: translateX(-100%);
+  animation: skelett 1.2s ease-in-out infinite;
+  pointer-events: none;
+}
+.kauf-board .tile .frame:has(img.ist-geladen)::before,
+.kachel--produkt .frame:has(img.ist-geladen)::before {
+  animation: none;
+  opacity: 0;
+}
+@keyframes skelett { to { transform: translateX(100%); } }
+
+.kauf-board .tile .frame img,
+.kachel--produkt .frame img {
+  position: relative;
+  z-index: 1;
+  mix-blend-mode: multiply;
+  background: transparent;
+  transition: transform var(--dauer) ease;
+}
+.kauf-piktogramm img { mix-blend-mode: normal; }
+
+.kauf-board .tile,
+.kachel--produkt {
+  transition: transform var(--dauer) ease, box-shadow var(--dauer) ease, border-color var(--dauer) ease;
+}
+.kauf-board .tile:hover,
+.kauf-board .tile:focus-within,
+.kachel--produkt:hover,
+.kachel--produkt:focus-within {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 28px rgba(26, 26, 24, 0.12);
+}
+html[data-welt] .kauf-board .tile:hover,
+html[data-welt] .kauf-board .tile:focus-within,
+html[data-welt] .kachel--produkt:hover,
+html[data-welt] .kachel--produkt:focus-within,
+html[data-welt] .kauf-karte:hover,
+html[data-welt] .kauf-karte:focus-visible {
+  border-color: var(--welt);
+}
+.kauf-board .tile:hover .frame img,
+.kauf-board .tile:focus-within .frame img,
+.kachel--produkt:hover .frame img,
+.kachel--produkt:focus-within .frame img {
+  transform: scale(1.04);
+}
+
+.eck-leiste {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.45rem 0.65rem;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--ink);
+  font-size: 0.82rem;
+  line-height: 1.3;
+  transform: translateY(100%);
+  transition: transform var(--dauer) ease;
+}
+.eck-preis { font-weight: 700; white-space: nowrap; }
+.kauf-board .tile:hover .eck-leiste,
+.kauf-board .tile:focus-within .eck-leiste,
+.kachel--produkt:hover .eck-leiste,
+.kachel--produkt:focus-within .eck-leiste {
+  transform: translateY(0);
+}
+
+.einblend {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity var(--dauer) ease, transform var(--dauer) ease;
+}
+.einblend.ist-sichtbar { opacity: 1; transform: none; }
+
+button.ist-gehakt { position: relative; }
+button.ist-gehakt::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 0.75rem;
+  width: 0.35rem;
+  height: 0.65rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-65%) rotate(40deg) scale(0);
+  animation: haken var(--dauer) ease forwards;
+}
+@keyframes haken { to { transform: translateY(-65%) rotate(40deg) scale(1); } }
+.inquiry-count.ist-puls { animation: korb-puls var(--dauer) ease; }
+@keyframes korb-puls { 50% { transform: scale(1.2); } }
+
+.alle-anzeigen {
+  display: none;
+  margin: 0.7rem 0 0;
+  min-height: 44px;
+  padding: 0.4rem 0.9rem;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+}
+
+@media (max-width: 719px) {
+  .kauf-ebene:not(.ist-alle),
+  .kauf-board .tiles:not(.ist-alle) {
+    display: flex;
+    gap: 0.75rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 0.2rem;
+  }
+  .kauf-ebene:not(.ist-alle) > .kauf-karte,
+  .kauf-board .tiles:not(.ist-alle) > .tile {
+    flex: 0 0 78%;
+    scroll-snap-align: start;
+  }
+  .kauf-ebene:not(.ist-alle) > .alle-anzeigen,
+  .kauf-board .tiles:not(.ist-alle) > .alle-anzeigen {
+    flex: 0 0 auto;
+    align-self: center;
+    scroll-snap-align: start;
+  }
+  .alle-anzeigen { display: inline-flex; align-items: center; }
+  .eck-leiste { transform: none; }
+}
+
+@media (hover: none) {
+  .eck-leiste { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .einblend { opacity: 1; transform: none; }
+  .eck-leiste,
+  .welt-schieber { transform: none; }
+  html[data-welt="kauf"] .welt-schieber { transform: translateX(100%); }
+  .kauf-board .tile .frame::before,
+  .kachel--produkt .frame::before { display: none; }
+}

@@ -25,6 +25,10 @@ function modusVoraus() {
   var path = seitenPfad();
   if (/\/mieten\/$/.test(path)) return "miete";
   if (/\/kaufen\/$/.test(path)) return "kauf";
+  try {
+    var merk = sessionStorage.getItem("amk-modus");
+    if (merk === "miete" || merk === "kauf") return merk;
+  } catch (error) { /* Speicher kann gesperrt sein */ }
   return "alle";
 }
 
@@ -293,6 +297,10 @@ function start() {
   document.querySelectorAll("[data-suche-modus]").forEach(function (knopf) {
     knopf.addEventListener("click", function () {
       state.modus = knopf.getAttribute("data-suche-modus") || "alle";
+      if (state.modus === "miete" || state.modus === "kauf") {
+        try { sessionStorage.setItem("amk-modus", state.modus); } catch (error) { /* Speicher kann gesperrt sein */ }
+        if (window.AMK_DESIGN && window.AMK_DESIGN.merken) window.AMK_DESIGN.merken(state.modus);
+      }
       schalterMarkieren();
       nachladen().then(function () {
         zeichne(index, eingabe);

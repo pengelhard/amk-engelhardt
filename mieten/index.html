@@ -15,6 +15,8 @@
   <link rel="icon" href="../assets/logo.png" type="image/png">
   <link rel="apple-touch-icon" href="../assets/logo.png">
   <link rel="stylesheet" href="../css/styles.css?v=bc">
+  <link rel="stylesheet" href="../css/design.css">
+  <script>document.documentElement.setAttribute("data-welt","miete");try{sessionStorage.setItem("amk-modus","miete");}catch(e){}</script>
 </head>
 <body>
   <a class="skip" href="#inhalt">Zum Inhalt</a>
@@ -43,6 +45,11 @@
       <div class="wrap hero-copy">
         <nav class="crumbs" aria-label="Brotkrumen"><a href="../">Start</a> <span aria-hidden="true">›</span> <span aria-current="page">Mieten</span></nav>
         <h1>Mieten</h1>
+        <div class="modus-schalter welt-schalter" role="group" aria-label="Mieten oder Kaufen" data-welt="miete">
+          <span class="welt-schieber" aria-hidden="true"></span>
+          <a href="../mieten/" data-modus="miete" aria-current="true">Mieten</a>
+          <a href="../kaufen/" data-modus="kauf">Kaufen</a>
+        </div>
       </div>
     </section>
     <section class="kauf-board" id="miete-board">

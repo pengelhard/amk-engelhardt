@@ -150,6 +150,30 @@
     });
   }
 
+  function weltAusId(id) {
+    var wert = String(id || "");
+    if (wert.indexOf("miete:") === 0) return "miete";
+    if (wert.indexOf("kauf:") === 0) return "kauf";
+    return "";
+  }
+
+  function bestaetige(knopf, id) {
+    var welt = weltAusId(id);
+    if (welt) {
+      try { sessionStorage.setItem("amk-modus", welt); } catch (error) { /* Speicher kann gesperrt sein */ }
+      document.documentElement.setAttribute("data-welt", welt);
+    }
+    document.querySelectorAll("[data-wunsch-count]").forEach(function (node) {
+      node.classList.remove("ist-puls");
+      void node.offsetWidth;
+      node.classList.add("ist-puls");
+    });
+    if (!knopf || !knopf.classList) return;
+    knopf.classList.remove("ist-gehakt");
+    void knopf.offsetWidth;
+    knopf.classList.add("ist-gehakt");
+  }
+
   function save(items, quiet) {
     var next = normalize(items);
     localStorage.setItem(KEY, JSON.stringify(next));
@@ -231,6 +255,7 @@
     else items.push({ id: id, name: name, qty: 1, bild: node.getAttribute("data-bild") || "", note: note });
     save(items);
     showToast(name);
+    bestaetige(node, id);
   });
 
   function merge(items, incoming) {
@@ -263,6 +288,8 @@
     if (!added.length) return items;
     save(items);
     showToast(added);
+    var knopf = document.activeElement && document.activeElement.closest ? document.activeElement.closest("button, .btn") : null;
+    bestaetige(knopf, added[0].id);
     return items;
   }
 
@@ -280,6 +307,8 @@
     incoming.forEach(function (entry) { items.push(entry); });
     save(items);
     showToast(incoming);
+    var knopf = document.activeElement && document.activeElement.closest ? document.activeElement.closest("button, .btn") : null;
+    bestaetige(knopf, incoming[0].id);
     return items;
   }
 
