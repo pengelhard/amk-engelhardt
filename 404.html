@@ -42,7 +42,11 @@
       <div class="wrap hero-copy">
         <h1>Seite nicht gefunden</h1>
         <p class="lead">Die Adresse gibt es auf dieser Testseite nicht.</p>
-        <p><a class="btn" href="index.html">Zur Startseite</a> <a class="btn" href="mieten/">Mieten</a> <a class="btn" href="kaufen/">Kaufen</a> <a class="btn" href="kontakt/">Kontakt</a></p>
+        <form class="suche-nicht" action="suche/" method="get">
+          <label for="nicht-suche">Suche</label>
+          <input id="nicht-suche" name="q" type="search" placeholder="Wonach suchen Sie?">
+        </form>
+        <p><a class="btn" href="index.html">Zur Startseite</a> <a class="btn btn-line" href="mieten/">Mieten</a> <a class="btn btn-line" href="kontakt/">Kontakt</a></p>
       </div>
     </section>
   </main>

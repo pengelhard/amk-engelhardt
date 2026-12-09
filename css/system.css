@@ -136,6 +136,9 @@ button:active,
   line-height: var(--leading-small);
 }
 
+.hero .welt-schalter a { color: var(--ink); }
+html[data-welt="miete"] .hero .welt-schalter a[data-modus="miete"] { color: var(--welt-miete-ink); }
+html[data-welt="kauf"] .hero .welt-schalter a[data-modus="kauf"] { color: #fff; }
 .welt-schalter a,
 .welt-schalter a[aria-current="true"] {
   min-height: var(--btn-h);
@@ -356,6 +359,39 @@ body.ist-produkt:has(form[data-kat="anhaenger"]) .beispiel-arten { display: none
   font-weight: 700;
   line-height: 20px;
 }
+
+@media (max-width: 767px) {
+  .hero--start { min-height: 0; }
+  .hero--start .hero-media,
+  .hero--start .hero-media img { max-height: 340px; width: 100%; object-fit: cover; }
+  .site-footer .footer-links { display: flex; flex-direction: column; gap: 0; }
+  .site-footer .footer-links a { display: flex; align-items: center; min-height: 48px; }
+  .site-footer .footer-links { margin-top: 24px; }
+  .tabbar a, .tabbar button { font-size: 12px; font-weight: 600; }
+  .tabbar a[aria-current="page"], .menu-nav a[aria-current="page"] { color: var(--signal); }
+  .kopf-suche input:active, .suche-nicht input:active { background: #eee; }
+  .field input, .field select, .field textarea, .suche-nicht input { min-height: 48px; font-size: 16px; }
+  #beratung-form legend { font-size: 20px; line-height: 24px; font-weight: 700; }
+  #anfrage-form, #beratung-form { padding-bottom: 96px; }
+  .cart button, .beispiel-weg { min-width: 48px; min-height: 48px; }
+  .contact-grid { align-items: stretch; }
+  .contact-card .btn { min-height: 48px; }
+  .service-grid .card { border: 1px solid var(--card-border); border-radius: 16px; padding: 16px; }
+  .service-go .btn { min-height: 48px; }
+  .about figure img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+  .start-neu .frame img, .offers .frame img { aspect-ratio: 4 / 3; object-fit: cover; }
+  .prose h2 { hyphens: auto; overflow-wrap: break-word; }
+  .tile .badge:nth-of-type(n + 3) { display: none; }
+}
+.aktuell-filter { display: flex; gap: 8px; overflow-x: auto; margin: 12px 0; }
+.aktuell-filter button { min-height: 44px; padding: 0 14px; border: 2px solid var(--ink); border-radius: 999px; background: #fff; font-weight: 600; }
+.aktuell-filter button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.sprung { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 12px 0 24px; }
+.sprung a { min-height: 44px; display: inline-flex; align-items: center; }
+.suche-nicht { display: flex; flex-direction: column; gap: 8px; margin: 16px 0; }
+.suche-nicht input { width: 100%; }
+.leistung-karte .btn { margin-top: 8px; }
+body.ist-produkt .wa-schwebend { display: none; }
 
 @media (prefers-reduced-motion: reduce) {
   .btn:active,
