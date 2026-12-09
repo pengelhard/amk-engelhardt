@@ -104,6 +104,7 @@
     var form = document.createElement("form");
     form.className = "beispiel-form";
     form.id = "kauf-auswahl-form";
+    form.setAttribute("data-kat", order.getAttribute("data-kat") || "");
     form.addEventListener("submit", function (event) { event.preventDefault(); });
     host.parentNode.insertBefore(form, host);
     form.appendChild(host);
@@ -215,7 +216,7 @@
 
     function karte(id, label, aria) {
       return '<div class="beispiel-art-karte"><p class="beispiel-art-text"><strong>' + esc(label) + "</strong></p>" +
-        stepper(id.replace(/^menge-/, ""), id, "0", aria, 0) + "</div>";
+        stepper(id.replace(/^menge-/, ""), id, "1", aria, 0) + "</div>";
     }
 
     function fieldValue(id) {
@@ -360,7 +361,29 @@
       syncBar();
     }
 
+    function mengeSumme() {
+      var sum = 0;
+      form.querySelectorAll("#beispiel-arten input[type='number']").forEach(function (field) {
+        sum += parseInt(field.value, 10) || 0;
+      });
+      return sum;
+    }
+
     function syncBar() {
+      var knopf = document.querySelector("[data-zur-anfrage]");
+      var anhaengerSeite = (order.getAttribute("data-kat") || "") === "anhaenger";
+      if (knopf && anhaengerSeite) {
+        knopf.textContent = "Anfrage senden";
+        knopf.removeAttribute("aria-disabled");
+      } else if (knopf && form.querySelector("#beispiel-arten input[type='number']")) {
+        if (mengeSumme() === 0) {
+          knopf.textContent = "Menge wählen";
+          knopf.setAttribute("aria-disabled", "true");
+        } else {
+          knopf.textContent = "Zur Anfrage hinzufügen";
+          knopf.removeAttribute("aria-disabled");
+        }
+      }
       var slot = document.getElementById("produkt-step");
       if (!slot || !window.AMK_BAUSTEINE) return;
       var field = document.querySelector("#beispiel-arten input[type='number']");
@@ -501,12 +524,24 @@
           }
         }
       });
+      var eigene = items.some(function (item) {
+        var id = String(item.id || "");
+        return id === plainId() || id.indexOf(standPrefix()) === 0;
+      });
       if (standOn()) {
-        setMenge("staender", n || 0);
-        setMenge("felder", mieteModus() ? (einfach || felder || 0) : (felder || (!n ? einfach : 0) || 0));
+        if (!eigene) {
+          setMenge("staender", 1);
+          setMenge("felder", 1);
+        } else {
+          setMenge("staender", n || 0);
+          setMenge("felder", mieteModus() ? (einfach || felder || 0) : (felder || (!n ? einfach : 0) || 0));
+        }
+      } else if (!eigene) {
+        setMenge("einfach", 1);
       } else {
         setMenge("einfach", einfach || 0);
       }
+      return eigene;
     }
 
     function showInhalt() {
@@ -565,9 +600,9 @@
         zubehoer = [];
         fillArten();
         fillZubehoer();
-        restore();
+        var hatteMiete = restore();
         paintList();
-        syncCart();
+        if (hatteMiete) syncCart();
         return;
       }
       if (hatStander) paket = config.staender.paket;
@@ -577,12 +612,20 @@
       zubehoer = zubehoer.filter(function (itemSlug) { return zubehoerPasst(product, bySlug[itemSlug]); });
       fillArten();
       fillZubehoer();
-      restore();
+      var hatte = restore();
       paintList();
-      syncCart();
+      if (hatte) syncCart();
     }
 
     form.addEventListener("click", function (event) {
+      var zur = event.target.closest("[data-zur-anfrage]");
+      if (zur) {
+        if (zur.getAttribute("aria-disabled") === "true") {
+          event.preventDefault();
+          return;
+        }
+        syncCart();
+      }
       var weg = event.target.closest("[data-weg]");
       if (weg && form.contains(weg)) {
         var key = weg.getAttribute("data-weg");

@@ -2448,7 +2448,7 @@
         },
         {
           "href": "../produkt/zubehoer-10057/",
-          "name": "Mobilzaun- Palette TP30 Vierkant",
+          "name": "Mobilzaun-Palette TP30 Vierkant",
           "kicker": "3500 mm · 100 kg",
           "img": {
             "src": "../images/produkte/zubehoer-10057.webp",
@@ -2456,7 +2456,7 @@
             "sizes": "(min-width: 800px) 30vw, 100vw",
             "width": "1200",
             "height": "900",
-            "alt": "Mobilzaun- Palette TP30 Vierkant"
+            "alt": "Mobilzaun-Palette TP30 Vierkant"
           },
           "specs": [
             [
@@ -2475,7 +2475,7 @@
           "form": {
             "typ": "order",
             "slug": "zubehoer-10057",
-            "name": "Mobilzaun- Palette TP30 Vierkant",
+            "name": "Mobilzaun-Palette TP30 Vierkant",
             "bild": "images/produkte/zubehoer-10057.webp",
             "kat": "bauzaun"
           }
@@ -3452,7 +3452,7 @@
         {
           "href": "../produkt/absperrung-10023/",
           "name": "Polizeigitter klappbar",
-          "kicker": "2100mm · 1100mm · 45kg",
+          "kicker": "2.100 mm · 1.100 mm · 45 kg",
           "img": {
             "src": "../images/produkte/absperrung-10023.webp",
             "srcset": "../images/produkte/absperrung-10023-640.webp 640w, ../images/produkte/absperrung-10023.webp 1200w",
@@ -3464,15 +3464,15 @@
           "specs": [
             [
               "Länge",
-              "2100mm"
+              "2.100 mm"
             ],
             [
               "Höhe",
-              "1100mm"
+              "1.100 mm"
             ],
             [
               "Gewicht",
-              "45kg"
+              "45 kg"
             ]
           ],
           "texte": [
@@ -3879,7 +3879,7 @@
   "seiten": {
     "produkt/absperrung-10023/index.html": {
       "title": "Polizeigitter klappbar – AMK Engelhardt",
-      "description": "2100mm · 1100mm · 45kg",
+      "description": "2.100 mm · 1.100 mm · 45 kg",
       "h1": "Polizeigitter klappbar",
       "lead": [
         "Das Modell 10023 – Polizeigitter ist ein Zaun, der sehr häufig bei der Sicherung von städtischen Veranstaltungen, Versammlungen, Manifestationen und bei Massenveranstaltungen eingesetzt wird."
@@ -3901,15 +3901,15 @@
       "specs": [
         [
           "Länge",
-          "2100mm"
+          "2.100 mm"
         ],
         [
           "Höhe",
-          "1100mm"
+          "1.100 mm"
         ],
         [
           "Gewicht",
-          "45kg"
+          "45 kg"
         ]
       ],
       "texte": [
@@ -3936,7 +3936,7 @@
     },
     "produkt/absperrung-10023-2/index.html": {
       "title": "Polizeigitter nicht klappbar – AMK Engelhardt",
-      "description": "2100mm · 1100 · 37kg",
+      "description": "2.100 mm · 1.100 mm · 37 kg",
       "h1": "Polizeigitter nicht klappbar",
       "lead": [
         "Das Modell 10023 – Polizeigitter ist ein Zaun, der sehr häufig bei der Sicherung von städtischen Veranstaltungen, Versammlungen, Manifestationen und bei Massenveranstaltungen eingesetzt wird."
@@ -3958,19 +3958,19 @@
       "specs": [
         [
           "Länge",
-          "2100mm"
+          "2.100 mm"
         ],
         [
           "Höhe",
-          "1100"
+          "1.100 mm"
         ],
         [
           "Gewicht",
-          "37kg"
+          "37 kg"
         ]
       ],
       "texte": [
-        "Das Modell 10023 – Polizeigitter ist ein Zaun, der sehr häufig bei der Sicherung von städtischen Veranstaltungen, Versammlungen, Manifestationen und bei Massenveranstaltungen eingesetzt wird. Eine sehr robuste und stabile Schranke mit einem Gewicht von 45 kg, es funktioniert perfekt in allen Bedingungen."
+        "Polizeigitter, nicht klappbar. Eine robuste Schranke für Veranstaltungen und Absperrungen, Gewicht 37 kg."
       ],
       "pdf": "",
       "form": {
@@ -54303,9 +54303,9 @@
       ]
     },
     "produkt/zubehoer-10057/index.html": {
-      "title": "Mobilzaun- Palette TP30 Vierkant – AMK Engelhardt",
+      "title": "Mobilzaun-Palette TP30 Vierkant – AMK Engelhardt",
       "description": "3500 mm · 100 kg",
-      "h1": "Mobilzaun- Palette TP30 Vierkant",
+      "h1": "Mobilzaun-Palette TP30 Vierkant",
       "lead": [
         "Transportpalette Modell Vierkantloch 10057, vorbereitet für die Lagerung und den Transport von 30 Zäunen, auch mit leicht beschädigten Rohren, die eingesteckt werden können, mit einer Länge von 3500m."
       ],
@@ -54313,7 +54313,7 @@
       "crumbs": [
         "Start",
         "Kaufen",
-        "Mobilzaun- Palette TP30 Vierkant"
+        "Mobilzaun-Palette TP30 Vierkant"
       ],
       "img": {
         "src": "../../images/produkte/zubehoer-10057.webp",
@@ -54321,7 +54321,7 @@
         "sizes": "(min-width: 800px) 46vw, 100vw",
         "width": "1200",
         "height": "900",
-        "alt": "Mobilzaun- Palette TP30 Vierkant"
+        "alt": "Mobilzaun-Palette TP30 Vierkant"
       },
       "specs": [
         [
@@ -54340,7 +54340,7 @@
       "form": {
         "typ": "order",
         "slug": "zubehoer-10057",
-        "name": "Mobilzaun- Palette TP30 Vierkant",
+        "name": "Mobilzaun-Palette TP30 Vierkant",
         "bild": "images/produkte/zubehoer-10057.webp",
         "kat": "bauzaun"
       },

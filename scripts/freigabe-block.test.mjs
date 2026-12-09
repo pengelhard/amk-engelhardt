@@ -37,7 +37,7 @@ test("Offene Punkte markieren Foto, Text und die bekannten Widersprüche", () =>
   }
   assert.match(punkte("10050"), /Foto folgt/);
   assert.equal(punkte("10051.1"), "");
-  assert.match(punkte("10023.2"), /Text falsch/);
+  assert.equal(punkte("10023.2"), "");
   assert.equal(punkte("10072.1"), "");
   for (const nummer of ["10027.2", "10045", "10056", "10066.2"]) {
     assert.match(punkte(nummer), /Kein Text und keine technischen Daten/, nummer);

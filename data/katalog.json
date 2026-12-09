@@ -4920,19 +4920,19 @@
     "width": 1200,
     "height": 900,
     "alt": "Polizeigitter klappbar",
-    "kicker": "2100mm · 1100mm · 45kg",
+    "kicker": "2.100 mm · 1.100 mm · 45 kg",
     "specs": [
       [
         "Länge",
-        "2100mm"
+        "2.100 mm"
       ],
       [
         "Höhe",
-        "1100mm"
+        "1.100 mm"
       ],
       [
         "Gewicht",
-        "45kg"
+        "45 kg"
       ]
     ],
     "quelle": "",
@@ -5222,7 +5222,7 @@
   },
   {
     "slug": "zubehoer-10057",
-    "name": "Mobilzaun- Palette TP30 Vierkant",
+    "name": "Mobilzaun-Palette TP30 Vierkant",
     "kat": "bauzaun",
     "gruppe": "Zubehör",
     "lead": "Transportpalette Modell Vierkantloch 10057, vorbereitet für die Lagerung und den Transport von 30 Zäunen, auch mit leicht beschädigten Rohren, die eingesteckt werden können, mit einer Länge von 3500m.",
@@ -5230,7 +5230,7 @@
     "bildSmall": "images/produkte/zubehoer-10057-640.webp",
     "width": 1200,
     "height": 900,
-    "alt": "Mobilzaun- Palette TP30 Vierkant",
+    "alt": "Mobilzaun-Palette TP30 Vierkant",
     "kicker": "3500 mm · 100 kg",
     "specs": [
       [

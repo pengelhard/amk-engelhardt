@@ -10,20 +10,20 @@
   "einzelstueck": false,
   "preis": null,
   "kurzbeschreibung": "Das Modell 10023 – Polizeigitter ist ein Zaun, der sehr häufig bei der Sicherung von städtischen Veranstaltungen, Versammlungen, Manifestationen und bei Massenveranstaltungen eingesetzt wird.",
-  "kurzmass": "2100mm · 1100mm · 45kg",
+  "kurzmass": "2.100 mm · 1.100 mm · 45 kg",
   "beschreibung": "Das Modell 10023 – Polizeigitter ist ein Zaun, der sehr häufig bei der Sicherung von städtischen Veranstaltungen, Versammlungen, Manifestationen und bei Massenveranstaltungen eingesetzt wird. Eine sehr robuste und stabile Schranke mit einem Gewicht von 45 kg, es funktioniert perfekt in allen Bedingungen.",
   "technische_daten": [
     {
       "schluessel": "Länge",
-      "wert": "2100mm"
+      "wert": "2.100 mm"
     },
     {
       "schluessel": "Höhe",
-      "wert": "1100mm"
+      "wert": "1.100 mm"
     },
     {
       "schluessel": "Gewicht",
-      "wert": "45kg"
+      "wert": "45 kg"
     }
   ],
   "bilder": [

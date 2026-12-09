@@ -71,15 +71,17 @@
   padding: 0.35rem;
   list-style: none;
   background: var(--white);
-  border: 2px solid var(--ink);
-  border-radius: 0.8rem;
-  box-shadow: 3px 3px 0 var(--ink);
+  border: 1px solid var(--card-border, #d8d3c6);
+  border-radius: 16px;
+  box-shadow: none;
 }
 #suche-vorschlaege button {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: 12px;
   width: 100%;
-  min-height: 2.75rem;
-  padding: 0.35rem 0.6rem;
+  min-height: 64px;
+  padding: 8px 12px;
   border: 0;
   border-radius: 0.5rem;
   background: transparent;
@@ -91,6 +93,30 @@
 }
 #suche-vorschlaege button[aria-selected="true"],
 #suche-vorschlaege button:hover { background: var(--paper-deep); }
+#suche-vorschlaege button:active { background: #eee; }
+.suche-thumb {
+  flex: 0 0 64px;
+  width: 64px;
+  height: 48px;
+  object-fit: contain;
+  background: #e7e4dc;
+  border-radius: 8px;
+}
+.suche-opt-text { display: flex; flex-direction: column; min-width: 0; }
+.suche-opt-text strong { font-size: 16px; line-height: 20px; }
+.suche-opt-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; color: #555; font-size: 14px; font-weight: 400; line-height: 20px; }
+.welt-badge {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 16px;
+}
+.welt-badge.ist-miete { background: #f5b400; color: #1a1a18; }
+.welt-badge.ist-kauf { background: #2e3236; color: #fff; }
 
 .suche-schalter {
   display: flex;
@@ -153,7 +179,10 @@
   gap: 0.45rem;
   margin: 0;
 }
-.suche-karte-aktion .btn { min-height: 2.75rem; }
+.suche-karte-aktion .btn { min-height: 48px; flex: 1 1 0; }
+.suche-welt.ist-miete { background: #f5b400; color: #1a1a18; }
+.suche-welt.ist-kauf { background: #2e3236; color: #fff; }
+.suche-karte-haupt img { object-fit: contain; background: #e7e4dc; }
 
 @media (max-width: 979px) {
   .kopf-suche-feld:not([hidden]) {

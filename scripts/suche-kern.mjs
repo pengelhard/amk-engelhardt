@@ -75,6 +75,7 @@ export function baueIndex(produkte) {
       name: produkt.name,
       nr: String(produkt.artikelnummer || "").trim(),
       bild: bild || "",
+      gruppe: String(produkt.unterkategorie || produkt.kategorie || "").trim(),
       mieten: produkt.mieten === true,
       kaufen: produkt.kaufen === true,
       miete: links.miete,
