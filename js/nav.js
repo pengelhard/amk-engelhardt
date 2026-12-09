@@ -33,6 +33,12 @@
     designSkript.src = navQuelle.slice(0, navSchnitt) + "js/design.js";
     document.body.appendChild(designSkript);
   }
+  if (navSchnitt >= 0 && !document.querySelector("script[src*='js/panel.js']")) {
+    var panelSkript = document.createElement("script");
+    panelSkript.type = "module";
+    panelSkript.src = navQuelle.slice(0, navSchnitt) + "js/panel.js";
+    document.head.appendChild(panelSkript);
+  }
   if (navSchnitt >= 0 && !document.querySelector("script[src*='js/katalog-liste.js']")) {
     var listeSkript = document.createElement("script");
     listeSkript.src = navQuelle.slice(0, navSchnitt) + "js/katalog-liste.js";
