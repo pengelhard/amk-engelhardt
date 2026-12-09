@@ -12,7 +12,7 @@ test("Freigabe-Blöcke decken genau die KK-Neuimporte", () => {
   assert.deepEqual(pruefeFreigabe(produkte, definition), []);
   const neu = produkte.filter((produkt) => produkt.herkunft === "kk-katalog");
   assert.equal(neu.length, 54);
-  assert.equal(neu.filter((produkt) => produkt.status === "ausgeblendet").length, 53);
+  assert.equal(neu.filter((produkt) => produkt.status === "ausgeblendet").length, 17);
   assert.equal(produkte.some((produkt) => produkt.artikelnummer === "10077.0"), false);
   assert.equal(definition.bloecke.some((block) => block.slugs.includes("hochlader")), false);
   const paletten = definition.bloecke.find((block) => block.nummer === 2);

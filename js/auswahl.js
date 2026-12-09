@@ -18,13 +18,6 @@
       { id: "schranken", label: "Absperrschranken", shop: "verkehr", art: "Schranken" },
       { id: "baken", label: "Leitbaken", shop: "verkehr", art: "Baken" },
       { id: "schilderstand", label: "Verkehrszeichenständer", shop: "verkehr", art: "Schilder" }
-    ],
-    anhaenger: [
-      { id: "hochlader", label: "Hochlader", shop: "anhaenger", art: "Hochlader" },
-      { id: "plane", label: "Planenanhänger", shop: "anhaenger", art: "Planenanhänger" },
-      { id: "koffer", label: "Kofferanhänger", shop: "anhaenger", art: "Kofferanhänger" },
-      { id: "transporter", label: "Fahrzeugtransporter", shop: "anhaenger", art: "Fahrzeugtransporter" },
-      { id: "kuehl", label: "Kühlanhänger", shop: "anhaenger", art: "Kühlanhänger" }
     ]
   };
   var KAT = {
@@ -32,8 +25,7 @@
     schwellen: "verkehrssicherung",
     schleuse: "verkehrssicherung",
     buehne: "verkehrssicherung",
-    absperrung: "verkehrssicherung",
-    anhaenger: "anhaenger"
+    absperrung: "verkehrssicherung"
   };
   var FALLBACK = '<svg class="pick-fallback" viewBox="0 0 64 48" aria-hidden="true" focusable="false"><rect x="5" y="8" width="54" height="32" rx="4" fill="none" stroke="#1a1a18" stroke-width="2"/><path d="M5 32 l16-12 10 8 8-6 20 14" fill="none" stroke="#1a1a18" stroke-width="2" stroke-linejoin="round"/></svg>';
 

@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -25,7 +25,14 @@ test("jedes Katalogprodukt ist kaufbar, die Testauswahl zusätzlich mietbar", ()
     assert.equal(product.preis, null, product.slug);
   }
   const marked = katalog.filter((product) => product.modi.includes("miete")).map((product) => product.slug).sort();
-  assert.deepEqual(marked, miete.map((row) => row[1]).sort());
+  const erwartet = readdirSync(path.join(root, "content/produkte"))
+    .filter((name) => name.endsWith(".json"))
+    .map((name) => JSON.parse(readFileSync(path.join(root, "content/produkte", name), "utf8")))
+    .filter((produkt) => produkt.status === "verfuegbar" && produkt.mieten === true)
+    .map((produkt) => produkt.slug)
+    .sort();
+  assert.deepEqual(marked, erwartet);
+  for (const slug of miete.map((row) => row[1])) assert.ok(marked.includes(slug), slug);
   for (const [code, slug, name] of miete) {
     const product = bySlug.get(slug);
     assert.equal(product.name, name);

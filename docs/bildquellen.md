@@ -100,7 +100,7 @@ Das Logo bleibt das der bestehenden Website.
 
 ## Hero und Startkacheln
 
-Die drei Oberkacheln auf der Startseite, bei Mieten und bei Kaufen stehen nur in `js/ober-kacheln.js`: `images/start/kat-bauzaun.webp`, `images/hero/schranke2-kachel.webp` und `images/start/kat-anhaenger.webp`. Die Startseite nutzt ein Foto. Es liegt lokal als WebP und AVIF in 768, 1280, 1920 und 2560 px Breite, 16:9. Nichts wird von Pexels eingebunden. `?hero=2` zeigt das zweite Schranken-Foto. Die älteren Dateien `schranke`, `zeichen`, `zaun`, `baustelle` und `anhaenger` bleiben im Ordner und stehen nicht mehr auf der Startseite.
+Die zwei Oberkacheln auf der Startseite, bei Mieten und bei Kaufen stehen nur in `js/ober-kacheln.js`: `images/start/kat-bauzaun.webp` und `images/hero/schranke2-kachel.webp`. Die Startseite nutzt ein Foto. Es liegt lokal als WebP und AVIF in 768, 1280, 1920 und 2560 px Breite, 16:9. Nichts wird von Pexels eingebunden. `?hero=2` zeigt das zweite Schranken-Foto. Die älteren Dateien `schranke`, `zeichen`, `zaun`, `baustelle` und `anhaenger` bleiben im Ordner und stehen nicht mehr auf der Startseite.
 
 | Datei | Motiv | Fotograf | Seite | Lizenz |
 | --- | --- | --- | --- | --- |

@@ -8,14 +8,6 @@ import { root } from "./lib.mjs";
 import { KATEGORIEN, UNTERKATEGORIE, ladeProdukte } from "./produkte-lib.mjs";
 import { MAX_BILD_BYTES, pruefeAgentProdukte } from "./pruefe-produkt.mjs";
 
-const ALTLAST = [
-  "content/produkte/schild-z454.json",
-  "content/produkte/schild-z455.json",
-  "content/produkte/schild-z457.json",
-  "content/produkte/schild-z600.json",
-  "content/produkte/schild-z605.json",
-];
-
 function webp(breite, hoehe, extra = "") {
   const buf = Buffer.alloc(30 + Buffer.byteLength(extra));
   buf.write("RIFF", 0);
@@ -72,18 +64,18 @@ function meldungen(start, ...liste) {
   return pruefeAgentProdukte(liste, start);
 }
 
-test("alle 151 Produkte bestehen, fünf Schilder-Slugs bleiben Warnung", () => {
+test("alle 122 Produkte bestehen ohne Warnung", () => {
   const produkte = ladeProdukte(root);
-  assert.equal(produkte.length, 151);
+  assert.equal(produkte.length, 122);
   const { fehler, warnungen } = pruefeAgentProdukte(produkte, root);
   assert.deepEqual(fehler, []);
-  assert.deepEqual(warnungen.map((zeile) => zeile.split(": ")[0]).sort(), ALTLAST);
+  assert.deepEqual(warnungen, []);
 });
 
-test("Aufruf ohne Argumente endet bei Warnungen mit Code 0", () => {
+test("Aufruf ohne Argumente endet ohne Warnung mit Code 0", () => {
   const lauf = spawnSync(process.execPath, ["scripts/pruefe-produkt.mjs"], { cwd: root, encoding: "utf8" });
   assert.equal(lauf.status, 0);
-  assert.match(lauf.stdout, /151 Dateien, 0 Fehler, 5 Warnungen/);
+  assert.match(lauf.stdout, /122 Dateien, 0 Fehler, 0 Warnungen/);
   assert.equal(lauf.stderr, "");
 });
 
@@ -233,7 +225,6 @@ test("Leitfaden und Build nennen Prüfskript und Kategorien", () => {
   assert.match(text, /500 KiB/);
   assert.match(text, /10002/);
   assert.match(text, /10077/);
-  for (const datei of ALTLAST) assert.ok(text.includes(path.basename(datei, ".json")), datei);
   const build = fs.readFileSync(path.join(root, "scripts/build.mjs"), "utf8");
   assert.match(build, /pruefe-produkt\.mjs/);
 });

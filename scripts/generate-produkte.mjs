@@ -159,15 +159,27 @@ export function kaufAbschnitte(produkte) {
     bekannt.add(produkt.abschnitt);
     extra.push({ titel: produkt.abschnitt });
   }
-  return [...ABSCHNITTE, ...extra].map((abschnitt) => {
+  let kopf = null;
+  const bloecke = [];
+  const schiebe = (abschnitt) => {
+    if (abschnitt.nurTitel) {
+      kopf = abschnitt;
+      return;
+    }
+    const kacheln = produkte.filter((produkt) => produkt.abschnitt === abschnitt.titel && inDerListe(produkt));
+    if (!kacheln.length) return;
+    if (kopf) {
+      bloecke.push(kopf);
+      kopf = null;
+    }
+    bloecke.push({ ...abschnitt, kacheln });
+  };
+  for (const abschnitt of [...ABSCHNITTE, ...extra]) schiebe(abschnitt);
+  return bloecke.map((abschnitt) => {
     const id = abschnitt.id ? ` id="${esc(abschnitt.id)}"` : "";
     const titel = `<h2${id}>${esc(abschnitt.titel)}</h2>`;
     if (abschnitt.nurTitel) return `<section class="copy"><div class="wrap">${titel}</div></section>`;
-    const kacheln = produkte.filter((produkt) => produkt.abschnitt === abschnitt.titel && inDerListe(produkt));
-    const inhalt = kacheln.length
-      ? `<div class="tiles">${kacheln.map(kachelHtml).join("")}</div>`
-      : `<p class="sortiment-hinweis">Demnächst</p>`;
-    return `<section class="copy"><div class="wrap">${titel}${inhalt}</div></section>`;
+    return `<section class="copy"><div class="wrap">${titel}<div class="tiles">${abschnitt.kacheln.map(kachelHtml).join("")}</div></div></section>`;
   }).join("\n");
 }
 

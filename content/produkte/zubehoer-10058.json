@@ -6,7 +6,7 @@
   "unterkategorie": "Zaunzubehör",
   "mieten": true,
   "kaufen": true,
-  "status": "ausgeblendet",
+  "status": "verfuegbar",
   "einzelstueck": false,
   "preis": null,
   "kurzbeschreibung": "Transportpalette TP20 Modell 10058, vorbereitet für für die Lagerung und den Transport von 20 Zäunen mit einer Länge von 2200m.",

@@ -54,7 +54,6 @@ export const ABSCHNITTE = [
   { titel: "Bodenleitschwellen" },
   { titel: "Schleusen" },
   { titel: "Bühnen" },
-  { id: "anhaenger", titel: "Anhänger" },
 ];
 
 export const STANDARD_SKRIPTE = [
