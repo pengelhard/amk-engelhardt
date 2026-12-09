@@ -6,7 +6,7 @@
   "unterkategorie": "Zaunzubehör",
   "mieten": true,
   "kaufen": true,
-  "status": "ausgeblendet",
+  "status": "verfuegbar",
   "einzelstueck": false,
   "preis": null,
   "kurzbeschreibung": "Modell 10072 ist ein Transportgestell, die für die Lagerung und den Transport von Bühnenabsperrungen bestimmt ist.",

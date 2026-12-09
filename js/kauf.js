@@ -8,8 +8,7 @@
   var GRUPPEN = {};
   (window.AMK_GRUPPEN ? window.AMK_GRUPPEN.list : [
     { id: "zaun", shops: ["bauzaune", "zubehoer", "tore", "sichtschutz", "gitter"] },
-    { id: "verkehr", shops: ["schilder", "verkehr"] },
-    { id: "anhaenger", shops: ["anhaenger"] }
+    { id: "verkehr", shops: ["schilder", "verkehr"] }
   ]).forEach(function (gruppe) { GRUPPEN[gruppe.id] = gruppe.shops.slice(); });
   var KAT_GRUPPE = {};
   Object.keys(GRUPPEN).forEach(function (gruppe) {
@@ -54,8 +53,7 @@
   var ZAUN_STAPEL = { gitter: 1, schwellen: 1, schleuse: 1, buehne: 1 };
   var HASH = {
     bauzaun: { gruppe: "zaun", kat: "bauzaune" },
-    verkehrssicherung: { gruppe: "verkehr", kat: "" },
-    anhaenger: { gruppe: "anhaenger", kat: "" }
+    verkehrssicherung: { gruppe: "verkehr", kat: "" }
   };
 
   var vorlage = document.getElementById("kauf-vorlage");

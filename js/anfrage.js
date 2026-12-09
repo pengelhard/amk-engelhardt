@@ -23,16 +23,7 @@
     "miete:polizeigitter": { name: "Polizeigitter", bild: "images/polizeigitter.webp" },
     "miete:polizeigitter-solid": { name: "Polizeigitter Solid", bild: "images/polizeigitter-solid.webp" },
     "miete:barriere": { name: "Barriere", bild: "images/barriere.webp" },
-    "miete:absperrschranke": { name: "Absperrschranke Kunststoff", bild: "images/absperrschranke.webp" },
-    "miete:verkehrsschilder": { name: "Verkehrsschilder", bild: "images/verkehrsschilder.webp" },
-    "miete:hochlader": { name: "Hochlader", bild: "images/anhaenger-offen.webp" },
-    "miete:planenanhaenger": { name: "Planenanhänger", bild: "images/anhaenger-plane.webp" },
-    "miete:kofferanhaenger": { name: "Kofferanhänger", bild: "images/kofferanhaenger.webp" },
-    "miete:kuehlanhaenger-13": { name: "Kühlanhänger", bild: "images/kuehlanhaenger-13.webp" },
-    "miete:kuehlanhaenger-20": { name: "Kühlanhänger für Events", bild: "images/kuehlanhaenger-13.webp" },
-    "kauf:hochlader": { name: "Hochlader", bild: "images/anhaenger-offen.webp" },
-    "kauf:kofferanhaenger": { name: "Kofferanhänger", bild: "images/kofferanhaenger.webp" },
-    "kauf:fahrzeugtransporter": { name: "Fahrzeugtransporter", bild: "images/fahrzeugtransporter.webp" }
+    "miete:absperrschranke": { name: "Absperrschranke Kunststoff", bild: "images/absperrschranke.webp" }
   };
 
   var META = "amk-anfrage-meta";
@@ -113,8 +104,8 @@
   function editHref(item) {
     var id = String(item.id);
     if (item.konfig || id.indexOf("bauzaun-konfig") !== -1 || id.indexOf("bauzaun-paket") !== -1) return "../mieten/?gruppe=zaun";
-    if (id.indexOf("kauf:schild:") === 0) return "../kaufen/?gruppe=schilder&teil=gefahr";
-    if (id.indexOf("miete:schild:") === 0) return "../mieten/?gruppe=schilder&teil=gefahr";
+    if (id.indexOf("kauf:schild:") === 0) return "../kaufen/?gruppe=verkehr&teil=schranken";
+    if (id.indexOf("miete:schild:") === 0) return "../kaufen/?modus=miete&gruppe=verkehr&teil=schranken";
     if (id.indexOf("verkehr:") !== -1) return "../mieten/?gruppe=absperrung";
     var slug = slugOf(id);
     if (EBENE[slug]) {
@@ -126,13 +117,12 @@
       return id.indexOf("kauf:") === 0 ? "../kaufen/?gruppe=zaun&kat=gitter" : "../mieten/?gruppe=zaun&teil=gitter";
     }
     if (id.indexOf("miete:") === 0 && !CATALOG[id]) {
-      if (item.kat === "anhaenger") return "../mieten/?gruppe=anhaenger";
+      if (item.kat === "anhaenger") return "../kaufen/?modus=miete&gruppe=zaun";
       if (item.kat === "verkehrssicherung") return "../mieten/?gruppe=absperrung";
       return "../mieten/?gruppe=zaun";
     }
-    if (id.indexOf("kauf:") === 0 && item.kat === "anhaenger") return "../kaufen/?gruppe=anhaenger";
+    if (id.indexOf("kauf:") === 0 && item.kat === "anhaenger") return "../kaufen/?gruppe=zaun";
     if (id.indexOf("kauf:") === 0 && item.kat === "verkehrssicherung") return "../kaufen/?gruppe=absperrung";
-    if (slug === "transportstaender-10059") return "../produkt/beispiel/";
     if (id.indexOf("kauf:") === 0 || id.indexOf("miete:") === 0) return "../produkt/" + slug + "/";
     if (id.indexOf("aktuell:") === 0) return "../aktuelles/";
     return "../anfrage/";
@@ -203,10 +193,7 @@
 
   function kaufSeite(item) {
     var id = String(item && item.id || "");
-    if (id.indexOf("kauf:schild:") === 0) {
-      var schild = id.slice("kauf:schild:".length).split(":")[0];
-      return schild ? "../produkt/schild-" + schild + "/" : "../kaufen/?gruppe=schilder";
-    }
+    if (id.indexOf("kauf:schild:") === 0) return "../kaufen/?gruppe=verkehr&teil=schranken";
     var slug = slugOf(id);
     if (!slug || slug === "beispiel") return "../produkt/beispiel/";
     return "../produkt/" + slug + "/";
@@ -221,11 +208,6 @@
     "schranke-10024-3": 1,
     "absperrung-10026": 1,
     hochlader: 1,
-    planenanhaenger: 1,
-    kofferanhaenger: 1,
-    fahrzeugtransporter: 1,
-    kuehlanhaenger: 1,
-    "kuehlanhaenger-events": 1
   };
 
   function istAuto(item) {

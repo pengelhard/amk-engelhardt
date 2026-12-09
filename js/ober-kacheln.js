@@ -11,12 +11,6 @@
       src: "images/hero/schranke2-kachel.webp",
       w: 800,
       h: 450
-    },
-    anhaenger: {
-      src: "images/start/kat-anhaenger.webp",
-      small: "images/start/kat-anhaenger-768.webp",
-      w: 1280,
-      h: 720
     }
   };
 

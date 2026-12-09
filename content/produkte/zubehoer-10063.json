@@ -6,7 +6,7 @@
   "unterkategorie": "Zaunzubehör",
   "mieten": true,
   "kaufen": true,
-  "status": "ausgeblendet",
+  "status": "verfuegbar",
   "einzelstueck": false,
   "preis": null,
   "kurzbeschreibung": "Transportpalette TP30, Modell 10063 für die Lagerung und den Transport von 30 Mobilzäunen mit einer Länge von 2,2m, Gewicht 76 kg.",

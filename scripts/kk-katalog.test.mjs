@@ -18,28 +18,26 @@ test("ausgeblendete Artikel fehlen in Katalog und Kaufliste", () => {
   const neu = produkte.filter((produkt) => produkt.herkunft === "kk-katalog");
   const verfuegbar = produkte.filter((produkt) => produkt.status === "verfuegbar");
   assert.equal(neu.length, 54);
-  assert.equal(neu.filter((produkt) => produkt.status === "ausgeblendet").length, 53);
-  assert.deepEqual(neu.filter((produkt) => produkt.status === "verfuegbar").map((produkt) => produkt.slug), ["transportstaender-10059"]);
-  assert.equal(verfuegbar.length, 69);
+  assert.equal(neu.filter((produkt) => produkt.status === "ausgeblendet").length, 17);
+  assert.equal(verfuegbar.length, 105);
+  assert.equal(verfuegbar.filter((produkt) => produkt.liste === true).length, 105);
   for (const produkt of produkte) {
     if (produkt.status !== "ausgeblendet") continue;
     assert.equal(slugs.has(produkt.slug), false, produkt.slug);
     assert.equal(kaufen.includes(`data-slug="${produkt.slug}"`), false, produkt.slug);
   }
-  const hochlader = produkte.find((produkt) => produkt.slug === "hochlader");
-  assert.equal(hochlader.status, "ausgeblendet");
-  assert.equal(kaufen.includes('id="anhaenger"'), true);
-  assert.match(kaufen.slice(kaufen.indexOf('id="anhaenger"'), kaufen.indexOf('id="anhaenger"') + 400), /Demnächst/);
+  assert.equal(kaufen.includes('id="anhaenger"'), false);
+  assert.equal(kaufen.includes("Demnächst"), false);
 });
 
 test("Vorschau ist noindex und nicht im Menü", () => {
   const seite = fs.readFileSync(path.join(root, "vorschau/neue-produkte/index.html"), "utf8");
   assert.match(seite, /noindex,\s*nofollow/);
   assert.match(seite, /Neue Produkte/);
-  assert.match(seite, /Block 1 · Zaunzubehör, Kleinteile \(14\)/);
-  assert.match(seite, /Block 2 · Zaunzubehör, Paletten \(10\)/);
+  assert.match(seite, /Block 1 · Zaunzubehör, Kleinteile \(3\)/);
+  assert.match(seite, /Block 2 · Zaunzubehör, Paletten \(1\)/);
   assert.match(seite, /Block 4 · Zaunzubehör, Zuordnung unklar \(4\)/);
-  assert.match(seite, /Block 7 · Verkehrsabsicherung \(3\)/);
+  assert.match(seite, /Block 7 · Verkehrsabsicherung \(1\)/);
   assert.match(seite, /Offen: Kategorie unklar, Name unbestätigt\. Nur Foto/);
   assert.match(seite, /10050/);
   assert.match(seite, /Foto folgt/);
@@ -54,7 +52,7 @@ test("Vorschau ist noindex und nicht im Menü", () => {
   const start = fs.readFileSync(path.join(root, "index.html"), "utf8");
   assert.equal(start.includes("vorschau/neue-produkte"), false);
   const mieten = fs.readFileSync(path.join(root, "mieten/index.html"), "utf8");
-  assert.match(mieten, /id="miete-anhaenger"[^>]*data-leer-ok/);
+  assert.equal(mieten.includes('id="miete-anhaenger"'), false);
 });
 
 test("Rechtehinweis und gesperrte Fotos", () => {

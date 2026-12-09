@@ -468,6 +468,110 @@
             "bild": "images/kk/bauzaun-10069-5.webp",
             "kat": "bauzaun"
           }
+        },
+        {
+          "href": "../produkt/bauzaun-10069-7/",
+          "name": "Mobilzaun Profi Economy 3,5 x 1,2 m verzinkt",
+          "kicker": "10,5 kg",
+          "img": {
+            "src": "../images/produkte/bauzaun-10069-7.webp",
+            "srcset": "../images/produkte/bauzaun-10069-7-640.webp 640w, ../images/produkte/bauzaun-10069-7.webp 1200w",
+            "sizes": "(min-width: 800px) 30vw, 100vw",
+            "width": "1200",
+            "height": "900",
+            "alt": "Mobilzaun Profi Economy 3,5 x 1,2 m verzinkt"
+          },
+          "specs": [
+            [
+              "Standrohr",
+              "40 x 1 mm"
+            ],
+            [
+              "Querrohr",
+              "25 x 1 mm"
+            ],
+            [
+              "horizontaler Draht",
+              "3 mm"
+            ],
+            [
+              "vertikaler Draht",
+              "3 mm"
+            ],
+            [
+              "Maschenweite",
+              "100 x 250"
+            ],
+            [
+              "Paket",
+              "40 / 80"
+            ],
+            [
+              "Gewicht",
+              "10,5 kg"
+            ]
+          ],
+          "texte": [],
+          "pdf": "",
+          "form": {
+            "typ": "order",
+            "slug": "bauzaun-10069-7",
+            "name": "Mobilzaun Profi Economy 3,5 x 1,2 m verzinkt",
+            "bild": "images/produkte/bauzaun-10069-7.webp",
+            "kat": "bauzaun"
+          }
+        },
+        {
+          "href": "../produkt/bauzaun-10075-4/",
+          "name": "Mobilzaun Profi SUPER Business II 3,5 x 2,0 m vollfeuerverzinkt",
+          "kicker": "14,5 kg",
+          "img": {
+            "src": "../images/produkte/bauzaun-10075-4.webp",
+            "srcset": "../images/produkte/bauzaun-10075-4-640.webp 640w, ../images/produkte/bauzaun-10075-4.webp 1200w",
+            "sizes": "(min-width: 800px) 30vw, 100vw",
+            "width": "1200",
+            "height": "900",
+            "alt": "Mobilzaun Profi SUPER Business II 3,5 x 2,0 m vollfeuerverzinkt"
+          },
+          "specs": [
+            [
+              "Standrohr",
+              "40 x 1,4 mm"
+            ],
+            [
+              "Querrohr",
+              "28 x 1,1 mm"
+            ],
+            [
+              "horizontaler Draht",
+              "3 mm"
+            ],
+            [
+              "vertikaler Draht",
+              "3 mm"
+            ],
+            [
+              "Maschenweite",
+              "100 x 300"
+            ],
+            [
+              "Paket",
+              "36 / 72"
+            ],
+            [
+              "Gewicht",
+              "14,5 kg"
+            ]
+          ],
+          "texte": [],
+          "pdf": "",
+          "form": {
+            "typ": "order",
+            "slug": "bauzaun-10075-4",
+            "name": "Mobilzaun Profi SUPER Business II 3,5 x 2,0 m vollfeuerverzinkt",
+            "bild": "images/produkte/bauzaun-10075-4.webp",
+            "kat": "bauzaun"
+          }
         }
       ]
     },
@@ -968,6 +1072,34 @@
             "bild": "images/bauzaun-plane.webp",
             "kat": "bauzaun"
           }
+        },
+        {
+          "href": "../produkt/sichtschutz-10017/",
+          "name": "Tennisnetz Rolle 50m",
+          "kicker": "15 kg",
+          "img": {
+            "src": "../images/produkte/sichtschutz-10017.webp",
+            "srcset": "../images/produkte/sichtschutz-10017-640.webp 640w, ../images/produkte/sichtschutz-10017.webp 1200w",
+            "sizes": "(min-width: 800px) 30vw, 100vw",
+            "width": "1200",
+            "height": "900",
+            "alt": "Tennisnetz Rolle 50m"
+          },
+          "specs": [
+            [
+              "Gewicht",
+              "15 kg"
+            ]
+          ],
+          "texte": [],
+          "pdf": "",
+          "form": {
+            "typ": "order",
+            "slug": "sichtschutz-10017",
+            "name": "Tennisnetz Rolle 50m",
+            "bild": "images/produkte/sichtschutz-10017.webp",
+            "kat": "bauzaun"
+          }
         }
       ]
     },
@@ -1132,6 +1264,42 @@
             "slug": "tor-10028-3",
             "name": "Lauftor mit Klinke und Zylinderschloss",
             "bild": "images/kk/tor-10028-3.webp",
+            "kat": "bauzaun"
+          }
+        },
+        {
+          "href": "../produkt/tor-10028-1/",
+          "name": "Lauftor 1,2 x 2,0 m vollfeuerverzinkt, Masche 50 x 300",
+          "kicker": "7,5 kg",
+          "img": {
+            "src": "../images/produkte/tor-10028-1.webp",
+            "srcset": "../images/produkte/tor-10028-1-640.webp 640w, ../images/produkte/tor-10028-1.webp 1200w",
+            "sizes": "(min-width: 800px) 30vw, 100vw",
+            "width": "1200",
+            "height": "900",
+            "alt": "Lauftor 1,2 x 2,0 m vollfeuerverzinkt, Masche 50 x 300"
+          },
+          "specs": [
+            [
+              "Maße",
+              "1,2 m x 2,0 m"
+            ],
+            [
+              "Maschenweite",
+              "50 x 300"
+            ],
+            [
+              "Gewicht",
+              "7,5 kg"
+            ]
+          ],
+          "texte": [],
+          "pdf": "",
+          "form": {
+            "typ": "order",
+            "slug": "tor-10028-1",
+            "name": "Lauftor 1,2 x 2,0 m vollfeuerverzinkt, Masche 50 x 300",
+            "bild": "images/produkte/tor-10028-1.webp",
             "kat": "bauzaun"
           }
         }
@@ -1839,6 +2007,844 @@
             "bild": "images/kk/zubehoer-10066-1.webp",
             "kat": "bauzaun"
           }
+        },
+        {
+          "href": "../produkt/transportstaender-10059/",
+          "name": "Mobilzaun-Palette TP30 3,5 m",
+          "kicker": "3500 mm · 95 kg",
+          "img": {
+            "src": "../images/produkte/transportstaender-10059-kk-1.webp",
+            "srcset": "../images/produkte/transportstaender-10059-kk-1-640.webp 640w, ../images/produkte/transportstaender-10059-kk-1.webp 1200w",
+            "sizes": "(min-width: 800px) 30vw, 100vw",
+            "width": "1200",
+            "height": "900",
+            "alt": "Mobilzaun-Palette TP30 3,5 m"
+          },
+          "specs": [
+            [
+              "Länge",
+              "3500 mm"
+            ],
+            [
+              "Gewicht",
+              "95 kg"
+            ]
+          ],
+          "texte": [
+            "Die Transportpalette TP30, Artikel 10059, lagert und transportiert 30 Zäune mit einer Länge von 3500 mm. Das Gewicht der Palette beträgt 95 kg."
+          ],
+          "pdf": "",
+          "form": {
+            "typ": "order",
+            "slug": "transportstaender-10059",
+            "name": "Mobilzaun-Palette TP30 3,5 m",
+            "bild": "images/produkte/transportstaender-10059-kk-1.webp",
+            "kat": "bauzaun"
+          }
+        },
+        {
+          "href": "../produkt/zubehoer-10005-1/",
+          "name": "Betonfuß 24 kg",
+          "kicker": "24 kg",
+          "img": {
+            "src": "../images/produkte/zubehoer-10005-1.webp",
+            "srcset": "../images/produkte/zubehoer-10005-1-640.webp 640w, ../images/produkte/zubehoer-10005-1.webp 1200w",
+            "sizes": "(min-width: 800px) 30vw, 100vw",
+            "width": "1200",
+            "height": "900",
+            "alt": "Betonfuß 24 kg"
+          },
+          "specs": [
+            [
+              "Gewicht",
+              "24 kg"
+            ]
+          ],
+          "texte": [],
+          "pdf": "",
+          "form": {
+            "typ": "order",
+            "slug": "zubehoer-10005-1",
+            "name": "Betonfuß 24 kg",
+            "bild": "images/produkte/zubehoer-10005-1.webp",
+            "kat": "bauzaun"
+          }
+        },
+        {
+          "href": "../produkt/zubehoer-10007-1/",
+          "name": "Laufrad (Gummirad)",
+          "kicker": "1,5 kg",
+          "img": {
+            "src": "../images/produkte/zubehoer-10007-1.webp",
+            "srcset": "../images/produkte/zubehoer-10007-1-640.webp 640w, ../images/produkte/zubehoer-10007-1.webp 1200w",
+            "sizes": "(min-width: 800px) 30vw, 100vw",
+            "width": "1200",
+            "height": "900",
+            "alt": "Laufrad (Gummirad)"
+          },
+          "specs": [
+            [
+              "Gewicht",
+              "1,5 kg"
+            ]
+          ],
+          "texte": [],
+          "pdf": "",
+          "form": {
+            "typ": "order",
+            "slug": "zubehoer-10007-1",
+            "name": "Laufrad (Gummirad)",
+            "bild": "images/produkte/zubehoer-10007-1.webp",
+            "kat": "bauzaun"
+          }
+        },
+        {
+          "href": "../produkt/zubehoer-10008-2/",
+          "name": "Stützstrebe mit großer Platte und Pin",
+          "kicker": "3,8 kg",
+          "img": {
+            "src": "../images/produkte/zubehoer-10008-2.webp",
+            "srcset": "../images/produkte/zubehoer-10008-2-640.webp 640w, ../images/produkte/zubehoer-10008-2.webp 1200w",
+            "sizes": "(min-width: 800px) 30vw, 100vw",
+            "width": "1200",
+            "height": "900",
+            "alt": "Stützstrebe mit großer Platte und Pin"
+          },
+          "specs": [
+            [
+              "Gewicht",
+              "3,8 kg"
+            ]
+          ],
+          "texte": [],
+          "pdf": "",
+          "form": {
+            "typ": "order",
+            "slug": "zubehoer-10008-2",
+            "name": "Stützstrebe mit großer Platte und Pin",
+            "bild": "images/produkte/zubehoer-10008-2.webp",
+            "kat": "bauzaun"
+          }
+        },
+        {
+          "href": "../produkt/zubehoer-10009/",
+          "name": "Stacheldrahthalter",
+          "kicker": "0,8 kg",
+          "img": {
+            "src": "../images/produkte/zubehoer-10009.webp",
+            "srcset": "../images/produkte/zubehoer-10009-640.webp 640w, ../images/produkte/zubehoer-10009.webp 1200w",
+            "sizes": "(min-width: 800px) 30vw, 100vw",
+            "width": "1200",
+            "height": "900",
+            "alt": "Stacheldrahthalter"
+          },
+          "specs": [
+            [
+              "Gewicht",
+              "0,8 kg"
+            ]
+          ],
+          "texte": [],
+          "pdf": "",
+          "form": {
+            "typ": "order",
+            "slug": "zubehoer-10009",
+            "name": "Stacheldrahthalter",
+            "bild": "images/produkte/zubehoer-10009.webp",
+            "kat": "bauzaun"
+          }
+        },
+        {
+          "href": "../produkt/zubehoer-10009-1/",
+          "name": "Stacheldrahthalter V",
+          "kicker": "4,92 kg",
+          "img": {
+            "src": "../images/produkte/zubehoer-10009-1.webp",
+            "srcset": "../images/produkte/zubehoer-10009-1-640.webp 640w, ../images/produkte/zubehoer-10009-1.webp 1200w",
+            "sizes": "(min-width: 800px) 30vw, 100vw",
+            "width": "1200",
+            "height": "900",
+            "alt": "Stacheldrahthalter V"
+          },
+          "specs": [
+            [
+              "Gewicht",
+              "4,92 kg"
+            ]
+          ],
+          "texte": [],
+          "pdf": "",
+          "form": {
+            "typ": "order",
+            "slug": "zubehoer-10009-1",
+            "name": "Stacheldrahthalter V",
+            "bild": "images/produkte/zubehoer-10009-1.webp",
+            "kat": "bauzaun"
+          }
+        },
+        {
+          "href": "../produkt/zubehoer-10009-2/",
+          "name": "Stacheldrahthalter 45°",
+          "kicker": "1,2 kg",
+          "img": {
+            "src": "../images/produkte/zubehoer-10009-2.webp",
+            "srcset": "../images/produkte/zubehoer-10009-2-640.webp 640w, ../images/produkte/zubehoer-10009-2.webp 1200w",
+            "sizes": "(min-width: 800px) 30vw, 100vw",
+            "width": "1200",
+            "height": "900",
+            "alt": "Stacheldrahthalter 45°"
+          },
+          "specs": [
+            [
+              "Gewicht",
+              "1,2 kg"
+            ]
+          ],
+          "texte": [],
+          "pdf": "",
+          "form": {
+            "typ": "order",
+            "slug": "zubehoer-10009-2",
+            "name": "Stacheldrahthalter 45°",
+            "bild": "images/produkte/zubehoer-10009-2.webp",
+            "kat": "bauzaun"
+          }
+        },
+        {
+          "href": "../produkt/zubehoer-10010-1/",
+          "name": "Drehgelenk SPEZIAL (Torscharnier)",
+          "kicker": "1 kg",
+          "img": {
+            "src": "../images/produkte/zubehoer-10010-1.webp",
+            "srcset": "../images/produkte/zubehoer-10010-1-640.webp 640w, ../images/produkte/zubehoer-10010-1.webp 1200w",
+            "sizes": "(min-width: 800px) 30vw, 100vw",
+            "width": "1200",
+            "height": "900",
+            "alt": "Drehgelenk SPEZIAL (Torscharnier)"
+          },
+          "specs": [
+            [
+              "Gewicht",
+              "1 kg"
+            ]
+          ],
+          "texte": [],
+          "pdf": "",
+          "form": {
+            "typ": "order",
+            "slug": "zubehoer-10010-1",
+            "name": "Drehgelenk SPEZIAL (Torscharnier)",
+            "bild": "images/produkte/zubehoer-10010-1.webp",
+            "kat": "bauzaun"
+          }
+        },
+        {
+          "href": "../produkt/zubehoer-10015/",
+          "name": "Mobilzaun- Palette TP26",
+          "kicker": "3500mm · 88 kg",
+          "img": {
+            "src": "../images/produkte/zubehoer-10015.webp",
+            "srcset": "../images/produkte/zubehoer-10015-640.webp 640w, ../images/produkte/zubehoer-10015.webp 1200w",
+            "sizes": "(min-width: 800px) 30vw, 100vw",
+            "width": "1200",
+            "height": "900",
+            "alt": "Mobilzaun- Palette TP26"
+          },
+          "specs": [
+            [
+              "Länge",
+              "3500mm"
+            ],
+            [
+              "Gewicht",
+              "88 kg"
+            ]
+          ],
+          "texte": [
+            "Die Transportpalette für Zäune mit einer Länge von 3500 mm und einem Gewicht von 88 kg. Lagerung und Transport von 26 Mobilzäunen der Länge 3,5 m / für alle Hersteller geeignet."
+          ],
+          "pdf": "",
+          "form": {
+            "typ": "order",
+            "slug": "zubehoer-10015",
+            "name": "Mobilzaun- Palette TP26",
+            "bild": "images/produkte/zubehoer-10015.webp",
+            "kat": "bauzaun"
+          }
+        },
+        {
+          "href": "../produkt/zubehoer-10015-1/",
+          "name": "Mobilzaun- Palette TP26 Vollprofil",
+          "kicker": "3500mm · 111 kg",
+          "img": {
+            "src": "../images/produkte/zubehoer-10015-1.webp",
+            "srcset": "../images/produkte/zubehoer-10015-1-640.webp 640w, ../images/produkte/zubehoer-10015-1.webp 1200w",
+            "sizes": "(min-width: 800px) 30vw, 100vw",
+            "width": "1200",
+            "height": "900",
+            "alt": "Mobilzaun- Palette TP26 Vollprofil"
+          },
+          "specs": [
+            [
+              "Länge",
+              "3500mm"
+            ],
+            [
+              "Gewicht",
+              "111 kg"
+            ]
+          ],
+          "texte": [
+            "Transportpalette TP26 – Modell 10015.1 aus Vollprofil – von allen 4 Seiten befahrbar , ideal für die Lagerung und den Transport von 26 Zaunfeldern mit der Länge 3,5m. Das Gewicht der Palette beträgt 111 kg."
+          ],
+          "pdf": "",
+          "form": {
+            "typ": "order",
+            "slug": "zubehoer-10015-1",
+            "name": "Mobilzaun- Palette TP26 Vollprofil",
+            "bild": "images/produkte/zubehoer-10015-1.webp",
+            "kat": "bauzaun"
+          }
+        },
+        {
+          "href": "../produkt/zubehoer-10022-3/",
+          "name": "Kupplung spezial Profi PRESS",
+          "kicker": "1 kg",
+          "img": {
+            "src": "../images/produkte/zubehoer-10022-3.webp",
+            "srcset": "../images/produkte/zubehoer-10022-3-640.webp 640w, ../images/produkte/zubehoer-10022-3.webp 1200w",
+            "sizes": "(min-width: 800px) 30vw, 100vw",
+            "width": "1200",
+            "height": "900",
+            "alt": "Kupplung spezial Profi PRESS"
+          },
+          "specs": [
+            [
+              "Gewicht",
+              "1 kg"
+            ]
+          ],
+          "texte": [],
+          "pdf": "",
+          "form": {
+            "typ": "order",
+            "slug": "zubehoer-10022-3",
+            "name": "Kupplung spezial Profi PRESS",
+            "bild": "images/produkte/zubehoer-10022-3.webp",
+            "kat": "bauzaun"
+          }
+        },
+        {
+          "href": "../produkt/zubehoer-10022-5/",
+          "name": "Adapter",
+          "kicker": "1 kg",
+          "img": {
+            "src": "../images/produkte/zubehoer-10022-5.webp",
+            "srcset": "../images/produkte/zubehoer-10022-5-640.webp 640w, ../images/produkte/zubehoer-10022-5.webp 1200w",
+            "sizes": "(min-width: 800px) 30vw, 100vw",
+            "width": "1200",
+            "height": "900",
+            "alt": "Adapter"
+          },
+          "specs": [
+            [
+              "Gewicht",
+              "1 kg"
+            ]
+          ],
+          "texte": [],
+          "pdf": "",
+          "form": {
+            "typ": "order",
+            "slug": "zubehoer-10022-5",
+            "name": "Adapter",
+            "bild": "images/produkte/zubehoer-10022-5.webp",
+            "kat": "bauzaun"
+          }
+        },
+        {
+          "href": "../produkt/zubehoer-10024-6/",
+          "name": "Lagergestell für Kunststoff-Schrankenzäune",
+          "kicker": "48 kg",
+          "img": {
+            "src": "../images/produkte/zubehoer-10024-6.webp",
+            "srcset": "../images/produkte/zubehoer-10024-6-640.webp 640w, ../images/produkte/zubehoer-10024-6.webp 1200w",
+            "sizes": "(min-width: 800px) 30vw, 100vw",
+            "width": "1200",
+            "height": "900",
+            "alt": "Lagergestell für Kunststoff-Schrankenzäune"
+          },
+          "specs": [
+            [
+              "Gewicht",
+              "48 kg"
+            ]
+          ],
+          "texte": [],
+          "pdf": "",
+          "form": {
+            "typ": "order",
+            "slug": "zubehoer-10024-6",
+            "name": "Lagergestell für Kunststoff-Schrankenzäune",
+            "bild": "images/produkte/zubehoer-10024-6.webp",
+            "kat": "bauzaun"
+          }
+        },
+        {
+          "href": "../produkt/zubehoer-10024-7/",
+          "name": "Lagergestell für Leitbaken",
+          "kicker": "50 kg",
+          "img": {
+            "src": "../images/produkte/zubehoer-10024-7.webp",
+            "srcset": "../images/produkte/zubehoer-10024-7-640.webp 640w, ../images/produkte/zubehoer-10024-7.webp 1200w",
+            "sizes": "(min-width: 800px) 30vw, 100vw",
+            "width": "1200",
+            "height": "900",
+            "alt": "Lagergestell für Leitbaken"
+          },
+          "specs": [
+            [
+              "Gewicht",
+              "50 kg"
+            ]
+          ],
+          "texte": [],
+          "pdf": "",
+          "form": {
+            "typ": "order",
+            "slug": "zubehoer-10024-7",
+            "name": "Lagergestell für Leitbaken",
+            "bild": "images/produkte/zubehoer-10024-7.webp",
+            "kat": "bauzaun"
+          }
+        },
+        {
+          "href": "../produkt/zubehoer-10034-2/",
+          "name": "Erdnagel Ø24",
+          "kicker": "2,5 kg",
+          "img": {
+            "src": "../images/produkte/zubehoer-10034-2.webp",
+            "srcset": "../images/produkte/zubehoer-10034-2-640.webp 640w, ../images/produkte/zubehoer-10034-2.webp 1200w",
+            "sizes": "(min-width: 800px) 30vw, 100vw",
+            "width": "1200",
+            "height": "900",
+            "alt": "Erdnagel Ø24"
+          },
+          "specs": [
+            [
+              "Gewicht",
+              "2,5 kg"
+            ]
+          ],
+          "texte": [],
+          "pdf": "",
+          "form": {
+            "typ": "order",
+            "slug": "zubehoer-10034-2",
+            "name": "Erdnagel Ø24",
+            "bild": "images/produkte/zubehoer-10034-2.webp",
+            "kat": "bauzaun"
+          }
+        },
+        {
+          "href": "../produkt/zubehoer-10057/",
+          "name": "Mobilzaun- Palette TP30 Vierkant",
+          "kicker": "3500 mm · 100 kg",
+          "img": {
+            "src": "../images/produkte/zubehoer-10057.webp",
+            "srcset": "../images/produkte/zubehoer-10057-640.webp 640w, ../images/produkte/zubehoer-10057.webp 1200w",
+            "sizes": "(min-width: 800px) 30vw, 100vw",
+            "width": "1200",
+            "height": "900",
+            "alt": "Mobilzaun- Palette TP30 Vierkant"
+          },
+          "specs": [
+            [
+              "Länge",
+              "3500 mm"
+            ],
+            [
+              "Gewicht",
+              "100 kg"
+            ]
+          ],
+          "texte": [
+            "Transportpalette Modell Vierkantloch 10057, vorbereitet für die Lagerung und den Transport von 30 Zäunen, auch mit leicht beschädigten Rohren, die eingesteckt werden können, mit einer Länge von 3500m. Das Gewicht der Palette beträgt 100 kg."
+          ],
+          "pdf": "",
+          "form": {
+            "typ": "order",
+            "slug": "zubehoer-10057",
+            "name": "Mobilzaun- Palette TP30 Vierkant",
+            "bild": "images/produkte/zubehoer-10057.webp",
+            "kat": "bauzaun"
+          }
+        },
+        {
+          "href": "../produkt/zubehoer-10058/",
+          "name": "Mobilzaun- Palette TP20",
+          "kicker": "2200 mm · 76 kg",
+          "img": {
+            "src": "../images/produkte/zubehoer-10058.webp",
+            "srcset": "../images/produkte/zubehoer-10058-640.webp 640w, ../images/produkte/zubehoer-10058.webp 1200w",
+            "sizes": "(min-width: 800px) 30vw, 100vw",
+            "width": "1200",
+            "height": "900",
+            "alt": "Mobilzaun- Palette TP20"
+          },
+          "specs": [
+            [
+              "Länge",
+              "2200 mm"
+            ],
+            [
+              "Gewicht",
+              "76 kg"
+            ]
+          ],
+          "texte": [
+            "Transportpalette TP20 Modell 10058, vorbereitet für für die Lagerung und den Transport von 20 Zäunen mit einer Länge von 2200m. Perfekt für TL-Absperrschranken. Das Gewicht der Palette beträgt 76 kg."
+          ],
+          "pdf": "",
+          "form": {
+            "typ": "order",
+            "slug": "zubehoer-10058",
+            "name": "Mobilzaun- Palette TP20",
+            "bild": "images/produkte/zubehoer-10058.webp",
+            "kat": "bauzaun"
+          }
+        },
+        {
+          "href": "../produkt/zubehoer-10058-3/",
+          "name": "Multifunktionspalette TP20 2,2 m",
+          "kicker": "2200 mm · 145 kg",
+          "img": {
+            "src": "../images/produkte/zubehoer-10058-3.webp",
+            "srcset": "../images/produkte/zubehoer-10058-3-640.webp 640w, ../images/produkte/zubehoer-10058-3.webp 1200w",
+            "sizes": "(min-width: 800px) 30vw, 100vw",
+            "width": "1200",
+            "height": "900",
+            "alt": "Multifunktionspalette TP20 2,2 m"
+          },
+          "specs": [
+            [
+              "Länge",
+              "2200 mm"
+            ],
+            [
+              "Gewicht",
+              "145 kg"
+            ]
+          ],
+          "texte": [],
+          "pdf": "",
+          "form": {
+            "typ": "order",
+            "slug": "zubehoer-10058-3",
+            "name": "Multifunktionspalette TP20 2,2 m",
+            "bild": "images/produkte/zubehoer-10058-3.webp",
+            "kat": "bauzaun"
+          }
+        },
+        {
+          "href": "../produkt/zubehoer-10059-5/",
+          "name": "Mobilzaun- Palette TP30 3.5m Vollprofil",
+          "kicker": "3500 mm · 121 kg",
+          "img": {
+            "src": "../images/produkte/zubehoer-10059-5.webp",
+            "srcset": "../images/produkte/zubehoer-10059-5-640.webp 640w, ../images/produkte/zubehoer-10059-5.webp 1200w",
+            "sizes": "(min-width: 800px) 30vw, 100vw",
+            "width": "1200",
+            "height": "900",
+            "alt": "Mobilzaun- Palette TP30 3.5m Vollprofil"
+          },
+          "specs": [
+            [
+              "Länge",
+              "3500 mm"
+            ],
+            [
+              "Gewicht",
+              "121 kg"
+            ]
+          ],
+          "texte": [
+            "Transportpalette TP30 – Volles Profil – von allen 4 Seiten befahrbar . Dies ist das Modell 10059.5 für die Lagerung und den Transport von 30 Zaunelementen mit der Länge 3,5m . Das Gewicht der Palette beträgt 121 kg."
+          ],
+          "pdf": "",
+          "form": {
+            "typ": "order",
+            "slug": "zubehoer-10059-5",
+            "name": "Mobilzaun- Palette TP30 3.5m Vollprofil",
+            "bild": "images/produkte/zubehoer-10059-5.webp",
+            "kat": "bauzaun"
+          }
+        },
+        {
+          "href": "../produkt/zubehoer-10059-7/",
+          "name": "Multifunktionspalette TP30",
+          "kicker": "3500 mm · 171 kg",
+          "img": {
+            "src": "../images/produkte/zubehoer-10059-7.webp",
+            "srcset": "../images/produkte/zubehoer-10059-7-640.webp 640w, ../images/produkte/zubehoer-10059-7.webp 1200w",
+            "sizes": "(min-width: 800px) 30vw, 100vw",
+            "width": "1200",
+            "height": "900",
+            "alt": "Multifunktionspalette TP30"
+          },
+          "specs": [
+            [
+              "Länge",
+              "3500 mm"
+            ],
+            [
+              "Gewicht",
+              "171 kg"
+            ]
+          ],
+          "texte": [
+            "30 Zaunfelder + 31 Bauzaunfüße + Verbindungsschellen in einer Palette Die 10059.7 ist eine multifunktionale Transportpalette, die für die Lagerung und den Transport von Zaunfeldern mit einer Länge von 3,5 m vorbereitet ist. Das Gewicht einer Palette beträgt 171 kg."
+          ],
+          "pdf": "",
+          "form": {
+            "typ": "order",
+            "slug": "zubehoer-10059-7",
+            "name": "Multifunktionspalette TP30",
+            "bild": "images/produkte/zubehoer-10059-7.webp",
+            "kat": "bauzaun"
+          }
+        },
+        {
+          "href": "../produkt/zubehoer-10062/",
+          "name": "Mobilzaun- Palette für Absperrgitter",
+          "kicker": "69 kg",
+          "img": {
+            "src": "../images/produkte/zubehoer-10062.webp",
+            "srcset": "../images/produkte/zubehoer-10062-640.webp 640w, ../images/produkte/zubehoer-10062.webp 1200w",
+            "sizes": "(min-width: 800px) 30vw, 100vw",
+            "width": "1200",
+            "height": "900",
+            "alt": "Mobilzaun- Palette für Absperrgitter"
+          },
+          "specs": [
+            [
+              "Gewicht",
+              "69 kg"
+            ]
+          ],
+          "texte": [
+            "Das Modell 10062 ist Transportgestell für die Lagerung und den Transport von 80-100 Absperrgittern. Das Gewicht der Palette beträgt 69 kg"
+          ],
+          "pdf": "",
+          "form": {
+            "typ": "order",
+            "slug": "zubehoer-10062",
+            "name": "Mobilzaun- Palette für Absperrgitter",
+            "bild": "images/produkte/zubehoer-10062.webp",
+            "kat": "bauzaun"
+          }
+        },
+        {
+          "href": "../produkt/zubehoer-10063/",
+          "name": "Mobilzaun- Palette TP30",
+          "kicker": "76 kg",
+          "img": {
+            "src": "../images/produkte/zubehoer-10063.webp",
+            "srcset": "../images/produkte/zubehoer-10063-640.webp 640w, ../images/produkte/zubehoer-10063.webp 1200w",
+            "sizes": "(min-width: 800px) 30vw, 100vw",
+            "width": "1200",
+            "height": "900",
+            "alt": "Mobilzaun- Palette TP30"
+          },
+          "specs": [
+            [
+              "Gewicht",
+              "76 kg"
+            ]
+          ],
+          "texte": [
+            "Transportpalette TP30, Modell 10063 für die Lagerung und den Transport von 30 Mobilzäunen mit einer Länge von 2,2m, Gewicht 76 kg."
+          ],
+          "pdf": "",
+          "form": {
+            "typ": "order",
+            "slug": "zubehoer-10063",
+            "name": "Mobilzaun- Palette TP30",
+            "bild": "images/produkte/zubehoer-10063.webp",
+            "kat": "bauzaun"
+          }
+        },
+        {
+          "href": "../produkt/zubehoer-10066/",
+          "name": "Bodenplatte 25x50",
+          "kicker": "11 kg",
+          "img": {
+            "src": "../images/produkte/zubehoer-10066.webp",
+            "srcset": "../images/produkte/zubehoer-10066-640.webp 640w, ../images/produkte/zubehoer-10066.webp 1200w",
+            "sizes": "(min-width: 800px) 30vw, 100vw",
+            "width": "1200",
+            "height": "900",
+            "alt": "Bodenplatte 25x50"
+          },
+          "specs": [
+            [
+              "Gewicht",
+              "11 kg"
+            ]
+          ],
+          "texte": [],
+          "pdf": "",
+          "form": {
+            "typ": "order",
+            "slug": "zubehoer-10066",
+            "name": "Bodenplatte 25x50",
+            "bild": "images/produkte/zubehoer-10066.webp",
+            "kat": "bauzaun"
+          }
+        },
+        {
+          "href": "../produkt/zubehoer-10072/",
+          "name": "Mobilzaun- Palette für Bühnengitter",
+          "kicker": "40 kg",
+          "img": {
+            "src": "../images/produkte/zubehoer-10072.webp",
+            "srcset": "../images/produkte/zubehoer-10072-640.webp 640w, ../images/produkte/zubehoer-10072.webp 1200w",
+            "sizes": "(min-width: 800px) 30vw, 100vw",
+            "width": "1200",
+            "height": "900",
+            "alt": "Mobilzaun- Palette für Bühnengitter"
+          },
+          "specs": [
+            [
+              "Gewicht",
+              "40 kg"
+            ]
+          ],
+          "texte": [
+            "Modell 10072 ist ein Transportgestell, die für die Lagerung und den Transport von Bühnenabsperrungen bestimmt ist. Das Gewicht der Palette beträgt 40 kg."
+          ],
+          "pdf": "",
+          "form": {
+            "typ": "order",
+            "slug": "zubehoer-10072",
+            "name": "Mobilzaun- Palette für Bühnengitter",
+            "bild": "images/produkte/zubehoer-10072.webp",
+            "kat": "bauzaun"
+          }
+        },
+        {
+          "href": "../produkt/zubehoer-10072-1/",
+          "name": "Mobilzaun- Palette für einen Polizeizaun",
+          "kicker": "40 kg",
+          "img": {
+            "src": "../images/produkte/zubehoer-10072-1.webp",
+            "srcset": "../images/produkte/zubehoer-10072-1-640.webp 640w, ../images/produkte/zubehoer-10072-1.webp 1200w",
+            "sizes": "(min-width: 800px) 30vw, 100vw",
+            "width": "1200",
+            "height": "900",
+            "alt": "Mobilzaun- Palette für einen Polizeizaun"
+          },
+          "specs": [
+            [
+              "Gewicht",
+              "40 kg"
+            ]
+          ],
+          "texte": [
+            "Das Modell 10072.1 ist ein Transportgestell, das für die Lagerung und den Transport klappbarer Polizeigitter bestimmt ist. Das Gewicht der Palette beträgt 40 kg."
+          ],
+          "pdf": "",
+          "form": {
+            "typ": "order",
+            "slug": "zubehoer-10072-1",
+            "name": "Mobilzaun- Palette für einen Polizeizaun",
+            "bild": "images/produkte/zubehoer-10072-1.webp",
+            "kat": "bauzaun"
+          }
+        },
+        {
+          "href": "../produkt/zubehoer-10072-2/",
+          "name": "Lagergestell für Bühnengitter, horizontal",
+          "kicker": "78 kg",
+          "img": {
+            "src": "../images/produkte/zubehoer-10072-2.webp",
+            "srcset": "../images/produkte/zubehoer-10072-2-640.webp 640w, ../images/produkte/zubehoer-10072-2.webp 1200w",
+            "sizes": "(min-width: 800px) 30vw, 100vw",
+            "width": "1200",
+            "height": "900",
+            "alt": "Lagergestell für Bühnengitter, horizontal"
+          },
+          "specs": [
+            [
+              "Gewicht",
+              "78 kg"
+            ]
+          ],
+          "texte": [],
+          "pdf": "",
+          "form": {
+            "typ": "order",
+            "slug": "zubehoer-10072-2",
+            "name": "Lagergestell für Bühnengitter, horizontal",
+            "bild": "images/produkte/zubehoer-10072-2.webp",
+            "kat": "bauzaun"
+          }
+        },
+        {
+          "href": "../produkt/zubehoer-10072-3/",
+          "name": "Mobilzaun-Palette für nicht klappbare Polizeigitter",
+          "kicker": "100 kg",
+          "img": {
+            "src": "../images/produkte/zubehoer-10072-3.webp",
+            "srcset": "../images/produkte/zubehoer-10072-3-640.webp 640w, ../images/produkte/zubehoer-10072-3.webp 1200w",
+            "sizes": "(min-width: 800px) 30vw, 100vw",
+            "width": "1200",
+            "height": "900",
+            "alt": "Mobilzaun-Palette für nicht klappbare Polizeigitter"
+          },
+          "specs": [
+            [
+              "Gewicht",
+              "100 kg"
+            ]
+          ],
+          "texte": [],
+          "pdf": "",
+          "form": {
+            "typ": "order",
+            "slug": "zubehoer-10072-3",
+            "name": "Mobilzaun-Palette für nicht klappbare Polizeigitter",
+            "bild": "images/produkte/zubehoer-10072-3.webp",
+            "kat": "bauzaun"
+          }
+        },
+        {
+          "href": "../produkt/zubehoer-10077/",
+          "name": "Ständer Holzbauzaun",
+          "kicker": "14,2 kg",
+          "img": {
+            "src": "../images/produkte/zubehoer-10077.webp",
+            "srcset": "../images/produkte/zubehoer-10077-640.webp 640w, ../images/produkte/zubehoer-10077.webp 1200w",
+            "sizes": "(min-width: 800px) 30vw, 100vw",
+            "width": "1200",
+            "height": "900",
+            "alt": "Ständer Holzbauzaun"
+          },
+          "specs": [
+            [
+              "Gewicht",
+              "14,2 kg"
+            ]
+          ],
+          "texte": [],
+          "pdf": "",
+          "form": {
+            "typ": "order",
+            "slug": "zubehoer-10077",
+            "name": "Ständer Holzbauzaun",
+            "bild": "images/produkte/zubehoer-10077.webp",
+            "kat": "bauzaun"
+          }
         }
       ]
     },
@@ -2106,7 +3112,36 @@
     {
       "id": "",
       "titel": "Schilder",
-      "kacheln": []
+      "kacheln": [
+        {
+          "href": "../produkt/schilderstand-10051-1/",
+          "name": "Verkehrszeichenständer",
+          "kicker": "135 kg",
+          "img": {
+            "src": "../images/produkte/schilderstand-10051-1.webp",
+            "srcset": "../images/produkte/schilderstand-10051-1-640.webp 640w, ../images/produkte/schilderstand-10051-1.webp 1200w",
+            "sizes": "(min-width: 800px) 30vw, 100vw",
+            "width": "1200",
+            "height": "900",
+            "alt": "Verkehrszeichenständer mit Haltern, darauf zwei Haltverbote und zwei Zusatzschilder"
+          },
+          "specs": [
+            [
+              "Gewicht",
+              "135 kg"
+            ]
+          ],
+          "texte": [],
+          "pdf": "",
+          "form": {
+            "typ": "order",
+            "slug": "schilderstand-10051-1",
+            "name": "Verkehrszeichenständer",
+            "bild": "images/produkte/schilderstand-10051-1.webp",
+            "kat": "verkehrssicherung"
+          }
+        }
+      ]
     },
     {
       "id": "",
@@ -2225,6 +3260,44 @@
             "slug": "schranke-10024-4",
             "name": "Leitbake hell RA1",
             "bild": "images/leitbake-hell.webp",
+            "kat": "verkehrssicherung"
+          }
+        },
+        {
+          "href": "../produkt/schranke-10024-5/",
+          "name": "Leitbake dunkel RA2",
+          "kicker": "2,7 kg",
+          "img": {
+            "src": "../images/produkte/schranke-10024-5.webp",
+            "srcset": "../images/produkte/schranke-10024-5-640.webp 640w, ../images/produkte/schranke-10024-5.webp 1200w",
+            "sizes": "(min-width: 800px) 30vw, 100vw",
+            "width": "1200",
+            "height": "900",
+            "alt": "Leitbake dunkel RA2"
+          },
+          "specs": [
+            [
+              "Das Paket",
+              "78"
+            ],
+            [
+              "Maße",
+              "1300mm x 310 mm"
+            ],
+            [
+              "Gewicht",
+              "2,7 kg"
+            ]
+          ],
+          "texte": [
+            "Die dunkle Verkehrsbake RA2, Modell 10024.5, ist eine alternative Version zum Model 10024.4 – mit der dunkleren reflektierender Folie RA2."
+          ],
+          "pdf": "",
+          "form": {
+            "typ": "order",
+            "slug": "schranke-10024-5",
+            "name": "Leitbake dunkel RA2",
+            "bild": "images/produkte/schranke-10024-5.webp",
             "kat": "verkehrssicherung"
           }
         }
@@ -2373,6 +3446,86 @@
             "slug": "absperrung-10041",
             "name": "Absperrgitter Nordic 2,5 × 1,1 m",
             "bild": "images/kk/absperrung-10041.webp",
+            "kat": "verkehrssicherung"
+          }
+        },
+        {
+          "href": "../produkt/absperrung-10023/",
+          "name": "Polizeigitter klappbar",
+          "kicker": "2100mm · 1100mm · 45kg",
+          "img": {
+            "src": "../images/produkte/absperrung-10023.webp",
+            "srcset": "../images/produkte/absperrung-10023-640.webp 640w, ../images/produkte/absperrung-10023.webp 1200w",
+            "sizes": "(min-width: 800px) 30vw, 100vw",
+            "width": "1200",
+            "height": "900",
+            "alt": "Polizeigitter klappbar"
+          },
+          "specs": [
+            [
+              "Länge",
+              "2100mm"
+            ],
+            [
+              "Höhe",
+              "1100mm"
+            ],
+            [
+              "Gewicht",
+              "45kg"
+            ]
+          ],
+          "texte": [
+            "Das Modell 10023 – Polizeigitter ist ein Zaun, der sehr häufig bei der Sicherung von städtischen Veranstaltungen, Versammlungen, Manifestationen und bei Massenveranstaltungen eingesetzt wird. Eine sehr robuste und stabile Schranke mit einem Gewicht von 45 kg, es funktioniert perfekt in allen Bedingungen."
+          ],
+          "pdf": "",
+          "form": {
+            "typ": "order",
+            "slug": "absperrung-10023",
+            "name": "Polizeigitter klappbar",
+            "bild": "images/produkte/absperrung-10023.webp",
+            "kat": "verkehrssicherung"
+          }
+        },
+        {
+          "href": "../produkt/absperrung-10064/",
+          "name": "Absperrgitter diagonal vollfeuerverzinkt",
+          "kicker": "45kg",
+          "img": {
+            "src": "../images/produkte/absperrung-10064.webp",
+            "srcset": "../images/produkte/absperrung-10064-640.webp 640w, ../images/produkte/absperrung-10064.webp 1200w",
+            "sizes": "(min-width: 800px) 30vw, 100vw",
+            "width": "1200",
+            "height": "900",
+            "alt": "Absperrgitter diagonal vollfeuerverzinkt"
+          },
+          "specs": [
+            [
+              "Maße",
+              "2400mm x 1100mm"
+            ],
+            [
+              "Gitter",
+              "draht 4.0 x 4.0"
+            ],
+            [
+              "Masche",
+              "50 x 50"
+            ],
+            [
+              "Gewicht",
+              "45kg"
+            ]
+          ],
+          "texte": [
+            "10064 ist ein bei unseren Kunden sehr beliebter diagonaler Trennzaun. Die Feuerverzinkung macht ihn extrem widerstandsfähig gegen die anspruchsvollsten Wetterbedingungen. Sein Gewicht beträgt 19,5 kg."
+          ],
+          "pdf": "",
+          "form": {
+            "typ": "order",
+            "slug": "absperrung-10064",
+            "name": "Absperrgitter diagonal vollfeuerverzinkt",
+            "bild": "images/produkte/absperrung-10064.webp",
             "kat": "verkehrssicherung"
           }
         }
@@ -2603,6 +3756,31 @@
             "bild": "images/kk/absperrung-10025-3.webp",
             "kat": "verkehrssicherung"
           }
+        },
+        {
+          "href": "../produkt/absperrung-10025-4/",
+          "name": "Eingangsschleusensystem",
+          "kicker": "",
+          "img": {
+            "src": "../images/produkte/absperrung-10025-4.webp",
+            "srcset": "../images/produkte/absperrung-10025-4-640.webp 640w, ../images/produkte/absperrung-10025-4.webp 1200w",
+            "sizes": "(min-width: 800px) 30vw, 100vw",
+            "width": "1200",
+            "height": "900",
+            "alt": "Eingangsschleusensystem"
+          },
+          "specs": [],
+          "texte": [
+            "1 Set = 6 x Seitenteil / 4 x Schiene / 2 x Kopfteil beiderseits 2 Gänge, 1 Zwischengang Das Modell 10025.4 ist eines der markantesten Elemente der von KK Service angebotenen Absperrsysteme. Es sind unsere Absperrsysteme, die sehr oft bei großen Massenveranstaltungen, Konzerten und Festivals die Teilnehmer begleiten und die Verkehrsströme zu den Kassen/Eingängen entsprechend ordnen."
+          ],
+          "pdf": "",
+          "form": {
+            "typ": "order",
+            "slug": "absperrung-10025-4",
+            "name": "Eingangsschleusensystem",
+            "bild": "images/produkte/absperrung-10025-4.webp",
+            "kat": "verkehrssicherung"
+          }
         }
       ]
     },
@@ -2696,11 +3874,6 @@
           }
         }
       ]
-    },
-    {
-      "id": "anhaenger",
-      "titel": "Anhänger",
-      "kacheln": []
     }
   ],
   "seiten": {
@@ -5268,48 +6441,6 @@
         "../../js/bestellen.js"
       ]
     },
-    "produkt/fahrzeugtransporter/index.html": {
-      "title": "Fahrzeugtransporter – AMK Engelhardt",
-      "description": "Fahrzeugtransporter",
-      "h1": "Fahrzeugtransporter",
-      "lead": [
-        "Transporter, wenn ein Fahrzeug auf der Ladefläche steht."
-      ],
-      "preis": "Preis auf Anfrage",
-      "crumbs": [
-        "Start",
-        "Kaufen",
-        "Fahrzeugtransporter"
-      ],
-      "img": {
-        "src": "../../images/fahrzeugtransporter.webp",
-        "srcset": "../../images/fahrzeugtransporter.webp 800w",
-        "sizes": "(min-width: 800px) 46vw, 100vw",
-        "width": "800",
-        "height": "534",
-        "alt": "Kippbarer Autotransporter mit einem Pkw auf der Ladefläche"
-      },
-      "specs": [],
-      "texte": [],
-      "pdf": "",
-      "form": {
-        "typ": "order",
-        "slug": "fahrzeugtransporter",
-        "name": "Fahrzeugtransporter",
-        "bild": "images/fahrzeugtransporter.webp",
-        "kat": "anhaenger"
-      },
-      "skripte": [
-        "../../js/nav.js?v=an",
-        "../../js/merkzettel.js",
-        "../../js/zeitraum.js",
-        "../../js/galerie.js?v=af",
-        "../../js/kauf-store.js?v=au",
-        "../../js/kauf-auswahl.js?v=at",
-        "../../js/produkt.js?v=ag",
-        "../../js/bestellen.js"
-      ]
-    },
     "produkt/fuss-10004/index.html": {
       "title": "Kunststofffuß leicht – AMK Engelhardt",
       "description": "17 kg",
@@ -5506,174 +6637,6 @@
         "../../js/bestellen.js"
       ]
     },
-    "produkt/hochlader/index.html": {
-      "title": "Hochlader – AMK Engelhardt",
-      "description": "Hochlader",
-      "h1": "Hochlader",
-      "lead": [
-        "Offener Anhänger mit Bordwänden."
-      ],
-      "preis": "Preis auf Anfrage",
-      "crumbs": [
-        "Start",
-        "Kaufen",
-        "Hochlader"
-      ],
-      "img": {
-        "src": "../../images/anhaenger-offen.webp",
-        "srcset": "../../images/anhaenger-offen.webp 720w",
-        "sizes": "(min-width: 800px) 46vw, 100vw",
-        "width": "720",
-        "height": "481",
-        "alt": "Offener Hochlader mit Bordwänden"
-      },
-      "specs": [],
-      "texte": [],
-      "pdf": "",
-      "form": {
-        "typ": "order",
-        "slug": "hochlader",
-        "name": "Hochlader",
-        "bild": "images/anhaenger-offen.webp",
-        "kat": "anhaenger"
-      },
-      "skripte": [
-        "../../js/nav.js?v=an",
-        "../../js/merkzettel.js",
-        "../../js/zeitraum.js",
-        "../../js/galerie.js?v=af",
-        "../../js/kauf-store.js?v=au",
-        "../../js/kauf-auswahl.js?v=at",
-        "../../js/produkt.js?v=ag",
-        "../../js/bestellen.js"
-      ]
-    },
-    "produkt/kofferanhaenger/index.html": {
-      "title": "Kofferanhänger – AMK Engelhardt",
-      "description": "Kofferanhänger",
-      "h1": "Kofferanhänger",
-      "lead": [
-        "Geschlossener Kofferanhänger."
-      ],
-      "preis": "Preis auf Anfrage",
-      "crumbs": [
-        "Start",
-        "Kaufen",
-        "Kofferanhänger"
-      ],
-      "img": {
-        "src": "../../images/kofferanhaenger.webp",
-        "srcset": "../../images/kofferanhaenger.webp 800w",
-        "sizes": "(min-width: 800px) 46vw, 100vw",
-        "width": "800",
-        "height": "534",
-        "alt": "Geschlossener Kofferanhänger"
-      },
-      "specs": [],
-      "texte": [],
-      "pdf": "",
-      "form": {
-        "typ": "order",
-        "slug": "kofferanhaenger",
-        "name": "Kofferanhänger",
-        "bild": "images/kofferanhaenger.webp",
-        "kat": "anhaenger"
-      },
-      "skripte": [
-        "../../js/nav.js?v=an",
-        "../../js/merkzettel.js",
-        "../../js/zeitraum.js",
-        "../../js/galerie.js?v=af",
-        "../../js/kauf-store.js?v=au",
-        "../../js/kauf-auswahl.js?v=at",
-        "../../js/produkt.js?v=ag",
-        "../../js/bestellen.js"
-      ]
-    },
-    "produkt/kuehlanhaenger/index.html": {
-      "title": "Kühlanhänger – AMK Engelhardt",
-      "description": "Kühlanhänger",
-      "h1": "Kühlanhänger",
-      "lead": [
-        "Kühlanhänger für Events."
-      ],
-      "preis": "Preis auf Anfrage",
-      "crumbs": [
-        "Start",
-        "Kaufen",
-        "Kühlanhänger"
-      ],
-      "img": {
-        "src": "../../images/kuehlanhaenger-13.webp",
-        "srcset": "../../images/kuehlanhaenger-13.webp 540w",
-        "sizes": "(min-width: 800px) 46vw, 100vw",
-        "width": "540",
-        "height": "405",
-        "alt": "Einachsiger Kühlanhänger mit Kühlaggregat über der Tür"
-      },
-      "specs": [],
-      "texte": [],
-      "pdf": "",
-      "form": {
-        "typ": "order",
-        "slug": "kuehlanhaenger",
-        "name": "Kühlanhänger",
-        "bild": "images/kuehlanhaenger-13.webp",
-        "kat": "anhaenger"
-      },
-      "skripte": [
-        "../../js/nav.js?v=an",
-        "../../js/merkzettel.js",
-        "../../js/zeitraum.js",
-        "../../js/galerie.js?v=af",
-        "../../js/kauf-store.js?v=au",
-        "../../js/kauf-auswahl.js?v=at",
-        "../../js/produkt.js?v=ag",
-        "../../js/bestellen.js"
-      ]
-    },
-    "produkt/kuehlanhaenger-events/index.html": {
-      "title": "Kühlanhänger für Events – AMK Engelhardt",
-      "description": "Kühlanhänger für Events",
-      "h1": "Kühlanhänger für Events",
-      "lead": [
-        "Kühlanhänger für Märkte und Feiern."
-      ],
-      "preis": "Preis auf Anfrage",
-      "crumbs": [
-        "Start",
-        "Kaufen",
-        "Kühlanhänger für Events"
-      ],
-      "img": {
-        "src": "../../images/kuehlanhaenger-13.webp",
-        "srcset": "../../images/kuehlanhaenger-13.webp 540w",
-        "sizes": "(min-width: 800px) 46vw, 100vw",
-        "width": "540",
-        "height": "405",
-        "alt": "Einachsiger Kühlanhänger mit Kühlaggregat über der Tür"
-      },
-      "specs": [],
-      "texte": [],
-      "pdf": "",
-      "form": {
-        "typ": "order",
-        "slug": "kuehlanhaenger-events",
-        "name": "Kühlanhänger für Events",
-        "bild": "images/kuehlanhaenger-13.webp",
-        "kat": "anhaenger"
-      },
-      "skripte": [
-        "../../js/nav.js?v=an",
-        "../../js/merkzettel.js",
-        "../../js/zeitraum.js",
-        "../../js/galerie.js?v=af",
-        "../../js/kauf-store.js?v=au",
-        "../../js/kauf-auswahl.js?v=at",
-        "../../js/produkt.js?v=ag",
-        "../../js/bestellen.js"
-      ]
-    },
     "produkt/plane-10012/index.html": {
       "title": "Sichtschutzplane – AMK Engelhardt",
       "description": "Sichtschutzplane",
@@ -5709,994 +6672,6 @@
         "name": "Sichtschutzplane",
         "bild": "images/bauzaun-plane.webp",
         "kat": "bauzaun"
-      },
-      "skripte": [
-        "../../js/nav.js?v=an",
-        "../../js/merkzettel.js",
-        "../../js/zeitraum.js",
-        "../../js/galerie.js?v=af",
-        "../../js/kauf-store.js?v=au",
-        "../../js/kauf-auswahl.js?v=at",
-        "../../js/produkt.js?v=ag",
-        "../../js/bestellen.js"
-      ]
-    },
-    "produkt/planenanhaenger/index.html": {
-      "title": "Planenanhänger – AMK Engelhardt",
-      "description": "Planenanhänger",
-      "h1": "Planenanhänger",
-      "lead": [
-        "Anhänger mit Plane über der Ladefläche."
-      ],
-      "preis": "Preis auf Anfrage",
-      "crumbs": [
-        "Start",
-        "Kaufen",
-        "Planenanhänger"
-      ],
-      "img": {
-        "src": "../../images/anhaenger-plane.webp",
-        "srcset": "../../images/anhaenger-plane.webp 2440w",
-        "sizes": "(min-width: 800px) 46vw, 100vw",
-        "width": "2440",
-        "height": "1580",
-        "alt": "Einachsiger Anhänger mit grauer Plane"
-      },
-      "specs": [],
-      "texte": [],
-      "pdf": "",
-      "form": {
-        "typ": "order",
-        "slug": "planenanhaenger",
-        "name": "Planenanhänger",
-        "bild": "images/anhaenger-plane.webp",
-        "kat": "anhaenger"
-      },
-      "skripte": [
-        "../../js/nav.js?v=an",
-        "../../js/merkzettel.js",
-        "../../js/zeitraum.js",
-        "../../js/galerie.js?v=af",
-        "../../js/kauf-store.js?v=au",
-        "../../js/kauf-auswahl.js?v=at",
-        "../../js/produkt.js?v=ag",
-        "../../js/bestellen.js"
-      ]
-    },
-    "produkt/schild-z120/index.html": {
-      "title": "Z 120 Verengte Fahrbahn – AMK Engelhardt",
-      "description": "Gefahrzeichen",
-      "h1": "Z 120 Verengte Fahrbahn",
-      "lead": [
-        "Gefahrzeichen"
-      ],
-      "preis": "Preis auf Anfrage",
-      "crumbs": [
-        "Start",
-        "Kaufen",
-        "Verkehrsabsicherung & Schilder",
-        "Z 120 Verengte Fahrbahn"
-      ],
-      "img": {
-        "src": "../../images/schilder/z120.svg",
-        "srcset": "",
-        "sizes": "",
-        "width": "200",
-        "height": "200",
-        "alt": "Z 120 Verengte Fahrbahn"
-      },
-      "specs": [],
-      "texte": [],
-      "pdf": "",
-      "form": {
-        "typ": "order",
-        "slug": "schild:z120",
-        "name": "Z 120 Verengte Fahrbahn",
-        "bild": "images/schilder/z120.svg",
-        "kat": "verkehrssicherung"
-      },
-      "skripte": [
-        "../../js/nav.js?v=an",
-        "../../js/merkzettel.js",
-        "../../js/zeitraum.js",
-        "../../js/galerie.js?v=af",
-        "../../js/kauf-store.js?v=au",
-        "../../js/kauf-auswahl.js?v=at",
-        "../../js/produkt.js?v=ag",
-        "../../js/bestellen.js"
-      ]
-    },
-    "produkt/schild-z121-10/index.html": {
-      "title": "Z 121-10 Einseitig verengte Fahrbahn, rechts – AMK Engelhardt",
-      "description": "Gefahrzeichen",
-      "h1": "Z 121-10 Einseitig verengte Fahrbahn, rechts",
-      "lead": [
-        "Gefahrzeichen"
-      ],
-      "preis": "Preis auf Anfrage",
-      "crumbs": [
-        "Start",
-        "Kaufen",
-        "Verkehrsabsicherung & Schilder",
-        "Z 121-10 Einseitig verengte Fahrbahn, rechts"
-      ],
-      "img": {
-        "src": "../../images/schilder/z121-10.svg",
-        "srcset": "",
-        "sizes": "",
-        "width": "200",
-        "height": "200",
-        "alt": "Z 121-10 Einseitig verengte Fahrbahn, rechts"
-      },
-      "specs": [],
-      "texte": [],
-      "pdf": "",
-      "form": {
-        "typ": "order",
-        "slug": "schild:z121-10",
-        "name": "Z 121-10 Einseitig verengte Fahrbahn, rechts",
-        "bild": "images/schilder/z121-10.svg",
-        "kat": "verkehrssicherung"
-      },
-      "skripte": [
-        "../../js/nav.js?v=an",
-        "../../js/merkzettel.js",
-        "../../js/zeitraum.js",
-        "../../js/galerie.js?v=af",
-        "../../js/kauf-store.js?v=au",
-        "../../js/kauf-auswahl.js?v=at",
-        "../../js/produkt.js?v=ag",
-        "../../js/bestellen.js"
-      ]
-    },
-    "produkt/schild-z121-20/index.html": {
-      "title": "Z 121-20 Einseitig verengte Fahrbahn, links – AMK Engelhardt",
-      "description": "Gefahrzeichen",
-      "h1": "Z 121-20 Einseitig verengte Fahrbahn, links",
-      "lead": [
-        "Gefahrzeichen"
-      ],
-      "preis": "Preis auf Anfrage",
-      "crumbs": [
-        "Start",
-        "Kaufen",
-        "Verkehrsabsicherung & Schilder",
-        "Z 121-20 Einseitig verengte Fahrbahn, links"
-      ],
-      "img": {
-        "src": "../../images/schilder/z121-20.svg",
-        "srcset": "",
-        "sizes": "",
-        "width": "200",
-        "height": "200",
-        "alt": "Z 121-20 Einseitig verengte Fahrbahn, links"
-      },
-      "specs": [],
-      "texte": [],
-      "pdf": "",
-      "form": {
-        "typ": "order",
-        "slug": "schild:z121-20",
-        "name": "Z 121-20 Einseitig verengte Fahrbahn, links",
-        "bild": "images/schilder/z121-20.svg",
-        "kat": "verkehrssicherung"
-      },
-      "skripte": [
-        "../../js/nav.js?v=an",
-        "../../js/merkzettel.js",
-        "../../js/zeitraum.js",
-        "../../js/galerie.js?v=af",
-        "../../js/kauf-store.js?v=au",
-        "../../js/kauf-auswahl.js?v=at",
-        "../../js/produkt.js?v=ag",
-        "../../js/bestellen.js"
-      ]
-    },
-    "produkt/schild-z123/index.html": {
-      "title": "Z 123 Arbeitsstelle – AMK Engelhardt",
-      "description": "Gefahrzeichen",
-      "h1": "Z 123 Arbeitsstelle",
-      "lead": [
-        "Gefahrzeichen"
-      ],
-      "preis": "Preis auf Anfrage",
-      "crumbs": [
-        "Start",
-        "Kaufen",
-        "Verkehrsabsicherung & Schilder",
-        "Z 123 Arbeitsstelle"
-      ],
-      "img": {
-        "src": "../../images/schilder/z123.svg",
-        "srcset": "",
-        "sizes": "",
-        "width": "200",
-        "height": "200",
-        "alt": "Z 123 Arbeitsstelle"
-      },
-      "specs": [],
-      "texte": [],
-      "pdf": "",
-      "form": {
-        "typ": "order",
-        "slug": "schild:z123",
-        "name": "Z 123 Arbeitsstelle",
-        "bild": "images/schilder/z123.svg",
-        "kat": "verkehrssicherung"
-      },
-      "skripte": [
-        "../../js/nav.js?v=an",
-        "../../js/merkzettel.js",
-        "../../js/zeitraum.js",
-        "../../js/galerie.js?v=af",
-        "../../js/kauf-store.js?v=au",
-        "../../js/kauf-auswahl.js?v=at",
-        "../../js/produkt.js?v=ag",
-        "../../js/bestellen.js"
-      ]
-    },
-    "produkt/schild-z208/index.html": {
-      "title": "Z 208 Dem Gegenverkehr Vorrang gewähren – AMK Engelhardt",
-      "description": "Vorschriftzeichen",
-      "h1": "Z 208 Dem Gegenverkehr Vorrang gewähren",
-      "lead": [
-        "Vorschriftzeichen"
-      ],
-      "preis": "Preis auf Anfrage",
-      "crumbs": [
-        "Start",
-        "Kaufen",
-        "Verkehrsabsicherung & Schilder",
-        "Z 208 Dem Gegenverkehr Vorrang gewähren"
-      ],
-      "img": {
-        "src": "../../images/schilder/z208.svg",
-        "srcset": "",
-        "sizes": "",
-        "width": "200",
-        "height": "200",
-        "alt": "Z 208 Dem Gegenverkehr Vorrang gewähren"
-      },
-      "specs": [],
-      "texte": [],
-      "pdf": "",
-      "form": {
-        "typ": "order",
-        "slug": "schild:z208",
-        "name": "Z 208 Dem Gegenverkehr Vorrang gewähren",
-        "bild": "images/schilder/z208.svg",
-        "kat": "verkehrssicherung"
-      },
-      "skripte": [
-        "../../js/nav.js?v=an",
-        "../../js/merkzettel.js",
-        "../../js/zeitraum.js",
-        "../../js/galerie.js?v=af",
-        "../../js/kauf-store.js?v=au",
-        "../../js/kauf-auswahl.js?v=at",
-        "../../js/produkt.js?v=ag",
-        "../../js/bestellen.js"
-      ]
-    },
-    "produkt/schild-z222/index.html": {
-      "title": "Z 222 Rechts vorbei – AMK Engelhardt",
-      "description": "Vorschriftzeichen",
-      "h1": "Z 222 Rechts vorbei",
-      "lead": [
-        "Vorschriftzeichen"
-      ],
-      "preis": "Preis auf Anfrage",
-      "crumbs": [
-        "Start",
-        "Kaufen",
-        "Verkehrsabsicherung & Schilder",
-        "Z 222 Rechts vorbei"
-      ],
-      "img": {
-        "src": "../../images/schilder/z222.svg",
-        "srcset": "",
-        "sizes": "",
-        "width": "200",
-        "height": "200",
-        "alt": "Z 222 Rechts vorbei"
-      },
-      "specs": [],
-      "texte": [],
-      "pdf": "",
-      "form": {
-        "typ": "order",
-        "slug": "schild:z222",
-        "name": "Z 222 Rechts vorbei",
-        "bild": "images/schilder/z222.svg",
-        "kat": "verkehrssicherung"
-      },
-      "skripte": [
-        "../../js/nav.js?v=an",
-        "../../js/merkzettel.js",
-        "../../js/zeitraum.js",
-        "../../js/galerie.js?v=af",
-        "../../js/kauf-store.js?v=au",
-        "../../js/kauf-auswahl.js?v=at",
-        "../../js/produkt.js?v=ag",
-        "../../js/bestellen.js"
-      ]
-    },
-    "produkt/schild-z250/index.html": {
-      "title": "Z 250 Verbot für Fahrzeuge aller Art – AMK Engelhardt",
-      "description": "Vorschriftzeichen",
-      "h1": "Z 250 Verbot für Fahrzeuge aller Art",
-      "lead": [
-        "Vorschriftzeichen"
-      ],
-      "preis": "Preis auf Anfrage",
-      "crumbs": [
-        "Start",
-        "Kaufen",
-        "Verkehrsabsicherung & Schilder",
-        "Z 250 Verbot für Fahrzeuge aller Art"
-      ],
-      "img": {
-        "src": "../../images/schilder/z250.svg",
-        "srcset": "",
-        "sizes": "",
-        "width": "200",
-        "height": "200",
-        "alt": "Z 250 Verbot für Fahrzeuge aller Art"
-      },
-      "specs": [],
-      "texte": [],
-      "pdf": "",
-      "form": {
-        "typ": "order",
-        "slug": "schild:z250",
-        "name": "Z 250 Verbot für Fahrzeuge aller Art",
-        "bild": "images/schilder/z250.svg",
-        "kat": "verkehrssicherung"
-      },
-      "skripte": [
-        "../../js/nav.js?v=an",
-        "../../js/merkzettel.js",
-        "../../js/zeitraum.js",
-        "../../js/galerie.js?v=af",
-        "../../js/kauf-store.js?v=au",
-        "../../js/kauf-auswahl.js?v=at",
-        "../../js/produkt.js?v=ag",
-        "../../js/bestellen.js"
-      ]
-    },
-    "produkt/schild-z255/index.html": {
-      "title": "Z 255 Verbot für Krafträder – AMK Engelhardt",
-      "description": "Vorschriftzeichen",
-      "h1": "Z 255 Verbot für Krafträder",
-      "lead": [
-        "Vorschriftzeichen"
-      ],
-      "preis": "Preis auf Anfrage",
-      "crumbs": [
-        "Start",
-        "Kaufen",
-        "Verkehrsabsicherung & Schilder",
-        "Z 255 Verbot für Krafträder"
-      ],
-      "img": {
-        "src": "../../images/schilder/z255.svg",
-        "srcset": "",
-        "sizes": "",
-        "width": "200",
-        "height": "200",
-        "alt": "Z 255 Verbot für Krafträder"
-      },
-      "specs": [],
-      "texte": [],
-      "pdf": "",
-      "form": {
-        "typ": "order",
-        "slug": "schild:z255",
-        "name": "Z 255 Verbot für Krafträder",
-        "bild": "images/schilder/z255.svg",
-        "kat": "verkehrssicherung"
-      },
-      "skripte": [
-        "../../js/nav.js?v=an",
-        "../../js/merkzettel.js",
-        "../../js/zeitraum.js",
-        "../../js/galerie.js?v=af",
-        "../../js/kauf-store.js?v=au",
-        "../../js/kauf-auswahl.js?v=at",
-        "../../js/produkt.js?v=ag",
-        "../../js/bestellen.js"
-      ]
-    },
-    "produkt/schild-z259/index.html": {
-      "title": "Z 259 Verbot für Fußgänger – AMK Engelhardt",
-      "description": "Vorschriftzeichen",
-      "h1": "Z 259 Verbot für Fußgänger",
-      "lead": [
-        "Vorschriftzeichen"
-      ],
-      "preis": "Preis auf Anfrage",
-      "crumbs": [
-        "Start",
-        "Kaufen",
-        "Verkehrsabsicherung & Schilder",
-        "Z 259 Verbot für Fußgänger"
-      ],
-      "img": {
-        "src": "../../images/schilder/z259.svg",
-        "srcset": "",
-        "sizes": "",
-        "width": "200",
-        "height": "200",
-        "alt": "Z 259 Verbot für Fußgänger"
-      },
-      "specs": [],
-      "texte": [],
-      "pdf": "",
-      "form": {
-        "typ": "order",
-        "slug": "schild:z259",
-        "name": "Z 259 Verbot für Fußgänger",
-        "bild": "images/schilder/z259.svg",
-        "kat": "verkehrssicherung"
-      },
-      "skripte": [
-        "../../js/nav.js?v=an",
-        "../../js/merkzettel.js",
-        "../../js/zeitraum.js",
-        "../../js/galerie.js?v=af",
-        "../../js/kauf-store.js?v=au",
-        "../../js/kauf-auswahl.js?v=at",
-        "../../js/produkt.js?v=ag",
-        "../../js/bestellen.js"
-      ]
-    },
-    "produkt/schild-z267/index.html": {
-      "title": "Z 267 Verbot der Einfahrt – AMK Engelhardt",
-      "description": "Vorschriftzeichen",
-      "h1": "Z 267 Verbot der Einfahrt",
-      "lead": [
-        "Vorschriftzeichen"
-      ],
-      "preis": "Preis auf Anfrage",
-      "crumbs": [
-        "Start",
-        "Kaufen",
-        "Verkehrsabsicherung & Schilder",
-        "Z 267 Verbot der Einfahrt"
-      ],
-      "img": {
-        "src": "../../images/schilder/z267.svg",
-        "srcset": "",
-        "sizes": "",
-        "width": "200",
-        "height": "200",
-        "alt": "Z 267 Verbot der Einfahrt"
-      },
-      "specs": [],
-      "texte": [],
-      "pdf": "",
-      "form": {
-        "typ": "order",
-        "slug": "schild:z267",
-        "name": "Z 267 Verbot der Einfahrt",
-        "bild": "images/schilder/z267.svg",
-        "kat": "verkehrssicherung"
-      },
-      "skripte": [
-        "../../js/nav.js?v=an",
-        "../../js/merkzettel.js",
-        "../../js/zeitraum.js",
-        "../../js/galerie.js?v=af",
-        "../../js/kauf-store.js?v=au",
-        "../../js/kauf-auswahl.js?v=at",
-        "../../js/produkt.js?v=ag",
-        "../../js/bestellen.js"
-      ]
-    },
-    "produkt/schild-z274-30/index.html": {
-      "title": "Z 274-30 Zulässige Höchstgeschwindigkeit 30 – AMK Engelhardt",
-      "description": "Vorschriftzeichen",
-      "h1": "Z 274-30 Zulässige Höchstgeschwindigkeit 30",
-      "lead": [
-        "Vorschriftzeichen"
-      ],
-      "preis": "Preis auf Anfrage",
-      "crumbs": [
-        "Start",
-        "Kaufen",
-        "Verkehrsabsicherung & Schilder",
-        "Z 274-30 Zulässige Höchstgeschwindigkeit 30"
-      ],
-      "img": {
-        "src": "../../images/schilder/z274-30.svg",
-        "srcset": "",
-        "sizes": "",
-        "width": "200",
-        "height": "200",
-        "alt": "Z 274-30 Zulässige Höchstgeschwindigkeit 30"
-      },
-      "specs": [],
-      "texte": [],
-      "pdf": "",
-      "form": {
-        "typ": "order",
-        "slug": "schild:z274-30",
-        "name": "Z 274-30 Zulässige Höchstgeschwindigkeit 30",
-        "bild": "images/schilder/z274-30.svg",
-        "kat": "verkehrssicherung"
-      },
-      "skripte": [
-        "../../js/nav.js?v=an",
-        "../../js/merkzettel.js",
-        "../../js/zeitraum.js",
-        "../../js/galerie.js?v=af",
-        "../../js/kauf-store.js?v=au",
-        "../../js/kauf-auswahl.js?v=at",
-        "../../js/produkt.js?v=ag",
-        "../../js/bestellen.js"
-      ]
-    },
-    "produkt/schild-z274-50/index.html": {
-      "title": "Z 274-50 Zulässige Höchstgeschwindigkeit 50 – AMK Engelhardt",
-      "description": "Vorschriftzeichen",
-      "h1": "Z 274-50 Zulässige Höchstgeschwindigkeit 50",
-      "lead": [
-        "Vorschriftzeichen"
-      ],
-      "preis": "Preis auf Anfrage",
-      "crumbs": [
-        "Start",
-        "Kaufen",
-        "Verkehrsabsicherung & Schilder",
-        "Z 274-50 Zulässige Höchstgeschwindigkeit 50"
-      ],
-      "img": {
-        "src": "../../images/schilder/z274-50.svg",
-        "srcset": "",
-        "sizes": "",
-        "width": "200",
-        "height": "200",
-        "alt": "Z 274-50 Zulässige Höchstgeschwindigkeit 50"
-      },
-      "specs": [],
-      "texte": [],
-      "pdf": "",
-      "form": {
-        "typ": "order",
-        "slug": "schild:z274-50",
-        "name": "Z 274-50 Zulässige Höchstgeschwindigkeit 50",
-        "bild": "images/schilder/z274-50.svg",
-        "kat": "verkehrssicherung"
-      },
-      "skripte": [
-        "../../js/nav.js?v=an",
-        "../../js/merkzettel.js",
-        "../../js/zeitraum.js",
-        "../../js/galerie.js?v=af",
-        "../../js/kauf-store.js?v=au",
-        "../../js/kauf-auswahl.js?v=at",
-        "../../js/produkt.js?v=ag",
-        "../../js/bestellen.js"
-      ]
-    },
-    "produkt/schild-z274-70/index.html": {
-      "title": "Z 274-70 Zulässige Höchstgeschwindigkeit 70 – AMK Engelhardt",
-      "description": "Vorschriftzeichen",
-      "h1": "Z 274-70 Zulässige Höchstgeschwindigkeit 70",
-      "lead": [
-        "Vorschriftzeichen"
-      ],
-      "preis": "Preis auf Anfrage",
-      "crumbs": [
-        "Start",
-        "Kaufen",
-        "Verkehrsabsicherung & Schilder",
-        "Z 274-70 Zulässige Höchstgeschwindigkeit 70"
-      ],
-      "img": {
-        "src": "../../images/schilder/z274-70.svg",
-        "srcset": "",
-        "sizes": "",
-        "width": "200",
-        "height": "200",
-        "alt": "Z 274-70 Zulässige Höchstgeschwindigkeit 70"
-      },
-      "specs": [],
-      "texte": [],
-      "pdf": "",
-      "form": {
-        "typ": "order",
-        "slug": "schild:z274-70",
-        "name": "Z 274-70 Zulässige Höchstgeschwindigkeit 70",
-        "bild": "images/schilder/z274-70.svg",
-        "kat": "verkehrssicherung"
-      },
-      "skripte": [
-        "../../js/nav.js?v=an",
-        "../../js/merkzettel.js",
-        "../../js/zeitraum.js",
-        "../../js/galerie.js?v=af",
-        "../../js/kauf-store.js?v=au",
-        "../../js/kauf-auswahl.js?v=at",
-        "../../js/produkt.js?v=ag",
-        "../../js/bestellen.js"
-      ]
-    },
-    "produkt/schild-z276/index.html": {
-      "title": "Z 276 Überholverbot – AMK Engelhardt",
-      "description": "Vorschriftzeichen",
-      "h1": "Z 276 Überholverbot",
-      "lead": [
-        "Vorschriftzeichen"
-      ],
-      "preis": "Preis auf Anfrage",
-      "crumbs": [
-        "Start",
-        "Kaufen",
-        "Verkehrsabsicherung & Schilder",
-        "Z 276 Überholverbot"
-      ],
-      "img": {
-        "src": "../../images/schilder/z276.svg",
-        "srcset": "",
-        "sizes": "",
-        "width": "200",
-        "height": "200",
-        "alt": "Z 276 Überholverbot"
-      },
-      "specs": [],
-      "texte": [],
-      "pdf": "",
-      "form": {
-        "typ": "order",
-        "slug": "schild:z276",
-        "name": "Z 276 Überholverbot",
-        "bild": "images/schilder/z276.svg",
-        "kat": "verkehrssicherung"
-      },
-      "skripte": [
-        "../../js/nav.js?v=an",
-        "../../js/merkzettel.js",
-        "../../js/zeitraum.js",
-        "../../js/galerie.js?v=af",
-        "../../js/kauf-store.js?v=au",
-        "../../js/kauf-auswahl.js?v=at",
-        "../../js/produkt.js?v=ag",
-        "../../js/bestellen.js"
-      ]
-    },
-    "produkt/schild-z283/index.html": {
-      "title": "Z 283 Absolutes Haltverbot – AMK Engelhardt",
-      "description": "Vorschriftzeichen",
-      "h1": "Z 283 Absolutes Haltverbot",
-      "lead": [
-        "Vorschriftzeichen"
-      ],
-      "preis": "Preis auf Anfrage",
-      "crumbs": [
-        "Start",
-        "Kaufen",
-        "Verkehrsabsicherung & Schilder",
-        "Z 283 Absolutes Haltverbot"
-      ],
-      "img": {
-        "src": "../../images/schilder/z283.svg",
-        "srcset": "",
-        "sizes": "",
-        "width": "200",
-        "height": "200",
-        "alt": "Z 283 Absolutes Haltverbot"
-      },
-      "specs": [],
-      "texte": [],
-      "pdf": "",
-      "form": {
-        "typ": "order",
-        "slug": "schild:z283",
-        "name": "Z 283 Absolutes Haltverbot",
-        "bild": "images/schilder/z283.svg",
-        "kat": "verkehrssicherung"
-      },
-      "skripte": [
-        "../../js/nav.js?v=an",
-        "../../js/merkzettel.js",
-        "../../js/zeitraum.js",
-        "../../js/galerie.js?v=af",
-        "../../js/kauf-store.js?v=au",
-        "../../js/kauf-auswahl.js?v=at",
-        "../../js/produkt.js?v=ag",
-        "../../js/bestellen.js"
-      ]
-    },
-    "produkt/schild-z286/index.html": {
-      "title": "Z 286 Eingeschränktes Haltverbot – AMK Engelhardt",
-      "description": "Vorschriftzeichen",
-      "h1": "Z 286 Eingeschränktes Haltverbot",
-      "lead": [
-        "Vorschriftzeichen"
-      ],
-      "preis": "Preis auf Anfrage",
-      "crumbs": [
-        "Start",
-        "Kaufen",
-        "Verkehrsabsicherung & Schilder",
-        "Z 286 Eingeschränktes Haltverbot"
-      ],
-      "img": {
-        "src": "../../images/schilder/z286.svg",
-        "srcset": "",
-        "sizes": "",
-        "width": "200",
-        "height": "200",
-        "alt": "Z 286 Eingeschränktes Haltverbot"
-      },
-      "specs": [],
-      "texte": [],
-      "pdf": "",
-      "form": {
-        "typ": "order",
-        "slug": "schild:z286",
-        "name": "Z 286 Eingeschränktes Haltverbot",
-        "bild": "images/schilder/z286.svg",
-        "kat": "verkehrssicherung"
-      },
-      "skripte": [
-        "../../js/nav.js?v=an",
-        "../../js/merkzettel.js",
-        "../../js/zeitraum.js",
-        "../../js/galerie.js?v=af",
-        "../../js/kauf-store.js?v=au",
-        "../../js/kauf-auswahl.js?v=at",
-        "../../js/produkt.js?v=ag",
-        "../../js/bestellen.js"
-      ]
-    },
-    "produkt/schild-z308/index.html": {
-      "title": "Z 308 Vorrang vor dem Gegenverkehr – AMK Engelhardt",
-      "description": "Vorschriftzeichen",
-      "h1": "Z 308 Vorrang vor dem Gegenverkehr",
-      "lead": [
-        "Vorschriftzeichen"
-      ],
-      "preis": "Preis auf Anfrage",
-      "crumbs": [
-        "Start",
-        "Kaufen",
-        "Verkehrsabsicherung & Schilder",
-        "Z 308 Vorrang vor dem Gegenverkehr"
-      ],
-      "img": {
-        "src": "../../images/schilder/z308.svg",
-        "srcset": "",
-        "sizes": "",
-        "width": "200",
-        "height": "200",
-        "alt": "Z 308 Vorrang vor dem Gegenverkehr"
-      },
-      "specs": [],
-      "texte": [],
-      "pdf": "",
-      "form": {
-        "typ": "order",
-        "slug": "schild:z308",
-        "name": "Z 308 Vorrang vor dem Gegenverkehr",
-        "bild": "images/schilder/z308.svg",
-        "kat": "verkehrssicherung"
-      },
-      "skripte": [
-        "../../js/nav.js?v=an",
-        "../../js/merkzettel.js",
-        "../../js/zeitraum.js",
-        "../../js/galerie.js?v=af",
-        "../../js/kauf-store.js?v=au",
-        "../../js/kauf-auswahl.js?v=at",
-        "../../js/produkt.js?v=ag",
-        "../../js/bestellen.js"
-      ]
-    },
-    "produkt/schild-z454/index.html": {
-      "title": "Z 454-20 Umleitungswegweiser – AMK Engelhardt",
-      "description": "Richtzeichen",
-      "h1": "Z 454-20 Umleitungswegweiser",
-      "lead": [
-        "Richtzeichen"
-      ],
-      "preis": "Preis auf Anfrage",
-      "crumbs": [
-        "Start",
-        "Kaufen",
-        "Verkehrsabsicherung & Schilder",
-        "Z 454-20 Umleitungswegweiser"
-      ],
-      "img": {
-        "src": "../../images/schilder/z454.svg",
-        "srcset": "",
-        "sizes": "",
-        "width": "200",
-        "height": "200",
-        "alt": "Z 454-20 Umleitungswegweiser"
-      },
-      "specs": [],
-      "texte": [],
-      "pdf": "",
-      "form": {
-        "typ": "order",
-        "slug": "schild:z454",
-        "name": "Z 454-20 Umleitungswegweiser",
-        "bild": "images/schilder/z454.svg",
-        "kat": "verkehrssicherung"
-      },
-      "skripte": [
-        "../../js/nav.js?v=an",
-        "../../js/merkzettel.js",
-        "../../js/zeitraum.js",
-        "../../js/galerie.js?v=af",
-        "../../js/kauf-store.js?v=au",
-        "../../js/kauf-auswahl.js?v=at",
-        "../../js/produkt.js?v=ag",
-        "../../js/bestellen.js"
-      ]
-    },
-    "produkt/schild-z455/index.html": {
-      "title": "Z 455.1 Ankündigung der Umleitung – AMK Engelhardt",
-      "description": "Richtzeichen",
-      "h1": "Z 455.1 Ankündigung der Umleitung",
-      "lead": [
-        "Richtzeichen"
-      ],
-      "preis": "Preis auf Anfrage",
-      "crumbs": [
-        "Start",
-        "Kaufen",
-        "Verkehrsabsicherung & Schilder",
-        "Z 455.1 Ankündigung der Umleitung"
-      ],
-      "img": {
-        "src": "../../images/schilder/z455.svg",
-        "srcset": "",
-        "sizes": "",
-        "width": "200",
-        "height": "200",
-        "alt": "Z 455.1 Ankündigung der Umleitung"
-      },
-      "specs": [],
-      "texte": [],
-      "pdf": "",
-      "form": {
-        "typ": "order",
-        "slug": "schild:z455",
-        "name": "Z 455.1 Ankündigung der Umleitung",
-        "bild": "images/schilder/z455.svg",
-        "kat": "verkehrssicherung"
-      },
-      "skripte": [
-        "../../js/nav.js?v=an",
-        "../../js/merkzettel.js",
-        "../../js/zeitraum.js",
-        "../../js/galerie.js?v=af",
-        "../../js/kauf-store.js?v=au",
-        "../../js/kauf-auswahl.js?v=at",
-        "../../js/produkt.js?v=ag",
-        "../../js/bestellen.js"
-      ]
-    },
-    "produkt/schild-z457/index.html": {
-      "title": "Z 457.1 Umleitungsankündigung – AMK Engelhardt",
-      "description": "Richtzeichen",
-      "h1": "Z 457.1 Umleitungsankündigung",
-      "lead": [
-        "Richtzeichen"
-      ],
-      "preis": "Preis auf Anfrage",
-      "crumbs": [
-        "Start",
-        "Kaufen",
-        "Verkehrsabsicherung & Schilder",
-        "Z 457.1 Umleitungsankündigung"
-      ],
-      "img": {
-        "src": "../../images/schilder/z457.svg",
-        "srcset": "",
-        "sizes": "",
-        "width": "200",
-        "height": "200",
-        "alt": "Z 457.1 Umleitungsankündigung"
-      },
-      "specs": [],
-      "texte": [],
-      "pdf": "",
-      "form": {
-        "typ": "order",
-        "slug": "schild:z457",
-        "name": "Z 457.1 Umleitungsankündigung",
-        "bild": "images/schilder/z457.svg",
-        "kat": "verkehrssicherung"
-      },
-      "skripte": [
-        "../../js/nav.js?v=an",
-        "../../js/merkzettel.js",
-        "../../js/zeitraum.js",
-        "../../js/galerie.js?v=af",
-        "../../js/kauf-store.js?v=au",
-        "../../js/kauf-auswahl.js?v=at",
-        "../../js/produkt.js?v=ag",
-        "../../js/bestellen.js"
-      ]
-    },
-    "produkt/schild-z600/index.html": {
-      "title": "Z 600-30 Absperrschranke – AMK Engelhardt",
-      "description": "Verkehrseinrichtungen",
-      "h1": "Z 600-30 Absperrschranke",
-      "lead": [
-        "Verkehrseinrichtungen"
-      ],
-      "preis": "Preis auf Anfrage",
-      "crumbs": [
-        "Start",
-        "Kaufen",
-        "Verkehrsabsicherung & Schilder",
-        "Z 600-30 Absperrschranke"
-      ],
-      "img": {
-        "src": "../../images/schilder/z600.svg",
-        "srcset": "",
-        "sizes": "",
-        "width": "200",
-        "height": "200",
-        "alt": "Z 600-30 Absperrschranke"
-      },
-      "specs": [],
-      "texte": [],
-      "pdf": "",
-      "form": {
-        "typ": "order",
-        "slug": "schild:z600",
-        "name": "Z 600-30 Absperrschranke",
-        "bild": "images/schilder/z600.svg",
-        "kat": "verkehrssicherung"
-      },
-      "skripte": [
-        "../../js/nav.js?v=an",
-        "../../js/merkzettel.js",
-        "../../js/zeitraum.js",
-        "../../js/galerie.js?v=af",
-        "../../js/kauf-store.js?v=au",
-        "../../js/kauf-auswahl.js?v=at",
-        "../../js/produkt.js?v=ag",
-        "../../js/bestellen.js"
-      ]
-    },
-    "produkt/schild-z605/index.html": {
-      "title": "Z 605-10 Leitbake – AMK Engelhardt",
-      "description": "Verkehrseinrichtungen",
-      "h1": "Z 605-10 Leitbake",
-      "lead": [
-        "Verkehrseinrichtungen"
-      ],
-      "preis": "Preis auf Anfrage",
-      "crumbs": [
-        "Start",
-        "Kaufen",
-        "Verkehrsabsicherung & Schilder",
-        "Z 605-10 Leitbake"
-      ],
-      "img": {
-        "src": "../../images/schilder/z605.svg",
-        "srcset": "",
-        "sizes": "",
-        "width": "200",
-        "height": "200",
-        "alt": "Z 605-10 Leitbake"
-      },
-      "specs": [],
-      "texte": [],
-      "pdf": "",
-      "form": {
-        "typ": "order",
-        "slug": "schild:z605",
-        "name": "Z 605-10 Leitbake",
-        "bild": "images/schilder/z605.svg",
-        "kat": "verkehrssicherung"
       },
       "skripte": [
         "../../js/nav.js?v=an",
@@ -7718,44 +7693,6 @@
         "../../js/kauf-auswahl.js?v=at",
         "../../js/produkt.js?v=ag",
         "../../js/bestellen.js"
-      ]
-    },
-    "produkt/verkehrsschilder/index.html": {
-      "title": "Verkehrsschilder – AMK Engelhardt",
-      "description": "Verkehrsschilder",
-      "h1": "Verkehrsschilder",
-      "lead": [],
-      "preis": "Preis auf Anfrage",
-      "crumbs": [
-        "Start",
-        "Kaufen",
-        "Verkehrsschilder"
-      ],
-      "img": {
-        "src": "../../images/verkehrsschilder.webp",
-        "srcset": "../../images/verkehrsschilder.webp 600w",
-        "sizes": "(min-width: 800px) 46vw, 100vw",
-        "width": "600",
-        "height": "697",
-        "alt": "Gruppe von Verkehrsschildern"
-      },
-      "specs": [],
-      "texte": [],
-      "pdf": "",
-      "form": {
-        "typ": "schilder"
-      },
-      "skripte": [
-        "../../js/nav.js?v=an",
-        "../../js/merkzettel.js",
-        "../../js/typwahl.js",
-        "../../js/zeitraum.js",
-        "../../js/galerie.js?v=af",
-        "../../js/kauf-store.js?v=au",
-        "../../js/kauf-auswahl.js?v=at",
-        "../../js/produkt.js?v=ag",
-        "../../js/bestellen.js",
-        "../../js/schilder.js?v=ae"
       ]
     },
     "produkt/zubehoer-10002/index.html": {

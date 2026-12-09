@@ -49,7 +49,7 @@ Quelle: `mieten/index.html`, `js/mieten.js`, `js/bauzaun.js`, `js/auswahl.js` im
 
 ### Navigation
 
-- Drei Oberkacheln: Bauzaun & Absperrgitter, Verkehrsabsicherung & Schilder, Anhänger. Klick setzt `?gruppe`.
+- Zwei Oberkacheln: Bauzaun & Absperrgitter, Verkehrsabsicherung. Klick setzt `?gruppe`.
 - Unter Bauzaun fünf Kacheln: Bauzaun, Absperrgitter, Bodenleitschwellen, Schleusen, Bühnen. Adresse `?gruppe=zaun&teil=`.
 - `js/mieten.js` `readUrl` / `writeUrl` / `render`. Alte Werte `teil=leit` und Zeichen-Teile werden umgesetzt. `popstate` liest die Adresse neu.
 - Keine Schriftzug-Leiste, kein Hover-Panel, keine Handy-Leiste. Das übernimmt der gemeinsame Katalog aus dem Kauf.

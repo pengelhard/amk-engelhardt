@@ -50,7 +50,7 @@
   "sortierung": 75,
   "quelle": "https://kkservice.at/mobilzaun-paletten/",
   "abschnitt": "Zubehör",
-  "liste": false,
+  "liste": true,
   "seite": true,
   "layout": "standard",
   "bildzuschnitt": "klein",

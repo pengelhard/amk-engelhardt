@@ -4468,5 +4468,1550 @@
         "alt": "Mobilzaun-Palette TP30 3,5 m"
       }
     ]
+  },
+  {
+    "slug": "zubehoer-10005-1",
+    "name": "Betonfuß 24 kg",
+    "kat": "bauzaun",
+    "gruppe": "Zubehör",
+    "lead": "",
+    "bild": "images/produkte/zubehoer-10005-1.webp",
+    "bildSmall": "images/produkte/zubehoer-10005-1-640.webp",
+    "width": 1200,
+    "height": 900,
+    "alt": "Betonfuß 24 kg",
+    "kicker": "24 kg",
+    "specs": [
+      [
+        "Gewicht",
+        "24 kg"
+      ]
+    ],
+    "quelle": "",
+    "seite": "https://kkservice.pl/download/kkservice_katalog.pdf",
+    "code": "10005.1",
+    "rechte": "",
+    "preis": null,
+    "bestand": null,
+    "shop": "zubehoer",
+    "attr": {},
+    "text": [],
+    "pdf": null,
+    "modi": [
+      "kauf",
+      "miete"
+    ]
+  },
+  {
+    "slug": "zubehoer-10007-1",
+    "name": "Laufrad (Gummirad)",
+    "kat": "bauzaun",
+    "gruppe": "Zubehör",
+    "lead": "",
+    "bild": "images/produkte/zubehoer-10007-1.webp",
+    "bildSmall": "images/produkte/zubehoer-10007-1-640.webp",
+    "width": 1200,
+    "height": 900,
+    "alt": "Laufrad (Gummirad)",
+    "kicker": "1,5 kg",
+    "specs": [
+      [
+        "Gewicht",
+        "1,5 kg"
+      ]
+    ],
+    "quelle": "",
+    "seite": "https://kkservice.pl/download/kkservice_katalog.pdf",
+    "code": "10007.1",
+    "rechte": "",
+    "preis": null,
+    "bestand": null,
+    "shop": "zubehoer",
+    "attr": {},
+    "text": [],
+    "pdf": null,
+    "modi": [
+      "kauf",
+      "miete"
+    ]
+  },
+  {
+    "slug": "zubehoer-10008-2",
+    "name": "Stützstrebe mit großer Platte und Pin",
+    "kat": "bauzaun",
+    "gruppe": "Zubehör",
+    "lead": "",
+    "bild": "images/produkte/zubehoer-10008-2.webp",
+    "bildSmall": "images/produkte/zubehoer-10008-2-640.webp",
+    "width": 1200,
+    "height": 900,
+    "alt": "Stützstrebe mit großer Platte und Pin",
+    "kicker": "3,8 kg",
+    "specs": [
+      [
+        "Gewicht",
+        "3,8 kg"
+      ]
+    ],
+    "quelle": "",
+    "seite": "https://kkservice.at/zubehor/",
+    "code": "10008.2",
+    "rechte": "",
+    "preis": null,
+    "bestand": null,
+    "shop": "zubehoer",
+    "attr": {},
+    "text": [],
+    "pdf": null,
+    "modi": [
+      "kauf",
+      "miete"
+    ],
+    "bilder": [
+      {
+        "src": "images/produkte/zubehoer-10008-2.webp",
+        "small": "images/produkte/zubehoer-10008-2-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Stützstrebe mit großer Platte und Pin"
+      },
+      {
+        "src": "images/produkte/zubehoer-10008-2-2.webp",
+        "small": "images/produkte/zubehoer-10008-2-2-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Stützstrebe mit großer Platte und Pin"
+      }
+    ]
+  },
+  {
+    "slug": "zubehoer-10009",
+    "name": "Stacheldrahthalter",
+    "kat": "bauzaun",
+    "gruppe": "Zubehör",
+    "lead": "",
+    "bild": "images/produkte/zubehoer-10009.webp",
+    "bildSmall": "images/produkte/zubehoer-10009-640.webp",
+    "width": 1200,
+    "height": 900,
+    "alt": "Stacheldrahthalter",
+    "kicker": "0,8 kg",
+    "specs": [
+      [
+        "Gewicht",
+        "0,8 kg"
+      ]
+    ],
+    "quelle": "",
+    "seite": "https://kkservice.at/zubehor/",
+    "code": "10009",
+    "rechte": "",
+    "preis": null,
+    "bestand": null,
+    "shop": "zubehoer",
+    "attr": {},
+    "text": [],
+    "pdf": null,
+    "modi": [
+      "kauf",
+      "miete"
+    ]
+  },
+  {
+    "slug": "zubehoer-10009-1",
+    "name": "Stacheldrahthalter V",
+    "kat": "bauzaun",
+    "gruppe": "Zubehör",
+    "lead": "",
+    "bild": "images/produkte/zubehoer-10009-1.webp",
+    "bildSmall": "images/produkte/zubehoer-10009-1-640.webp",
+    "width": 1200,
+    "height": 900,
+    "alt": "Stacheldrahthalter V",
+    "kicker": "4,92 kg",
+    "specs": [
+      [
+        "Gewicht",
+        "4,92 kg"
+      ]
+    ],
+    "quelle": "",
+    "seite": "https://kkservice.at/zubehor/",
+    "code": "10009.1",
+    "rechte": "",
+    "preis": null,
+    "bestand": null,
+    "shop": "zubehoer",
+    "attr": {},
+    "text": [],
+    "pdf": null,
+    "modi": [
+      "kauf",
+      "miete"
+    ]
+  },
+  {
+    "slug": "zubehoer-10009-2",
+    "name": "Stacheldrahthalter 45°",
+    "kat": "bauzaun",
+    "gruppe": "Zubehör",
+    "lead": "",
+    "bild": "images/produkte/zubehoer-10009-2.webp",
+    "bildSmall": "images/produkte/zubehoer-10009-2-640.webp",
+    "width": 1200,
+    "height": 900,
+    "alt": "Stacheldrahthalter 45°",
+    "kicker": "1,2 kg",
+    "specs": [
+      [
+        "Gewicht",
+        "1,2 kg"
+      ]
+    ],
+    "quelle": "",
+    "seite": "https://kkservice.at/zubehor/",
+    "code": "10009.2",
+    "rechte": "",
+    "preis": null,
+    "bestand": null,
+    "shop": "zubehoer",
+    "attr": {},
+    "text": [],
+    "pdf": null,
+    "modi": [
+      "kauf",
+      "miete"
+    ]
+  },
+  {
+    "slug": "zubehoer-10010-1",
+    "name": "Drehgelenk SPEZIAL (Torscharnier)",
+    "kat": "bauzaun",
+    "gruppe": "Zubehör",
+    "lead": "",
+    "bild": "images/produkte/zubehoer-10010-1.webp",
+    "bildSmall": "images/produkte/zubehoer-10010-1-640.webp",
+    "width": 1200,
+    "height": 900,
+    "alt": "Drehgelenk SPEZIAL (Torscharnier)",
+    "kicker": "1 kg",
+    "specs": [
+      [
+        "Gewicht",
+        "1 kg"
+      ]
+    ],
+    "quelle": "",
+    "seite": "https://kkservice.at/zubehor/",
+    "code": "10010.1",
+    "rechte": "",
+    "preis": null,
+    "bestand": null,
+    "shop": "zubehoer",
+    "attr": {},
+    "text": [],
+    "pdf": null,
+    "modi": [
+      "kauf",
+      "miete"
+    ],
+    "bilder": [
+      {
+        "src": "images/produkte/zubehoer-10010-1.webp",
+        "small": "images/produkte/zubehoer-10010-1-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Drehgelenk SPEZIAL (Torscharnier)"
+      },
+      {
+        "src": "images/produkte/zubehoer-10010-1-2.webp",
+        "small": "images/produkte/zubehoer-10010-1-2-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Drehgelenk SPEZIAL (Torscharnier)"
+      }
+    ]
+  },
+  {
+    "slug": "zubehoer-10015",
+    "name": "Mobilzaun- Palette TP26",
+    "kat": "bauzaun",
+    "gruppe": "Zubehör",
+    "lead": "Die Transportpalette für Zäune mit einer Länge von 3500 mm und einem Gewicht von 88 kg.",
+    "bild": "images/produkte/zubehoer-10015.webp",
+    "bildSmall": "images/produkte/zubehoer-10015-640.webp",
+    "width": 1200,
+    "height": 900,
+    "alt": "Mobilzaun- Palette TP26",
+    "kicker": "3500mm · 88 kg",
+    "specs": [
+      [
+        "Länge",
+        "3500mm"
+      ],
+      [
+        "Gewicht",
+        "88 kg"
+      ]
+    ],
+    "quelle": "",
+    "seite": "https://kkservice.at/mobilzaun-paletten/",
+    "code": "10015",
+    "rechte": "",
+    "preis": null,
+    "bestand": null,
+    "shop": "zubehoer",
+    "attr": {},
+    "text": [
+      "Die Transportpalette für Zäune mit einer Länge von 3500 mm und einem Gewicht von 88 kg. Lagerung und Transport von 26 Mobilzäunen der Länge 3,5 m / für alle Hersteller geeignet."
+    ],
+    "pdf": null,
+    "modi": [
+      "kauf",
+      "miete"
+    ]
+  },
+  {
+    "slug": "zubehoer-10015-1",
+    "name": "Mobilzaun- Palette TP26 Vollprofil",
+    "kat": "bauzaun",
+    "gruppe": "Zubehör",
+    "lead": "Transportpalette TP26 – Modell 10015.1 aus Vollprofil – von allen 4 Seiten befahrbar , ideal für die Lagerung und den Transport von 26 Zaunfeldern mit der Länge 3,5m.",
+    "bild": "images/produkte/zubehoer-10015-1.webp",
+    "bildSmall": "images/produkte/zubehoer-10015-1-640.webp",
+    "width": 1200,
+    "height": 900,
+    "alt": "Mobilzaun- Palette TP26 Vollprofil",
+    "kicker": "3500mm · 111 kg",
+    "specs": [
+      [
+        "Länge",
+        "3500mm"
+      ],
+      [
+        "Gewicht",
+        "111 kg"
+      ]
+    ],
+    "quelle": "",
+    "seite": "https://kkservice.at/mobilzaun-paletten/",
+    "code": "10015.1",
+    "rechte": "",
+    "preis": null,
+    "bestand": null,
+    "shop": "zubehoer",
+    "attr": {},
+    "text": [
+      "Transportpalette TP26 – Modell 10015.1 aus Vollprofil – von allen 4 Seiten befahrbar , ideal für die Lagerung und den Transport von 26 Zaunfeldern mit der Länge 3,5m. Das Gewicht der Palette beträgt 111 kg."
+    ],
+    "pdf": null,
+    "modi": [
+      "kauf",
+      "miete"
+    ]
+  },
+  {
+    "slug": "sichtschutz-10017",
+    "name": "Tennisnetz Rolle 50m",
+    "kat": "bauzaun",
+    "gruppe": "Sichtschutz",
+    "lead": "",
+    "bild": "images/produkte/sichtschutz-10017.webp",
+    "bildSmall": "images/produkte/sichtschutz-10017-640.webp",
+    "width": 1200,
+    "height": 900,
+    "alt": "Tennisnetz Rolle 50m",
+    "kicker": "15 kg",
+    "specs": [
+      [
+        "Gewicht",
+        "15 kg"
+      ]
+    ],
+    "quelle": "",
+    "seite": "https://kkservice.at/zubehor/",
+    "code": "10017",
+    "rechte": "",
+    "preis": null,
+    "bestand": null,
+    "shop": "sichtschutz",
+    "attr": {},
+    "text": [],
+    "pdf": null,
+    "modi": [
+      "kauf",
+      "miete"
+    ]
+  },
+  {
+    "slug": "zubehoer-10022-3",
+    "name": "Kupplung spezial Profi PRESS",
+    "kat": "bauzaun",
+    "gruppe": "Zubehör",
+    "lead": "",
+    "bild": "images/produkte/zubehoer-10022-3.webp",
+    "bildSmall": "images/produkte/zubehoer-10022-3-640.webp",
+    "width": 1200,
+    "height": 900,
+    "alt": "Kupplung spezial Profi PRESS",
+    "kicker": "1 kg",
+    "specs": [
+      [
+        "Gewicht",
+        "1 kg"
+      ]
+    ],
+    "quelle": "",
+    "seite": "https://kkservice.pl/download/kkservice_katalog.pdf",
+    "code": "10022.3",
+    "rechte": "",
+    "preis": null,
+    "bestand": null,
+    "shop": "zubehoer",
+    "attr": {},
+    "text": [],
+    "pdf": null,
+    "modi": [
+      "kauf",
+      "miete"
+    ]
+  },
+  {
+    "slug": "zubehoer-10022-5",
+    "name": "Adapter",
+    "kat": "bauzaun",
+    "gruppe": "Zubehör",
+    "lead": "",
+    "bild": "images/produkte/zubehoer-10022-5.webp",
+    "bildSmall": "images/produkte/zubehoer-10022-5-640.webp",
+    "width": 1200,
+    "height": 900,
+    "alt": "Adapter",
+    "kicker": "1 kg",
+    "specs": [
+      [
+        "Gewicht",
+        "1 kg"
+      ]
+    ],
+    "quelle": "",
+    "seite": "https://kkservice.pl/download/kkservice_katalog.pdf",
+    "code": "10022.5",
+    "rechte": "",
+    "preis": null,
+    "bestand": null,
+    "shop": "zubehoer",
+    "attr": {},
+    "text": [],
+    "pdf": null,
+    "modi": [
+      "kauf",
+      "miete"
+    ]
+  },
+  {
+    "slug": "absperrung-10023",
+    "name": "Polizeigitter klappbar",
+    "kat": "verkehrssicherung",
+    "gruppe": "Gitter",
+    "lead": "Das Modell 10023 – Polizeigitter ist ein Zaun, der sehr häufig bei der Sicherung von städtischen Veranstaltungen, Versammlungen, Manifestationen und bei Massenveranstaltungen eingesetzt wird.",
+    "bild": "images/produkte/absperrung-10023.webp",
+    "bildSmall": "images/produkte/absperrung-10023-640.webp",
+    "width": 1200,
+    "height": 900,
+    "alt": "Polizeigitter klappbar",
+    "kicker": "2100mm · 1100mm · 45kg",
+    "specs": [
+      [
+        "Länge",
+        "2100mm"
+      ],
+      [
+        "Höhe",
+        "1100mm"
+      ],
+      [
+        "Gewicht",
+        "45kg"
+      ]
+    ],
+    "quelle": "",
+    "seite": "https://kkservice.at/absperrgitter/",
+    "code": "10023",
+    "rechte": "",
+    "preis": null,
+    "bestand": null,
+    "shop": "gitter",
+    "attr": {},
+    "text": [
+      "Das Modell 10023 – Polizeigitter ist ein Zaun, der sehr häufig bei der Sicherung von städtischen Veranstaltungen, Versammlungen, Manifestationen und bei Massenveranstaltungen eingesetzt wird. Eine sehr robuste und stabile Schranke mit einem Gewicht von 45 kg, es funktioniert perfekt in allen Bedingungen."
+    ],
+    "pdf": null,
+    "modi": [
+      "kauf",
+      "miete"
+    ]
+  },
+  {
+    "slug": "schranke-10024-5",
+    "name": "Leitbake dunkel RA2",
+    "kat": "verkehrssicherung",
+    "gruppe": "Schranken",
+    "lead": "Die dunkle Verkehrsbake RA2, Modell 10024.5, ist eine alternative Version zum Model 10024.4 – mit der dunkleren reflektierender Folie RA2.",
+    "bild": "images/produkte/schranke-10024-5.webp",
+    "bildSmall": "images/produkte/schranke-10024-5-640.webp",
+    "width": 1200,
+    "height": 900,
+    "alt": "Leitbake dunkel RA2",
+    "kicker": "2,7 kg",
+    "specs": [
+      [
+        "Das Paket",
+        "78"
+      ],
+      [
+        "Maße",
+        "1300mm x 310 mm"
+      ],
+      [
+        "Gewicht",
+        "2,7 kg"
+      ]
+    ],
+    "quelle": "",
+    "seite": "https://kkservice.at/absperrgitter/",
+    "code": "10024.5",
+    "rechte": "",
+    "preis": null,
+    "bestand": null,
+    "shop": "verkehr",
+    "attr": {
+      "art": "Baken"
+    },
+    "text": [
+      "Die dunkle Verkehrsbake RA2, Modell 10024.5, ist eine alternative Version zum Model 10024.4 – mit der dunkleren reflektierender Folie RA2."
+    ],
+    "pdf": null,
+    "modi": [
+      "kauf",
+      "miete"
+    ],
+    "bilder": [
+      {
+        "src": "images/produkte/schranke-10024-5.webp",
+        "small": "images/produkte/schranke-10024-5-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Leitbake dunkel RA2"
+      },
+      {
+        "src": "images/produkte/schranke-10024-5-2.webp",
+        "small": "images/produkte/schranke-10024-5-2-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Leitbake dunkel RA2"
+      }
+    ]
+  },
+  {
+    "slug": "zubehoer-10024-6",
+    "name": "Lagergestell für Kunststoff-Schrankenzäune",
+    "kat": "bauzaun",
+    "gruppe": "Zubehör",
+    "lead": "",
+    "bild": "images/produkte/zubehoer-10024-6.webp",
+    "bildSmall": "images/produkte/zubehoer-10024-6-640.webp",
+    "width": 1200,
+    "height": 900,
+    "alt": "Lagergestell für Kunststoff-Schrankenzäune",
+    "kicker": "48 kg",
+    "specs": [
+      [
+        "Gewicht",
+        "48 kg"
+      ]
+    ],
+    "quelle": "",
+    "seite": "https://kkservice.pl/download/kkservice_katalog.pdf",
+    "code": "10024.6",
+    "rechte": "",
+    "preis": null,
+    "bestand": null,
+    "shop": "zubehoer",
+    "attr": {},
+    "text": [],
+    "pdf": null,
+    "modi": [
+      "kauf",
+      "miete"
+    ]
+  },
+  {
+    "slug": "zubehoer-10024-7",
+    "name": "Lagergestell für Leitbaken",
+    "kat": "bauzaun",
+    "gruppe": "Zubehör",
+    "lead": "",
+    "bild": "images/produkte/zubehoer-10024-7.webp",
+    "bildSmall": "images/produkte/zubehoer-10024-7-640.webp",
+    "width": 1200,
+    "height": 900,
+    "alt": "Lagergestell für Leitbaken",
+    "kicker": "50 kg",
+    "specs": [
+      [
+        "Gewicht",
+        "50 kg"
+      ]
+    ],
+    "quelle": "",
+    "seite": "https://kkservice.pl/download/kkservice_katalog.pdf",
+    "code": "10024.7",
+    "rechte": "",
+    "preis": null,
+    "bestand": null,
+    "shop": "zubehoer",
+    "attr": {},
+    "text": [],
+    "pdf": null,
+    "modi": [
+      "kauf",
+      "miete"
+    ]
+  },
+  {
+    "slug": "absperrung-10025-4",
+    "name": "Eingangsschleusensystem",
+    "kat": "verkehrssicherung",
+    "gruppe": "Schleusen",
+    "lead": "1 Set = 6 x Seitenteil / 4 x Schiene / 2 x Kopfteil beiderseits 2 Gänge, 1 Zwischengang Das Modell 10025.4 ist eines der markantesten Elemente der von KK Service angebotenen Absperrsysteme.",
+    "bild": "images/produkte/absperrung-10025-4.webp",
+    "bildSmall": "images/produkte/absperrung-10025-4-640.webp",
+    "width": 1200,
+    "height": 900,
+    "alt": "Eingangsschleusensystem",
+    "kicker": "",
+    "specs": [],
+    "quelle": "",
+    "seite": "https://kkservice.at/absperrgitter/",
+    "code": "10025.4",
+    "rechte": "",
+    "preis": null,
+    "bestand": null,
+    "shop": "verkehr",
+    "attr": {
+      "art": "Schleuse"
+    },
+    "text": [
+      "1 Set = 6 x Seitenteil / 4 x Schiene / 2 x Kopfteil beiderseits 2 Gänge, 1 Zwischengang Das Modell 10025.4 ist eines der markantesten Elemente der von KK Service angebotenen Absperrsysteme. Es sind unsere Absperrsysteme, die sehr oft bei großen Massenveranstaltungen, Konzerten und Festivals die Teilnehmer begleiten und die Verkehrsströme zu den Kassen/Eingängen entsprechend ordnen."
+    ],
+    "pdf": null,
+    "modi": [
+      "kauf",
+      "miete"
+    ]
+  },
+  {
+    "slug": "tor-10028-1",
+    "name": "Lauftor 1,2 x 2,0 m vollfeuerverzinkt, Masche 50 x 300",
+    "kat": "bauzaun",
+    "gruppe": "Tore",
+    "lead": "",
+    "bild": "images/produkte/tor-10028-1.webp",
+    "bildSmall": "images/produkte/tor-10028-1-640.webp",
+    "width": 1200,
+    "height": 900,
+    "alt": "Lauftor 1,2 x 2,0 m vollfeuerverzinkt, Masche 50 x 300",
+    "kicker": "7,5 kg",
+    "specs": [
+      [
+        "Maße",
+        "1,2 m x 2,0 m"
+      ],
+      [
+        "Maschenweite",
+        "50 x 300"
+      ],
+      [
+        "Gewicht",
+        "7,5 kg"
+      ]
+    ],
+    "quelle": "",
+    "seite": "https://kkservice.pl/download/kkservice_katalog.pdf",
+    "code": "10028.1",
+    "rechte": "",
+    "preis": null,
+    "bestand": null,
+    "shop": "tore",
+    "attr": {},
+    "text": [],
+    "pdf": null,
+    "modi": [
+      "kauf",
+      "miete"
+    ]
+  },
+  {
+    "slug": "zubehoer-10034-2",
+    "name": "Erdnagel Ø24",
+    "kat": "bauzaun",
+    "gruppe": "Zubehör",
+    "lead": "",
+    "bild": "images/produkte/zubehoer-10034-2.webp",
+    "bildSmall": "images/produkte/zubehoer-10034-2-640.webp",
+    "width": 1200,
+    "height": 900,
+    "alt": "Erdnagel Ø24",
+    "kicker": "2,5 kg",
+    "specs": [
+      [
+        "Gewicht",
+        "2,5 kg"
+      ]
+    ],
+    "quelle": "",
+    "seite": "https://kkservice.at/zubehor/",
+    "code": "10034.2",
+    "rechte": "",
+    "preis": null,
+    "bestand": null,
+    "shop": "zubehoer",
+    "attr": {},
+    "text": [],
+    "pdf": null,
+    "modi": [
+      "kauf",
+      "miete"
+    ]
+  },
+  {
+    "slug": "schilderstand-10051-1",
+    "name": "Verkehrszeichenständer",
+    "kat": "verkehrssicherung",
+    "gruppe": "Schilder",
+    "lead": "",
+    "bild": "images/produkte/schilderstand-10051-1.webp",
+    "bildSmall": "images/produkte/schilderstand-10051-1-640.webp",
+    "width": 1200,
+    "height": 900,
+    "alt": "Verkehrszeichenständer mit Haltern, darauf zwei Haltverbote und zwei Zusatzschilder",
+    "kicker": "135 kg",
+    "specs": [
+      [
+        "Gewicht",
+        "135 kg"
+      ]
+    ],
+    "quelle": "",
+    "seite": "https://kkservice.pl/download/kkservice_katalog.pdf",
+    "code": "10051.1",
+    "rechte": "",
+    "preis": null,
+    "bestand": null,
+    "shop": "verkehr",
+    "attr": {
+      "art": "Schilder"
+    },
+    "text": [],
+    "pdf": null,
+    "modi": [
+      "kauf",
+      "miete"
+    ]
+  },
+  {
+    "slug": "zubehoer-10057",
+    "name": "Mobilzaun- Palette TP30 Vierkant",
+    "kat": "bauzaun",
+    "gruppe": "Zubehör",
+    "lead": "Transportpalette Modell Vierkantloch 10057, vorbereitet für die Lagerung und den Transport von 30 Zäunen, auch mit leicht beschädigten Rohren, die eingesteckt werden können, mit einer Länge von 3500m.",
+    "bild": "images/produkte/zubehoer-10057.webp",
+    "bildSmall": "images/produkte/zubehoer-10057-640.webp",
+    "width": 1200,
+    "height": 900,
+    "alt": "Mobilzaun- Palette TP30 Vierkant",
+    "kicker": "3500 mm · 100 kg",
+    "specs": [
+      [
+        "Länge",
+        "3500 mm"
+      ],
+      [
+        "Gewicht",
+        "100 kg"
+      ]
+    ],
+    "quelle": "",
+    "seite": "https://kkservice.at/mobilzaun-paletten/",
+    "code": "10057",
+    "rechte": "",
+    "preis": null,
+    "bestand": null,
+    "shop": "zubehoer",
+    "attr": {},
+    "text": [
+      "Transportpalette Modell Vierkantloch 10057, vorbereitet für die Lagerung und den Transport von 30 Zäunen, auch mit leicht beschädigten Rohren, die eingesteckt werden können, mit einer Länge von 3500m. Das Gewicht der Palette beträgt 100 kg."
+    ],
+    "pdf": null,
+    "modi": [
+      "kauf",
+      "miete"
+    ]
+  },
+  {
+    "slug": "zubehoer-10058",
+    "name": "Mobilzaun- Palette TP20",
+    "kat": "bauzaun",
+    "gruppe": "Zubehör",
+    "lead": "Transportpalette TP20 Modell 10058, vorbereitet für für die Lagerung und den Transport von 20 Zäunen mit einer Länge von 2200m.",
+    "bild": "images/produkte/zubehoer-10058.webp",
+    "bildSmall": "images/produkte/zubehoer-10058-640.webp",
+    "width": 1200,
+    "height": 900,
+    "alt": "Mobilzaun- Palette TP20",
+    "kicker": "2200 mm · 76 kg",
+    "specs": [
+      [
+        "Länge",
+        "2200 mm"
+      ],
+      [
+        "Gewicht",
+        "76 kg"
+      ]
+    ],
+    "quelle": "",
+    "seite": "https://kkservice.at/mobilzaun-paletten/",
+    "code": "10058",
+    "rechte": "",
+    "preis": null,
+    "bestand": null,
+    "shop": "zubehoer",
+    "attr": {},
+    "text": [
+      "Transportpalette TP20 Modell 10058, vorbereitet für für die Lagerung und den Transport von 20 Zäunen mit einer Länge von 2200m. Perfekt für TL-Absperrschranken. Das Gewicht der Palette beträgt 76 kg."
+    ],
+    "pdf": null,
+    "modi": [
+      "kauf",
+      "miete"
+    ],
+    "bilder": [
+      {
+        "src": "images/produkte/zubehoer-10058.webp",
+        "small": "images/produkte/zubehoer-10058-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Mobilzaun- Palette TP20"
+      },
+      {
+        "src": "images/produkte/zubehoer-10058-2.webp",
+        "small": "images/produkte/zubehoer-10058-2-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Mobilzaun- Palette TP20"
+      },
+      {
+        "src": "images/produkte/zubehoer-10058-3.webp",
+        "small": "images/produkte/zubehoer-10058-3-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Mobilzaun- Palette TP20"
+      },
+      {
+        "src": "images/produkte/zubehoer-10058-4.webp",
+        "small": "images/produkte/zubehoer-10058-4-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Mobilzaun- Palette TP20"
+      }
+    ]
+  },
+  {
+    "slug": "zubehoer-10058-3",
+    "name": "Multifunktionspalette TP20 2,2 m",
+    "kat": "bauzaun",
+    "gruppe": "Zubehör",
+    "lead": "",
+    "bild": "images/produkte/zubehoer-10058-3.webp",
+    "bildSmall": "images/produkte/zubehoer-10058-3-640.webp",
+    "width": 1200,
+    "height": 900,
+    "alt": "Multifunktionspalette TP20 2,2 m",
+    "kicker": "2200 mm · 145 kg",
+    "specs": [
+      [
+        "Länge",
+        "2200 mm"
+      ],
+      [
+        "Gewicht",
+        "145 kg"
+      ]
+    ],
+    "quelle": "",
+    "seite": "https://kkservice.pl/download/kkservice_katalog.pdf",
+    "code": "10058.3",
+    "rechte": "",
+    "preis": null,
+    "bestand": null,
+    "shop": "zubehoer",
+    "attr": {},
+    "text": [],
+    "pdf": null,
+    "modi": [
+      "kauf",
+      "miete"
+    ],
+    "bilder": [
+      {
+        "src": "images/produkte/zubehoer-10058-3.webp",
+        "small": "images/produkte/zubehoer-10058-3-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Multifunktionspalette TP20 2,2 m"
+      },
+      {
+        "src": "images/produkte/zubehoer-10058-3-2.webp",
+        "small": "images/produkte/zubehoer-10058-3-2-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Multifunktionspalette TP20 2,2 m"
+      },
+      {
+        "src": "images/produkte/zubehoer-10058-3-3.webp",
+        "small": "images/produkte/zubehoer-10058-3-3-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Multifunktionspalette TP20 2,2 m"
+      },
+      {
+        "src": "images/produkte/zubehoer-10058-3-4.webp",
+        "small": "images/produkte/zubehoer-10058-3-4-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Multifunktionspalette TP20 2,2 m"
+      }
+    ]
+  },
+  {
+    "slug": "zubehoer-10059-5",
+    "name": "Mobilzaun- Palette TP30 3.5m Vollprofil",
+    "kat": "bauzaun",
+    "gruppe": "Zubehör",
+    "lead": "Transportpalette TP30 – Volles Profil – von allen 4 Seiten befahrbar .",
+    "bild": "images/produkte/zubehoer-10059-5.webp",
+    "bildSmall": "images/produkte/zubehoer-10059-5-640.webp",
+    "width": 1200,
+    "height": 900,
+    "alt": "Mobilzaun- Palette TP30 3.5m Vollprofil",
+    "kicker": "3500 mm · 121 kg",
+    "specs": [
+      [
+        "Länge",
+        "3500 mm"
+      ],
+      [
+        "Gewicht",
+        "121 kg"
+      ]
+    ],
+    "quelle": "",
+    "seite": "https://kkservice.at/mobilzaun-paletten/",
+    "code": "10059.5",
+    "rechte": "",
+    "preis": null,
+    "bestand": null,
+    "shop": "zubehoer",
+    "attr": {},
+    "text": [
+      "Transportpalette TP30 – Volles Profil – von allen 4 Seiten befahrbar . Dies ist das Modell 10059.5 für die Lagerung und den Transport von 30 Zaunelementen mit der Länge 3,5m . Das Gewicht der Palette beträgt 121 kg."
+    ],
+    "pdf": null,
+    "modi": [
+      "kauf",
+      "miete"
+    ]
+  },
+  {
+    "slug": "zubehoer-10059-7",
+    "name": "Multifunktionspalette TP30",
+    "kat": "bauzaun",
+    "gruppe": "Zubehör",
+    "lead": "30 Zaunfelder + 31 Bauzaunfüße + Verbindungsschellen in einer Palette Die 10059.7 ist eine multifunktionale Transportpalette, die für die Lagerung und den Transport von Zaunfeldern mit einer Länge von 3,5 m vorbereite…",
+    "bild": "images/produkte/zubehoer-10059-7.webp",
+    "bildSmall": "images/produkte/zubehoer-10059-7-640.webp",
+    "width": 1200,
+    "height": 900,
+    "alt": "Multifunktionspalette TP30",
+    "kicker": "3500 mm · 171 kg",
+    "specs": [
+      [
+        "Länge",
+        "3500 mm"
+      ],
+      [
+        "Gewicht",
+        "171 kg"
+      ]
+    ],
+    "quelle": "",
+    "seite": "https://kkservice.at/mobilzaun-paletten/",
+    "code": "10059.7",
+    "rechte": "",
+    "preis": null,
+    "bestand": null,
+    "shop": "zubehoer",
+    "attr": {},
+    "text": [
+      "30 Zaunfelder + 31 Bauzaunfüße + Verbindungsschellen in einer Palette Die 10059.7 ist eine multifunktionale Transportpalette, die für die Lagerung und den Transport von Zaunfeldern mit einer Länge von 3,5 m vorbereitet ist. Das Gewicht einer Palette beträgt 171 kg."
+    ],
+    "pdf": null,
+    "modi": [
+      "kauf",
+      "miete"
+    ]
+  },
+  {
+    "slug": "zubehoer-10062",
+    "name": "Mobilzaun- Palette für Absperrgitter",
+    "kat": "bauzaun",
+    "gruppe": "Zubehör",
+    "lead": "Das Modell 10062 ist Transportgestell für die Lagerung und den Transport von 80-100 Absperrgittern.",
+    "bild": "images/produkte/zubehoer-10062.webp",
+    "bildSmall": "images/produkte/zubehoer-10062-640.webp",
+    "width": 1200,
+    "height": 900,
+    "alt": "Mobilzaun- Palette für Absperrgitter",
+    "kicker": "69 kg",
+    "specs": [
+      [
+        "Gewicht",
+        "69 kg"
+      ]
+    ],
+    "quelle": "",
+    "seite": "https://kkservice.at/mobilzaun-paletten/",
+    "code": "10062",
+    "rechte": "",
+    "preis": null,
+    "bestand": null,
+    "shop": "zubehoer",
+    "attr": {},
+    "text": [
+      "Das Modell 10062 ist Transportgestell für die Lagerung und den Transport von 80-100 Absperrgittern. Das Gewicht der Palette beträgt 69 kg"
+    ],
+    "pdf": null,
+    "modi": [
+      "kauf",
+      "miete"
+    ]
+  },
+  {
+    "slug": "zubehoer-10063",
+    "name": "Mobilzaun- Palette TP30",
+    "kat": "bauzaun",
+    "gruppe": "Zubehör",
+    "lead": "Transportpalette TP30, Modell 10063 für die Lagerung und den Transport von 30 Mobilzäunen mit einer Länge von 2,2m, Gewicht 76 kg.",
+    "bild": "images/produkte/zubehoer-10063.webp",
+    "bildSmall": "images/produkte/zubehoer-10063-640.webp",
+    "width": 1200,
+    "height": 900,
+    "alt": "Mobilzaun- Palette TP30",
+    "kicker": "76 kg",
+    "specs": [
+      [
+        "Gewicht",
+        "76 kg"
+      ]
+    ],
+    "quelle": "",
+    "seite": "https://kkservice.at/mobilzaun-paletten/",
+    "code": "10063",
+    "rechte": "",
+    "preis": null,
+    "bestand": null,
+    "shop": "zubehoer",
+    "attr": {},
+    "text": [
+      "Transportpalette TP30, Modell 10063 für die Lagerung und den Transport von 30 Mobilzäunen mit einer Länge von 2,2m, Gewicht 76 kg."
+    ],
+    "pdf": null,
+    "modi": [
+      "kauf",
+      "miete"
+    ]
+  },
+  {
+    "slug": "absperrung-10064",
+    "name": "Absperrgitter diagonal vollfeuerverzinkt",
+    "kat": "verkehrssicherung",
+    "gruppe": "Gitter",
+    "lead": "10064 ist ein bei unseren Kunden sehr beliebter diagonaler Trennzaun.",
+    "bild": "images/produkte/absperrung-10064.webp",
+    "bildSmall": "images/produkte/absperrung-10064-640.webp",
+    "width": 1200,
+    "height": 900,
+    "alt": "Absperrgitter diagonal vollfeuerverzinkt",
+    "kicker": "45kg",
+    "specs": [
+      [
+        "Maße",
+        "2400mm x 1100mm"
+      ],
+      [
+        "Gitter",
+        "draht 4.0 x 4.0"
+      ],
+      [
+        "Masche",
+        "50 x 50"
+      ],
+      [
+        "Gewicht",
+        "45kg"
+      ]
+    ],
+    "quelle": "",
+    "seite": "https://kkservice.at/absperrgitter/",
+    "code": "10064",
+    "rechte": "",
+    "preis": null,
+    "bestand": null,
+    "shop": "gitter",
+    "attr": {},
+    "text": [
+      "10064 ist ein bei unseren Kunden sehr beliebter diagonaler Trennzaun. Die Feuerverzinkung macht ihn extrem widerstandsfähig gegen die anspruchsvollsten Wetterbedingungen. Sein Gewicht beträgt 19,5 kg."
+    ],
+    "pdf": null,
+    "modi": [
+      "kauf",
+      "miete"
+    ],
+    "bilder": [
+      {
+        "src": "images/produkte/absperrung-10064.webp",
+        "small": "images/produkte/absperrung-10064-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Absperrgitter diagonal vollfeuerverzinkt"
+      },
+      {
+        "src": "images/produkte/absperrung-10064-2.webp",
+        "small": "images/produkte/absperrung-10064-2-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Absperrgitter diagonal vollfeuerverzinkt"
+      }
+    ]
+  },
+  {
+    "slug": "zubehoer-10066",
+    "name": "Bodenplatte 25x50",
+    "kat": "bauzaun",
+    "gruppe": "Zubehör",
+    "lead": "",
+    "bild": "images/produkte/zubehoer-10066.webp",
+    "bildSmall": "images/produkte/zubehoer-10066-640.webp",
+    "width": 1200,
+    "height": 900,
+    "alt": "Bodenplatte 25x50",
+    "kicker": "11 kg",
+    "specs": [
+      [
+        "Gewicht",
+        "11 kg"
+      ]
+    ],
+    "quelle": "",
+    "seite": "https://kkservice.at/zubehor/",
+    "code": "10066",
+    "rechte": "",
+    "preis": null,
+    "bestand": null,
+    "shop": "zubehoer",
+    "attr": {},
+    "text": [],
+    "pdf": null,
+    "modi": [
+      "kauf",
+      "miete"
+    ]
+  },
+  {
+    "slug": "bauzaun-10069-7",
+    "name": "Mobilzaun Profi Economy 3,5 x 1,2 m verzinkt",
+    "kat": "bauzaun",
+    "gruppe": "2,0 m",
+    "lead": "",
+    "bild": "images/produkte/bauzaun-10069-7.webp",
+    "bildSmall": "images/produkte/bauzaun-10069-7-640.webp",
+    "width": 1200,
+    "height": 900,
+    "alt": "Mobilzaun Profi Economy 3,5 x 1,2 m verzinkt",
+    "kicker": "10,5 kg",
+    "specs": [
+      [
+        "Standrohr",
+        "40 x 1 mm"
+      ],
+      [
+        "Querrohr",
+        "25 x 1 mm"
+      ],
+      [
+        "horizontaler Draht",
+        "3 mm"
+      ],
+      [
+        "vertikaler Draht",
+        "3 mm"
+      ],
+      [
+        "Maschenweite",
+        "100 x 250"
+      ],
+      [
+        "Paket",
+        "40 / 80"
+      ],
+      [
+        "Gewicht",
+        "10,5 kg"
+      ]
+    ],
+    "quelle": "",
+    "seite": "https://kkservice.pl/download/kkservice_katalog.pdf",
+    "code": "10069.7",
+    "rechte": "",
+    "preis": null,
+    "bestand": null,
+    "shop": "bauzaune",
+    "attr": {},
+    "text": [],
+    "pdf": null,
+    "modi": [
+      "kauf",
+      "miete"
+    ]
+  },
+  {
+    "slug": "zubehoer-10072",
+    "name": "Mobilzaun- Palette für Bühnengitter",
+    "kat": "bauzaun",
+    "gruppe": "Zubehör",
+    "lead": "Modell 10072 ist ein Transportgestell, die für die Lagerung und den Transport von Bühnenabsperrungen bestimmt ist.",
+    "bild": "images/produkte/zubehoer-10072.webp",
+    "bildSmall": "images/produkte/zubehoer-10072-640.webp",
+    "width": 1200,
+    "height": 900,
+    "alt": "Mobilzaun- Palette für Bühnengitter",
+    "kicker": "40 kg",
+    "specs": [
+      [
+        "Gewicht",
+        "40 kg"
+      ]
+    ],
+    "quelle": "",
+    "seite": "https://kkservice.at/mobilzaun-paletten/",
+    "code": "10072",
+    "rechte": "",
+    "preis": null,
+    "bestand": null,
+    "shop": "zubehoer",
+    "attr": {},
+    "text": [
+      "Modell 10072 ist ein Transportgestell, die für die Lagerung und den Transport von Bühnenabsperrungen bestimmt ist. Das Gewicht der Palette beträgt 40 kg."
+    ],
+    "pdf": null,
+    "modi": [
+      "kauf",
+      "miete"
+    ],
+    "bilder": [
+      {
+        "src": "images/produkte/zubehoer-10072.webp",
+        "small": "images/produkte/zubehoer-10072-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Mobilzaun- Palette für Bühnengitter"
+      },
+      {
+        "src": "images/produkte/zubehoer-10072-2.webp",
+        "small": "images/produkte/zubehoer-10072-2-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Mobilzaun- Palette für Bühnengitter"
+      }
+    ]
+  },
+  {
+    "slug": "zubehoer-10072-1",
+    "name": "Mobilzaun- Palette für einen Polizeizaun",
+    "kat": "bauzaun",
+    "gruppe": "Zubehör",
+    "lead": "Das Modell 10072.1 ist ein Transportgestell, das für die Lagerung und den Transport klappbarer Polizeigitter bestimmt ist.",
+    "bild": "images/produkte/zubehoer-10072-1.webp",
+    "bildSmall": "images/produkte/zubehoer-10072-1-640.webp",
+    "width": 1200,
+    "height": 900,
+    "alt": "Mobilzaun- Palette für einen Polizeizaun",
+    "kicker": "40 kg",
+    "specs": [
+      [
+        "Gewicht",
+        "40 kg"
+      ]
+    ],
+    "quelle": "",
+    "seite": "https://kkservice.at/mobilzaun-paletten/",
+    "code": "10072.1",
+    "rechte": "",
+    "preis": null,
+    "bestand": null,
+    "shop": "zubehoer",
+    "attr": {},
+    "text": [
+      "Das Modell 10072.1 ist ein Transportgestell, das für die Lagerung und den Transport klappbarer Polizeigitter bestimmt ist. Das Gewicht der Palette beträgt 40 kg."
+    ],
+    "pdf": null,
+    "modi": [
+      "kauf",
+      "miete"
+    ]
+  },
+  {
+    "slug": "zubehoer-10072-2",
+    "name": "Lagergestell für Bühnengitter, horizontal",
+    "kat": "bauzaun",
+    "gruppe": "Zubehör",
+    "lead": "",
+    "bild": "images/produkte/zubehoer-10072-2.webp",
+    "bildSmall": "images/produkte/zubehoer-10072-2-640.webp",
+    "width": 1200,
+    "height": 900,
+    "alt": "Lagergestell für Bühnengitter, horizontal",
+    "kicker": "78 kg",
+    "specs": [
+      [
+        "Gewicht",
+        "78 kg"
+      ]
+    ],
+    "quelle": "",
+    "seite": "https://kkservice.pl/download/kkservice_katalog.pdf",
+    "code": "10072.2",
+    "rechte": "",
+    "preis": null,
+    "bestand": null,
+    "shop": "zubehoer",
+    "attr": {},
+    "text": [],
+    "pdf": null,
+    "modi": [
+      "kauf",
+      "miete"
+    ],
+    "bilder": [
+      {
+        "src": "images/produkte/zubehoer-10072-2.webp",
+        "small": "images/produkte/zubehoer-10072-2-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Lagergestell für Bühnengitter, horizontal"
+      },
+      {
+        "src": "images/produkte/zubehoer-10072-2-2.webp",
+        "small": "images/produkte/zubehoer-10072-2-2-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Lagergestell für Bühnengitter, horizontal"
+      },
+      {
+        "src": "images/produkte/zubehoer-10072-2-3.webp",
+        "small": "images/produkte/zubehoer-10072-2-3-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Lagergestell für Bühnengitter, horizontal"
+      }
+    ]
+  },
+  {
+    "slug": "zubehoer-10072-3",
+    "name": "Mobilzaun-Palette für nicht klappbare Polizeigitter",
+    "kat": "bauzaun",
+    "gruppe": "Zubehör",
+    "lead": "",
+    "bild": "images/produkte/zubehoer-10072-3.webp",
+    "bildSmall": "images/produkte/zubehoer-10072-3-640.webp",
+    "width": 1200,
+    "height": 900,
+    "alt": "Mobilzaun-Palette für nicht klappbare Polizeigitter",
+    "kicker": "100 kg",
+    "specs": [
+      [
+        "Gewicht",
+        "100 kg"
+      ]
+    ],
+    "quelle": "",
+    "seite": "https://kkservice.pl/download/kkservice_katalog.pdf",
+    "code": "10072.3",
+    "rechte": "",
+    "preis": null,
+    "bestand": null,
+    "shop": "zubehoer",
+    "attr": {},
+    "text": [],
+    "pdf": null,
+    "modi": [
+      "kauf",
+      "miete"
+    ]
+  },
+  {
+    "slug": "bauzaun-10075-4",
+    "name": "Mobilzaun Profi SUPER Business II 3,5 x 2,0 m vollfeuerverzinkt",
+    "kat": "bauzaun",
+    "gruppe": "2,0 m",
+    "lead": "",
+    "bild": "images/produkte/bauzaun-10075-4.webp",
+    "bildSmall": "images/produkte/bauzaun-10075-4-640.webp",
+    "width": 1200,
+    "height": 900,
+    "alt": "Mobilzaun Profi SUPER Business II 3,5 x 2,0 m vollfeuerverzinkt",
+    "kicker": "14,5 kg",
+    "specs": [
+      [
+        "Standrohr",
+        "40 x 1,4 mm"
+      ],
+      [
+        "Querrohr",
+        "28 x 1,1 mm"
+      ],
+      [
+        "horizontaler Draht",
+        "3 mm"
+      ],
+      [
+        "vertikaler Draht",
+        "3 mm"
+      ],
+      [
+        "Maschenweite",
+        "100 x 300"
+      ],
+      [
+        "Paket",
+        "36 / 72"
+      ],
+      [
+        "Gewicht",
+        "14,5 kg"
+      ]
+    ],
+    "quelle": "",
+    "seite": "https://kkservice.pl/download/kkservice_katalog.pdf",
+    "code": "10075.4",
+    "rechte": "",
+    "preis": null,
+    "bestand": null,
+    "shop": "bauzaune",
+    "attr": {},
+    "text": [],
+    "pdf": null,
+    "modi": [
+      "kauf",
+      "miete"
+    ],
+    "bilder": [
+      {
+        "src": "images/produkte/bauzaun-10075-4.webp",
+        "small": "images/produkte/bauzaun-10075-4-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Mobilzaun Profi SUPER Business II 3,5 x 2,0 m vollfeuerverzinkt"
+      },
+      {
+        "src": "images/produkte/bauzaun-10075-4-2.webp",
+        "small": "images/produkte/bauzaun-10075-4-2-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Mobilzaun Profi SUPER Business II 3,5 x 2,0 m vollfeuerverzinkt"
+      },
+      {
+        "src": "images/produkte/bauzaun-10075-4-3.webp",
+        "small": "images/produkte/bauzaun-10075-4-3-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Mobilzaun Profi SUPER Business II 3,5 x 2,0 m vollfeuerverzinkt"
+      },
+      {
+        "src": "images/produkte/bauzaun-10075-4-4.webp",
+        "small": "images/produkte/bauzaun-10075-4-4-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Mobilzaun Profi SUPER Business II 3,5 x 2,0 m vollfeuerverzinkt"
+      }
+    ]
+  },
+  {
+    "slug": "zubehoer-10077",
+    "name": "Ständer Holzbauzaun",
+    "kat": "bauzaun",
+    "gruppe": "Zubehör",
+    "lead": "",
+    "bild": "images/produkte/zubehoer-10077.webp",
+    "bildSmall": "images/produkte/zubehoer-10077-640.webp",
+    "width": 1200,
+    "height": 900,
+    "alt": "Ständer Holzbauzaun",
+    "kicker": "14,2 kg",
+    "specs": [
+      [
+        "Gewicht",
+        "14,2 kg"
+      ]
+    ],
+    "quelle": "",
+    "seite": "https://kkservice.at/zubehor/",
+    "code": "10077",
+    "rechte": "",
+    "preis": null,
+    "bestand": null,
+    "shop": "zubehoer",
+    "attr": {},
+    "text": [],
+    "pdf": null,
+    "modi": [
+      "kauf",
+      "miete"
+    ],
+    "bilder": [
+      {
+        "src": "images/produkte/zubehoer-10077.webp",
+        "small": "images/produkte/zubehoer-10077-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Ständer Holzbauzaun"
+      },
+      {
+        "src": "images/produkte/zubehoer-10077-2.webp",
+        "small": "images/produkte/zubehoer-10077-2-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Ständer Holzbauzaun"
+      },
+      {
+        "src": "images/produkte/zubehoer-10077-3.webp",
+        "small": "images/produkte/zubehoer-10077-3-640.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Ständer Holzbauzaun"
+      }
+    ]
   }
 ]
