@@ -164,8 +164,8 @@
     var leiste = document.createElement("div");
     leiste.className = "beispiel-leiste";
     leiste.innerHTML =
-      '<button type="button" class="beispiel-leiste-wahl" id="beispiel-leiste-wahl" aria-expanded="false" aria-controls="beispiel-auswahl"><span id="beispiel-posten">0 Posten</span></button>' +
-      '<a class="btn" href="' + esc(root) + 'anfrage/">Zum Anfragekorb</a>';
+      '<div class="produkt-step" id="produkt-step"></div>' +
+      '<a class="btn" data-zur-anfrage href="' + esc(root) + 'anfrage/">Zur Anfrage hinzufügen</a>';
     var haube = document.createElement("button");
     haube.type = "button";
     haube.className = "beispiel-haube";
@@ -352,10 +352,37 @@
           node.textContent = zeileText(node.getAttribute("data-live"));
         });
         paintCount();
+        syncBar();
         return;
       }
       list.innerHTML = html;
       paintCount();
+      syncBar();
+    }
+
+    function syncBar() {
+      var slot = document.getElementById("produkt-step");
+      if (!slot || !window.AMK_BAUSTEINE) return;
+      var field = document.querySelector("#beispiel-arten input[type='number']");
+      if (!field) {
+        slot.innerHTML = "";
+        return;
+      }
+      var key = (field.id || "einfach").replace(/^menge-/, "");
+      var vorhanden = slot.querySelector("input");
+      var min = parseInt(field.getAttribute("min"), 10);
+      if (isNaN(min)) min = 0;
+      if (!vorhanden || vorhanden.getAttribute("data-spiegel") !== key) {
+        slot.innerHTML = window.AMK_BAUSTEINE.mengeSchritt({
+          key: key,
+          id: "menge-leiste",
+          value: field.value || String(min),
+          label: "Menge",
+          min: min
+        });
+        return;
+      }
+      if (document.activeElement !== vorhanden) vorhanden.value = field.value;
     }
 
     function linesNow() {
@@ -648,7 +675,8 @@
       }
     });
 
-    document.getElementById("beispiel-leiste-wahl").addEventListener("click", function () {
+    var wahlKnopf = document.getElementById("beispiel-leiste-wahl");
+    if (wahlKnopf) wahlKnopf.addEventListener("click", function () {
       var box = document.getElementById("beispiel-auswahl");
       setListe(!(box && box.classList.contains("is-offen")));
     });

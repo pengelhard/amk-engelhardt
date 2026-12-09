@@ -44,6 +44,17 @@
     listeSkript.src = navQuelle.slice(0, navSchnitt) + "js/katalog-liste.js";
     document.body.appendChild(listeSkript);
   }
+  if (navSchnitt >= 0) {
+    var systemStil = document.getElementById("system-stil");
+    if (!systemStil) {
+      systemStil = document.createElement("link");
+      systemStil.id = "system-stil";
+      systemStil.rel = "stylesheet";
+      systemStil.href = navQuelle.slice(0, navSchnitt) + "css/system.css";
+    }
+    document.head.appendChild(systemStil);
+  }
+  if (/\/produkt\//.test(location.pathname)) document.body.classList.add("ist-produkt");
 
   var kopfLeiste = document.querySelector(".header-bar");
   if (kopfLeiste && !kopfLeiste.querySelector(".kopf-telefon")) {
@@ -96,6 +107,11 @@
     var tabJetzt = document.querySelector(".tabbar");
     if (!tabJetzt) return;
     var fest = document.querySelector(".beispiel-leiste");
+    if (document.body.classList.contains("ist-produkt")) {
+      var form = document.getElementById("kauf-auswahl-form");
+      if (fest && form && fest.parentElement !== form) form.appendChild(fest);
+      return;
+    }
     if (fest && fest.parentElement !== tabJetzt) tabJetzt.appendChild(fest);
     var kurz = document.querySelector(".beispiel-korb [data-sum='kurz']");
     var korb = kurz ? kurz.closest(".beispiel-korb") : null;

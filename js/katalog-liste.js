@@ -100,6 +100,7 @@
       karte.classList.toggle("filter-aus", !!weg);
     });
     zaehle(bar);
+    if (window.AMK_KATALOG && window.AMK_KATALOG.seite) window.AMK_KATALOG.seite();
   }
 
   function baue(map) {

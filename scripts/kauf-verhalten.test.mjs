@@ -163,17 +163,20 @@ test("Kaufbereich, Funktionsliste", { skip, timeout: 240000 }, async () => {
           rand: rand ? [rand.borderTopColor, rand.borderRightColor, rand.borderBottomColor, rand.borderLeftColor].join("|") : "",
           schatten,
           quer: document.documentElement.scrollWidth - document.documentElement.clientWidth,
-          gross: links.some((el) => el.getBoundingClientRect().height > 180)
+          gross: links.some((el) => el.getBoundingClientRect().height > 180),
+          fest: getComputedStyle(bar).position,
+          fuellung: aktiv ? getComputedStyle(aktiv).backgroundColor : "",
+          chipH: aktiv ? Math.round(aktiv.getBoundingClientRect().height) : 0
         };
       });
       const bildOk = width <= 767
-        ? kompakt.bilder.every((h) => h >= 34 && h <= 56)
+        ? kompakt.bilder.every((h) => h === 0)
         : kompakt.bilder.every((h) => h >= 120);
-      const ring = kompakt.rand === "rgb(118, 183, 41)|rgb(118, 183, 41)|rgb(118, 183, 41)|rgb(118, 183, 41)";
+      const chipOk = kompakt.fest === "static" && kompakt.chipH >= 44 && kompakt.chipH <= 52 && kompakt.fuellung === "rgb(46, 50, 54)";
       const ruhig = kompakt.schatten.every((wert) => wert === "none" || /inset/.test(wert));
       const hoeheOk = width <= 767 ? kompakt.h > 0 && kompakt.h <= 160 && !kompakt.gross : kompakt.gross && kompakt.h <= 520;
       const telefon = width <= 767;
-      point(`Kategorieleiste ${width}`, kompakt.zeile && hoeheOk && bildOk && kompakt.quer <= 1 && (!telefon || (ring && ruhig)), JSON.stringify(kompakt));
+      point(`Kategorieleiste ${width}`, kompakt.zeile && hoeheOk && bildOk && kompakt.quer <= 1 && (!telefon || (chipOk && ruhig)), JSON.stringify(kompakt));
       point(`noindex ${width}`, /noindex/i.test(robots || ""), robots || "");
       const gemessen = {};
       for (const [name, url, kind] of gruppen) {
@@ -492,112 +495,106 @@ test("Kaufbereich, Funktionsliste", { skip, timeout: 240000 }, async () => {
 
     const phone = await open(390, "/kaufen/?gruppe=zaun");
     await phone.page.evaluate(() => { sessionStorage.removeItem("amk-kauf-unter"); if (document.activeElement) document.activeElement.blur(); });
-    const vorTipp = phone.page.url();
     await phone.page.locator('#kauf-gruppen a[data-gruppe="anhaenger"]').click();
-    await phone.page.waitForFunction(() => !document.getElementById("kauf-ebene-anhaenger").hidden);
+    await phone.page.waitForFunction(() => new URL(location.href).searchParams.get("gruppe") === "anhaenger");
     const menuOffen = await phone.page.evaluate(() => ({
-      url: location.href,
-      offen: !document.getElementById("kauf-ebene-anhaenger").hidden,
-      namen: [...document.querySelectorAll("#kauf-ebene-anhaenger a:not([hidden]) strong")].map((el) => el.textContent.replace(/\s+/g, " ").trim())
+      gruppe: new URL(location.href).searchParams.get("gruppe"),
+      panelZu: document.getElementById("kauf-ebene-anhaenger").hidden,
+      namen: [...document.querySelectorAll("#kauf-leiste-menu a")].map((el) => el.textContent.replace(/\s+/g, " ").trim())
     }));
-    point("Antippen öffnet das Menü", menuOffen.offen && menuOffen.url === vorTipp && menuOffen.namen.indexOf("Hochlader") !== -1, JSON.stringify(menuOffen));
-    await phone.page.locator("#kauf-ebene-anhaenger a[data-teil='hochlader']").click();
+    point("Antippen wählt die Gruppe", menuOffen.gruppe === "anhaenger" && menuOffen.panelZu && menuOffen.namen.indexOf("Hochlader") !== -1, JSON.stringify(menuOffen));
+    await phone.page.locator("#kauf-leiste-menu a[data-teil='hochlader']").click();
     await phone.page.waitForFunction(() => {
       const adresse = new URL(location.href);
-      const name = document.querySelector(".kauf-leiste-name");
+      const chip = document.querySelector("#kauf-leiste-menu a[aria-current='true']");
       const aktiv = document.querySelector("#kauf-gruppen a[aria-current='true']");
       const ziel = document.getElementById("kauf-teil-hochlader");
       return adresse.searchParams.get("gruppe") === "anhaenger"
         && adresse.searchParams.get("teil") === "hochlader"
         && aktiv && aktiv.getAttribute("data-gruppe") === "anhaenger"
-        && name && /Hochlader/.test(name.textContent)
+        && chip && /Hochlader/.test(chip.textContent)
         && ziel && ziel.getBoundingClientRect().top < window.innerHeight;
     });
     const tipp = await phone.page.evaluate(() => {
       const karten = [...document.querySelectorAll("#kauf-gruppen a[data-gruppe]")];
       const aktiv = karten.find((el) => el.getAttribute("aria-current") === "true");
-      const rand = aktiv ? getComputedStyle(aktiv, "::after") : null;
-      const seiten = rand ? [rand.borderTopColor, rand.borderRightColor, rand.borderBottomColor, rand.borderLeftColor] : [];
+      const chip = document.querySelector("#kauf-leiste-menu a[aria-current='true']");
+      const wahl = document.querySelector(".kauf-leiste-wahl");
       return {
         gruppe: aktiv ? aktiv.getAttribute("data-gruppe") : "",
-        label: document.querySelector(".kauf-leiste-name").textContent.replace(/\s+/g, " ").trim(),
-        ring: seiten.every((farbe) => farbe === "rgb(118, 183, 41)"),
+        label: chip ? chip.textContent.replace(/\s+/g, " ").trim() : "",
+        fuellung: aktiv ? getComputedStyle(aktiv).backgroundColor : "",
         nurEine: karten.filter((el) => el.getAttribute("aria-current") === "true").length === 1,
-        schatten: karten.every((el) => {
-          const wert = getComputedStyle(el).boxShadow;
-          return wert === "none" || /inset/.test(wert);
-        }),
-        panelZu: document.getElementById("kauf-ebene-anhaenger").hidden
+        schatten: karten.every((el) => getComputedStyle(el).boxShadow === "none"),
+        panelZu: document.getElementById("kauf-ebene-anhaenger").hidden,
+        drop: wahl ? getComputedStyle(wahl).display : ""
       };
     });
-    point("Antippen wechselt Rand und Dropdown", tipp.gruppe === "anhaenger" && /Hochlader/.test(tipp.label) && tipp.ring && tipp.nurEine && tipp.schatten && tipp.panelZu, JSON.stringify(tipp));
+    point("Antippen füllt den Gruppen-Chip", tipp.gruppe === "anhaenger" && /Hochlader/.test(tipp.label) && tipp.fuellung === "rgb(46, 50, 54)" && tipp.nurEine && tipp.schatten && tipp.panelZu && tipp.drop === "none", JSON.stringify(tipp));
     const tapped = await phone.page.evaluate(() => {
       const nav = document.getElementById("kauf-ebene-anhaenger");
       const leiste = document.getElementById("kauf-leiste");
       const ziel = document.getElementById("kauf-teil-hochlader");
       const zr = ziel.getBoundingClientRect();
       const adresse = new URL(location.href);
-      const knopf = leiste.querySelector(".kauf-leiste-wahl");
+      const kopf = document.querySelector(".top").getBoundingClientRect().bottom;
       const karten = [...document.querySelectorAll("#kauf-gruppen a[data-gruppe]")].filter((el) => !el.hidden);
       const breiten = karten.map((el) => Math.round(el.getBoundingClientRect().width));
       const zeile = karten.map((el) => Math.round(el.getBoundingClientRect().top));
       const schrift = document.getElementById("kauf-schrift");
-      const band = leiste.getBoundingClientRect();
+      const sticky = [document.querySelector(".top"), document.getElementById("kauf-gruppen"), leiste]
+        .filter((el) => el && (getComputedStyle(el).position === "sticky" || getComputedStyle(el).position === "fixed"))
+        .reduce((sum, el) => sum + el.getBoundingClientRect().height, 0);
       return {
         panelZu: nav.hidden,
         gruppe: adresse.searchParams.get("gruppe"),
         teil: adresse.searchParams.get("teil"),
-        leiste: !leiste.hidden && getComputedStyle(leiste).position === "sticky",
-        marke: knopf ? knopf.textContent.replace(/\s+/g, " ").trim() : "",
-        kopfFrei: zr.top >= band.bottom - 8,
+        leiste: !leiste.hidden && getComputedStyle(leiste).position === "static",
+        kopfFrei: zr.top >= kopf - 8 && zr.top < window.innerHeight,
         bilder: leiste.querySelectorAll("img").length,
-        pills: leiste.querySelectorAll(".kauf-leiste-gruppe, .kauf-leiste-row, .kauf-leiste-link").length,
-        gleich: breiten.length === 3 && Math.max(...breiten) - Math.min(...breiten) <= 2,
+        bildGruppen: karten.every((el) => { const img = el.querySelector("img"); return !img || img.getBoundingClientRect().height === 0; }),
+        lesbar: karten.every((el) => { const s = el.querySelector("strong"); return s && s.scrollWidth <= s.clientWidth + 2; }),
         zeile: zeile.length === 3 && Math.max(...zeile) - Math.min(...zeile) <= 2,
-        hoehe: Math.round(band.height),
-        imBild: band.right <= window.innerWidth + 1 && band.left >= -1,
+        budget: sticky / window.innerHeight <= 0.25,
         schriftWeg: schrift && getComputedStyle(schrift).display === "none"
       };
     });
-    point("Tap springt zur Überschrift", tapped.panelZu && tapped.gruppe === "anhaenger" && tapped.teil === "hochlader" && tapped.leiste && /Hochlader/.test(tapped.marke) && tapped.marke.indexOf("▾") !== -1 && tapped.kopfFrei && tapped.bilder === 0 && tapped.pills === 0 && tapped.gleich && tapped.zeile && tapped.hoehe <= 100 && tapped.imBild && tapped.schriftWeg, JSON.stringify(tapped));
+    point("Tap zeigt die Untergruppe", tapped.panelZu && tapped.gruppe === "anhaenger" && tapped.teil === "hochlader" && tapped.leiste && tapped.kopfFrei && tapped.bilder === 0 && tapped.bildGruppen && tapped.lesbar && tapped.zeile && tapped.budget && tapped.schriftWeg, JSON.stringify(tapped));
     await phone.page.close();
 
     const einmal = await open(390, "/kaufen/?gruppe=zaun&kat=bauzaune", { mobil: true });
     const einTipp = [];
     for (const id of ["zaun", "verkehr", "anhaenger"]) {
       const ziel = einmal.page.locator(`#kauf-gruppen a[data-gruppe="${id}"]`);
+      await ziel.scrollIntoViewIfNeeded();
       const kasten = await ziel.boundingBox();
-      await einmal.page.touchscreen.tap(kasten.x + kasten.width / 2, kasten.y + 24);
-      await einmal.page.waitForTimeout(120);
+      await einmal.page.touchscreen.tap(kasten.x + kasten.width / 2, Math.min(kasten.y + 20, kasten.y + kasten.height / 2));
+      await einmal.page.waitForTimeout(200);
       einTipp.push(await einmal.page.evaluate((id) => {
         const nav = document.querySelector(`.kauf-ebene[data-fuer="${id}"]`);
-        const zeilen = [...nav.querySelectorAll("a:not([hidden])")].map((el) => Math.round(el.getBoundingClientRect().height));
-        const ringe = [...document.querySelectorAll("#kauf-gruppen a[data-gruppe]")].filter((el) => {
-          const rand = getComputedStyle(el, "::after");
-          return rand.borderTopWidth === "2px" && rand.borderTopColor === "rgb(118, 183, 41)";
-        }).map((el) => el.getAttribute("data-gruppe"));
+        const chips = [...document.querySelectorAll("#kauf-leiste-menu a")].map((el) => Math.round(el.getBoundingClientRect().height));
+        const aktiv = document.querySelector("#kauf-gruppen a[aria-current='true']");
         return {
           id,
-          offen: !!(nav && !nav.hidden),
-          url: location.href,
-          ringe,
-          zeilen,
-          min: zeilen.length ? Math.min(...zeilen) : 0,
-          max: zeilen.length ? Math.max(...zeilen) : 0
+          panelZu: !!(nav && nav.hidden),
+          gruppe: new URL(location.href).searchParams.get("gruppe"),
+          aktiv: aktiv ? aktiv.getAttribute("data-gruppe") : "",
+          chips,
+          min: chips.length ? Math.min(...chips) : 0,
+          max: chips.length ? Math.max(...chips) : 0
         };
       }, id));
     }
-    const letzter = einTipp[einTipp.length - 1];
-    await einmal.page.locator("#kauf-ebene-anhaenger a[data-teil='hochlader']").click();
-    await einmal.page.waitForFunction(() => new URL(location.href).searchParams.get("teil") === "hochlader" && /Hochlader/.test(document.querySelector(".kauf-leiste-name").textContent));
+    await einmal.page.locator("#kauf-leiste-menu a[data-teil='hochlader']").click();
+    await einmal.page.waitForFunction(() => new URL(location.href).searchParams.get("teil") === "hochlader");
     const nachUnter = await einmal.page.evaluate(() => ({
       teil: new URL(location.href).searchParams.get("teil"),
-      label: document.querySelector(".kauf-leiste-name").textContent.replace(/\s+/g, " ").trim(),
+      label: document.querySelector("#kauf-leiste-menu a[aria-current='true']").textContent.replace(/\s+/g, " ").trim(),
       zu: document.getElementById("kauf-ebene-anhaenger").hidden,
       ring: document.querySelector("#kauf-gruppen a[aria-current='true']").getAttribute("data-gruppe")
     }));
-    const einOk = einTipp.every((eintrag) => eintrag.offen && eintrag.ringe.length === 1 && eintrag.ringe[0] === eintrag.id && eintrag.min >= 44 && eintrag.max <= 52 && eintrag.url.indexOf("teil=hochlader") === -1);
-    point("Ein Tipp öffnet alle Kacheln", einOk && nachUnter.teil === "hochlader" && /Hochlader/.test(nachUnter.label) && nachUnter.zu && nachUnter.ring === "anhaenger", JSON.stringify({ einTipp, nachUnter }));
+    const einOk = einTipp.every((eintrag) => eintrag.panelZu && eintrag.aktiv === eintrag.id && eintrag.gruppe === eintrag.id && eintrag.min >= 44 && eintrag.max <= 52);
+    point("Ein Tipp wählt die Gruppe", einOk && nachUnter.teil === "hochlader" && /Hochlader/.test(nachUnter.label) && nachUnter.zu && nachUnter.ring === "anhaenger", JSON.stringify({ einTipp, nachUnter }));
     await einmal.page.close();
 
     async function handyNav(width) {
@@ -608,97 +605,48 @@ test("Kaufbereich, Funktionsliste", { skip, timeout: 240000 }, async () => {
         const breiten = gruppen.map((el) => Math.round(el.getBoundingClientRect().width));
         const zeile = gruppen.map((el) => Math.round(el.getBoundingClientRect().top));
         const aktiv = gruppen.find((el) => el.getAttribute("aria-current") === "true");
-        const rand = aktiv ? getComputedStyle(aktiv, "::after") : null;
-        const stark = aktiv ? getComputedStyle(aktiv.querySelector("strong")) : null;
-        const knopf = leiste.querySelector(".kauf-leiste-wahl");
-        const menu = document.getElementById("kauf-leiste-menu");
+        const chip = document.querySelector("#kauf-leiste-menu a[aria-current='true']");
+        const wahl = leiste.querySelector(".kauf-leiste-wahl");
         const scrolls = [...document.querySelectorAll("body *")].filter((el) => {
           const value = getComputedStyle(el).overflowY;
           return (value === "auto" || value === "scroll") && el.scrollHeight > el.clientHeight + 2;
         }).map((el) => el.id || String(el.className).slice(0, 40));
+        const sticky = [document.querySelector(".top"), document.getElementById("kauf-gruppen"), leiste]
+          .filter((el) => el && (getComputedStyle(el).position === "sticky" || getComputedStyle(el).position === "fixed"))
+          .reduce((sum, el) => sum + el.getBoundingClientRect().height, 0);
         return {
           n: gruppen.length,
-          gleich: breiten.length === 3 && Math.max(...breiten) - Math.min(...breiten) <= 2,
+          lesbar: gruppen.every((el) => { const s = el.querySelector("strong"); return s && s.scrollWidth <= s.clientWidth + 2; }),
           zeile: zeile.length === 3 && Math.max(...zeile) - Math.min(...zeile) <= 2,
-          gruen: rand ? rand.borderTopColor : "",
-          rand: rand ? rand.borderTopWidth : "",
-          fuellung: stark ? stark.backgroundColor : "",
-          label: knopf ? knopf.textContent.replace(/\s+/g, " ").trim() : "",
-          menuZu: !!(menu && menu.hidden),
-          hoehe: Math.round(leiste.getBoundingClientRect().height),
-          bilder: leiste.querySelectorAll("img").length,
-          kacheln: document.querySelectorAll("#kauf-gruppen > a[data-gruppe] img").length,
-          kachelFest: getComputedStyle(document.getElementById("kauf-gruppen")).position === "sticky",
-          barHoch: Math.round(document.getElementById("kauf-gruppen").getBoundingClientRect().height),
-          pills: leiste.querySelectorAll(".kauf-leiste-gruppe, .kauf-leiste-row").length,
+          fuellung: aktiv ? getComputedStyle(aktiv).backgroundColor : "",
+          label: chip ? chip.textContent.replace(/\s+/g, " ").trim() : "",
+          drop: wahl ? getComputedStyle(wahl).display : "",
+          fest: getComputedStyle(document.getElementById("kauf-gruppen")).position,
+          leiste: getComputedStyle(leiste).position,
+          bilder: [...document.querySelectorAll("#kauf-gruppen img")].filter((img) => img.getBoundingClientRect().height > 0).length,
+          budget: sticky / window.innerHeight,
           quer: document.documentElement.scrollWidth - document.documentElement.clientWidth,
           scrolls,
           unten: !!document.querySelector("#kauf-verkehr-summe .beispiel-leiste-wahl"),
           schriftWeg: getComputedStyle(document.getElementById("kauf-schrift")).display === "none"
         };
       });
-      await view.page.locator(".kauf-leiste-wahl").click();
-      const offen = await view.page.evaluate(() => {
-        const menu = document.getElementById("kauf-leiste-menu");
-        const links = [...menu.querySelectorAll("a")];
-        const ebenen = document.querySelectorAll("#kauf-ebene a").length;
-        const hoehen = links.map((el) => el.getBoundingClientRect().height);
-        const deckend = getComputedStyle(menu).backgroundColor === "rgb(255, 255, 255)";
-        return {
-          auf: menu && !menu.hidden && document.querySelector(".kauf-leiste-wahl").getAttribute("aria-expanded") === "true",
-          n: links.length,
-          ebenen,
-          tast: hoehen.length > 0 && Math.min(...hoehen) >= 44,
-          deckend,
-          ebeneZu: document.getElementById("kauf-ebene").hidden
-        };
-      });
-      await view.page.keyboard.press("Escape");
-      const esc = await view.page.evaluate(() => document.getElementById("kauf-leiste-menu").hidden);
-      await view.page.locator(".kauf-leiste-wahl").click();
-      await view.page.locator("h1").click();
-      const aussen = await view.page.evaluate(() => document.getElementById("kauf-leiste-menu").hidden);
-      await view.page.locator(".kauf-leiste-wahl").click();
       await view.page.locator("#kauf-leiste-menu a[data-kat='schleuse']").click();
-      await view.page.waitForFunction(() => {
-        const ziel = document.getElementById("kauf-teil-schleuse");
-        const band = document.getElementById("kauf-leiste").getBoundingClientRect();
-        const top = ziel.getBoundingClientRect().top;
-        return new URL(location.href).searchParams.get("kat") === "schleuse" && top >= band.bottom - 8 && top < window.innerHeight * 0.7;
-      });
+      await view.page.waitForFunction(() => new URL(location.href).searchParams.get("kat") === "schleuse");
       const sprung = await view.page.evaluate(() => {
         const ziel = document.getElementById("kauf-teil-schleuse");
-        const band = document.getElementById("kauf-leiste").getBoundingClientRect();
         const zr = ziel.getBoundingClientRect();
+        const andere = [...document.querySelectorAll("#kauf-stapel .kauf-abschnitt")].filter((el) => el.id !== "kauf-teil-schleuse" && getComputedStyle(el).display !== "none");
+        const chip = document.querySelector("#kauf-leiste-menu a[aria-current='true']");
         return {
           kat: new URL(location.href).searchParams.get("kat"),
-          zu: document.getElementById("kauf-leiste-menu").hidden,
-          frei: zr.top >= band.bottom - 8 && zr.top < window.innerHeight * 0.7,
-          label: document.querySelector(".kauf-leiste-name").textContent.replace(/\s+/g, " ").trim()
+          sichtbar: zr.height > 40 && zr.top < window.innerHeight,
+          nurEine: andere.length === 0,
+          label: chip ? chip.textContent.replace(/\s+/g, " ").trim() : ""
         };
       });
-      await view.page.waitForTimeout(1600);
-      await view.page.evaluate(() => {
-        const root = document.documentElement;
-        const previous = root.style.scrollBehavior;
-        root.style.scrollBehavior = "auto";
-        document.getElementById("kauf-teil-buehne").scrollIntoView({ block: "start", behavior: "auto" });
-        root.style.scrollBehavior = previous;
-      });
-      await view.page.waitForTimeout(400);
-      const scroll = await view.page.evaluate(() => {
-        const leiste = document.getElementById("kauf-leiste");
-        const gruppen = document.getElementById("kauf-gruppen").getBoundingClientRect();
-        const kopf = document.querySelector(".top").getBoundingClientRect().bottom;
-        const band = leiste.getBoundingClientRect();
-        return {
-          label: document.querySelector(".kauf-leiste-name").textContent.replace(/\s+/g, " ").trim(),
-          haengt: Math.abs(gruppen.top - kopf) <= 4 && Math.abs(band.top - gruppen.bottom) <= 8,
-          quer: document.documentElement.scrollWidth - document.documentElement.clientWidth
-        };
-      });
-      const ok = ruhe.n === 3 && ruhe.gleich && ruhe.zeile && ruhe.gruen === "rgb(118, 183, 41)" && ruhe.rand === "2px" && ruhe.fuellung !== "rgb(118, 183, 41)" && /Absperrgitter/.test(ruhe.label) && ruhe.label.indexOf("▾") !== -1 && !ruhe.menuZu && ruhe.hoehe <= 160 && ruhe.barHoch <= 160 && ruhe.bilder === 0 && ruhe.kacheln === 3 && ruhe.pills === 0 && ruhe.quer <= 1 && ruhe.scrolls.length === 0 && ruhe.unten && ruhe.schriftWeg && offen.auf && offen.n === offen.ebenen && offen.n >= 6 && offen.tast && offen.ebeneZu && sprung.kat === "schleuse" && /Schleusen/.test(sprung.label) && /Bühnen/.test(scroll.label) && scroll.quer <= 1;
-      point(`Handy-Leiste ${width}`, ok, JSON.stringify({ ruhe, offen, esc, aussen, sprung, scroll, fehler: view.errors }));
+      const ok = ruhe.n === 3 && ruhe.lesbar && ruhe.zeile && ruhe.fuellung === "rgb(46, 50, 54)" && /Absperrgitter/.test(ruhe.label) && ruhe.drop === "none" && ruhe.fest === "static" && ruhe.leiste === "static" && ruhe.bilder === 0 && ruhe.budget <= 0.25 && ruhe.quer <= 1 && ruhe.scrolls.length === 0 && ruhe.unten && ruhe.schriftWeg && sprung.kat === "schleuse" && /Schleusen/.test(sprung.label) && sprung.sichtbar && sprung.nurEine;
+      point(`Handy-Leiste ${width}`, ok, JSON.stringify({ ruhe, sprung, fehler: view.errors }));
       point(`Konsole Handy ${width}`, view.errors.length === 0, view.errors.join(" | "));
       await view.page.close();
     }
@@ -708,41 +656,39 @@ test("Kaufbereich, Funktionsliste", { skip, timeout: 240000 }, async () => {
 
     for (const modus of ["kauf", "miete"]) {
       const wechsel = await open(390, modus === "miete" ? "/kaufen/?modus=miete&gruppe=zaun&kat=bauzaune" : "/kaufen/?gruppe=zaun&kat=bauzaune");
-      const vorher = await wechsel.page.locator(".kauf-leiste-name").innerText();
+      const vorher = await wechsel.page.locator("#kauf-leiste-menu a[aria-current='true']").innerText();
       await wechsel.page.locator("#kauf-gruppen a[data-gruppe='verkehr']").click();
-      await wechsel.page.waitForFunction(() => !document.getElementById("kauf-ebene-verkehr").hidden);
-      await wechsel.page.locator("#kauf-ebene-verkehr a[data-teil='schranken']").click();
+      await wechsel.page.waitForFunction(() => new URL(location.href).searchParams.get("gruppe") === "verkehr");
+      await wechsel.page.locator("#kauf-leiste-menu a[data-teil='schranken']").click();
       await wechsel.page.waitForFunction(() => {
-        const name = document.querySelector(".kauf-leiste-name");
+        const chip = document.querySelector("#kauf-leiste-menu a[aria-current='true']");
         const aktiv = document.querySelector("#kauf-gruppen a[aria-current='true']");
         const kopf = document.querySelector("#kauf-teil-schranken h2");
-        return new URL(location.href).searchParams.get("gruppe") === "verkehr" && aktiv && aktiv.getAttribute("data-gruppe") === "verkehr" && name && /schranken/i.test(name.textContent) && kopf && /schranken/i.test(kopf.textContent);
+        return new URL(location.href).searchParams.get("gruppe") === "verkehr" && aktiv && aktiv.getAttribute("data-gruppe") === "verkehr" && chip && /schranken/i.test(chip.textContent) && kopf && /schranken/i.test(kopf.textContent);
       });
       const nach = await wechsel.page.evaluate(() => {
         const karten = [...document.querySelectorAll("#kauf-gruppen a[data-gruppe]")].filter((el) => !el.hidden);
         const aktiv = karten.find((el) => el.getAttribute("aria-current") === "true");
-        const rand = getComputedStyle(aktiv, "::after");
         const tops = karten.map((el) => Math.round(el.getBoundingClientRect().top));
         const menu = [...document.querySelectorAll("#kauf-leiste-menu a")].map((el) => el.textContent.replace(/\s+/g, " ").trim());
+        const chip = document.querySelector("#kauf-leiste-menu a[aria-current='true']");
+        const img = aktiv.querySelector("img");
         return {
           modus: new URL(location.href).searchParams.get("modus") || "kauf",
-          label: document.querySelector(".kauf-leiste-name").textContent.replace(/\s+/g, " ").trim(),
+          label: chip ? chip.textContent.replace(/\s+/g, " ").trim() : "",
           menu,
-          ring: [rand.borderTopColor, rand.borderRightColor, rand.borderBottomColor, rand.borderLeftColor].every((farbe) => farbe === "rgb(118, 183, 41)"),
-          schatten: karten.every((el) => {
-            const wert = getComputedStyle(el).boxShadow;
-            return wert === "none" || /inset/.test(wert);
-          }),
+          ring: getComputedStyle(aktiv).backgroundColor === (document.documentElement.getAttribute("data-welt") === "miete" ? "rgb(245, 180, 0)" : "rgb(46, 50, 54)"),
+          schatten: karten.every((el) => getComputedStyle(el).boxShadow === "none"),
           zeile: Math.max(...tops) - Math.min(...tops) <= 2,
           quer: document.documentElement.scrollWidth - document.documentElement.clientWidth,
-          bild: Math.round(aktiv.querySelector("img").getBoundingClientRect().height),
+          bild: img ? Math.round(img.getBoundingClientRect().height) : 0,
           h2: document.querySelector("#kauf-teil-schranken h2").textContent.replace(/\s+/g, " ").trim()
         };
       });
       const listeOk = modus === "miete"
         ? nach.menu.includes("Absperrschranken") && !nach.menu.some((name) => /Gefahrzeichen|Bauzaun/.test(name))
         : nach.menu.includes("Absperrschranken") && nach.menu.includes("Gefahrzeichen") && !nach.menu.some((name) => /Bauzaun/.test(name));
-      const ok = nach.ring && nach.schatten && nach.zeile && nach.quer <= 1 && nach.bild >= 34 && nach.bild <= 56 && /schranken/i.test(nach.label) && /schranken/i.test(nach.h2) && nach.modus === modus && listeOk;
+      const ok = nach.ring && nach.schatten && nach.zeile && nach.quer <= 1 && nach.bild === 0 && /schranken/i.test(nach.label) && /schranken/i.test(nach.h2) && nach.modus === modus && listeOk;
       point(`Wechsel ${modus}`, ok, JSON.stringify({ vorher, nach }));
       await wechsel.page.close();
     }
@@ -780,6 +726,11 @@ test("Kaufbereich, Funktionsliste", { skip, timeout: 240000 }, async () => {
 
     async function namen(url) {
       const view = await open(1280, url);
+      const bereit = url.includes("gruppe=verkehr") ? "#kauf-teil-schranken h2"
+        : url.includes("gruppe=anhaenger") ? "#kauf-teil-hochlader h2"
+        : url.includes("kat=gitter") ? "#kauf-teil-gitter h2"
+        : "#kauf-liste article";
+      await view.page.waitForSelector(bereit, { timeout: 15000 });
       const info = await view.page.evaluate(() => {
         function sichtbar(el) {
           return !el.hidden && !el.closest("[hidden]") && el.getBoundingClientRect().height > 0;
@@ -1366,7 +1317,6 @@ test("Kaufbereich, Funktionsliste", { skip, timeout: 240000 }, async () => {
     await anhaenger.page.close();
     const gitter = await open(390, "/kaufen/?modus=miete&gruppe=zaun&kat=gitter");
     const gitterBild = await modusBild(gitter.page);
-    await gitter.page.locator(".kauf-leiste-wahl").click();
     const menu = await gitter.page.evaluate(() => [...document.querySelectorAll("#kauf-leiste-menu a")].map((el) => el.textContent.replace(/\s+/g, " ").trim()));
     point("Miete Handy filtert", gitterBild.produkte.some((name) => /leicht/.test(name)) && menu.indexOf("Bodenleitschwellen") === -1 && menu.some((name) => /Absperrgitter/.test(name)) && gitterBild.quer <= 1, JSON.stringify({ produkte: gitterBild.produkte, menu, quer: gitterBild.quer }));
     await gitter.page.close();
