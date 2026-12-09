@@ -283,6 +283,11 @@
 
   function renderSchalter() {
     var modus = state.modus === "miete" ? "miete" : "kauf";
+    document.documentElement.setAttribute("data-welt", modus);
+    document.querySelectorAll(".welt-schalter").forEach(function (schalter) {
+      schalter.setAttribute("data-welt", modus);
+    });
+    try { sessionStorage.setItem(MODUS_MERK, modus); } catch (error) { /* Speicher kann gesperrt sein */ }
     document.querySelectorAll(".modus-schalter [data-modus]").forEach(function (link) {
       if (link.getAttribute("data-modus") === modus) link.setAttribute("aria-current", "true");
       else link.removeAttribute("aria-current");
@@ -816,8 +821,17 @@
       var link = event.target.closest("a[data-modus]");
       if (!link || !schalter.contains(link)) return;
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
-      event.preventDefault();
       var next = link.getAttribute("data-modus") === "miete" ? "miete" : "kauf";
+      try { sessionStorage.setItem(MODUS_MERK, next); } catch (error) { /* Speicher kann gesperrt sein */ }
+      var ziel = new URL(link.href, location.href);
+      var hier = location.pathname.replace(/\/index\.html$/, "/");
+      var dort = ziel.pathname.replace(/\/index\.html$/, "/");
+      if (dort !== hier) {
+        if (next === "miete") streicheKaufFeldAutomatik();
+        document.documentElement.setAttribute("data-welt", next);
+        return;
+      }
+      event.preventDefault();
       if (state.modus === next) return;
       streicheKaufFeldAutomatik();
       state.modus = next;

@@ -20,6 +20,8 @@
   <link rel="apple-touch-icon" href="assets/logo.png">
   <link rel="stylesheet" href="css/styles.css?v=bb">
   <link rel="stylesheet" href="css/entwurf-start.css?v=aw">
+  <link rel="stylesheet" href="css/design.css">
+  <script>try{var welt=sessionStorage.getItem("amk-modus");if(welt==="miete"||welt==="kauf")document.documentElement.setAttribute("data-welt",welt);}catch(e){}</script>
 </head>
 <body class="entwurf-start">
   <a class="skip" href="#inhalt">Zum Inhalt</a>
@@ -54,9 +56,10 @@
       <div class="wrap hero-copy">
         <h1>Bauzäune, Absperrungen und Anhänger.</h1>
         <p class="lead">Zur Miete und zum Kauf. Lieferung und Aufbau.</p>
-        <div class="actions">
-          <a class="btn" href="mieten/">Mieten</a>
-          <a class="btn btn-ghost" href="kaufen/">Kaufen</a>
+        <div class="modus-schalter welt-schalter" role="group" aria-label="Mieten oder Kaufen">
+          <span class="welt-schieber" aria-hidden="true"></span>
+          <a href="mieten/" data-modus="miete">Mieten</a>
+          <a href="kaufen/" data-modus="kauf">Kaufen</a>
         </div>
       </div>
     </section>
