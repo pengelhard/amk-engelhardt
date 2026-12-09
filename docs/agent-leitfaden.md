@@ -16,7 +16,7 @@ Neuheit und Angebot bleiben in `data/aktuelles.json`. Die Produktdatei hat keine
 6. **PR mit Vorschau.** Ein PR, ein Produkt oder eine zusammengehörige Änderung. Die Seite `produkt/<slug>/index.html` liegt im PR und ist die Vorschau. Lokal im Browser öffnen: Bild, Name, Daten, Zubehörlinks. Die Kaufliste zeigt den Artikel erst bei `status` `verfuegbar` und `liste` `true`.
 7. **Freigabe durch einen Menschen.** Der Agent setzt neue Produkte nicht auf `verfuegbar`. Ein Mensch prüft Text, Bild und Preis und stellt die Sichtbarkeit danach selbst um. Ein Merge auf `main` veröffentlicht die Testseite.
 
-`vorschau/neue-produkte/` listet nur Dateien mit `herkunft` `kk-katalog`, die nicht `verfuegbar` sind. Dieses Feld nicht setzen, um dort zu erscheinen. Es gehört zum KK-Import.
+`vorschau/neue-produkte/` listet nur Dateien mit `herkunft` `kk-katalog`, die nicht `verfuegbar` sind. Dieses Feld nicht setzen, um dort zu erscheinen. Es gehört zum KK-Import. `data/freigabe-bloecke.json` teilt diese Neuimporte in Blöcke. Die Vorschau folgt der Datei und markiert offene Punkte. `npm run freigabe -- <nummer>` zeigt den Block und schreibt nichts. Erst `npm run freigabe -- <nummer> --schreiben` setzt `status` auf `verfuegbar` und erzeugt die Seiten neu. `liste` `false` bleibt, der Artikel fehlt dann weiter in der Kaufliste. Nicht-KK-Artikel und das Personenfoto zum Ständer 10077 fasst der Befehl nicht an. `scripts/kk-katalog.test.mjs` erwartet die Neuimporte ausgeblendet, bis ein freigegebener Block aus dieser Erwartung genommen wird.
 
 ## Felder
 

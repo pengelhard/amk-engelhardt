@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
+import { ladeFreigabe, offenePunkte } from "./freigabe-block.mjs";
 import { root } from "./lib.mjs";
 import {
   ABSCHNITTE,
@@ -188,9 +189,9 @@ function ziel(datei, text, pruefen, abweichungen) {
   fs.writeFileSync(datei, text);
 }
 
-function vorschauKachel(produkt) {
+function vorschauKachel(produkt, punkte) {
   const bild = hauptbild(produkt);
-  const hinweis = produkt.hinweis ? `\n        <p>${esc(produkt.hinweis)}</p>` : "";
+  const offen = punkte.length ? `\n      <p class="offen">Offen: ${esc(punkte.join(" · "))}</p>` : "";
   const bildHtml = bild
     ? `<span class="frame"><img loading="lazy" src="../../${esc(bild.pfad)}" width="${bild.breite}" height="${bild.hoehe}" alt="${esc(bild.alt || produkt.name)}" decoding="async"></span>`
     : "";
@@ -199,27 +200,55 @@ function vorschauKachel(produkt) {
         ${bildHtml}
         <h3>${esc(produkt.name)}</h3>
       </a>
-      <p>${esc(produkt.artikelnummer || "")}</p>${hinweis}
+      <p>${esc(produkt.artikelnummer || "")}</p>${offen}
     </article>`;
 }
 
-export function vorschauHtml(produkte, vorlage) {
-  const neu = produkte.filter((produkt) => produkt.herkunft === "kk-katalog" && produkt.status !== "verfuegbar");
-  const gruppen = new Map();
-  for (const produkt of neu) {
-    const titel = `${produkt.kategorie} · ${produkt.unterkategorie || "ohne Unterkategorie"}`;
-    if (!gruppen.has(titel)) gruppen.set(titel, []);
-    gruppen.get(titel).push(produkt);
-  }
-  const bloecke = [...gruppen.entries()].map(([titel, liste]) => (
-    `<section class="copy"><div class="wrap"><h2>${esc(titel)}</h2><div class="tiles">${liste.map(vorschauKachel).join("")}</div></div></section>`
-  )).join("\n");
+export function vorschauHtml(produkte, vorlage, definition = null) {
+  const freigabe = definition || ladeFreigabe();
+  const nachSlug = new Map(produkte.map((produkt) => [produkt.slug, produkt]));
+  const imBlock = new Set((freigabe.bloecke || []).flatMap((block) => block.slugs || []));
+  const abschnitt = (titel, kacheln) => (
+    `<section class="copy"><div class="wrap"><h2>${titel}</h2>${kacheln ? `<div class="tiles">${kacheln}</div>` : ""}</div></section>`
+  );
+  const bloecke = (freigabe.bloecke || []).map((block) => {
+    const liste = (block.slugs || [])
+      .map((slug) => nachSlug.get(slug))
+      .filter((produkt) => produkt && produkt.herkunft === "kk-katalog" && produkt.status !== "verfuegbar");
+    const kacheln = liste.map((produkt) => vorschauKachel(
+      produkt,
+      offenePunkte(produkt, freigabe.offen?.[produkt.slug]),
+    )).join("");
+    const titel = `Block ${esc(block.nummer)} · ${esc(block.name)} (${liste.length})`;
+    return abschnitt(titel, kacheln);
+  }).join("\n");
+  const rest = produkte.filter((produkt) => (
+    produkt.herkunft === "kk-katalog" && produkt.status !== "verfuegbar" && !imBlock.has(produkt.slug)
+  ));
+  const restHtml = rest.length
+    ? abschnitt(`Ohne Block (${rest.length})`, rest.map((produkt) => vorschauKachel(produkt, offenePunkte(produkt, freigabe.offen?.[produkt.slug]))).join(""))
+    : "";
+  const aussen = Object.entries(freigabe.offen || {})
+    .filter(([slug]) => !imBlock.has(slug))
+    .map(([slug, text]) => {
+      const produkt = nachSlug.get(slug);
+      if (!produkt) return "";
+      const name = `${produkt.artikelnummer || slug} ${produkt.name}`;
+      const ziel = produkt.seite === false
+        ? esc(name)
+        : `<a href="../../produkt/${esc(slug)}/">${esc(name)}</a>`;
+      return `<p class="offen">Offen: ${ziel} — ${esc(text)}. Steht in keinem Freigabe-Block und bleibt, wie es ist.</p>`;
+    })
+    .filter(Boolean)
+    .join("\n      ");
   const main = `  <main id="inhalt">
     <section class="copy"><div class="wrap">
       <h1>Neue Produkte</h1>
-      <p>Vorschau. Diese Artikel sind auf der Testseite ausgeblendet und nicht im Menü verlinkt.</p>
+      <p>Vorschau in Freigabe-Blöcken. Diese Artikel sind ausgeblendet und nicht im Menü verlinkt.</p>
+      ${aussen}
     </div></section>
-${bloecke || '    <section class="copy"><div class="wrap"><p class="sortiment-hinweis">Demnächst</p></div></section>'}
+${bloecke || restHtml || '    <section class="copy"><div class="wrap"><p class="sortiment-hinweis">Demnächst</p></div></section>'}
+${restHtml && bloecke ? restHtml : ""}
   </main>`;
   return vorlage
     .replaceAll("{{TITEL}}", "Neue Produkte – AMK Engelhardt")

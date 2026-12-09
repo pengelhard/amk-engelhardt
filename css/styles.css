@@ -735,6 +735,8 @@ main { position: relative; z-index: 0; padding-top: var(--top, 5.6rem); }
   color: var(--heading);
 }
 .tile p { margin: 0.2rem 0 0; font-size: 0.95rem; }
+.tile .offen,
+.copy .offen { color: #8a3418; font-weight: 700; }
 .tile a:hover h3 { color: var(--green-text); }
 
 .mark {
