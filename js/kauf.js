@@ -587,9 +587,13 @@
       }
       ende();
     };
+    var root = document.documentElement;
+    var previous = root.style.scrollBehavior;
+    root.style.scrollBehavior = "auto";
+    ziel.scrollIntoView({ behavior: "auto", block: "start" });
+    root.style.scrollBehavior = previous;
     window.requestAnimationFrame(watch);
     window.setTimeout(ende, 1500);
-    ziel.scrollIntoView({ behavior: mode === "smooth" ? "smooth" : "auto", block: "start" });
     return true;
   }
 
