@@ -722,7 +722,17 @@
     function val(name) { return String(fields[name] || "").trim(); }
     status.classList.remove("is-error");
     if (!items.length) return;
-    if (!guard(["name", "telefon", "email", "datenschutz"])) return;
+    if (!guard(["name", "datenschutz"])) return;
+    if (!val("telefon") && !val("email")) {
+      var kontakt = form.elements.telefon || form.elements.email;
+      var hinweis = faultNode(kontakt);
+      kontakt.setAttribute("aria-invalid", "true");
+      kontakt.setAttribute("aria-describedby", hinweis.id);
+      hinweis.textContent = "Bitte Telefon oder E-Mail angeben.";
+      hinweis.hidden = false;
+      kontakt.focus({ preventScroll: true });
+      return;
+    }
     var askPeriod = needsPeriod(items);
     if (askPeriod && renting(items)) {
       var vonField = document.getElementById("von");
@@ -790,6 +800,11 @@
       encodeURIComponent("Anfrage – AMK Engelhardt") +
       "&body=" + encodeURIComponent(lines.join("\n"));
     var message = lines.join("\n");
+    var kopie = document.getElementById("anfrage-kopie");
+    if (kopie) kopie.onclick = function () {
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(message);
+      status.textContent = "Text kopiert. Ihr E-Mail-Programm öffnet sich über Anfrage senden.";
+    };
     if (!window.AMK_FORMULAR) {
       status.textContent = "Ihr E-Mail-Programm öffnet sich.";
       window.location.href = href;

@@ -159,8 +159,7 @@
 
   function bestaetige(knopf, id) {
     var welt = weltAusId(id);
-    if (welt) {
-      try { sessionStorage.setItem("amk-modus", welt); } catch (error) { /* Speicher kann gesperrt sein */ }
+    if (welt && !/\/(mieten|kaufen)\/(?:index\.html)?$/.test(location.pathname)) {
       document.documentElement.setAttribute("data-welt", welt);
     }
     document.querySelectorAll("[data-wunsch-count]").forEach(function (node) {

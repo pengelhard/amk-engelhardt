@@ -22,8 +22,12 @@
           return;
         }
       }
+      var art = document.documentElement.getAttribute("data-vorgang");
+      if (art !== "miete" && art !== "kauf") {
+        art = new URLSearchParams(location.search).get("modus") === "miete" ? "miete" : "kauf";
+      }
       var item = {
-        id: "kauf:" + form.getAttribute("data-slug"),
+        id: art + ":" + form.getAttribute("data-slug"),
         name: form.getAttribute("data-name") || "",
         qty: qty,
         bild: form.getAttribute("data-bild") || "",

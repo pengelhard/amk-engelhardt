@@ -25,10 +25,6 @@ function modusVoraus() {
   var path = seitenPfad();
   if (/\/mieten\/$/.test(path)) return "miete";
   if (/\/kaufen\/$/.test(path)) return "kauf";
-  try {
-    var merk = sessionStorage.getItem("amk-modus");
-    if (merk === "miete" || merk === "kauf") return merk;
-  } catch (error) { /* Speicher kann gesperrt sein */ }
   return "alle";
 }
 
@@ -62,10 +58,13 @@ function kopf() {
   var block = document.createElement("div");
   block.className = "kopf-suche";
   block.innerHTML = ''
-    + '<button type="button" class="suche-auf" aria-expanded="false" aria-controls="suche-feld">Suche</button>'
+    + '<button type="button" class="suche-auf" aria-expanded="false" aria-controls="suche-feld" aria-label="Suche">'
+    + '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.25" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.2 15.2 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
+    + "</button>"
     + '<form class="kopf-suche-feld" id="suche-feld" role="search" hidden>'
     + '<label class="suche-label" for="suche-eingabe">Artikel suchen</label>'
     + '<input id="suche-eingabe" type="search" name="q" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="suche-vorschlaege" autocomplete="off" enterkeyhint="search" placeholder="Artikel, Nummer">'
+    + '<button type="button" class="suche-zu" aria-label="Suche schließen">×</button>'
     + '<ul id="suche-vorschlaege" role="listbox" hidden></ul>'
     + "</form>";
   if (schalter) leiste.insertBefore(block, schalter);
@@ -217,6 +216,16 @@ function start() {
   auf.addEventListener("click", function () {
     oeffne(form.hidden);
   });
+  var zu = block.querySelector(".suche-zu");
+  if (zu) zu.addEventListener("click", function () { oeffne(false); });
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && !form.hidden && window.matchMedia("(max-width: 979px)").matches) oeffne(false);
+  });
+  document.addEventListener("pointerdown", function (event) {
+    if (form.hidden || window.matchMedia("(min-width: 980px)").matches) return;
+    if (block.contains(event.target)) return;
+    oeffne(false);
+  });
 
   var ausAdresse = new URLSearchParams(location.search).get("q") || "";
   if (ausAdresse) eingabe.value = ausAdresse;
@@ -297,9 +306,8 @@ function start() {
   document.querySelectorAll("[data-suche-modus]").forEach(function (knopf) {
     knopf.addEventListener("click", function () {
       state.modus = knopf.getAttribute("data-suche-modus") || "alle";
-      if (state.modus === "miete" || state.modus === "kauf") {
-        try { sessionStorage.setItem("amk-modus", state.modus); } catch (error) { /* Speicher kann gesperrt sein */ }
-        if (window.AMK_DESIGN && window.AMK_DESIGN.merken) window.AMK_DESIGN.merken(state.modus);
+      if ((state.modus === "miete" || state.modus === "kauf") && window.AMK_DESIGN && window.AMK_DESIGN.merken) {
+        window.AMK_DESIGN.merken(state.modus);
       }
       schalterMarkieren();
       nachladen().then(function () {

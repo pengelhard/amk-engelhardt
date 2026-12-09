@@ -50,7 +50,8 @@
     var telefon = document.createElement("a");
     telefon.className = "kopf-telefon";
     telefon.href = "tel:+499082921777";
-    telefon.textContent = "09082 921777";
+    telefon.setAttribute("aria-label", "Anrufen 09082 921777");
+    telefon.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" width="22" height="22"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M8 3.8h3.1l1.1 3.7-1.9 1.1a10.2 10.2 0 0 0 4.9 4.9l1.1-1.9 3.7 1.1V16a2 2 0 0 1-2.1 2A14.2 14.2 0 0 1 6 6.1 2 2 0 0 1 8 3.8z"/></svg><span class="kopf-nr">09082 921777</span>';
     var schalter = kopfLeiste.querySelector(".nav-toggle");
     if (schalter) kopfLeiste.insertBefore(telefon, schalter);
     else kopfLeiste.appendChild(telefon);
@@ -176,14 +177,6 @@
   window.addEventListener("popstate", function () {
     markiereHauptnav(seitenModus());
   });
-  document.addEventListener("click", function (event) {
-    var link = event.target.closest("a");
-    if (!link || !link.closest("#nav, .menu-nav, .footer-links, .hero-copy")) return;
-    var rolle = navZiel(link.getAttribute("href") || "");
-    if (rolle !== "miete" && rolle !== "kauf") return;
-    try { sessionStorage.setItem("amk-modus", rolle); } catch (error) { /* Speicher kann gesperrt sein */ }
-  }, true);
-
   if (bar && bar.classList.contains("top--overlay")) {
     function solidTop() {
       bar.classList.toggle("is-solid", window.scrollY > 24);

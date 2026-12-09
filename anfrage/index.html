@@ -137,11 +137,12 @@
             </div>
             <div class="field">
               <label for="telefon">Telefon</label>
-              <input id="telefon" name="telefon" type="tel" autocomplete="tel" required>
+              <input id="telefon" name="telefon" type="tel" autocomplete="tel">
             </div>
             <div class="field">
               <label for="email">E-Mail</label>
-              <input id="email" name="email" type="email" autocomplete="email" required>
+              <input id="email" name="email" type="email" autocomplete="email">
+              <p>Telefon oder E-Mail genügt.</p>
             </div>
           </div>
           <div class="field">
@@ -152,7 +153,9 @@
           <div class="actions">
             <button class="btn" type="submit">Anfrage senden</button>
           </div>
+          <p class="form-hinweis">Anfrage senden öffnet Ihr E-Mail-Programm.</p>
           <p id="anfrage-status" class="form-status" role="status"></p>
+          <p><button type="button" class="btn" id="anfrage-kopie">Text kopieren</button></p>
         </form>
       </div>
     </section>

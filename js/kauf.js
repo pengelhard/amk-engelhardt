@@ -81,7 +81,6 @@
 
   var state = { gruppe: "", kat: "", modus: "kauf" };
   var katalog = [];
-  var MODUS_MERK = "amk-modus";
   var SHOP_KAT = { bauzaune: 1, zubehoer: 1, tore: 1, sichtschutz: 1, gitter: 1 };
   var TEIL_ART = {
     schwellen: "Betonschwellen",
@@ -132,10 +131,7 @@
     if (gruppe && kat && !EBENE[kat] && GRUPPEN[gruppe].indexOf(kat) === -1) kat = "";
     if (!gruppe) gruppe = "zaun";
     var ausAdresse = params.get("modus");
-    var modus = ausAdresse === "miete" ? "miete" : (ausAdresse === "kauf" ? "kauf" : "");
-    if (!modus) {
-      try { modus = sessionStorage.getItem(MODUS_MERK) === "miete" ? "miete" : "kauf"; } catch (error) { modus = "kauf"; }
-    }
+    var modus = ausAdresse === "miete" ? "miete" : "kauf";
     var signs = window.AMK_SCHILDER_TEILE || [];
     var zeichen = "";
     if (gruppe === "verkehr" && signs.indexOf(teil) !== -1) {
@@ -151,7 +147,6 @@
       modus: modus
     };
     window.AMK_MODUS = state.modus === "miete" ? "miete" : "kauf";
-    try { sessionStorage.setItem(MODUS_MERK, window.AMK_MODUS); } catch (error) { /* Speicher kann gesperrt sein */ }
     if (state.gruppe === "verkehr" && !state.zeichen && !state.teil) state.teil = "schranken";
     if (state.gruppe === "anhaenger" && !state.teil) state.teil = "hochlader";
     if (state.gruppe === "zaun" && state.kat) merkeUnter("zaun", state.kat);
@@ -287,7 +282,6 @@
     document.querySelectorAll(".welt-schalter").forEach(function (schalter) {
       schalter.setAttribute("data-welt", modus);
     });
-    try { sessionStorage.setItem(MODUS_MERK, modus); } catch (error) { /* Speicher kann gesperrt sein */ }
     document.querySelectorAll(".modus-schalter [data-modus]").forEach(function (link) {
       if (link.getAttribute("data-modus") === modus) link.setAttribute("aria-current", "true");
       else link.removeAttribute("aria-current");
@@ -461,6 +455,11 @@
     var menu = document.getElementById("kauf-leiste-menu");
     var knopf = bar.querySelector(".kauf-leiste-wahl");
     if (!menu || !knopf) return;
+    if (menu.classList.contains("kat-chips")) {
+      menu.hidden = false;
+      knopf.setAttribute("aria-expanded", "true");
+      return;
+    }
     var next = typeof auf === "boolean" ? auf : !!menu.hidden;
     menu.hidden = !next;
     knopf.setAttribute("aria-expanded", next ? "true" : "false");
@@ -492,8 +491,8 @@
       knopf.appendChild(pfeil);
       var menu = document.createElement("div");
       menu.id = "kauf-leiste-menu";
-      menu.className = "kauf-leiste-menu";
-      menu.hidden = true;
+      menu.className = "kauf-leiste-menu kat-chips";
+      menu.hidden = false;
       nav.querySelectorAll("a").forEach(function (link) {
         if (link.hidden) return;
         var a = document.createElement("a");
@@ -822,7 +821,6 @@
       if (!link || !schalter.contains(link)) return;
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
       var next = link.getAttribute("data-modus") === "miete" ? "miete" : "kauf";
-      try { sessionStorage.setItem(MODUS_MERK, next); } catch (error) { /* Speicher kann gesperrt sein */ }
       var ziel = new URL(link.href, location.href);
       var hier = location.pathname.replace(/\/index\.html$/, "/");
       var dort = ziel.pathname.replace(/\/index\.html$/, "/");
@@ -836,7 +834,6 @@
       streicheKaufFeldAutomatik();
       state.modus = next;
       window.AMK_MODUS = next;
-      try { sessionStorage.setItem(MODUS_MERK, next); } catch (error) { /* Speicher kann gesperrt sein */ }
       var bar = document.getElementById("kauf-leiste");
       if (bar) bar.removeAttribute("data-fuer");
       closePanel();
@@ -1066,6 +1063,7 @@
   document.addEventListener("keydown", function (event) {
     if (event.key !== "Escape") return;
     var menu = document.getElementById("kauf-leiste-menu");
+    if (menu && menu.classList.contains("kat-chips")) menu = null;
     if (menu && !menu.hidden) {
       event.preventDefault();
       menuSchalter(false);
@@ -1086,7 +1084,7 @@
   document.addEventListener("pointerdown", function (event) {
     var menu = document.getElementById("kauf-leiste-menu");
     var knopf = document.querySelector("#kauf-leiste .kauf-leiste-wahl");
-    if (menu && !menu.hidden && !menu.contains(event.target) && !(knopf && knopf.contains(event.target))) menuSchalter(false);
+    if (menu && !menu.classList.contains("kat-chips") && !menu.hidden && !menu.contains(event.target) && !(knopf && knopf.contains(event.target))) menuSchalter(false);
     if (!offen || !drops || drops.contains(event.target)) return;
     closePanel();
   });

@@ -103,7 +103,9 @@ function geruest() {
     + "</div>"
     + '<div class="panel-inhalt" id="panel-inhalt"></div>'
     + '<div class="panel-fuss">'
+    + '<a class="btn" data-panel-wa target="_blank" rel="noopener noreferrer" href="https://wa.me/4915114803644">WhatsApp</a>'
     + '<button type="button" class="btn" data-panel-anfrage>Zur Anfrage</button>'
+    + '<a class="btn" data-panel-tel href="tel:+499082921777">Anrufen</a>'
     + '<a data-panel-voll class="panel-seite" href="">Volle Produktseite</a>'
     + "</div></div>";
   document.body.appendChild(huelle);
@@ -135,17 +137,34 @@ function fuellen(produkt) {
   if (masseText) zeilen += "<div><dt>Maße</dt><dd>" + esc(masseText) + "</dd></div>";
   if (gewicht) zeilen += "<div><dt>Gewicht</dt><dd>" + esc(gewicht) + "</dd></div>";
   if (stoff) zeilen += "<div><dt>Material</dt><dd>" + esc(stoff) + "</dd></div>";
+  var modi = produkt.modi || [];
+  var beides = modi.indexOf("miete") !== -1 && modi.indexOf("kauf") !== -1;
+  var modus = vorgang(produkt);
+  stand.modus = modus;
+  var schalter = "";
+  if (beides) {
+    schalter = '<div class="panel-modus" role="group" aria-label="Mieten oder Kaufen">'
+      + '<button type="button" data-panel-modus="miete"' + (modus === "miete" ? ' aria-pressed="true"' : ' aria-pressed="false"') + ">Mieten</button>"
+      + '<button type="button" data-panel-modus="kauf"' + (modus === "kauf" ? ' aria-pressed="true"' : ' aria-pressed="false"') + ">Kaufen</button>"
+      + "</div>";
+  }
   box.innerHTML = ''
-    + '<div class="panel-galerie">' + galerie
-    + '<button type="button" class="panel-bild-zurueck" aria-label="Vorheriges Bild">‹</button>'
-    + '<button type="button" class="panel-bild-vor" aria-label="Nächstes Bild">›</button></div>'
+    + '<div class="panel-galerie">' + galerie + "</div>"
     + '<h2 id="panel-titel">' + esc(produkt.name || "") + "</h2>"
+    + schalter
     + '<p class="badges">' + badges + "</p>"
     + '<p class="panel-preis">Preis auf Anfrage</p>'
     + (zeilen ? '<dl class="panel-daten">' + zeilen + "</dl>" : "");
-  var streifen = box.querySelector(".panel-galerie");
-  box.querySelector(".panel-bild-zurueck").addEventListener("click", function () { blaettern(streifen, -1); });
-  box.querySelector(".panel-bild-vor").addEventListener("click", function () { blaettern(streifen, 1); });
+  box.querySelectorAll("[data-panel-modus]").forEach(function (knopf) {
+    knopf.addEventListener("click", function () {
+      stand.modus = knopf.getAttribute("data-panel-modus") === "miete" ? "miete" : "kauf";
+      box.querySelectorAll("[data-panel-modus]").forEach(function (el) {
+        el.setAttribute("aria-pressed", el === knopf ? "true" : "false");
+      });
+      whatsapp(produkt);
+    });
+  });
+  whatsapp(produkt);
   var voll = wurzelDialog.querySelector("[data-panel-voll]");
   voll.href = new URL(produktPfadLokal(produkt.slug), location.href).href;
   voll.setAttribute("data-slug", produkt.slug);
@@ -162,10 +181,20 @@ function blaettern(streifen, richtung) {
   streifen.scrollBy({ left: richtung * streifen.clientWidth, behavior: reduziert ? "auto" : "smooth" });
 }
 
+function whatsapp(produkt) {
+  var link = wurzelDialog && wurzelDialog.querySelector("[data-panel-wa]");
+  if (!link) return;
+  var name = produkt && produkt.name ? produkt.name : "";
+  var text = name
+    ? "Guten Tag, ich habe eine Frage zu: " + name
+    : "Guten Tag, ich habe eine Frage an AMK Engelhardt.";
+  link.href = "https://wa.me/4915114803644?text=" + encodeURIComponent(text);
+}
+
 function schale() {
   var huelle = geruest();
   huelle.classList.add("ist-offen");
-  if (!schmal.matches) huelle.classList.add("ist-voll");
+  huelle.classList.add("ist-voll");
   document.documentElement.classList.add("panel-offen");
   var blatt = huelle.querySelector(".panel-blatt");
   if (blatt && document.activeElement !== blatt) blatt.focus();
@@ -237,7 +266,7 @@ function anfragen() {
   lade().then(function (map) {
     var produkt = map.get(stand.slug);
     if (!produkt) return;
-    var art = vorgang(produkt);
+    var art = stand.modus || vorgang(produkt);
     window.AMK_WUNSCH.add({
       id: art + ":" + produkt.slug,
       name: produkt.name || produkt.slug,
@@ -260,11 +289,8 @@ function ziehe(blatt) {
   });
   blatt.addEventListener("pointermove", function (event) {
     if (!aktiv) return;
-    var delta = event.clientY - startY;
-    var basis = blatt.closest(".panel").classList.contains("ist-voll") ? 0 : 48;
-    var hoehe = blatt.getBoundingClientRect().height || 1;
-    var prozent = Math.max(0, basis + (delta / hoehe) * 100);
-    blatt.style.transform = "translateY(" + prozent + "%)";
+    var delta = Math.max(0, event.clientY - startY);
+    blatt.style.transform = "translateY(" + delta + "px)";
   });
   function los(event) {
     if (!aktiv) return;

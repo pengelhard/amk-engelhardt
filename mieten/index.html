@@ -16,7 +16,7 @@
   <link rel="apple-touch-icon" href="../assets/logo.png">
   <link rel="stylesheet" href="../css/styles.css?v=bc">
   <link rel="stylesheet" href="../css/design.css">
-  <script>document.documentElement.setAttribute("data-welt","miete");try{sessionStorage.setItem("amk-modus","miete");}catch(e){}</script>
+  <script>document.documentElement.setAttribute("data-welt","miete");window.AMK_MODUS="miete";</script>
 </head>
 <body>
   <a class="skip" href="#inhalt">Zum Inhalt</a>
@@ -45,6 +45,11 @@
       <div class="wrap hero-copy">
         <nav class="crumbs" aria-label="Brotkrumen"><a href="../">Start</a> <span aria-hidden="true">›</span> <span aria-current="page">Mieten</span></nav>
         <h1>Mieten</h1>
+        <p class="lead">Preis auf Anfrage. Fragen gehen per WhatsApp oder E-Mail.</p>
+        <details class="more-fold">
+          <summary>Mietdauer, Lieferung, Zahlung</summary>
+          <p>Den Mietzeitraum tragen Sie in der Anfrage ein. Dort wählen Sie auch Lieferung mit Aufbau und Abbau oder Selbstabholung. Kaution, Zahlungsart und Liefergebiet nennt AMK mit dem Angebot.</p>
+        </details>
         <div class="modus-schalter welt-schalter" role="group" aria-label="Mieten oder Kaufen" data-welt="miete">
           <span class="welt-schieber" aria-hidden="true"></span>
           <a href="../mieten/" data-modus="miete" aria-current="true">Mieten</a>
@@ -169,7 +174,14 @@
             <button class="btn" type="button" id="miete-verkehr-korb">In den Anfragekorb</button>
           </aside>
         </div>
-        <div id="miete-anhaenger" data-auswahl data-gruppe="anhaenger" data-vorgang="miete" data-root="../" data-leer-ok hidden></div>
+        <div id="miete-anhaenger" data-auswahl data-gruppe="anhaenger" data-vorgang="miete" data-root="../" data-leer-ok hidden>
+          <p class="sortiment-hinweis">Demnächst. Preis auf Anfrage.</p>
+          <div class="kontakt-block">
+            <a class="btn" href="https://wa.me/4915114803644?text=Guten%20Tag%2C%20ich%20habe%20eine%20Frage%20zu%20einem%20Anh%C3%A4nger.">WhatsApp</a>
+            <a class="btn" href="../anfrage/">Anfrage senden</a>
+            <a class="btn" href="tel:+499082921777">Anrufen</a>
+          </div>
+        </div>
       </div>
     </section>
 </main>
