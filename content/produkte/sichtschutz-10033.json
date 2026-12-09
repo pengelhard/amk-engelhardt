@@ -1,9 +1,9 @@
 {
   "artikelnummer": "10033",
-  "name": "Blech-Sichtschutzzaun auf Fuß (Name aus Foto, unbestätigt)",
+  "name": "Geschlossenes Lauftor 1,2 × 2,0 m",
   "slug": "sichtschutz-10033",
   "kategorie": "Bauzaun & Absperrgitter",
-  "unterkategorie": "Sichtschutz & Planen",
+  "unterkategorie": "Türen & Tore",
   "mieten": true,
   "kaufen": true,
   "status": "ausgeblendet",
@@ -16,7 +16,7 @@
   "bilder": [
     {
       "pfad": "images/produkte/sichtschutz-10033.webp",
-      "alt": "Blech-Sichtschutzzaun auf Fuß (Name aus Foto, unbestätigt)",
+      "alt": "Geschlossenes Lauftor 1,2 × 2,0 m",
       "breite": 1200,
       "hoehe": 900,
       "klein": "images/produkte/sichtschutz-10033-640.webp"
@@ -26,7 +26,7 @@
   "varianten": [],
   "sortierung": 2065,
   "quelle": "",
-  "abschnitt": "Sichtschutz",
+  "abschnitt": "Tore",
   "liste": false,
   "seite": true,
   "layout": "standard",

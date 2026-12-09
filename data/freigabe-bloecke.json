@@ -16,7 +16,8 @@
         "zubehoer-10027-2",
         "zubehoer-10034-2",
         "zubehoer-10056",
-        "zubehoer-10066"
+        "zubehoer-10066",
+        "zubehoer-10036"
       ]
     },
     {
@@ -31,7 +32,9 @@
         "zubehoer-10059-5",
         "zubehoer-10059-7",
         "zubehoer-10062",
-        "zubehoer-10063"
+        "zubehoer-10063",
+        "transportstaender-10059",
+        "zubehoer-10067"
       ]
     },
     {
@@ -55,9 +58,7 @@
         "zubehoer-10019",
         "zubehoer-10022",
         "zubehoer-10032",
-        "zubehoer-10035",
-        "zubehoer-10036",
-        "zubehoer-10067"
+        "zubehoer-10035"
       ]
     },
     {
@@ -70,8 +71,8 @@
         "bauzaun-10075-4",
         "tor-10028-1",
         "tor-10046",
-        "sichtschutz-10017",
-        "sichtschutz-10033"
+        "sichtschutz-10033",
+        "sichtschutz-10017"
       ]
     },
     {
@@ -97,8 +98,6 @@
     }
   ],
   "offen": {
-    "absperrung-10023-2": "Text falsch: beschreibt Modell 10023 und 45 kg, die Tabelle nennt 37 kg",
-    "zubehoer-10072-1": "Text falsch: beschreibt Modell 10072, nicht 10072.1",
-    "transportstaender-10059": "Text falsch: der Platzhalter sagt, der Artikel fehle im Katalog, Maße und Bilder sind hinterlegt"
+    "absperrung-10023-2": "Text falsch: beschreibt Modell 10023 und 45 kg, die Tabelle nennt 37 kg"
   }
 }
