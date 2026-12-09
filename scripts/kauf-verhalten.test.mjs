@@ -110,7 +110,7 @@ test("Kaufbereich, Funktionsliste", { skip, timeout: 240000 }, async () => {
           fit: getComputedStyle(cards[0].querySelector("img")).objectFit,
           overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
           scrolls,
-          name: cards[0].querySelector("h3").textContent
+          name: cards[0].querySelector("h3, .kachel-titel").textContent
         };
       }, kind);
     }
@@ -765,7 +765,7 @@ test("Kaufbereich, Funktionsliste", { skip, timeout: 240000 }, async () => {
           return !el.hidden && !el.closest("[hidden]") && el.getBoundingClientRect().height > 0;
         }
         function texte(sel) {
-          return [...document.querySelectorAll(sel)].filter(sichtbar).map((el) => el.querySelector("h3").textContent);
+          return [...document.querySelectorAll(sel)].filter(sichtbar).map((el) => el.querySelector("h3, .kachel-titel").textContent);
         }
         function titel(sel) {
           return [...document.querySelectorAll(sel)].filter((el) => !el.closest("[hidden]")).map((el) => el.textContent.replace(/\s+/g, " ").trim());
@@ -1265,10 +1265,10 @@ test("Kaufbereich, Funktionsliste", { skip, timeout: 240000 }, async () => {
     await beispiel.page.close();
 
     const miete = await open(1280, "/mieten/?gruppe=zaun&teil=gitter");
-    await miete.page.waitForURL(/modus=miete/);
+    await miete.page.waitForURL(/\/mieten\/\?gruppe=zaun&teil=gitter/);
     const mieteUrl = new URL(miete.page.url());
     const mieteQuelle = await miete.page.evaluate(async () => (await fetch("/mieten/")).text());
-    point("Alte Mieten-Adresse", mieteUrl.searchParams.get("modus") === "miete" && mieteUrl.searchParams.get("gruppe") === "zaun" && mieteUrl.searchParams.get("kat") === "gitter" && mieteQuelle.includes("bauzaun-konfig") && mieteQuelle.includes("location.replace"), mieteUrl.search);
+    point("Mieten bleibt die eigene Seite", mieteUrl.pathname.endsWith("/mieten/") && mieteUrl.searchParams.get("gruppe") === "zaun" && mieteUrl.searchParams.get("teil") === "gitter" && mieteQuelle.includes("miete-board") && !mieteQuelle.includes("location.replace"), mieteUrl.search);
     point("Konsole Mieten", miete.errors.length === 0, miete.errors.join(" | "));
     await miete.page.close();
 
@@ -1280,8 +1280,8 @@ test("Kaufbereich, Funktionsliste", { skip, timeout: 240000 }, async () => {
         const schalter = [...document.querySelectorAll(".modus-schalter a")];
         const aktiv = schalter.find((el) => el.getAttribute("aria-current") === "true");
         const stil = aktiv ? getComputedStyle(aktiv) : null;
-        const kacheln = [...document.querySelectorAll("#kauf-liste article.tile")].filter(sichtbar).map((el) => el.querySelector("h3").textContent.replace(/\s+/g, " ").trim());
-        const produkte = [...document.querySelectorAll("#kauf-stapel article.kauf-produkt")].filter(sichtbar).map((el) => el.querySelector("h3").textContent.replace(/\s+/g, " ").trim());
+        const kacheln = [...document.querySelectorAll("#kauf-liste article.tile")].filter(sichtbar).map((el) => el.querySelector("h3, .kachel-titel").textContent.replace(/\s+/g, " ").trim());
+        const produkte = [...document.querySelectorAll("#kauf-stapel article.kauf-produkt")].filter(sichtbar).map((el) => el.querySelector("h3, .kachel-titel").textContent.replace(/\s+/g, " ").trim());
         const versteckt = [...document.querySelectorAll(".kauf-ebene a")].filter((el) => el.hidden).map((el) => el.getAttribute("data-kat") || el.getAttribute("data-teil"));
         const sichtbarNav = [...document.querySelectorAll(".kauf-ebene a")].filter((el) => !el.hidden).map((el) => el.getAttribute("data-kat") || el.getAttribute("data-teil"));
         const adresse = new URL(location.href);
@@ -1414,7 +1414,7 @@ test("Kaufbereich, Funktionsliste", { skip, timeout: 240000 }, async () => {
           const plus = el.querySelector(".beispiel-step button[data-step='1']");
           const minus = el.querySelector(".beispiel-step button[data-step='-1']");
           return !(kreis && plus && minus && getComputedStyle(kreis).borderRadius !== "0px");
-        }).map((el) => (el.querySelector("h3") || {}).textContent || "");
+        }).map((el) => (el.querySelector("h3, .kachel-titel") || {}).textContent || "");
         return { n: kacheln.length, ohne };
       });
       point("Kreis " + name, bild.n > 0 && bild.ohne.length === 0, JSON.stringify(bild));

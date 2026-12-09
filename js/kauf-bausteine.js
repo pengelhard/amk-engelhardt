@@ -42,7 +42,7 @@
 
   function produkt(opts, box, panel) {
     var zeile = opts.note ? esc(opts.note) : "\u00a0";
-    var inner = '<span class="frame">' + (opts.media || "") + "</span><h3>" + esc(opts.title) + "</h3>";
+    var inner = '<span class="frame">' + (opts.media || "") + "</span><p class=\"kachel-titel\">" + esc(opts.title) + "</p>";
     var link = opts.href ? '<a href="' + esc(opts.href) + '">' + inner + "</a>" : inner;
     var unten = opts.fuss != null ? opts.fuss : ((panel || "") + schnellLeer());
     return '<article class="tile kauf-produkt kachel kachel--produkt"' + dataAttrs(opts.data) + ">" +
@@ -57,7 +57,7 @@
     return '<article class="tile beispiel-pick kachel kachel--produkt"><label class="beispiel-hit">' +
       '<span class="frame"><img src="' + esc(opts.src) + '" alt="" width="' + esc(opts.width || 1200) + '" height="' + esc(opts.height || 675) + '" decoding="async">' +
       '<span class="beispiel-wahl"><input type="checkbox" name="zubehoer" value="' + esc(opts.slug) + '" aria-label="' + esc(opts.name) + '">' + kreis() + "</span></span>" +
-      '<span class="beispiel-name"><h3>' + esc(opts.name) + '</h3><span class="beispiel-mass">' + esc(opts.kicker || "") + "</span></span></label>" +
+      '<span class="beispiel-name"><p class="kachel-titel">' + esc(opts.name) + '</p><span class="beispiel-mass">' + esc(opts.kicker || "") + "</span></span></label>" +
       '<div class="beispiel-fuss">' +
       mengeSchritt({
         id: "menge-" + opts.slug,

@@ -1,6 +1,7 @@
-/* Formularversand. Beide Werte leer: der Button öffnet das E-Mail-Programm.
-   Beide gesetzt: fetch-POST, Web3Forms-kompatibel. Keinen Key hier eintragen,
-   der ins öffentliche Repository gehört. Siehe README. */
+/* Formularversand.
+   Leer: der Button öffnet das E-Mail-Programm an info@bauzaun-mieten.net.
+   Später reicht ein Endpunkt. accessKey nur setzen, wenn der Dienst ihn verlangt.
+   Keinen Key ins öffentliche Repository. Kein Dienst ist eingetragen. */
 window.AMK_FORM = {
   endpoint: "",
   accessKey: ""
