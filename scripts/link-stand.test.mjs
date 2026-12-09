@@ -145,8 +145,8 @@ test("Neuheiten nutzen dieselben Katalogprodukte", () => {
   assert.match(script, /entry\.badge/);
   assert.match(home, /data-aktuelles/);
   assert.match(news, /data-aktuelles/);
-  assert.match(home, /Beispiel aus dem Katalog\. Keine Preise\./);
-  assert.match(news, /Beispiel aus dem Katalog\. Keine Preise\./);
+  assert.doesNotMatch(home, /Beispiel aus dem Katalog/);
+  assert.doesNotMatch(news, /Beispiel aus dem Katalog/);
   assert.doesNotMatch(home, /href="bauzaun\//);
   assert.doesNotMatch(news, /href="[^"]*bauzaun\/"/);
 });

@@ -84,6 +84,26 @@
     if (window.AMK_AUSWAHL) window.AMK_AUSWAHL.sync();
     if (window.AMK_SCHILDER_UI) window.AMK_SCHILDER_UI.sync();
     verkehrLeiste();
+    setzeTitel();
+  }
+
+  function setzeTitel() {
+    var namen = {
+      zaun: "Bauzaun mieten",
+      gitter: "Absperrgitter mieten",
+      schwellen: "Bodenleitschwellen mieten",
+      schleuse: "Schleusen mieten",
+      buehne: "Bühnen mieten",
+      verkehr: "Verkehrsabsicherung mieten",
+      anhaenger: "Anhänger mieten"
+    };
+    var schluessel = state.gruppe === "zaun" && state.teil && state.teil !== "zaun" ? state.teil : state.gruppe;
+    var name = namen[schluessel] || "Mieten";
+    document.title = name + " – AMK Engelhardt";
+    var beschreibung = document.querySelector('meta[name="description"]');
+    if (beschreibung) beschreibung.setAttribute("content", name + " bei AMK Engelhardt in Hainsfarth. Preis auf Anfrage.");
+    var kanon = document.querySelector('link[rel="canonical"]');
+    if (kanon) kanon.setAttribute("href", location.href.split("#")[0]);
   }
 
   function verkehrZeilen() {

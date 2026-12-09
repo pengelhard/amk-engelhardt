@@ -5,7 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
   <title>AMK Engelhardt</title>
-  <meta name="description" content="Bauzäune, Absperrungen und Anhänger. Zur Miete und zum Kauf. AMK Engelhardt, Oberer Kesselweg 2, 86744 Hainsfarth.">
+  <meta name="description" content="Bauzäune, Absperrungen und Anhänger. Zur Miete und zum Kauf. AMK Engelhardt, Oberer Kesselweg 1, 86744 Hainsfarth.">
+  <link rel="canonical" href="https://pengelhard.github.io/amk-engelhardt/">
+  <meta property="og:title" content="AMK Engelhardt">
+  <meta property="og:description" content="Bauzäune, Absperrungen und Anhänger. Zur Miete und zum Kauf. Oberer Kesselweg 1, 86744 Hainsfarth.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://pengelhard.github.io/amk-engelhardt/">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:image" content="https://pengelhard.github.io/amk-engelhardt/assets/logo.png">
   <link rel="preload" href="assets/fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" type="image/webp" href="images/start/hero-nebel.webp" imagesrcset="images/start/hero-nebel-768.webp 768w, images/start/hero-nebel.webp 1280w" imagesizes="100vw" fetchpriority="high">
@@ -88,11 +95,23 @@
             <button type="button" class="angebot-pfeil angebot-pfeil--vor" aria-label="Nächste Angebote" hidden>→</button>
           </div>
         </div>
-        <p class="start-beispiel">Beispiel aus dem Katalog. Keine Preise.</p>
         <div class="kauf-board">
           <div class="tiles" data-aktuelles data-home="ja" data-root=""></div>
         </div>
         <p class="offer-more"><a href="aktuelles/">Alle ansehen</a></p>
+      </div>
+    </section>
+    <section class="start-block" aria-labelledby="rechner-titel">
+      <div class="wrap">
+        <div class="bauzaun-rechner">
+          <h2 id="rechner-titel">Wie viel Bauzaun brauche ich?</h2>
+          <form data-bauzaun-rechner>
+            <label>Meter <input data-rechner-meter inputmode="decimal" value="35" aria-describedby="rechner-aus"></label>
+            <label>Tore <input data-rechner-tore inputmode="numeric" value="0"></label>
+            <p class="rechner-ergebnis" id="rechner-aus" data-rechner-ergebnis></p>
+            <button class="btn" type="submit" data-rechner-korb>In die Anfrage übernehmen</button>
+          </form>
+        </div>
       </div>
     </section>
     <section class="trust" aria-labelledby="warum-titel">
@@ -101,14 +120,8 @@
         <ul class="trust-points">
           <li><strong>Deutschlandweit</strong><span>im Einsatz</span></li>
           <li><strong>Rundum-Service</strong><span>Beratung und eigener Transport aus Hainsfarth</span></li>
-          <li>
-            <strong>Google 5,0</strong>
-            <span class="trust-stars" aria-hidden="true">★★★★★</span>
-            <span>Sterne</span>
-          </li>
-          <li><strong>Seit 2011</strong><span>in Hainsfarth</span></li>
-          <li><strong>1000+</strong><span>zufriedene Kunden</span></li>
-          <li><strong>200+</strong><span>Produkte</span></li>
+          <li><strong>Seit 2011</strong><span>gegründet von Michael Engelhardt</span></li>
+          <li><strong data-produktzahl>…</strong><span>Artikel mit Status verfügbar</span></li>
         </ul>
         <p class="trust-mehr"><a href="ueber-uns/#geschichte">Firmengeschichte</a></p>
       </div>
@@ -117,7 +130,7 @@
   <footer class="site-footer">
     <div class="wrap">
       <p class="footer-name">AMK Engelhardt</p>
-      <p>Oberer Kesselweg 2<br>86744 Hainsfarth</p>
+      <p>Oberer Kesselweg 1<br>86744 Hainsfarth</p>
       <p>Mo–Fr 8–17 Uhr</p>
       <p><a href="tel:+499082921777">09082 921777</a><br><a href="mailto:info@bauzaun-mieten.net">info@bauzaun-mieten.net</a></p>
       <ul class="footer-links">
@@ -164,6 +177,31 @@
 <script src="js/nav.js?v=an"></script>
 <script src="js/aktuelles.js?v=bb"></script>
 <script src="js/merkzettel.js"></script>
+<script src="js/rechner.js"></script>
+<script>
+  fetch("data/sichtbar.json").then(function (antwort) { return antwort.json(); }).then(function (daten) {
+    var ziel = document.querySelector("[data-produktzahl]");
+    if (ziel && daten && daten.anzahl) ziel.textContent = String(daten.anzahl);
+  }).catch(function () {});
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "AMK Engelhardt",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Oberer Kesselweg 1",
+    "postalCode": "86744",
+    "addressLocality": "Hainsfarth",
+    "addressCountry": "DE"
+  },
+  "telephone": "+499082921777",
+  "email": "info@bauzaun-mieten.net",
+  "openingHours": "Mo-Fr 08:00-17:00",
+  "url": "https://pengelhard.github.io/amk-engelhardt/"
+}
+</script>
 <script>
   (function () {
     var scroller = document.querySelector(".entwurf-start .start-neu .tiles");

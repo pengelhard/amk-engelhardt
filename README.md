@@ -1,6 +1,6 @@
 # AMK Engelhardt – Prototyp
 
-Statische Testseite für AMK Engelhardt (Absperrungen Mieten Kaufen), Oberer Kesselweg 2, 86744 Hainsfarth. Kein Framework. Die Produktseiten und die Kaufliste erzeugt `npm run produkte` aus `content/produkte/`. Alle Links sind relativ und funktionieren unter `/amk-engelhardt/`. Die Action `.github/workflows/site.yml` prüft den Stand und veröffentlicht ihn. Eine Vercel-Konfiguration gibt es nicht. Die Datei `.nojekyll` liegt bereit.
+Statische Testseite für AMK Engelhardt (Absperrungen Mieten Kaufen), Oberer Kesselweg 1, 86744 Hainsfarth. Kein Framework. Die Produktseiten und die Kaufliste erzeugt `npm run produkte` aus `content/produkte/`. Alle Links sind relativ und funktionieren unter `/amk-engelhardt/`. Die Action `.github/workflows/site.yml` prüft den Stand und veröffentlicht ihn. Eine Vercel-Konfiguration gibt es nicht. Die Datei `.nojekyll` liegt bereit.
 
 Suchmaschinen sind ausgesperrt: `meta name="robots" content="noindex, nofollow"` auf jeder Seite und `robots.txt` mit `Disallow: /`. Beides ist unsichtbar. Auf den Seiten steht kein „Prototyp“, kein „Beispiel“ und kein grüner Testbalken. Zoomen ist nicht gesperrt (`width=device-width, initial-scale=1, viewport-fit=cover`, ohne `maximum-scale`).
 
@@ -73,7 +73,7 @@ Gelesen wurden die öffentliche Seite [bauzaun-mieten.net](https://bauzaun-miete
 
 Übernommen und neu formuliert:
 
-- Name, Inhaber Michael Engelhardt, Adresse Oberer Kesselweg 2, 86744 Hainsfarth
+- Name, Inhaber Michael Engelhardt, Adresse Oberer Kesselweg 1, 86744 Hainsfarth
 - Mobil 0151 14803644, Telefon 09082 921777, Telefon II 09082 3296, Fax 09082 921102
 - E-Mail nur `info@bauzaun-mieten.net`
 - Zeiten: Montag bis Freitag 8:00–17:00 Uhr, weitere Termine nach Vereinbarung, auch am Wochenende und außerhalb der Geschäftszeiten
@@ -124,7 +124,7 @@ Der Planenanhänger ist `images/anhaenger-plane.webp`, 2440×1580. Quelle: Fiver
 
 `images/kuehlanhaenger-20.webp` (Händlerfoto PKW-Anhänger-Center mit Schriftzug www.pkw-anhaenger.center, Schild Ahrens und Marke Cibin) ist von den Seiten und aus `images/` entfernt. Ein frei lizenziertes Foto eines PKW-Kühlanhängers mit mindestens 1600 px Breite, ohne Wasserzeichen und ohne fremde Marke im Fokus, war in den geprüften CC-Beständen nicht zu finden. Beide Kühlanhänger-Karten zeigen deshalb vorerst `images/kuehlanhaenger-13.webp` (Herb Fahrzeugteile, 540×405). Das ist kein Bestand von AMK.
 
-Die Kontaktkarte ist ohne Einwilligung `images/anfahrt-hainsfarth.webp`, 1600×900. Einmalig aus Kacheln von https://tile.openstreetmap.org/ zusammengesetzt, Zoom 16, nicht von Google. Namensnennung „© OpenStreetMap-Mitwirkende“, https://www.openstreetmap.org/copyright, ODbL. Nominatim und Photon liefern für „Oberer Kesselweg 2, 86744 Hainsfarth“ nur die Straße, nicht eine eigene Hausnummer: 48.9541035, 10.6229489 (OSM Way 91872453). Der Marker sitzt auf diesem Straßenpunkt.
+Die Kontaktkarte ist ohne Einwilligung `images/anfahrt-hainsfarth.webp`, 1600×900. Einmalig aus Kacheln von https://tile.openstreetmap.org/ zusammengesetzt, Zoom 16, nicht von Google. Namensnennung „© OpenStreetMap-Mitwirkende“, https://www.openstreetmap.org/copyright, ODbL. Nominatim und Photon liefern für „Oberer Kesselweg 1, 86744 Hainsfarth“ nur die Straße, nicht eine eigene Hausnummer: 48.9541035, 10.6229489 (OSM Way 91872453). Der Marker sitzt auf diesem Straßenpunkt.
 
 „Karte laden“ auf der Kontaktseite ist die Einwilligung. Erst dann ersetzt `js/einwilligung.js` das Bild durch eine Leaflet-Karte. Leaflet 1.9.4 liegt unter `assets/leaflet/` (BSD-2-Clause), es gibt keinen Abruf eines Karten-CDN und keinen Google-API-Schlüssel. Die Kacheln kommen erst dann von https://tile.openstreetmap.org/{z}/{x}/{y}.png. Das Mausrad zoomt ohne Strg, auf dem Handy zoomen zwei Finger, verschieben geht mit einem Finger. Die Wahl steht in `localStorage` unter `amk-karte` (`ja` oder `nein`). „Karte schließen“ zeigt wieder das ruhende Bild. Es gibt keinen Cookie-Banner. „Route in Google Maps öffnen“ lautet `https://www.google.com/maps/dir/?api=1&destination=Oberer+Kesselweg+2,+86744+Hainsfarth` und öffnet einen neuen Tab. Kein iframe.
 

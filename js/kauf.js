@@ -1357,6 +1357,20 @@
     if (hint) hint.hidden = !an;
   }
 
+  function zeigeZubehoer(block, felder) {
+    var hint = block.querySelector(".kauf-schnell-hinweis");
+    if (!hint) return;
+    if (!felder) {
+      hint.hidden = true;
+      return;
+    }
+    var fuesse = felder + 1;
+    var fussText = fuesse === 1 ? "1 Fuß" : fuesse + " Füße";
+    var schelleText = felder === 1 ? "1 Schelle" : felder + " Schellen";
+    hint.textContent = "inkl. " + fussText + " und " + schelleText;
+    hint.hidden = false;
+  }
+
   function wahlTreffer(items, prefix, id) {
     var mark = prefix + "im:" + id + ":";
     var found = "";
@@ -1540,7 +1554,7 @@
       speichere(mieteItems);
       var mieteKreis = block.parentElement ? block.parentElement.querySelector("[data-kreis='bauzaun']") : null;
       if (mieteKreis) mieteKreis.checked = felder > 0;
-      zeigeHinweis(block, false);
+      zeigeZubehoer(block, slug === MIETE_ZAUN ? felder : 0);
       kaufLeiste();
       return;
     }
@@ -1581,7 +1595,7 @@
       if (state.modus === "miete") {
         var mieteFeld = schnellFeld(block, "felder");
         if (mieteFeld) mieteFeld.value = String(zeileMenge(items, "miete:" + slug));
-        zeigeHinweis(block, false);
+        zeigeZubehoer(block, slug === MIETE_ZAUN ? zeileMenge(items, "miete:" + slug) : 0);
         var mieteKreis = block.parentElement ? block.parentElement.querySelector("[data-kreis='bauzaun']") : null;
         if (mieteKreis) mieteKreis.checked = (parseInt(mieteFeld && mieteFeld.value, 10) || 0) > 0;
         return;

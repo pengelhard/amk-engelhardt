@@ -15,6 +15,89 @@
     sucheSkript.src = navQuelle.slice(0, navSchnitt) + "js/suche.js";
     document.head.appendChild(sucheSkript);
   }
+  if (navSchnitt >= 0 && !document.getElementById("sofort-stil")) {
+    var sofortStil = document.createElement("link");
+    sofortStil.id = "sofort-stil";
+    sofortStil.rel = "stylesheet";
+    sofortStil.href = navQuelle.slice(0, navSchnitt) + "css/sofort.css";
+    document.head.appendChild(sofortStil);
+  }
+  if (navSchnitt >= 0 && !document.querySelector("script[src*='js/katalog-liste.js']")) {
+    var listeSkript = document.createElement("script");
+    listeSkript.src = navQuelle.slice(0, navSchnitt) + "js/katalog-liste.js";
+    document.body.appendChild(listeSkript);
+  }
+
+  var kopfLeiste = document.querySelector(".header-bar");
+  if (kopfLeiste && !kopfLeiste.querySelector(".kopf-telefon")) {
+    var telefon = document.createElement("a");
+    telefon.className = "kopf-telefon";
+    telefon.href = "tel:+499082921777";
+    telefon.textContent = "09082 921777";
+    var schalter = kopfLeiste.querySelector(".nav-toggle");
+    if (schalter) kopfLeiste.insertBefore(telefon, schalter);
+    else kopfLeiste.appendChild(telefon);
+  }
+  function whatsappHref() {
+    var name = "";
+    if (/\/produkt\//.test(location.pathname)) {
+      var titel = document.querySelector("h1");
+      name = titel ? titel.textContent.replace(/\s+/g, " ").trim() : "";
+    }
+    var text = name
+      ? "Guten Tag, ich habe eine Frage zu: " + name
+      : "Guten Tag, ich habe eine Frage an AMK Engelhardt.";
+    return "https://wa.me/4915114803644?text=" + encodeURIComponent(text);
+  }
+  function whatsappLink(klasse) {
+    var link = document.createElement("a");
+    link.className = klasse;
+    link.href = whatsappHref();
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = "WhatsApp";
+    return link;
+  }
+  if (kopfLeiste && !kopfLeiste.querySelector(".kopf-wa")) {
+    var wa = whatsappLink("kopf-wa");
+    var nachTelefon = kopfLeiste.querySelector(".kopf-telefon");
+    if (nachTelefon && nachTelefon.nextSibling) kopfLeiste.insertBefore(wa, nachTelefon.nextSibling);
+    else if (nachTelefon) kopfLeiste.appendChild(wa);
+    else kopfLeiste.appendChild(wa);
+  }
+  var tabLeiste = document.querySelector(".tabbar");
+  if (tabLeiste && !tabLeiste.querySelector(".tab-wa")) {
+    tabLeiste.insertBefore(whatsappLink("tab-wa"), tabLeiste.firstChild);
+  }
+  document.querySelectorAll("form.order button.btn, .menu-actions a.btn").forEach(function (knopf) {
+    var text = knopf.textContent.replace(/\s+/g, " ").trim();
+    if (text === "In den Anfragekorb" || text === "Anfrage stellen") knopf.textContent = "Angebot anfordern";
+  });
+
+  function eineLeiste() {
+    var tabJetzt = document.querySelector(".tabbar");
+    if (!tabJetzt) return;
+    var fest = document.querySelector(".beispiel-leiste");
+    if (fest && fest.parentElement !== tabJetzt) tabJetzt.appendChild(fest);
+    var kurz = document.querySelector(".beispiel-korb [data-sum='kurz']");
+    var korb = kurz ? kurz.closest(".beispiel-korb") : null;
+    var leer = !korb || korb.hidden || korb.classList.contains("is-leer");
+    if (!kurz) return;
+    if (leer) {
+      if (kurz.parentElement === tabJetzt && korb) {
+        var senden = korb.querySelector(".beispiel-senden");
+        if (senden) korb.insertBefore(kurz, senden);
+        else korb.appendChild(kurz);
+      }
+      return;
+    }
+    if (kurz.parentElement !== tabJetzt) tabJetzt.insertBefore(kurz, tabJetzt.firstChild);
+  }
+  eineLeiste();
+  if (window.MutationObserver) {
+    var beobachter = new MutationObserver(eineLeiste);
+    beobachter.observe(document.body, { subtree: true, attributes: true, attributeFilter: ["class", "hidden"], childList: true });
+  }
 
   var tab = document.querySelector(".tabbar");
 
@@ -37,16 +120,8 @@
     document.documentElement.style.setProperty("--top", bar.offsetHeight + "px");
   }
 
-  function shrinkLogo() {
-    document.documentElement.classList.toggle("logo-klein", window.scrollY > 24);
-  }
-
-  shrinkLogo();
   pinTop();
-  window.addEventListener("scroll", function () {
-    shrinkLogo();
-    pinTop();
-  }, { passive: true });
+  window.addEventListener("scroll", pinTop, { passive: true });
   window.addEventListener("resize", pinTop);
   if (bar && window.ResizeObserver) new ResizeObserver(pinTop).observe(bar);
 
