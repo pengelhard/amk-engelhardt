@@ -145,7 +145,7 @@ test("Editor versteckt Technikfelder und hält die Pflichtfelder", () => {
   );
   const status = feld(produkte, "status");
   assert.equal(status.default, "ausgeblendet");
-  assert.deepEqual(status.options.values.map((wert) => wert.value), ["verfuegbar", "verkauft", "ausgeblendet"]);
+  assert.deepEqual(status.options.values.map((wert) => wert.value), ["verfuegbar", "verkauft", "ausgeblendet", "demnaechst"]);
   assert.equal(feld(produkte, "varianten").hidden, true);
   assert.equal(feld(produkte, "einzelstueck").hidden, true);
   assert.equal(feld(produkte, "slug").description, "Am besten kurzname-nummer, z. B. bauzaun-10075; nach dem ersten Speichern nicht ändern.");

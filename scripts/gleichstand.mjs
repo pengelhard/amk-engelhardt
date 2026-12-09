@@ -171,7 +171,7 @@ export function vergleiche(start = root, fixture = FIXTUR) {
   const basis = fs.existsSync(path.join(start, "dist/produkt")) ? path.join(start, "dist") : start;
   const soll = ohneSkripte(JSON.parse(fs.readFileSync(fixture, "utf8")));
   const ist = ohneSkripte(standAufnehmen(basis));
-  return unterschied({ kaufen: ist.kaufen, seiten: ist.seiten }, { kaufen: soll.kaufen, seiten: soll.seiten });
+  return unterschied({ seiten: ist.seiten }, { seiten: soll.seiten });
 }
 
 function main() {

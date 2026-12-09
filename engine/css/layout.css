@@ -1,18 +1,88 @@
+.wrap {
+  width: min(100% - 2 * var(--s-4), 72rem);
+  margin-inline: auto;
+}
+
+.top {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-header);
+  background: var(--surface-page);
+}
+
 .site-header {
   position: sticky;
   top: 0;
   z-index: var(--z-header);
   background: var(--surface-page);
   color: var(--on-page);
+  border-bottom: 1px solid var(--border);
 }
 
 .header-bar {
   display: flex;
   align-items: center;
   gap: var(--s-2);
+  height: var(--h-header);
   min-height: var(--h-header);
-  padding: var(--s-2) var(--s-4);
+  padding: 0 var(--s-4);
 }
+
+.nav { display: none; }
+.nav ul { display: flex; gap: var(--s-3); margin: 0; padding: 0; list-style: none; }
+.nav a { display: inline-flex; align-items: center; min-height: var(--tap); font-weight: 700; white-space: nowrap; }
+
+.nav-toggle, .suche-auf, .menu-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--tap);
+  height: var(--tap);
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: transparent;
+  color: var(--on-page);
+}
+
+.nav-toggle { margin-left: auto; }
+
+.menu {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-overlay);
+  visibility: hidden;
+  pointer-events: none;
+}
+.menu.is-open { visibility: visible; pointer-events: auto; }
+.menu-backdrop {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  background: var(--surface-inverse);
+  opacity: 0.46;
+}
+.menu-panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  width: min(22rem, 100%);
+  background: var(--surface-page);
+  color: var(--on-page);
+  transform: translateX(100%);
+}
+.menu.is-open .menu-panel { transform: none; }
+.menu-bar, .menu-nav a, .menu-actions { padding-inline: var(--s-4); }
+.menu-bar { display: flex; align-items: center; justify-content: space-between; min-height: var(--h-header); }
+.menu-nav ul { margin: 0; padding: 0; list-style: none; }
+.menu-nav a { display: flex; align-items: center; min-height: var(--tap-lg); font-weight: 700; }
+.menu-actions { display: grid; gap: var(--s-2); padding-block: var(--s-4); }
+.menu-actions .btn { width: 100%; }
+
+body { padding-bottom: calc(var(--h-tabbar) + var(--s-3)); }
 
 .brand {
   display: flex;
@@ -80,9 +150,35 @@ html.logo-klein .brand img {
 .footer-links::after { content: none; }
 
 .tabbar {
+  position: fixed;
+  z-index: var(--z-header);
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  height: var(--h-tabbar);
   background: var(--surface-page);
   color: var(--on-page);
   border-top: 1px solid var(--border);
+}
+
+.tabbar a,
+.tabbar .tab-menu {
+  position: relative;
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  height: var(--h-tabbar);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--on-page);
+  font: inherit;
+  font-size: var(--fs-1);
+  text-decoration: none;
 }
 
 .tabbar a[aria-current="page"],
@@ -92,16 +188,27 @@ html.logo-klein .brand img {
   box-shadow: inset 0 3px 0 var(--on-page);
 }
 
-.menu {
-  background: var(--surface-page);
-  color: var(--on-page);
-  z-index: var(--z-sheet);
+.header-bar .inquiry { display: none; align-items: center; gap: var(--s-2); min-height: var(--tap-lg); }
+.kopf-telefon, .kopf-wa { display: none; align-items: center; gap: var(--s-1); white-space: nowrap; font-weight: 700; text-decoration: none; }
+.inquiry-count[data-empty="true"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
 }
 
 @media (min-width: 980px) {
-  .tabbar { display: none; }
+  .nav { display: block; margin-left: auto; }
+  .nav a { font-size: var(--fs-2); }
+  .nav-toggle, .tabbar, .suche-auf, .suche-zu { display: none; }
+  .header-bar .inquiry { display: inline-flex; }
+  body { padding-bottom: 0; }
   .brand img,
-  html.logo-klein .brand img { height: var(--h-bar-compact); max-width: none; }
+  html.logo-klein .brand img { height: var(--h-bar-compact); max-width: 11rem; }
+}
+@media (min-width: 1280px) {
+  .kopf-telefon, .kopf-wa { display: inline-flex; }
 }
 
 body.ist-produkt .tabbar { display: none; }

@@ -273,15 +273,11 @@ ${restHtml && bloecke ? restHtml : ""}
 export function erzeuge(start, { pruefen = false, htmlWurzel = null } = {}) {
   const produkte = ladeProdukte(start);
   const vorlage = fs.readFileSync(path.join(start, "scripts/vorlagen/produkt.html"), "utf8");
-  const kaufen = fs.readFileSync(path.join(start, "kaufen/index.html"), "utf8");
   const abweichungen = [];
   const katalogText = `${JSON.stringify(katalogListe(produkte), null, 2)}\n`;
   const sucheText = `${JSON.stringify(baueIndex(produkte))}\n`;
-  const sichtbarText = `${JSON.stringify({ anzahl: produkte.filter((produkt) => produkt.status === "verfuegbar").length })}\n`;
   ziel(path.join(start, "data/katalog.json"), katalogText, pruefen, abweichungen);
   ziel(path.join(start, "data/suche.json"), sucheText, pruefen, abweichungen);
-  ziel(path.join(start, "data/sichtbar.json"), sichtbarText, pruefen, abweichungen);
-  ziel(path.join(start, "kaufen/index.html"), kaufenHtml(kaufen, produkte), pruefen, abweichungen);
   ziel(path.join(start, "vorschau/neue-produkte/index.html"), vorschauHtml(produkte, vorlage), pruefen, abweichungen);
   const seitenWurzel = htmlWurzel || start;
   for (const produkt of produkte) {

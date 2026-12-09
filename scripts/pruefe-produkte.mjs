@@ -2,30 +2,23 @@ import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { root } from "./lib.mjs";
-import { inDerListe, ladeProdukte, pruefeProdukte } from "./produkte-lib.mjs";
+import { ladeProdukte, pruefeProdukte } from "./produkte-lib.mjs";
 import { bildProbleme } from "./bilder.mjs";
 import { pruefeRedaktion } from "./redaktion.mjs";
 
 export function listenAbweichung(start, produkte) {
   const issues = [];
-  const kaufen = fs.readFileSync(path.join(start, "kaufen/index.html"), "utf8");
-  const startAt = kaufen.indexOf('<section class="copy">');
-  const liste = kaufen.slice(startAt, kaufen.indexOf("</main>", startAt));
-  const slugs = new Set([...liste.matchAll(/data-slug="([^"]+)"/g)].map((treffer) => treffer[1]));
-  const hrefs = new Set([...liste.matchAll(/href="\.\.\/produkt\/([^"/]+)\//g)].map((treffer) => treffer[1]));
+  const datei = path.join(start, "dist/data/catalog.json");
+  const katalog = fs.existsSync(datei) ? JSON.parse(fs.readFileSync(datei, "utf8")) : { produkte: [] };
+  const slugs = new Set((katalog.produkte || []).map((eintrag) => eintrag.slug));
   for (const produkt of produkte) {
-    if (produkt.status === "verkauft" || produkt.status === "ausgeblendet") {
-      if (slugs.has(produkt.slug) || hrefs.has(produkt.slug)) {
-        issues.push(`${produkt.slug}: ${produkt.status} steht in der Kaufliste`);
-      }
-    }
     const seitenWurzel = fs.existsSync(path.join(start, "dist/index.html")) ? path.join(start, "dist") : start;
     if (produkt.seite !== false && !fs.existsSync(path.join(seitenWurzel, "produkt", produkt.slug, "index.html"))) {
       issues.push(`${produkt.slug}: Produktseite fehlt`);
     }
-    if (inDerListe(produkt) && !hrefs.has(produkt.slug)) {
-      issues.push(`${produkt.slug}: fehlt in der Kaufliste`);
-    }
+    const zeigen = produkt.status === "verfuegbar" || produkt.status === "demnaechst";
+    if (zeigen && !slugs.has(produkt.slug)) issues.push(`${produkt.slug}: fehlt im Katalog`);
+    if (!zeigen && slugs.has(produkt.slug)) issues.push(`${produkt.slug}: ${produkt.status} steht im Katalog`);
   }
   return issues;
 }

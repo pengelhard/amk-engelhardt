@@ -8,6 +8,7 @@ import { ladeProdukte } from "../../scripts/produkte-lib.mjs";
 import { kontrastProbleme } from "./checks/contrast.mjs";
 import { cssProbleme, reinheit } from "./checks/purity.mjs";
 import { ladeSchema, pruefeSchema } from "./checks/schema.mjs";
+import { katalogDaten, schreibeKatalogSeiten } from "./catalog.mjs";
 import { robotsText, sitemapXml } from "./robots.mjs";
 import { jsonLd, shellHtml } from "./render/shell.mjs";
 
@@ -23,8 +24,10 @@ const CSS = [
   ["components", path.join(engine, "css/components/chip.css")],
   ["components", path.join(engine, "css/components/card.css")],
   ["components", path.join(engine, "css/components/hero.css")],
+  ["patterns", path.join(engine, "css/patterns/katalog.css")],
   ["patterns", path.join(engine, "css/patterns/suche.css")],
   ["pages", path.join(engine, "css/pages/start.css")],
+  ["pages", path.join(engine, "css/pages/inhalt.css")],
   ["pages", path.join(engine, "css/pages/aktuelles.css")],
   ["pages", path.join(engine, "css/pages/fehler.css")],
 ];
@@ -33,6 +36,9 @@ const SHELL_JS = [
   path.join(engine, "js/core/cart.js"),
   path.join(engine, "js/form-adapter.js"),
   path.join(engine, "js/modules/catalog-ui.js"),
+  path.join(engine, "js/modules/filters.js"),
+  path.join(engine, "js/modules/helper-calc.js"),
+  path.join(engine, "js/modules/catalog.js"),
   path.join(engine, "js/modules/measure.js"),
   path.join(engine, "js/shell.js"),
 ];
@@ -66,9 +72,7 @@ function schicht(name, text) {
 }
 
 function bundelCss() {
-  const teile = CSS.map(([name, datei]) => schicht(name, lies(datei)));
-  const legacy = cssPfad(lies(path.join(root, "css/legacy-katalog.css")));
-  teile.splice(2, 0, schicht("legacy", legacy));
+  const teile = CSS.map(([name, datei]) => schicht(name, cssPfad(lies(datei))));
   return `${teile.join("\n")}\n`;
 }
 
@@ -117,7 +121,7 @@ function aktivVon(rel) {
 
 function seitenSkript(prefix, cssHref, site, suche) {
   const katalog = site.modul?.katalog !== false
-    ? `<script src="${prefix}js/katalog-liste.js"></script>\n<script type="module" src="${prefix}js/panel.js"></script>\n`
+    ? `<script type="module" src="${prefix}js/panel.js"></script>\n`
     : "";
   const kern = `<script src="${prefix}assets/shell.${hash(bundelJs())}.js"></script>\n<script src="${prefix}js/wunsch-bruecke.js"></script>\n${katalog}`;
   const sucheTag = suche ? `<script type="module" src="${prefix}js/search.js"></script>\n` : "";
@@ -228,7 +232,9 @@ export function baue(start = root) {
       if (produkt.seite !== false && produkt.slug) slugs.add(produkt.slug);
     }
   }
+  schreibeKatalogSeiten(start, site);
   kopiere(path.join(start, "data"), path.join(dist, "data"));
+  schreib(path.join(dist, "data/catalog.json"), `${JSON.stringify(katalogDaten(ladeProdukte(start), taxonomie))}\n`);
   schreib(path.join(dist, "data/aktuelles.json"), lies(path.join(start, "site/content/aktuelles.json")));
   for (const rel of walkHtml(start)) {
     if (rel.startsWith("produkt/")) {

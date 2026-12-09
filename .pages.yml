@@ -276,6 +276,8 @@ content:
               label: Verkauft
             - value: ausgeblendet
               label: Ausgeblendet
+            - value: demnaechst
+              label: Demnächst
       - name: kurzbeschreibung
         label: Satz unter der Überschrift
         type: text

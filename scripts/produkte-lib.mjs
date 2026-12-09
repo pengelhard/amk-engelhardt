@@ -10,7 +10,7 @@ export const KATEGORIEN = [
   "Anhänger",
 ];
 
-export const STATUS = ["verfuegbar", "verkauft", "ausgeblendet"];
+export const STATUS = ["verfuegbar", "demnaechst", "verkauft", "ausgeblendet"];
 
 /** Fachliche Unterkategorie → Katalogfelder für neue Produkte. */
 export const UNTERKATEGORIE = {
@@ -62,8 +62,6 @@ export const STANDARD_SKRIPTE = [
   "../../js/merkzettel.js",
   "../../js/zeitraum.js",
   "../../js/galerie.js?v=af",
-  "../../js/kauf-store.js?v=au",
-  "../../js/kauf-auswahl.js?v=at",
   "../../js/produkt.js?v=ag",
   "../../js/bestellen.js",
 ];
@@ -339,7 +337,7 @@ export function pruefeProdukt(produkt, index, gesehen) {
   if (!produkt.name) issues.push(`${ort}: name fehlt`);
   if (!KATEGORIEN.includes(produkt.kategorie)) issues.push(`${ort}: kategorie fehlt oder ist unbekannt`);
   if (!UNTERKATEGORIE[produkt.unterkategorie]) issues.push(`${ort}: unterkategorie fehlt oder ist unbekannt`);
-  if (!STATUS.includes(produkt.status)) issues.push(`${ort}: status muss verfuegbar, verkauft oder ausgeblendet sein`);
+  if (!STATUS.includes(produkt.status)) issues.push(`${ort}: status muss verfuegbar, demnaechst, verkauft oder ausgeblendet sein`);
   if (typeof produkt.mieten !== "boolean" || typeof produkt.kaufen !== "boolean") {
     issues.push(`${ort}: mieten und kaufen müssen wahr oder falsch sein`);
   }

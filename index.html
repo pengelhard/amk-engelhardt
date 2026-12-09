@@ -64,12 +64,11 @@
     </section>
     <section class="start-block start-kat" aria-label="Kategorien">
       <div class="wrap">
-        <div class="kauf-einstieg start-kat-grid">
-          <a class="kauf-karte" href="kaufen/?gruppe=zaun" data-ober="zaun"><strong>Bauzaun &amp; Absperrgitter</strong></a>
-          <a class="kauf-karte" href="kaufen/?gruppe=verkehr" data-ober="verkehr"><strong>Verkehrsabsicherung &amp; Schilder</strong></a>
-          <a class="kauf-karte" href="kaufen/?gruppe=anhaenger" data-ober="anhaenger"><strong>Anhänger</strong></a>
+        <div class="kat-kacheln">
+          <a class="kat-kachel" href="kaufen/bauzaun/"><span class="kat-bild"><img src="images/start/kat-bauzaun.webp" alt="" width="1280" height="720"></span><span class="kat-name">Bauzaun &amp; Absperrgitter</span></a>
+          <a class="kat-kachel" href="kaufen/verkehr/"><span class="kat-bild"><img src="images/hero/schranke2-kachel.webp" alt="" width="800" height="450"></span><span class="kat-name">Verkehrsabsicherung &amp; Schilder</span></a>
+          <a class="kat-kachel" href="kaufen/anhaenger/"><span class="kat-bild"><img src="images/start/kat-anhaenger.webp" alt="" width="1280" height="720"></span><span class="kat-name">Anhänger</span></a>
         </div>
-        <script src="js/ober-kacheln.js?v=au"></script>
       </div>
     </section>
     <section class="start-block sicherung" data-surface="inverse" aria-labelledby="sicherung-titel">
@@ -107,7 +106,7 @@
       <div class="wrap">
         <div class="bauzaun-rechner">
           <h2 id="rechner-titel">Wie viel Bauzaun brauche ich?</h2>
-          <form data-bauzaun-rechner>
+          <form data-helfer>
             <label>Meter <input data-rechner-meter inputmode="decimal" value="35" aria-describedby="rechner-aus"></label>
             <label>Tore <input data-rechner-tore inputmode="numeric" value="0"></label>
             <p class="rechner-ergebnis" id="rechner-aus" data-rechner-ergebnis></p>
@@ -178,7 +177,6 @@
 <script src="js/nav.js?v=an"></script>
 <script src="js/aktuelles.js?v=bb"></script>
 <script src="js/merkzettel.js"></script>
-<script src="js/rechner.js"></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",

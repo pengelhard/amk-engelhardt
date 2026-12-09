@@ -34,6 +34,30 @@ a { color: inherit; }
   border: 0;
 }
 
+[hidden] { display: none; }
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.05;
+  margin: 0;
+}
+
+h1 { font-size: var(--fs-display); }
+h2 { font-size: var(--fs-5); }
+h3 { font-size: var(--fs-4); }
+
+input, textarea, select {
+  width: 100%;
+  min-height: var(--tap-lg);
+  padding: var(--s-2) var(--s-3);
+  border: 2px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--surface-card);
+  color: var(--on-card);
+  font: inherit;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *,

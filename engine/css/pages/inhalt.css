@@ -1,0 +1,70 @@
+[hidden] { display: none; }
+
+.skip {
+  position: absolute;
+  left: -999px;
+  top: var(--s-3);
+  z-index: var(--z-toast);
+  padding: var(--s-2) var(--s-3);
+  background: var(--surface-card);
+  color: var(--on-card);
+}
+.skip:focus { left: var(--s-3); }
+
+.hero--start { background: var(--surface-page); }
+.hero--start .hero-media img {
+  display: block;
+  width: 100%;
+  max-height: 46vh;
+  object-fit: cover;
+}
+.hero--start .hero-copy { margin: calc(var(--s-6) * -1) auto var(--s-5); }
+
+.start-block, .trust, .copy, .detail { padding-block: var(--s-5); }
+.trust-points, .start-schritte { margin: var(--s-3) 0 0; padding: 0; list-style: none; }
+.footer-links { margin: 0; padding: 0; list-style: none; }
+.footer-links a { display: flex; align-items: center; min-height: var(--tap); }
+
+.detail { display: grid; gap: var(--s-4); }
+.scene img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  background: var(--surface-card);
+}
+.spec-table { width: 100%; border-collapse: collapse; }
+.spec-table th, .spec-table td {
+  padding: var(--s-2) 0;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+.crumbs { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-bottom: var(--s-3); }
+.crumbs a, .crumbs span { display: inline-flex; align-items: center; min-height: var(--tap); }
+
+.toast {
+  position: fixed;
+  z-index: var(--z-toast);
+  right: var(--s-3);
+  bottom: calc(var(--h-tabbar) + var(--s-3));
+  width: min(18rem, calc(100% - var(--s-6)));
+  padding: var(--s-3);
+  background: var(--surface-card);
+  color: var(--on-card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+}
+.toast-title { margin: 0 0 var(--s-2); font-weight: 700; }
+.toast-actions { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+
+.tiles { display: grid; gap: var(--s-3); }
+.tile {
+  padding: var(--s-3);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  background: var(--surface-card);
+  color: var(--on-card);
+}
+
+.start-kat .kat-kacheln { margin-top: var(--s-4); }
+.start-kat .kat-name { color: var(--on-card); }

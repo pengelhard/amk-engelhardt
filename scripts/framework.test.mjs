@@ -38,9 +38,9 @@ test("Marke und Preis bleiben aus, Module schalten die Navigation", () => {
   assert.equal(html.includes("kopf-suche"), false);
 });
 
-test("der Katalog-Stand darf nicht wachsen", () => {
-  const zeilen = fs.readFileSync(path.join(root, "css/legacy-katalog.css"), "utf8").split("\n").length;
-  assert.ok(zeilen <= 5054, String(zeilen));
+test("die alte Katalogschicht ist weg", () => {
+  assert.equal(fs.existsSync(path.join(root, "css/legacy-katalog.css")), false);
+  assert.equal(fs.existsSync(path.join(root, "js/kauf.js")), false);
 });
 
 test("alter Korb wandert in den neuen Speicher", () => {
