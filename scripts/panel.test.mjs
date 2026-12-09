@@ -40,7 +40,8 @@ test("das Panel bleibt ein Dialog und lässt Links ohne Skript in Ruhe", () => {
   assert.match(quelle, /Preis auf Anfrage/);
   assert.match(quelle, /prefers-reduced-motion/);
   assert.match(stil, /translateX\(100%\)/);
-  assert.match(stil, /translateY\(48%\)/);
+  assert.match(stil, /max-height:\s*88dvh/);
+  assert.match(stil, /translateY\(0\)/);
   assert.match(stil, /max\(480px, 40vw\)/);
   assert.doesNotMatch(quelle, /preventDefault\(\)[\s\S]{0,80}href\s*=/);
 });

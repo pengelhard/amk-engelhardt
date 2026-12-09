@@ -15872,9 +15872,9 @@
       ]
     },
     "produkt/schild-z274-2/index.html": {
-      "title": "Zeichen 274.2 – Ende einer nowrap|Tempo 30-Zone – AMK Engelhardt",
+      "title": "Zeichen 274.2 – Ende einer Tempo 30-Zone – AMK Engelhardt",
       "description": "Vorschriftzeichen",
-      "h1": "Zeichen 274.2 – Ende einer nowrap|Tempo 30-Zone",
+      "h1": "Zeichen 274.2 – Ende einer Tempo 30-Zone",
       "lead": [
         "Vorschriftzeichen"
       ],
@@ -15883,7 +15883,7 @@
         "Start",
         "Kaufen",
         "Verkehrsabsicherung & Schilder",
-        "Zeichen 274.2 – Ende einer nowrap|Tempo 30-Zone"
+        "Zeichen 274.2 – Ende einer Tempo 30-Zone"
       ],
       "img": {
         "src": "../../images/schilder/z274-2.svg",
@@ -15891,17 +15891,17 @@
         "sizes": "",
         "width": "600",
         "height": "600",
-        "alt": "Zeichen 274.2 – Ende einer nowrap|Tempo 30-Zone"
+        "alt": "Zeichen 274.2 – Ende einer Tempo 30-Zone"
       },
       "specs": [],
       "texte": [
-        "Vorschriftzeichen nach der Straßenverkehrs-Ordnung. Ende einer nowrap|Tempo 30-Zone. Typisch an Baustellen und Absperrungen. Miete und Kauf auf Anfrage."
+        "Vorschriftzeichen nach der Straßenverkehrs-Ordnung. Ende einer Tempo 30-Zone. Typisch an Baustellen und Absperrungen. Miete und Kauf auf Anfrage."
       ],
       "pdf": "",
       "form": {
         "typ": "order",
         "slug": "schild:z274-2",
-        "name": "Zeichen 274.2 – Ende einer nowrap|Tempo 30-Zone",
+        "name": "Zeichen 274.2 – Ende einer Tempo 30-Zone",
         "bild": "images/schilder/z274-2.svg",
         "kat": "verkehrssicherung"
       },

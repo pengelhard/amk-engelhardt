@@ -31,5 +31,11 @@ jobs:
         with:
           node-version: 22
 
+      - name: Chrome und Playwright
+        run: |
+          npm install --no-save --prefix /tmp/pw playwright-core@1.49.1
+          npm install --no-save --prefix /tmp/pw-cli playwright@1.49.1
+          npx --prefix /tmp/pw-cli playwright install chromium
+
       - name: Verify
         run: npm run verify

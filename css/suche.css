@@ -1,5 +1,6 @@
+.header-bar { position: relative; }
 .kopf-suche {
-  position: relative;
+  position: static;
   margin-left: auto;
   display: flex;
   align-items: center;
@@ -21,14 +22,18 @@
   cursor: pointer;
   font-size: 0;
 }
-.suche-auf::before {
-  content: "";
-  width: 1.15rem;
-  height: 1.15rem;
-  border: 2px solid currentColor;
+.suche-auf svg { display: block; }
+.suche-zu {
+  position: absolute;
+  top: 0.35rem;
+  right: 0.35rem;
+  min-width: 44px;
+  min-height: 44px;
+  border: 0;
   border-radius: 999px;
-  box-shadow: 0.45rem 0.45rem 0 -0.55rem currentColor;
-  transform: translate(-0.15rem, -0.15rem) rotate(45deg);
+  background: transparent;
+  font-size: 1.4rem;
+  line-height: 1;
 }
 .suche-auf:hover,
 .suche-auf[aria-expanded="true"] { background: var(--paper-deep); }
@@ -154,11 +159,14 @@
   .kopf-suche-feld:not([hidden]) {
     position: absolute;
     top: calc(100% + 0.35rem);
-    right: 0;
+    left: 0.75rem;
+    right: 0.75rem;
     z-index: 40;
-    width: min(22rem, calc(100vw - 1.5rem));
+    width: auto;
+    max-width: calc(100vw - 1.5rem);
   }
-  #suche-eingabe { width: 100%; }
+  #suche-eingabe { width: 100%; padding-right: 3rem; }
+  #suche-vorschlaege { left: 0; right: 0; width: auto; }
 }
 
 @media (min-width: 980px) {

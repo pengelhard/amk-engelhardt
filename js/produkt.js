@@ -77,6 +77,7 @@
     var sep = document.createElement("span");
     sep.setAttribute("aria-hidden", "true");
     sep.textContent = "›";
+    sep.style.margin = "0 0.2rem";
     nav.insertBefore(link, current);
     nav.insertBefore(document.createTextNode(" "), current);
     nav.insertBefore(sep, current);
@@ -144,6 +145,7 @@
   function applyExtras(product, all, root, host) {
     if (!product) return;
     addCrumb(root, crumbFor(product));
+    modusWahl(product, root);
     var lieferung = Array.isArray(product.lieferung) ? product.lieferung.filter(function (item) {
       return typeof item === "string" && item.trim();
     }) : [];
@@ -191,6 +193,69 @@
     }
   }
 
+  function modusWahl(product, root) {
+    var nav = document.querySelector("main .crumbs");
+    var h1 = document.querySelector("main h1");
+    if (!h1 || h1.dataset.modus) return;
+    h1.dataset.modus = "1";
+    var modi = product && Array.isArray(product.modi) ? product.modi : ["kauf"];
+    var query = new URLSearchParams(location.search).get("modus");
+    var art = query === "miete" && modi.indexOf("miete") !== -1 ? "miete" : (modi.indexOf("kauf") !== -1 ? "kauf" : (modi[0] || "kauf"));
+    function setzen(next) {
+      document.documentElement.setAttribute("data-vorgang", next);
+      document.documentElement.setAttribute("data-welt", next);
+      if (nav) {
+        Array.prototype.forEach.call(nav.querySelectorAll("a"), function (link) {
+          var href = link.getAttribute("href") || "";
+          if (/kaufen\/?$/.test(href) || /mieten\/?$/.test(href)) {
+            link.textContent = next === "miete" ? "Mieten" : "Kaufen";
+            link.setAttribute("href", root + (next === "miete" ? "mieten/" : "kaufen/"));
+          }
+        });
+      }
+      var schalter = document.querySelector(".produkt-modus");
+      if (schalter) {
+        schalter.querySelectorAll("button").forEach(function (knopf) {
+          knopf.setAttribute("aria-pressed", knopf.getAttribute("data-modus") === next ? "true" : "false");
+        });
+      }
+    }
+    if (modi.indexOf("miete") !== -1 && modi.indexOf("kauf") !== -1) {
+      var gruppe = document.createElement("div");
+      gruppe.className = "produkt-modus";
+      gruppe.setAttribute("role", "group");
+      gruppe.setAttribute("aria-label", "Mieten oder Kaufen");
+      ["miete", "kauf"].forEach(function (wert) {
+        var knopf = document.createElement("button");
+        knopf.type = "button";
+        knopf.setAttribute("data-modus", wert);
+        knopf.textContent = wert === "miete" ? "Mieten" : "Kaufen";
+        knopf.addEventListener("click", function () {
+          var params = new URLSearchParams(location.search);
+          if (wert === "miete") params.set("modus", "miete");
+          else params.delete("modus");
+          var suche = params.toString();
+          history.replaceState(null, "", location.pathname + (suche ? "?" + suche : ""));
+          setzen(wert);
+        });
+        gruppe.appendChild(knopf);
+      });
+      h1.insertAdjacentElement("afterend", gruppe);
+    }
+    setzen(art);
+    var name = h1.textContent.replace(/\s+/g, " ").trim();
+    var block = document.createElement("div");
+    block.className = "kontakt-block";
+    var text = name ? "Guten Tag, ich habe eine Frage zu: " + name : "Guten Tag, ich habe eine Frage an AMK Engelhardt.";
+    block.innerHTML = '<a class="btn" target="_blank" rel="noopener noreferrer" href="https://wa.me/4915114803644?text=' + encodeURIComponent(text) + '">WhatsApp</a>'
+      + '<a class="btn" href="' + root + 'anfrage/">Anfrage senden</a>'
+      + '<a class="btn" href="tel:+499082921777">Anrufen</a>'
+      + '<p>Anfrage senden öffnet Ihr E-Mail-Programm. Den Text können Sie dort oder hier kopieren.</p>';
+    var form = document.querySelector("main form.order, main form.schilder");
+    if (form && form.parentNode) form.parentNode.insertBefore(block, form);
+    else h1.insertAdjacentElement("afterend", block);
+  }
+
   function upgrade() {
     var host = document.querySelector("main .wrap.detail");
     if (!host || host.dataset.produkt) return;
@@ -206,6 +271,7 @@
     }
     if (form && form.getAttribute("data-slug") && form.getAttribute("data-slug").indexOf("schild:") === 0) {
       addCrumb(root, SHOP.schilder);
+      modusWahl({ modi: ["kauf", "miete"] }, root);
       handoff(null, []);
       return;
     }
@@ -216,7 +282,8 @@
         var all = Array.isArray(data) ? data : [];
         var product = null;
         all.forEach(function (item) { if (item && item.slug === slug) product = item; });
-        applyExtras(product, all, root, host);
+        if (product) applyExtras(product, all, root, host);
+        else modusWahl(form && form.getAttribute("data-kat") === "anhaenger" ? { modi: ["kauf", "miete"], name: "" } : { modi: ["kauf"] }, root);
         handoff(product, all);
       })
       .catch(function () { handoff(null, []); });

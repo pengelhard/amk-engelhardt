@@ -33,22 +33,14 @@ html[data-welt]::before {
 }
 
 @view-transition {
-  navigation: auto;
+  navigation: none;
 }
 
-.kauf-board,
-.start-kat {
-  view-transition-name: katalog;
+::view-transition-group(root),
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
 }
-
-::view-transition-old(katalog) {
-  animation: vt-weg var(--dauer) ease both;
-}
-::view-transition-new(katalog) {
-  animation: vt-da var(--dauer) ease both;
-}
-@keyframes vt-weg { to { opacity: 0; } }
-@keyframes vt-da { from { opacity: 0; } }
 
 .welt-schalter {
   position: relative;
@@ -81,17 +73,8 @@ html[data-welt="kauf"] .welt-schieber {
   background: var(--welt-kauf);
 }
 html:not([data-welt]) .welt-schalter .welt-schieber { opacity: 0; }
-html:not([data-welt]) .welt-schalter:has(a[data-modus="miete"]:hover) .welt-schieber,
-html:not([data-welt]) .welt-schalter:has(a[data-modus="miete"]:focus-visible) .welt-schieber {
-  opacity: 1;
-  transform: translateX(0);
-  background: var(--welt-miete);
-}
-html:not([data-welt]) .welt-schalter:has(a[data-modus="kauf"]:hover) .welt-schieber,
-html:not([data-welt]) .welt-schalter:has(a[data-modus="kauf"]:focus-visible) .welt-schieber {
-  opacity: 1;
-  transform: translateX(100%);
-  background: var(--welt-kauf);
+a, button, summary, label, input, select {
+  -webkit-tap-highlight-color: transparent;
 }
 .welt-schalter a,
 .welt-schalter a[aria-current="true"] {
@@ -114,16 +97,8 @@ html:not([data-welt]) .welt-schalter:has(a[data-modus="kauf"]:focus-visible) .we
   line-height: 1;
   text-decoration: none;
 }
-html[data-welt="miete"] .welt-schalter a[data-modus="miete"],
-html:not([data-welt]) .welt-schalter:has(a[data-modus="miete"]:hover) a[data-modus="miete"],
-html:not([data-welt]) .welt-schalter:has(a[data-modus="miete"]:focus-visible) a[data-modus="miete"] {
-  color: var(--welt-miete-ink);
-}
-html[data-welt="kauf"] .welt-schalter a[data-modus="kauf"],
-html:not([data-welt]) .welt-schalter:has(a[data-modus="kauf"]:hover) a[data-modus="kauf"],
-html:not([data-welt]) .welt-schalter:has(a[data-modus="kauf"]:focus-visible) a[data-modus="kauf"] {
-  color: var(--welt-kauf-ink);
-}
+html[data-welt="miete"] .welt-schalter a[data-modus="miete"] { color: var(--welt-miete-ink); }
+html[data-welt="kauf"] .welt-schalter a[data-modus="kauf"] { color: var(--welt-kauf-ink); }
 
 .badge--miete { background: var(--welt-miete); color: var(--welt-miete-ink); }
 .badge--kauf { background: var(--welt-kauf); color: var(--welt-kauf-ink); }
@@ -190,6 +165,7 @@ html[data-welt] .kauf-karte:focus-visible {
 .eck-leiste {
   position: absolute;
   z-index: 2;
+  pointer-events: none;
   left: 0;
   right: 0;
   bottom: 0;
@@ -250,26 +226,17 @@ button.ist-gehakt::after {
 }
 
 @media (max-width: 719px) {
-  .kauf-ebene:not(.ist-alle),
-  .kauf-board .tiles:not(.ist-alle) {
-    display: flex;
-    gap: 0.75rem;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scroll-padding-inline: 0.2rem;
+  .kauf-board .tiles,
+  #kauf-liste.tiles,
+  .kauf-abschnitt .tiles {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    min-width: 0;
   }
-  .kauf-ebene:not(.ist-alle) > .kauf-karte,
-  .kauf-board .tiles:not(.ist-alle) > .tile {
-    flex: 0 0 78%;
-    scroll-snap-align: start;
-  }
-  .kauf-ebene:not(.ist-alle) > .alle-anzeigen,
-  .kauf-board .tiles:not(.ist-alle) > .alle-anzeigen {
-    flex: 0 0 auto;
-    align-self: center;
-    scroll-snap-align: start;
-  }
-  .alle-anzeigen { display: inline-flex; align-items: center; }
+  .kauf-board .tiles > *,
+  #kauf-liste.tiles > *,
+  .kauf-abschnitt .tiles > * { min-width: 0; }
+  .alle-anzeigen { display: none; }
   .eck-leiste { transform: none; }
 }
 

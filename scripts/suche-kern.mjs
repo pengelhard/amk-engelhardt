@@ -42,6 +42,8 @@ function suchtext(produkt) {
   ];
   if (/^zz\b/i.test(nr)) teile.push("zusatzzeichen", nr.replace(/^zz\s*/i, ""));
   else if (/^z\b/i.test(nr)) teile.push("zeichen", nr.replace(/^z\s*/i, ""));
+  const kompakt = falte(nr).replace(/ /g, "");
+  if (kompakt) teile.push(kompakt);
   const basis = falte(teile.join(" "));
   const extra = [];
   if (basis.includes("bauzaun")) extra.push("gitter");
@@ -55,7 +57,7 @@ function ziel(produkt) {
   const teil = gruppe === "verkehr" ? TEIL[produkt.unterkategorie] || "" : "";
   const frage = `gruppe=${gruppe}${teil ? `&teil=${teil}` : ""}`;
   return {
-    miete: `mieten/?${frage}`,
+    miete: produkt.seite === false ? `mieten/?${frage}` : `produkt/${produkt.slug}/?modus=miete`,
     kauf: produkt.seite === false ? `kaufen/?${frage}` : `produkt/${produkt.slug}/`,
   };
 }
@@ -63,7 +65,9 @@ function ziel(produkt) {
 export function baueIndex(produkte) {
   const liste = [];
   for (const produkt of produkte) {
-    if (!produkt || produkt.status !== "verfuegbar") continue;
+    if (!produkt) continue;
+    const anhaenger = produkt.kategorie === "Anhänger";
+    if (produkt.status !== "verfuegbar" && !(anhaenger && produkt.status !== "verkauft" && produkt.seite !== false)) continue;
     const bild = produkt.bilder && produkt.bilder[0] ? produkt.bilder[0].pfad : "";
     const links = ziel(produkt);
     liste.push({
@@ -114,6 +118,17 @@ function grenze(token) {
   return 0;
 }
 
+function namePunkte(token, nameWorte) {
+  if (nameWorte.includes(token)) return 36;
+  if (token.length >= 3) {
+    for (const wort of nameWorte) {
+      if (wort.startsWith(token)) return 28;
+      if (wort.endsWith(token) && wort !== token) return 44;
+    }
+  }
+  return 0;
+}
+
 function tokenPunkte(token, worte) {
   for (const wort of worte) {
     if (wort === token) return 12;
@@ -121,6 +136,7 @@ function tokenPunkte(token, worte) {
   if (token.length >= 3) {
     for (const wort of worte) {
       if (wort.startsWith(token)) return 8;
+      if (token.length >= 4 && wort.endsWith(token) && wort.length > token.length) return 8;
     }
   }
   const max = grenze(token);
@@ -151,9 +167,10 @@ export function suchen(index, roh, modus) {
         break;
       }
       score += punkte;
-      if (nameWorte.includes(token)) score += 10;
-      else if (punkte < 8 && tokenPunkte(token, nameWorte)) score += 20;
-      if (falte(eintrag.nr).split(" ").includes(token)) score += 14;
+      score += namePunkte(token, nameWorte);
+      if (nameWorte[0] === token || (token.length >= 3 && nameWorte[0].endsWith(token) && nameWorte[0] !== token)) score += 30;
+      const kompaktNr = falte(eintrag.nr).replace(/ /g, "");
+      if (falte(eintrag.nr).split(" ").includes(token) || (kompaktNr && kompaktNr === token)) score += 14;
     }
     if (passt) {
       const nrWorte = falte(eintrag.nr).split(" ").filter((wort) => wort !== "z" && wort !== "zz");

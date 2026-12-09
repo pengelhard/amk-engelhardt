@@ -54,7 +54,7 @@ test("unbelegte Kennzahlen und der Beispielhinweis sind weg, die Sperre bleibt",
   assert.match(home, /noindex, nofollow/);
   assert.match(text("robots.txt"), /Disallow: \//);
   assert.match(text("sitemap.xml"), /amk-engelhardt\/mieten\//);
-  assert.match(text("impressum/index.html"), /Quelle offen/);
+  assert.doesNotMatch(text("impressum/index.html"), /Quelle offen/);
   const sichtbar = JSON.parse(text("data/sichtbar.json"));
   assert.equal(typeof sichtbar.anzahl, "number");
   assert.ok(sichtbar.anzahl > 100);

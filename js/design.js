@@ -1,6 +1,4 @@
 (function () {
-  var WELT = "amk-modus";
-
   function pfad() {
     var path = location.pathname || "";
     if (path.slice(-11) === "/index.html") path = path.slice(0, -10);
@@ -8,17 +6,8 @@
     return path;
   }
 
-  function merkmal() {
-    try {
-      var wert = sessionStorage.getItem(WELT);
-      if (wert === "miete" || wert === "kauf") return wert;
-    } catch (error) { /* Speicher kann gesperrt sein */ }
-    return "";
-  }
-
   function merken(welt) {
     if (welt !== "miete" && welt !== "kauf") return;
-    try { sessionStorage.setItem(WELT, welt); } catch (error) { /* Speicher kann gesperrt sein */ }
     document.documentElement.setAttribute("data-welt", welt);
     document.querySelectorAll(".welt-schalter").forEach(function (schalter) {
       schalter.setAttribute("data-welt", welt);
@@ -27,12 +16,13 @@
 
   function weltJetzt() {
     var path = pfad();
-    if (/\/kaufen\/$/.test(path) && (window.AMK_MODUS === "miete" || window.AMK_MODUS === "kauf")) {
-      return window.AMK_MODUS;
+    if (/mieten\/$/.test(path)) return "miete";
+    if (/kaufen\/$/.test(path)) {
+      return window.AMK_MODUS === "miete" ? "miete" : "kauf";
     }
-    if (/\/mieten\/$/.test(path)) return "miete";
-    if (/\/kaufen\/$/.test(path)) return "kauf";
-    return merkmal();
+    var suche = new URLSearchParams(location.search).get("modus");
+    if (suche === "miete" || suche === "kauf") return suche;
+    return "";
   }
 
   var welt = weltJetzt();

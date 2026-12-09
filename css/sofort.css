@@ -13,7 +13,7 @@ html.logo-klein .brand img { height: 72px; }
   min-height: 44px;
   padding: 0 0.2rem;
   color: inherit;
-  font-size: 0.72rem;
+  font-size: 0.8rem;
   font-weight: 700;
   line-height: 1.1;
   text-align: center;
@@ -22,8 +22,10 @@ html.logo-klein .brand img { height: 72px; }
 .kopf-telefon,
 .kopf-wa {
   display: none;
+  flex: 0 0 auto;
   align-items: center;
   justify-content: center;
+  gap: 0.35rem;
   min-width: 44px;
   min-height: 44px;
   color: var(--heading);
@@ -31,6 +33,7 @@ html.logo-klein .brand img { height: 72px; }
   text-decoration: none;
   white-space: nowrap;
 }
+.kopf-telefon .kopf-nr { display: none; }
 .inquiry-count {
   min-width: 1.25rem;
   box-sizing: border-box;
@@ -81,14 +84,67 @@ html.logo-klein .brand img { height: 72px; }
 .bauzaun-rechner .btn { min-height: 44px; }
 .rechner-ergebnis { flex: 1 1 16rem; margin: 0; }
 
-.katalog-filter {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin: 0.6rem 0;
+.katalog-filter { margin: 0.45rem 0; }
+.filter-auf { min-height: 44px; }
+.filter-sheet {
+  display: grid;
+  gap: 0.55rem;
+  margin-top: 0.45rem;
+  padding: 0.8rem;
+  border: 2px solid var(--ink);
+  border-radius: 1rem;
+  background: #fff;
 }
-.katalog-filter label { display: flex; flex-direction: column; gap: 0.2rem; font-weight: 600; font-size: 0.9rem; }
-.katalog-filter select { min-height: 44px; min-width: 8rem; font: inherit; }
+.filter-sheet[hidden] { display: none; }
+.filter-sheet label { display: flex; flex-direction: column; gap: 0.2rem; font-weight: 700; font-size: 0.95rem; }
+.filter-sheet select, .filter-sheet .btn { min-height: 44px; width: 100%; font: inherit; }
+.filter-aus { display: none !important; }
+.kontakt-block, .produkt-modus { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 0.7rem 0; }
+.kontakt-block .btn, .produkt-modus button { min-height: 44px; }
+.produkt-modus button {
+  padding: 0.3rem 0.9rem;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: #fff;
+  font: inherit;
+  font-weight: 700;
+}
+.produkt-modus button[aria-pressed="true"] { background: var(--welt, var(--ink)); color: var(--welt-ink, #fff); }
+.kontakt-block p { flex: 1 1 100%; margin: 0; font-size: 0.95rem; }
+body:has(#anfrage-leer:not([hidden])) .hero--band {
+  min-height: 0;
+  padding-top: calc(var(--top, 5rem) + 0.35rem);
+  padding-bottom: 0.45rem;
+  background: var(--paper);
+  color: var(--ink);
+}
+@media (max-width: 799px) {
+  #miete-gruppen, #miete-unter {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 0.4rem;
+    overflow-x: auto;
+    position: sticky;
+    top: var(--top, 4.6rem);
+    z-index: 25;
+    margin: 0;
+    padding: 0.35rem 0;
+    background: var(--paper);
+  }
+  #miete-gruppen .kauf-karte, #miete-unter .kauf-karte {
+    flex: 0 0 auto;
+    min-height: 44px;
+    width: auto;
+    padding: 0.2rem 0.8rem;
+  }
+  #miete-gruppen img, #miete-unter img { display: none; }
+  #miete-gruppen strong, #miete-unter strong { font-size: 0.95rem; }
+  .tabbar > a, .tabbar > button { min-width: 0; }
+}
+@media (max-width: 719px) {
+  .filter-sheet label, .bauzaun-rechner label, .field label { font-size: 0.95rem; }
+  .field input, .field textarea, .field select { max-width: 100%; }
+}
 .mehr-laden { min-height: 44px; margin: 0.6rem 0 1rem; }
 
 @media (max-width: 979px) {
@@ -111,4 +167,7 @@ html.logo-klein .brand img { height: 72px; }
   .kopf-telefon,
   .kopf-wa { display: inline-flex; }
   .kopf-wa { margin-left: 0.15rem; }
+}
+@media (min-width: 1100px) {
+  .kopf-telefon .kopf-nr { display: inline; }
 }

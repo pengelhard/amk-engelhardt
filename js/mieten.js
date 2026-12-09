@@ -11,6 +11,7 @@
 
   var panels = { zaun: zaun, verkehr: verkehr, anhaenger: anhaenger };
   var state = { gruppe: "", teil: "zaun" };
+  var sprung = false;
   var ZAUN = { zaun: 1, gitter: 1, schwellen: 1, schleuse: 1, buehne: 1 };
   var zeichen = "";
   var GENEHM = "miete:genehmigung";
@@ -82,6 +83,11 @@
       else link.removeAttribute("aria-current");
     });
     if (window.AMK_AUSWAHL) window.AMK_AUSWAHL.sync();
+    if (sprung) {
+      sprung = false;
+      var kopf = document.getElementById("miete-" + state.gruppe) || document.getElementById("miete-konfig");
+      if (kopf && kopf.scrollIntoView) kopf.scrollIntoView({ block: "start" });
+    }
     if (window.AMK_SCHILDER_UI) window.AMK_SCHILDER_UI.sync();
     verkehrLeiste();
     setzeTitel();
@@ -152,6 +158,7 @@
     var link = event.target.closest("a[data-gruppe]");
     if (!link) return;
     event.preventDefault();
+    sprung = true;
     state.gruppe = window.AMK_GRUPPEN.canon(link.getAttribute("data-gruppe") || "") || "zaun";
     state.teil = state.gruppe === "zaun" ? "zaun" : "";
     render();
@@ -206,6 +213,7 @@
       var link = event.target.closest("a[data-teil]");
       if (!link) return;
       event.preventDefault();
+      sprung = true;
       state.gruppe = "zaun";
       zeichen = "";
       state.teil = allowed("zaun", link.getAttribute("data-teil") || "");
