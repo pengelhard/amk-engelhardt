@@ -1,0 +1,34 @@
+{
+  "artikelnummer": "Z 277",
+  "name": "Zeichen 277 – Überholverbot für Kraftfahrzeuge über 3,5 t",
+  "slug": "schild-z277",
+  "kategorie": "Verkehrsabsicherung & Schilder",
+  "unterkategorie": "Vorschriftzeichen",
+  "mieten": true,
+  "kaufen": true,
+  "status": "verfuegbar",
+  "einzelstueck": false,
+  "preis": null,
+  "kurzbeschreibung": "Vorschriftzeichen",
+  "kurzmass": "",
+  "beschreibung": "Vorschriftzeichen nach der Straßenverkehrs-Ordnung. Überholverbot für Kraftfahrzeuge über 3,5 t. Typisch an Baustellen und Absperrungen. Miete und Kauf auf Anfrage.",
+  "technische_daten": [],
+  "bilder": [
+    {
+      "pfad": "images/schilder/z277.svg",
+      "alt": "Zeichen 277 – Überholverbot für Kraftfahrzeuge über 3,5 t",
+      "breite": 601,
+      "hoehe": 601
+    }
+  ],
+  "zubehoer": [],
+  "varianten": [],
+  "sortierung": 297000,
+  "quelle": "Wikimedia Commons, Zeichen 277 - Überholverbot für Kraftfahrzeuge mit einem zulässigen Gesamtgewicht über 2,8 t, einschließlich ihrer Anhänger, StVO 1992.svg. Amtliche Darstellung, gemeinfrei nach § 5 UrhG.",
+  "abschnitt": "Vorschriftzeichen",
+  "liste": false,
+  "seite": true,
+  "layout": "schild",
+  "bildzuschnitt": "keins",
+  "bestellslug": "schild:z277"
+}

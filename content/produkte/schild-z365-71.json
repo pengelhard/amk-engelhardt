@@ -1,0 +1,34 @@
+{
+  "artikelnummer": "Z 365-71",
+  "name": "Zeichen 365-71 – Tankstelle mit Tankmöglichkeit aller Kraftstoffarten",
+  "slug": "schild-z365-71",
+  "kategorie": "Verkehrsabsicherung & Schilder",
+  "unterkategorie": "Richtzeichen",
+  "mieten": true,
+  "kaufen": true,
+  "status": "verfuegbar",
+  "einzelstueck": false,
+  "preis": null,
+  "kurzbeschreibung": "Richtzeichen",
+  "kurzmass": "",
+  "beschreibung": "Richtzeichen nach der Straßenverkehrs-Ordnung. Tankstelle mit Tankmöglichkeit aller Kraftstoffarten. Typisch an Baustellen und Absperrungen. Miete und Kauf auf Anfrage.",
+  "technische_daten": [],
+  "bilder": [
+    {
+      "pfad": "images/schilder/z365-71.svg",
+      "alt": "Zeichen 365-71 – Tankstelle mit Tankmöglichkeit aller Kraftstoffarten",
+      "breite": 3404,
+      "hoehe": 2269
+    }
+  ],
+  "zubehoer": [],
+  "varianten": [],
+  "sortierung": 385071,
+  "quelle": "Wikimedia Commons, Zeichen 365-71 Tankstelle mit Tankmöglichkeit aller Kraftstoffarten.svg. Amtliche Darstellung, gemeinfrei nach § 5 UrhG.",
+  "abschnitt": "Richtzeichen",
+  "liste": false,
+  "seite": true,
+  "layout": "schild",
+  "bildzuschnitt": "keins",
+  "bestellslug": "schild:z365-71"
+}

@@ -1,0 +1,34 @@
+{
+  "artikelnummer": "Z 297",
+  "name": "Zeichen 297 – Pfeilmarkierungen",
+  "slug": "schild-z297",
+  "kategorie": "Verkehrsabsicherung & Schilder",
+  "unterkategorie": "Vorschriftzeichen",
+  "mieten": true,
+  "kaufen": true,
+  "status": "verfuegbar",
+  "einzelstueck": false,
+  "preis": null,
+  "kurzbeschreibung": "Vorschriftzeichen",
+  "kurzmass": "",
+  "beschreibung": "Vorschriftzeichen nach der Straßenverkehrs-Ordnung. Pfeilmarkierungen. Typisch an Baustellen und Absperrungen. Miete und Kauf auf Anfrage.",
+  "technische_daten": [],
+  "bilder": [
+    {
+      "pfad": "images/schilder/z297.svg",
+      "alt": "Zeichen 297 – Pfeilmarkierungen",
+      "breite": 200,
+      "hoehe": 200
+    }
+  ],
+  "zubehoer": [],
+  "varianten": [],
+  "sortierung": 317000,
+  "quelle": "Wikimedia Commons, Zeichen 297 - Richtungspfeile, StVO 1970.svg. Amtliche Darstellung, gemeinfrei nach § 5 UrhG.",
+  "abschnitt": "Vorschriftzeichen",
+  "liste": false,
+  "seite": true,
+  "layout": "schild",
+  "bildzuschnitt": "keins",
+  "bestellslug": "schild:z297"
+}

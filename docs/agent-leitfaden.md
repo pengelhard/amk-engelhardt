@@ -91,6 +91,7 @@ Unterkategorie und die Felder, die `UNTERKATEGORIE` in `scripts/produkte-lib.mjs
 | `Vorschriftzeichen` | Verkehrsabsicherung & Schilder | leer, `layout` `schild` | `verkehrssicherung` | `schilder` | Zeichen, nicht in der Kaufliste |
 | `Richtzeichen` | Verkehrsabsicherung & Schilder | leer, `layout` `schild` | `verkehrssicherung` | `schilder` | Zeichen, nicht in der Kaufliste |
 | `Verkehrseinrichtungen` | Verkehrsabsicherung & Schilder | leer, `layout` `schild` | `verkehrssicherung` | `schilder` | Zeichen, nicht in der Kaufliste |
+| `Zusatzzeichen` | Verkehrsabsicherung & Schilder | leer, `layout` `schild` | `verkehrssicherung` | `schilder` | Zeichen, nicht in der Kaufliste |
 | `Hochlader` | Anhänger | `Anhänger` | `anhaenger` | `anhaenger` | `Hochlader` |
 | `Planenanhänger` | Anhänger | `Anhänger` | `anhaenger` | `anhaenger` | `Planenanhänger` |
 | `Kofferanhänger` | Anhänger | `Anhänger` | `anhaenger` | `anhaenger` | `Kofferanhänger` |

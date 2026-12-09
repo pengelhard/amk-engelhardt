@@ -1,0 +1,34 @@
+{
+  "artikelnummer": "Z 501-84",
+  "name": "Zeichen 501-84 – Zeichen 501–84 Überleitungstafel – ohne Gegenverkehr – vierstreifig, davon…",
+  "slug": "schild-z501-84",
+  "kategorie": "Verkehrsabsicherung & Schilder",
+  "unterkategorie": "Richtzeichen",
+  "mieten": true,
+  "kaufen": true,
+  "status": "verfuegbar",
+  "einzelstueck": false,
+  "preis": null,
+  "kurzbeschreibung": "Richtzeichen",
+  "kurzmass": "",
+  "beschreibung": "Richtzeichen nach der Straßenverkehrs-Ordnung. Zeichen 501–84 Überleitungstafel – ohne Gegenverkehr – vierstreifig, davon die beiden linken Fahrstreifen nach rechts übergeleitet und die beiden rechten Fahrstreifen nach links verschwenkt. Typisch an Baustellen und Absperrungen. Miete und Kauf auf Anfrage.",
+  "technische_daten": [],
+  "bilder": [
+    {
+      "pfad": "images/schilder/z501-84.svg",
+      "alt": "Zeichen 501-84 – Zeichen 501–84 Überleitungstafel – ohne Gegenverkehr – vierstreifig, davon…",
+      "breite": 6049,
+      "hoehe": 6049
+    }
+  ],
+  "zubehoer": [],
+  "varianten": [],
+  "sortierung": 521084,
+  "quelle": "Wikimedia Commons, Zeichen 501-84 Überleitungstafel - ohne Gegenverkehr.svg. Amtliche Darstellung, gemeinfrei nach § 5 UrhG.",
+  "abschnitt": "Richtzeichen",
+  "liste": false,
+  "seite": true,
+  "layout": "schild",
+  "bildzuschnitt": "keins",
+  "bestellslug": "schild:z501-84"
+}

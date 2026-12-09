@@ -1,0 +1,34 @@
+{
+  "artikelnummer": "Z 616-31",
+  "name": "Zeichen 616-31 – Fahrbare Absperrtafel mit Blinkpfeil (kleine Ausführung); 2500 × 1700 mm;…",
+  "slug": "schild-z616-31",
+  "kategorie": "Verkehrsabsicherung & Schilder",
+  "unterkategorie": "Verkehrseinrichtungen",
+  "mieten": true,
+  "kaufen": true,
+  "status": "verfuegbar",
+  "einzelstueck": false,
+  "preis": null,
+  "kurzbeschreibung": "Verkehrseinrichtungen",
+  "kurzmass": "",
+  "beschreibung": "Verkehrseinrichtungen nach der Straßenverkehrs-Ordnung. Fahrbare Absperrtafel mit Blinkpfeil (kleine Ausführung); 2500 × 1700 mm; Streifen 25 cm hoch. Typisch an Baustellen und Absperrungen. Miete und Kauf auf Anfrage.",
+  "technische_daten": [],
+  "bilder": [
+    {
+      "pfad": "images/schilder/z616-31.svg",
+      "alt": "Zeichen 616-31 – Fahrbare Absperrtafel mit Blinkpfeil (kleine Ausführung); 2500 × 1700 mm;…",
+      "breite": 818,
+      "hoehe": 1327
+    }
+  ],
+  "zubehoer": [],
+  "varianten": [],
+  "sortierung": 636031,
+  "quelle": "Wikimedia Commons, Zeichen 616-31 - fahrbahre Absperrtafel mit Blinkpfeil (kleine Ausführung), StVO 1992.svg. Amtliche Darstellung, gemeinfrei nach § 5 UrhG.",
+  "abschnitt": "Verkehrseinrichtungen",
+  "liste": false,
+  "seite": true,
+  "layout": "schild",
+  "bildzuschnitt": "keins",
+  "bestellslug": "schild:z616-31"
+}

@@ -1,0 +1,34 @@
+{
+  "artikelnummer": "Z 342",
+  "name": "Zeichen 342 – Haifischzähne; Ausführung nach RMS",
+  "slug": "schild-z342",
+  "kategorie": "Verkehrsabsicherung & Schilder",
+  "unterkategorie": "Richtzeichen",
+  "mieten": true,
+  "kaufen": true,
+  "status": "verfuegbar",
+  "einzelstueck": false,
+  "preis": null,
+  "kurzbeschreibung": "Richtzeichen",
+  "kurzmass": "",
+  "beschreibung": "Richtzeichen nach der Straßenverkehrs-Ordnung. Haifischzähne; Ausführung nach RMS. Typisch an Baustellen und Absperrungen. Miete und Kauf auf Anfrage.",
+  "technische_daten": [],
+  "bilder": [
+    {
+      "pfad": "images/schilder/z342.svg",
+      "alt": "Zeichen 342 – Haifischzähne; Ausführung nach RMS",
+      "breite": 3784,
+      "hoehe": 1893
+    }
+  ],
+  "zubehoer": [],
+  "varianten": [],
+  "sortierung": 362000,
+  "quelle": "Wikimedia Commons, Zeichen 342 - Haifischzähne; StVO 2020.svg. Amtliche Darstellung, gemeinfrei nach § 5 UrhG.",
+  "abschnitt": "Richtzeichen",
+  "liste": false,
+  "seite": true,
+  "layout": "schild",
+  "bildzuschnitt": "keins",
+  "bestellslug": "schild:z342"
+}

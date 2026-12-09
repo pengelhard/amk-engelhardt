@@ -1,0 +1,34 @@
+{
+  "artikelnummer": "ZZ 1007-39",
+  "name": "Zusatzzeichen 1007-39 – fehlende Fahrbahnmarkierung; am 29",
+  "slug": "schild-zz1007-39",
+  "kategorie": "Verkehrsabsicherung & Schilder",
+  "unterkategorie": "Zusatzzeichen",
+  "mieten": true,
+  "kaufen": true,
+  "status": "verfuegbar",
+  "einzelstueck": false,
+  "preis": null,
+  "kurzbeschreibung": "Zusatzzeichen",
+  "kurzmass": "",
+  "beschreibung": "Zusatzzeichen nach der Straßenverkehrs-Ordnung. fehlende Fahrbahnmarkierung; am 29. Mai 2017 eingeführt. Typisch an Baustellen und Absperrungen. Miete und Kauf auf Anfrage.",
+  "technische_daten": [],
+  "bilder": [
+    {
+      "pfad": "images/schilder/zz1007-39.svg",
+      "alt": "Zusatzzeichen 1007-39 – fehlende Fahrbahnmarkierung; am 29",
+      "breite": 600,
+      "hoehe": 450
+    }
+  ],
+  "zubehoer": [],
+  "varianten": [],
+  "sortierung": 1027039,
+  "quelle": "Wikimedia Commons, Zusatzzeichen 1007-39 - fehlende Fahrbahnmarkierung (600x450), StVO 2017.svg. Amtliche Darstellung, gemeinfrei nach § 5 UrhG.",
+  "abschnitt": "Zusatzzeichen",
+  "liste": false,
+  "seite": true,
+  "layout": "schild",
+  "bildzuschnitt": "keins",
+  "bestellslug": "schild:zz1007-39"
+}

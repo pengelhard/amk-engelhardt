@@ -1,0 +1,34 @@
+{
+  "artikelnummer": "Z 627-30",
+  "name": "Zeichen 627-30 – Leitmal waagerecht",
+  "slug": "schild-z627-30",
+  "kategorie": "Verkehrsabsicherung & Schilder",
+  "unterkategorie": "Verkehrseinrichtungen",
+  "mieten": true,
+  "kaufen": true,
+  "status": "verfuegbar",
+  "einzelstueck": false,
+  "preis": null,
+  "kurzbeschreibung": "Verkehrseinrichtungen",
+  "kurzmass": "",
+  "beschreibung": "Verkehrseinrichtungen nach der Straßenverkehrs-Ordnung. Leitmal waagerecht. Typisch an Baustellen und Absperrungen. Miete und Kauf auf Anfrage.",
+  "technische_daten": [],
+  "bilder": [
+    {
+      "pfad": "images/schilder/z627-30.svg",
+      "alt": "Zeichen 627-30 – Leitmal waagerecht",
+      "breite": 1938,
+      "hoehe": 252
+    }
+  ],
+  "zubehoer": [],
+  "varianten": [],
+  "sortierung": 647030,
+  "quelle": "Wikimedia Commons, Zeichen 627-30 - Leitmal waagerecht, StVO 2013.svg. Amtliche Darstellung, gemeinfrei nach § 5 UrhG.",
+  "abschnitt": "Verkehrseinrichtungen",
+  "liste": false,
+  "seite": true,
+  "layout": "schild",
+  "bildzuschnitt": "keins",
+  "bestellslug": "schild:z627-30"
+}

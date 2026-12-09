@@ -96,7 +96,7 @@
     transporter: "Fahrzeugtransporter",
     kuehl: "Kühlanhänger"
   };
-  var ZEICHEN_TEIL = { gefahr: 1, vorschrift: 1, richt: 1, einrichtung: 1 };
+  var ZEICHEN_TEIL = { gefahr: 1, vorschrift: 1, richt: 1, einrichtung: 1, zusatz: 1 };
   var schilder = document.getElementById("schilder-bereich");
   var wahl = document.getElementById("kauf-wahl");
   var spalte = document.getElementById("kauf-spalte");

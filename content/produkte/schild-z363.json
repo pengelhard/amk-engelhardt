@@ -1,0 +1,34 @@
+{
+  "artikelnummer": "Z 363",
+  "name": "Zeichen 363 – Polizei",
+  "slug": "schild-z363",
+  "kategorie": "Verkehrsabsicherung & Schilder",
+  "unterkategorie": "Richtzeichen",
+  "mieten": true,
+  "kaufen": true,
+  "status": "verfuegbar",
+  "einzelstueck": false,
+  "preis": null,
+  "kurzbeschreibung": "Richtzeichen",
+  "kurzmass": "",
+  "beschreibung": "Richtzeichen nach der Straßenverkehrs-Ordnung. Polizei. Typisch an Baustellen und Absperrungen. Miete und Kauf auf Anfrage.",
+  "technische_daten": [],
+  "bilder": [
+    {
+      "pfad": "images/schilder/z363.svg",
+      "alt": "Zeichen 363 – Polizei",
+      "breite": 601,
+      "hoehe": 601
+    }
+  ],
+  "zubehoer": [],
+  "varianten": [],
+  "sortierung": 383000,
+  "quelle": "Wikimedia Commons, Zeichen 363 - Polizei, StVO 1992.svg. Amtliche Darstellung, gemeinfrei nach § 5 UrhG.",
+  "abschnitt": "Richtzeichen",
+  "liste": false,
+  "seite": true,
+  "layout": "schild",
+  "bildzuschnitt": "keins",
+  "bestellslug": "schild:z363"
+}

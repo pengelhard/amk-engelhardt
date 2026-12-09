@@ -1,0 +1,34 @@
+{
+  "artikelnummer": "Z 521-32",
+  "name": "Zeichen 521-32 – Fahrstreifentafel – ohne Gegenverkehr – vierstreifig in Fahrtrichtung",
+  "slug": "schild-z521-32",
+  "kategorie": "Verkehrsabsicherung & Schilder",
+  "unterkategorie": "Richtzeichen",
+  "mieten": true,
+  "kaufen": true,
+  "status": "verfuegbar",
+  "einzelstueck": false,
+  "preis": null,
+  "kurzbeschreibung": "Richtzeichen",
+  "kurzmass": "",
+  "beschreibung": "Richtzeichen nach der Straßenverkehrs-Ordnung. Fahrstreifentafel – ohne Gegenverkehr – vierstreifig in Fahrtrichtung. Typisch an Baustellen und Absperrungen. Miete und Kauf auf Anfrage.",
+  "technische_daten": [],
+  "bilder": [
+    {
+      "pfad": "images/schilder/z521-32.svg",
+      "alt": "Zeichen 521-32 – Fahrstreifentafel – ohne Gegenverkehr – vierstreifig in Fahrtrichtung",
+      "breite": 1251,
+      "hoehe": 1601
+    }
+  ],
+  "zubehoer": [],
+  "varianten": [],
+  "sortierung": 541032,
+  "quelle": "Wikimedia Commons, Zeichen 521-32 - Fahrstreifentafel; Darstellung ohne Gegenverkehr - vier Fahrstreifen in Fahrtrichtung (1600x1250); StVO 1992.svg. Amtliche Darstellung, gemeinfrei nach § 5 UrhG.",
+  "abschnitt": "Richtzeichen",
+  "liste": false,
+  "seite": true,
+  "layout": "schild",
+  "bildzuschnitt": "keins",
+  "bestellslug": "schild:z521-32"
+}

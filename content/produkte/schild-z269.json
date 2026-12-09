@@ -1,0 +1,34 @@
+{
+  "artikelnummer": "Z 269",
+  "name": "Zeichen 269 – Verbot für Fahrzeuge mit wassergefährdender Ladung",
+  "slug": "schild-z269",
+  "kategorie": "Verkehrsabsicherung & Schilder",
+  "unterkategorie": "Vorschriftzeichen",
+  "mieten": true,
+  "kaufen": true,
+  "status": "verfuegbar",
+  "einzelstueck": false,
+  "preis": null,
+  "kurzbeschreibung": "Vorschriftzeichen",
+  "kurzmass": "",
+  "beschreibung": "Vorschriftzeichen nach der Straßenverkehrs-Ordnung. Verbot für Fahrzeuge mit wassergefährdender Ladung. Typisch an Baustellen und Absperrungen. Miete und Kauf auf Anfrage.",
+  "technische_daten": [],
+  "bilder": [
+    {
+      "pfad": "images/schilder/z269.svg",
+      "alt": "Zeichen 269 – Verbot für Fahrzeuge mit wassergefährdender Ladung",
+      "breite": 601,
+      "hoehe": 601
+    }
+  ],
+  "zubehoer": [],
+  "varianten": [],
+  "sortierung": 289000,
+  "quelle": "Wikimedia Commons, Zeichen 269 - Verbot für Fahrzeuge mit wassergefährdender Ladung, StVO 1988.svg. Amtliche Darstellung, gemeinfrei nach § 5 UrhG.",
+  "abschnitt": "Vorschriftzeichen",
+  "liste": false,
+  "seite": true,
+  "layout": "schild",
+  "bildzuschnitt": "keins",
+  "bestellslug": "schild:z269"
+}
