@@ -43,7 +43,11 @@ jobs:
         run: |
           if node scripts/bilder-eingang.mjs --liste | grep -q '[^[:space:]]'; then
             npm install --prefix /tmp/amk-sharp sharp
-            NODE_PATH=/tmp/amk-sharp/node_modules node scripts/bilder-eingang.mjs --schreiben
+            mkdir -p node_modules
+            ln -sfn /tmp/amk-sharp/node_modules/sharp node_modules/sharp
+            ln -sfn /tmp/amk-sharp/node_modules/@img node_modules/@img
+            node scripts/bilder-eingang.mjs --schreiben
+            rm -rf node_modules
           fi
 
       - name: Zugeschnittene Bilder sichern
