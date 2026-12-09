@@ -39,7 +39,7 @@ function linie(farbe) {
 test("Audit Mobil: Kontrast, Sticky, Kataloghöhe, Aktionsleiste", { skip, timeout: 300000 }, async () => {
   const { chromium } = createRequire(playwrightPkg)("playwright-core");
   const port = 8917;
-  const server = spawn("python3", ["-m", "http.server", String(port), "--bind", "127.0.0.1"], { cwd: root, stdio: "ignore" });
+  const server = spawn("python3", ["-m", "http.server", String(port), "--bind", "127.0.0.1"], { cwd: path.join(root, "dist"), stdio: "ignore" });
   const base = `http://127.0.0.1:${port}`;
   const browser = await chromium.launch({ executablePath: chrome, headless: true, args: ["--no-sandbox"] });
   try {

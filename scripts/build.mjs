@@ -4,15 +4,26 @@ import path from "node:path";
 import { root } from "./lib.mjs";
 
 const issues = [];
-for (const rel of ["index.html", "robots.txt", ".nojekyll"]) {
+for (const rel of ["index.html", "robots.txt", ".nojekyll", "site/brand.json"]) {
   if (!fs.existsSync(path.join(root, rel))) issues.push(`Build: ${rel} fehlt`);
 }
 if (fs.existsSync(path.join(root, "_config.yml"))) {
   issues.push("Build: _config.yml darf nicht liegen");
 }
 
-for (const script of ["generate-produkte.mjs", "pruefe-produkte.mjs", "pruefe-produkt.mjs"]) {
-  const result = spawnSync(process.execPath, [path.join(root, "scripts", script), ...(script.startsWith("generate") ? ["--check"] : [])], {
+if (issues.length === 0) {
+  const result = spawnSync(process.execPath, [path.join(root, "engine/build/build.mjs")], {
+    cwd: root,
+    encoding: "utf8",
+  });
+  if (result.status !== 0) {
+    issues.push((result.stderr || result.stdout || "engine/build/build.mjs fehlgeschlagen").trim());
+  } else if (result.stdout) process.stdout.write(result.stdout);
+}
+
+for (const script of ["pruefe-produkte.mjs", "pruefe-produkt.mjs"]) {
+  if (issues.length) break;
+  const result = spawnSync(process.execPath, [path.join(root, "scripts", script)], {
     cwd: root,
     encoding: "utf8",
   });
@@ -26,4 +37,4 @@ if (issues.length > 0) {
   console.error("Build: fehlgeschlagen");
   process.exit(1);
 }
-console.log("Build: ok (statische Seiten, nichts zu kompilieren, ohne Umgebungsvariablen und ohne Secrets)");
+console.log("Build: dist geschrieben, ohne Umgebungsvariablen und ohne Secrets");

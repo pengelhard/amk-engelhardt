@@ -52,7 +52,7 @@ const SEITEN = [
 test("Handy-Regression aus dem Audit", { skip, timeout: 180000 }, async () => {
   const { chromium } = createRequire(playwrightPkg)("playwright-core");
   const port = 8907;
-  const server = spawn("python3", ["-m", "http.server", String(port), "--bind", "127.0.0.1"], { cwd: root, stdio: "ignore" });
+  const server = spawn("python3", ["-m", "http.server", String(port), "--bind", "127.0.0.1"], { cwd: path.join(root, "dist"), stdio: "ignore" });
   const base = `http://127.0.0.1:${port}`;
   const browser = await chromium.launch({ executablePath: chrome, headless: true, args: ["--no-sandbox"] });
   try {
@@ -195,7 +195,7 @@ test("Handy-Regression aus dem Audit", { skip, timeout: 180000 }, async () => {
     await sucheSeite.close();
 
     const index = baueIndex(ladeProdukte(root));
-    assert.ok(suchen(index, "hochlader", "alle").some((eintrag) => eintrag.slug === "hochlader"));
+    assert.equal(suchen(index, "hochlader", "alle").some((eintrag) => eintrag.slug === "hochlader"), false);
     assert.ok(suchen(index, "z101", "alle").some((eintrag) => eintrag.slug === "schild-z101"));
     assert.match(suchen(index, "zaun", "alle")[0].name, /bauzaun/i);
 

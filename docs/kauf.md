@@ -66,7 +66,7 @@ Ein PDF wird als „Datenblatt (PDF)“ verlinkt, wenn die Produktseite eines zu
 
 ## Artikel ergänzen
 
-Neue Produkte kommen aus `content/produkte/<slug>.json`. Der Generator schreibt daraus die Kacheln, die Produktseiten und `data/katalog.json`. Die Schritte stehen in `docs/produkt-anlegen.md`.
+Neue Produkte kommen aus `site/content/produkte/<slug>.json`. Der Generator schreibt daraus die Kacheln, die Produktseiten und `data/katalog.json`. Die Schritte stehen in `docs/produkt-anlegen.md`.
 
 1. Eintrag in `data/katalog.json`: `slug`, `name`, `code`, `shop`, `attr`, `specs`, `text`, `pdf`. `specs` ist die Tabelle als Paare, `text` sind die Absätze, `pdf` ist die Adresse oder `null`.
 2. Kachel in `kaufen/index.html` mit demselben `data-slug`, dazu die `<details>` aus `specs`, `text` und `pdf`.
@@ -94,6 +94,6 @@ Die Galerie liest `data/katalog.json`. Ohne `bilder` nimmt sie `bild` und `bildS
 
 Jede Gruppe nutzt dieselbe Katalogkachel: großes Bild im Verhältnis 4:3, Name, Kurzmaß, runder Auswahlkreis. Die Produktliste hat auf jeder Kaufseite dieselbe Breite: ab 980 px bleibt die Spalte der Auswahl frei, auch im Bauzaun-Katalog. Piktogramme in der Verkehrs-Leiste stehen vollständig auf weißem Grund, Fotos füllen das Feld. Das Kurzmaß ist `kicker` in `data/katalog.json`. Fehlt es, fehlt die Zeile. Die Kacheln haben dieselbe Höhe. Ab 1100 px stehen drei nebeneinander, ab 720 px zwei, darunter eine. Bild und Name öffnen `produkt/<slug>/`. Die Checkbox und das Plus/Minus-Feld sind dieselbe Auswahl. Das Mengenfeld ist immer sichtbar. Eine Menge über 0 hakt den Kreis an, der Kreis setzt die Menge auf 1, Menge 0 nimmt die Zeile heraus. Die Detailseite schreibt denselben Korb, Zurück zeigt Kreis, Menge und „Deine Auswahl“. Das Mengenformular der Katalogkachel bleibt im HTML und ist im Kaufbrett ausgeblendet. Die Anfrage steht auf der Produktseite. Absperrgitter, Schilder, Verkehrsabsicherung und Anhänger nutzen dieselbe Kachel. Bei Schildern stehen Nummer und Name in der Bezeichnung.
 
-Der Pflegebereich unter `.pages.yml` schreibt nur Aktuelles (`data/aktuelles.json` und `images/aktuelles/`). Produktbilder legt er nicht an. Dafür bleiben Datei und Eintrag in `data/katalog.json`.
+Der Pflegebereich unter `.pages.yml` schreibt nur Aktuelles (`site/content/aktuelles.json` und `images/aktuelles/`). Produktbilder legt er nicht an. Dafür bleiben Datei und Eintrag in `data/katalog.json`.
 
 Oberkachel, Unterkachel und Produktkachel sind dieselbe Kachel mit den Varianten `kachel--ober`, `kachel--unter` und `kachel--produkt`. Kreis, Stückzahl und Schrittsteuerung stehen in `js/kauf-bausteine.js`. Abstände, Radius, Schatten, Bildverhältnis und Kreisgröße sind die Variablen `--kachel-*`, `--bild-quer`, `--bild-produkt` und `--kreis-groesse`. Die Auswahlspalte nutzt `--korb-breite` und `--korb-luecke`. Die Bestandsaufnahme steht in `docs/kauf-bestand.md`.

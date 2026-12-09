@@ -52,7 +52,7 @@ function fixture(files = {}, robots = "User-agent: *\nDisallow: /\n") {
 
 test("das Repo bleibt grün", () => {
   assert.deepEqual(collectLintIssues(repo), []);
-  const live = collectInvariantIssues(repo);
+  const live = collectInvariantIssues(path.join(repo, "dist"));
   assert.deepEqual(live.issues, []);
   assert.equal(live.exceptions.length, KNOWN_MISSING.length);
   for (const item of KNOWN_MISSING) {

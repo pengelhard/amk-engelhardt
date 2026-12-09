@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["welten", "gruppen"],
+  "properties": {
+    "welten": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "labelKey"],
+        "properties": {
+          "id": { "type": "string" },
+          "labelKey": { "type": "string" }
+        }
+      }
+    },
+    "gruppen": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "label"],
+        "properties": {
+          "id": { "type": "string" },
+          "label": { "type": "string" }
+        }
+      }
+    }
+  }
+}

@@ -66,8 +66,8 @@ export function baueIndex(produkte) {
   const liste = [];
   for (const produkt of produkte) {
     if (!produkt) continue;
-    const anhaenger = produkt.kategorie === "Anhänger";
-    if (produkt.status !== "verfuegbar" && !(anhaenger && produkt.status !== "verkauft" && produkt.seite !== false)) continue;
+    if (produkt.status === "ausgeblendet" || produkt.status === "verkauft") continue;
+    if (produkt.status !== "verfuegbar" && produkt.status !== "demnaechst") continue;
     const bild = produkt.bilder && produkt.bilder[0] ? produkt.bilder[0].pfad : "";
     const links = ziel(produkt);
     liste.push({

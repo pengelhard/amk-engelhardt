@@ -231,8 +231,8 @@ export function pruefeAgentProdukt(produkt, { produkte, start, slugDateien, numm
   } else if (slugDateien.get(slug) !== produkt._datei) {
     fehler.push(`${ort}: slug doppelt (${slug})`);
   }
-  if (slug && produkt._datei && produkt._datei !== `content/produkte/${slug}.json`) {
-    fehler.push(`${ort}: Datei muss content/produkte/${slug}.json heißen`);
+  if (slug && produkt._datei && produkt._datei !== `site/content/produkte/${slug}.json`) {
+    fehler.push(`${ort}: Datei muss site/content/produkte/${slug}.json heißen`);
   }
 
   const nummer = String(produkt.artikelnummer ?? "").trim();
@@ -339,7 +339,7 @@ export function aufloesen(start, angabe) {
   const kandidaten = [
     path.resolve(angabe),
     path.resolve(start, angabe),
-    path.resolve(start, "content/produkte", angabe),
+    path.resolve(start, "site/content/produkte", angabe),
   ];
   return kandidaten.find((kandidat) => fs.existsSync(kandidat)) || path.resolve(start, angabe);
 }

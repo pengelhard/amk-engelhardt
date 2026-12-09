@@ -77,6 +77,6 @@ test("Import verwirft Einkaufspreise und legt nichts ohne --schreiben an", () =>
   assert.equal(bericht[0].aktion, "würde schreiben");
   assert.ok(bericht[0].verboten.includes("einkaufspreis"));
   assert.ok(bericht[0].verboten.includes("fahrgestellnummer"));
-  assert.equal(fs.existsSync(path.join("content/produkte", "import-probe.json")), false);
+  assert.equal(fs.existsSync(path.join("site/content/produkte", "import-probe.json")), false);
   fs.unlinkSync(datei);
 });

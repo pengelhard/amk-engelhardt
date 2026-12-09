@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["slug", "name", "status"],
+  "properties": {
+    "slug": { "type": "string" },
+    "name": { "type": "string" },
+    "status": { "enum": ["verfuegbar", "demnaechst", "ausgeblendet", "verkauft"] },
+    "preis": { "type": ["string", "number", "null"] },
+    "preisAnzeigen": { "type": "boolean" },
+    "mieten": { "type": "boolean" },
+    "kaufen": { "type": "boolean" },
+    "artikelnummer": { "type": "string" },
+    "kategorie": { "type": "string" },
+    "unterkategorie": { "type": "string" },
+    "kurzbeschreibung": { "type": "string" },
+    "beschreibung": { "type": "string" }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["slug", "titel"],
+    "properties": {
+      "slug": { "type": "string" },
+      "titel": { "type": "string" },
+      "text": { "type": "string" },
+      "art": { "enum": ["miete", "kauf", "beides"] },
+      "typ": { "type": "string" },
+      "preis": { "type": "string" },
+      "sichtbar": { "type": "boolean" }
+    }
+  }
+}

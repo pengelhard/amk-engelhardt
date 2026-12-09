@@ -36,8 +36,8 @@ function runTests() {
 const lintOk = run("Lint", "lint.mjs");
 console.log("\n== Typecheck ==");
 console.log("Typecheck: entfällt (kein TypeScript im Repo)");
-const testsOk = runTests();
 const buildOk = run("Build", "build.mjs");
+const testsOk = runTests();
 const invariantsOk = run("Invarianten", "check-invariants.mjs");
 const scopeOk = run("Umfang", "check-scope.mjs");
 

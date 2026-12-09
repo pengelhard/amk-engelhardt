@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["name", "anschrift", "email", "indexieren", "preiseAnzeigen", "modul", "formular", "legacyCartKey", "cartKey"],
+  "properties": {
+    "name": { "type": "string", "minLength": 1 },
+    "indexieren": { "type": "boolean" },
+    "preiseAnzeigen": { "type": "boolean" },
+    "email": { "type": "string" },
+    "basisUrl": { "type": "string" },
+    "legacyCartKey": { "type": "string" },
+    "legacyMetaKey": { "type": "string" },
+    "cartKey": { "type": "string" },
+    "modul": {
+      "type": "object",
+      "required": ["katalog", "mieten", "kaufen", "suche", "anfragekorb", "aktuelles", "admin"],
+      "properties": {
+        "katalog": { "type": "boolean" },
+        "mieten": { "type": "boolean" },
+        "kaufen": { "type": "boolean" },
+        "suche": { "type": "boolean" },
+        "anfragekorb": { "type": "boolean" },
+        "aktuelles": { "type": "boolean" },
+        "admin": { "type": "boolean" }
+      }
+    },
+    "formular": {
+      "type": "object",
+      "required": ["typ"],
+      "properties": {
+        "typ": { "enum": ["mailto", "api", "webhook"] },
+        "ziel": { "type": "string" },
+        "betreff": { "type": "string" }
+      }
+    },
+    "anschrift": {
+      "type": "object",
+      "required": ["strasse", "plz", "ort"],
+      "properties": {
+        "strasse": { "type": "string" },
+        "plz": { "type": "string" },
+        "ort": { "type": "string" },
+        "land": { "type": "string" }
+      }
+    }
+  }
+}

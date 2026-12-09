@@ -19,7 +19,8 @@ export function listenAbweichung(start, produkte) {
         issues.push(`${produkt.slug}: ${produkt.status} steht in der Kaufliste`);
       }
     }
-    if (produkt.seite !== false && !fs.existsSync(path.join(start, "produkt", produkt.slug, "index.html"))) {
+    const seitenWurzel = fs.existsSync(path.join(start, "dist/index.html")) ? path.join(start, "dist") : start;
+    if (produkt.seite !== false && !fs.existsSync(path.join(seitenWurzel, "produkt", produkt.slug, "index.html"))) {
       issues.push(`${produkt.slug}: Produktseite fehlt`);
     }
     if (inDerListe(produkt) && !hrefs.has(produkt.slug)) {

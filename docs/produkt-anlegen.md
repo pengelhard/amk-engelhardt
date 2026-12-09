@@ -1,8 +1,8 @@
 # Wie lege ich ein Produkt an?
 
-Ein Produkt ist eine Datei `content/produkte/<slug>.json`. Der Generator schreibt daraus die Kachel in `kaufen/index.html`, die Seite `produkt/<slug>/index.html` und den Eintrag in `data/katalog.json`. Mieten, Kaufen, Anfragekorb und „Deine Auswahl“ lesen danach dieselben Seiten wie bisher.
+Ein Produkt ist eine Datei `site/content/produkte/<slug>.json`. Der Generator schreibt daraus die Kachel in `kaufen/index.html`, die Seite `produkt/<slug>/index.html` und den Eintrag in `data/katalog.json`. Mieten, Kaufen, Anfragekorb und „Deine Auswahl“ lesen danach dieselben Seiten wie bisher.
 
-Neuheit und Angebot bleiben in Aktuelles (`data/aktuelles.json`). Die Produktdatei trägt keinen eigenen Neuheit-Schalter.
+Neuheit und Angebot bleiben in Aktuelles (`site/content/aktuelles.json`). Die Produktdatei trägt keinen eigenen Neuheit-Schalter.
 
 ## Datei
 

@@ -34,15 +34,17 @@
     if (val("firma")) lines.push("Firma: " + val("firma"));
     lines.push("Telefon: " + val("telefon"));
     lines.push("E-Mail: " + val("email"));
-    var href = "mailto:info@bauzaun-mieten.net?subject=" +
-      encodeURIComponent("Beratung – AMK Engelhardt") +
+    var formular = (window.SITE && window.SITE.formular) || {};
+    var href = "mailto:" + (formular.ziel || "info@bauzaun-mieten.net") + "?subject=" +
+      encodeURIComponent("Beratung – " + ((window.SITE && window.SITE.name) || "AMK Engelhardt")) +
       "&body=" + encodeURIComponent(lines.join("\n"));
-    if (!window.AMK_FORMULAR) {
+    var adapter = window.FORM_ADAPTER || window.AMK_FORMULAR;
+    if (!adapter) {
       status.textContent = "Ihr E-Mail-Programm öffnet sich.";
       window.location.href = href;
       return;
     }
-    window.AMK_FORMULAR.send({
+    adapter.send({
       status: status,
       thanks: "../danke/",
       mailto: href,

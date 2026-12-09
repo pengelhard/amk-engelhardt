@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["mieten", "kaufen", "anfrage", "preis", "suche", "firma", "mailOeffnet"],
+  "properties": {
+    "mieten": { "type": "string" },
+    "kaufen": { "type": "string" },
+    "anfrage": { "type": "string" },
+    "preis": { "type": "string" },
+    "suche": { "type": "string" },
+    "firma": { "type": "string" },
+    "mailOeffnet": { "type": "string" },
+    "suchHinweise": { "type": "array", "items": { "type": "string" } }
+  }
+}

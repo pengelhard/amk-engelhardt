@@ -79,8 +79,8 @@ export async function wandleEingang(start = root) {
     if (fs.existsSync(kleinRoh)) fs.unlinkSync(kleinRoh);
   }
   const ziele = [
-    ...fs.readdirSync(path.join(start, "content/produkte")).filter((name) => name.endsWith(".json")).map((name) => path.join(start, "content/produkte", name)),
-    path.join(start, "data/aktuelles.json"),
+    ...fs.readdirSync(path.join(start, "site/content/produkte")).filter((name) => name.endsWith(".json")).map((name) => path.join(start, "site/content/produkte", name)),
+    path.join(start, "site/content/aktuelles.json"),
   ];
   for (const datei of ziele) {
     if (!fs.existsSync(datei)) continue;

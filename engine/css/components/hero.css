@@ -1,0 +1,29 @@
+.hero--start .hero-copy {
+  max-width: 36rem;
+  margin-top: var(--s-5);
+  padding: var(--s-5);
+  background: var(--surface-card);
+  color: var(--on-card);
+  border-radius: var(--r-lg);
+}
+
+.hero--start .hero-copy h1,
+.hero--start .hero-copy p,
+.hero--start .hero-copy .lead {
+  color: var(--on-card);
+}
+
+.hero--start .hero-copy h1 {
+  font-size: var(--fs-display);
+  line-height: 0.95;
+}
+
+.seite-404 .hero-copy,
+.seite-404 .hero-copy h1,
+.seite-404 .hero-label {
+  font-size: var(--fs-4);
+  line-height: 1.2;
+  color: var(--on-page);
+}
+
+.seite-404 .hero-copy h1 { font-size: var(--fs-display); }

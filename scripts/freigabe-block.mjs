@@ -92,7 +92,7 @@ export function schalteBlock(start, nummer, { schreiben = false, produkte = null
     if (produkt.herkunft !== "kk-katalog") fehler.push(`${slug}: kein KK-Neuimport, bleibt unverändert`);
     if (String(produkt.artikelnummer) === "10077.0") fehler.push(`${slug}: 10077.0 bleibt weg`);
     if (produkt.status === "verkauft") fehler.push(`${slug}: verkauft, wird nicht angefasst`);
-    const datei = path.join(start, produkt._datei || `content/produkte/${slug}.json`);
+    const datei = path.join(start, produkt._datei || `site/content/produkte/${slug}.json`);
     geplant.push({
       slug,
       artikelnummer: produkt.artikelnummer,

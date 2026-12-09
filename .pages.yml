@@ -20,7 +20,7 @@ content:
   - name: aktuelles
     label: Aktuelles
     type: file
-    path: data/aktuelles.json
+    path: site/content/aktuelles.json
     format: json
     list: true
     view:
@@ -167,7 +167,7 @@ content:
   - name: produkte
     label: Produkte
     type: collection
-    path: content/produkte
+    path: site/content/produkte
     format: json
     filename: "{fields.slug}.json"
     view:

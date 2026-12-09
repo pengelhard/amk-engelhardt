@@ -11,7 +11,7 @@ function dateien(dir, endung) {
 }
 
 test("ausgeblendete Artikel fehlen in Katalog und Kaufliste", () => {
-  const produkte = dateien(path.join(root, "content/produkte"), ".json").map((file) => JSON.parse(fs.readFileSync(file, "utf8")));
+  const produkte = dateien(path.join(root, "site/content/produkte"), ".json").map((file) => JSON.parse(fs.readFileSync(file, "utf8")));
   const katalog = JSON.parse(fs.readFileSync(path.join(root, "data/katalog.json"), "utf8"));
   const slugs = new Set(katalog.map((eintrag) => eintrag.slug));
   const kaufen = fs.readFileSync(path.join(root, "kaufen/index.html"), "utf8");

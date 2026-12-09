@@ -1,0 +1,39 @@
+{
+  "name": "AMK Engelhardt",
+  "inhaber": "Michael Engelhardt",
+  "anschrift": {
+    "strasse": "Oberer Kesselweg 1",
+    "plz": "86744",
+    "ort": "Hainsfarth",
+    "land": "DE"
+  },
+  "telefon": { "anzeige": "09082 921777", "tel": "+499082921777" },
+  "telefon2": { "anzeige": "09082 3296", "tel": "+4990823296" },
+  "mobil": { "anzeige": "015114803644", "tel": "+4915114803644" },
+  "whatsapp": "4915114803644",
+  "whatsappUrl": "https://wa.me/4915114803644",
+  "email": "info@bauzaun-mieten.net",
+  "basisUrl": "https://pengelhard.github.io/amk-engelhardt/",
+  "oeffnungszeit": "Mo–Fr 8–17 Uhr",
+  "indexieren": false,
+  "preiseAnzeigen": false,
+  "logo": "assets/logo.png",
+  "logoAlt": "AMK Engelhardt – Absperrungen Mieten Kaufen",
+  "legacyCartKey": "amk-wunsch",
+  "legacyMetaKey": "amk-anfrage-meta",
+  "cartKey": "cart-v2",
+  "modul": {
+    "katalog": true,
+    "mieten": true,
+    "kaufen": true,
+    "suche": true,
+    "anfragekorb": true,
+    "aktuelles": true,
+    "admin": false
+  },
+  "formular": {
+    "typ": "mailto",
+    "ziel": "info@bauzaun-mieten.net",
+    "betreff": "Anfrage"
+  }
+}

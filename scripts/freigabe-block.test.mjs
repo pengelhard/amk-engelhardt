@@ -47,7 +47,7 @@ test("Offene Punkte markieren Foto, Text und die bekannten Widersprüche", () =>
 
 test("Freischalten schreibt nur mit dem Schalter und lässt liste stehen", () => {
   const start = fs.mkdtempSync(path.join(os.tmpdir(), "amk-freigabe-"));
-  const dir = path.join(start, "content/produkte");
+  const dir = path.join(start, "site/content/produkte");
   fs.mkdirSync(dir, { recursive: true });
   fs.mkdirSync(path.join(start, "data"), { recursive: true });
   const slug = "zubehoer-probe";
@@ -69,7 +69,7 @@ test("Freischalten schreibt nur mit dem Schalter und lässt liste stehen", () =>
     bloecke: [{ nummer: 1, name: "Probe", slugs: [slug] }],
     offen: {},
   }));
-  const geladen = [{ ...produkt, _datei: `content/produkte/${slug}.json` }];
+  const geladen = [{ ...produkt, _datei: `site/content/produkte/${slug}.json` }];
   const anzeige = schalteBlock(start, 1, { schreiben: false, produkte: geladen });
   assert.equal(anzeige.ok, true);
   assert.match(fs.readFileSync(datei, "utf8"), /ausgeblendet/);
