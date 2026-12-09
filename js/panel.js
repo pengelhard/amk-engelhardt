@@ -97,15 +97,15 @@ function geruest() {
     + '<div class="panel-blatt" role="dialog" aria-modal="true" aria-labelledby="panel-titel" tabindex="-1">'
     + '<div class="panel-griff" aria-hidden="true"></div>'
     + '<div class="panel-kopf">'
-    + '<button type="button" class="panel-x" aria-label="Schließen">×</button>'
     + '<button type="button" class="panel-zurueck" aria-label="Vorheriges Produkt">‹</button>'
     + '<button type="button" class="panel-vor" aria-label="Nächstes Produkt">›</button>'
+    + '<button type="button" class="panel-x" aria-label="Schließen">×</button>'
     + "</div>"
     + '<div class="panel-inhalt" id="panel-inhalt"></div>'
     + '<div class="panel-fuss">'
-    + '<a class="btn" data-panel-wa target="_blank" rel="noopener noreferrer" href="https://wa.me/4915114803644">WhatsApp</a>'
+    + '<a class="btn btn-line panel-icon" data-panel-wa target="_blank" rel="noopener noreferrer" href="https://wa.me/4915114803644" aria-label="WhatsApp">WhatsApp</a>'
     + '<button type="button" class="btn" data-panel-anfrage>Zur Anfrage</button>'
-    + '<a class="btn" data-panel-tel href="tel:+499082921777">Anrufen</a>'
+    + '<a class="btn btn-line panel-icon" data-panel-tel href="tel:+499082921777" aria-label="Anrufen">Anrufen</a>'
     + '<a data-panel-voll class="panel-seite" href="">Volle Produktseite</a>'
     + "</div></div>";
   document.body.appendChild(huelle);
@@ -274,6 +274,17 @@ function anfragen() {
       bild: produkt.bild || "",
       kat: produkt.kat || ""
     });
+    var hinweis = document.getElementById("panel-toast");
+    if (!hinweis) {
+      hinweis = document.createElement("p");
+      hinweis.id = "panel-toast";
+      hinweis.className = "panel-toast";
+      hinweis.setAttribute("role", "status");
+      document.body.appendChild(hinweis);
+    }
+    hinweis.textContent = "Zur Anfrage hinzugefügt · Anfrage ansehen";
+    hinweis.hidden = false;
+    window.setTimeout(function () { hinweis.hidden = true; }, 3000);
   });
 }
 

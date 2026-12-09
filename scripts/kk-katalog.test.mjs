@@ -48,7 +48,7 @@ test("Vorschau ist noindex und nicht im Menü", () => {
   assert.match(seite, /Offen: Kategorie unklar, Name unbestätigt\. Nur Foto/);
   assert.match(seite, /10050/);
   assert.match(seite, /Foto folgt/);
-  assert.match(seite, /Text falsch: beschreibt Modell 10023/);
+  assert.equal(seite.includes("Text falsch: beschreibt Modell 10023"), false);
   assert.match(seite, /Tragegriff für Zäune/);
   assert.match(seite, /Transportpalette für geschlossene Paneele/);
   assert.match(seite, /Geschlossenes Lauftor 1,2 × 2,0 m/);

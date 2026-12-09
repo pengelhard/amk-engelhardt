@@ -296,6 +296,65 @@ button:active,
     min-height: 48px;
     font-size: var(--type-body);
   }
+  body.ist-produkt .scene,
+  body.ist-produkt .galerie,
+  body.ist-produkt figure {
+    margin-bottom: 16px;
+  }
+  body.ist-produkt .scene img,
+  body.ist-produkt figure img,
+  body.ist-produkt .galerie img,
+  body.ist-produkt #beispiel-bild {
+    object-fit: contain;
+    max-height: 260px;
+    width: 100%;
+    background: #e7e4dc;
+  }
+  .kauf-schnell-details {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  [data-zur-anfrage][aria-disabled="true"] { opacity: 0.45; }
+}
+
+.filter-sheet { padding-bottom: 76px; }
+.filter-fuss {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 64px;
+  margin-top: 12px;
+  background: #fff;
+}
+.filter-fuss .btn { flex: 1 1 auto; }
+.filter-fuss .btn-line { flex: 0 0 auto; background: transparent; }
+.bauzaun-rechner label { display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-weight: 700; line-height: 20px; }
+.bauzaun-rechner input { width: 100%; min-height: 48px; font-size: 16px; }
+#miete-anhaenger .kontakt-block { display: flex; flex-direction: column; gap: 8px; }
+#miete-anhaenger .kontakt-block .btn-line {
+  background: transparent;
+  color: #1a1a18;
+  box-shadow: none;
+}
+.anhaenger-hinweis { margin: 0 0 16px; }
+@media (min-width: 980px) {
+  #kauf-stapel-anhaenger:not([hidden]) { display: flex; flex-direction: column; }
+  #kauf-stapel-anhaenger > [data-auswahl] { order: 1; }
+  #kauf-stapel-anhaenger .anhaenger-hinweis { order: 2; margin: 16px 0 0; }
+}
+body.ist-produkt:has(form[data-kat="anhaenger"]) .produkt-step,
+body.ist-produkt:has(form[data-kat="anhaenger"]) .beispiel-arten { display: none !important; }
+.demnaechst {
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: #f3f1eb;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 20px;
 }
 
 @media (prefers-reduced-motion: reduce) {

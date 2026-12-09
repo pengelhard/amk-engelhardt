@@ -161,22 +161,44 @@
     }
     select("laenge", "Länge", langListe, merkL);
     select("hoehe", "Höhe", hochListe, merkH);
-    var schliessen = document.createElement("button");
-    schliessen.type = "button";
-    schliessen.className = "btn";
-    schliessen.textContent = "Fertig";
-    sheet.appendChild(schliessen);
+    var fuss = document.createElement("div");
+    fuss.className = "filter-fuss";
+    var zeigen = document.createElement("button");
+    zeigen.type = "button";
+    zeigen.className = "btn";
+    zeigen.textContent = "Ergebnisse anzeigen";
+    var zurueck = document.createElement("button");
+    zurueck.type = "button";
+    zurueck.className = "btn btn-line";
+    zurueck.textContent = "Zurücksetzen";
+    fuss.appendChild(zeigen);
+    fuss.appendChild(zurueck);
+    sheet.appendChild(fuss);
+    function zaehlStand() {
+      var n = 0;
+      document.querySelectorAll("#kauf-liste > .tile, #kauf-stapel .tiles > article, #schilder-bereich .tiles > article").forEach(function (karte) {
+        if (karte.classList.contains("filter-aus") || karte.hidden || karte.closest("[hidden]") || karte.closest(".katalog-weg")) return;
+        n += 1;
+      });
+      zeigen.textContent = n + " Ergebnisse anzeigen";
+    }
+    zaehlStand();
     bar.appendChild(knopf);
     bar.appendChild(sheet);
     knopf.addEventListener("click", function () {
       sheet.hidden = !sheet.hidden;
       knopf.setAttribute("aria-expanded", sheet.hidden ? "false" : "true");
     });
-    schliessen.addEventListener("click", function () {
+    zeigen.addEventListener("click", function () {
       sheet.hidden = true;
       knopf.setAttribute("aria-expanded", "false");
     });
-    bar.addEventListener("change", function () { wende(map); });
+    zurueck.addEventListener("click", function () {
+      sheet.querySelectorAll("select").forEach(function (feld) { feld.value = ""; });
+      wende(map);
+      zaehlStand();
+    });
+    bar.addEventListener("change", function () { wende(map); zaehlStand(); });
     if (!alt) {
       var leiste = document.getElementById("kauf-leiste");
       var ziel = document.getElementById("kauf-liste") || document.querySelector(".kauf-board .tiles");

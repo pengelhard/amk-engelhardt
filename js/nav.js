@@ -54,6 +54,12 @@
     }
     document.head.appendChild(systemStil);
   }
+  if (navSchnitt >= 0 && !document.querySelector("script[data-masse]")) {
+    var masse = document.createElement("script");
+    masse.src = navQuelle.slice(0, navSchnitt) + "js/masse.js";
+    masse.setAttribute("data-masse", "");
+    document.body.appendChild(masse);
+  }
   if (/\/produkt\//.test(location.pathname)) document.body.classList.add("ist-produkt");
 
   var kopfLeiste = document.querySelector(".header-bar");

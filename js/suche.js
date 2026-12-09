@@ -97,8 +97,8 @@ function karte(eintrag) {
     ? '<img src="' + esc(adresse(eintrag.bild)) + '" alt="" width="96" height="72" loading="lazy" decoding="async">'
     : "";
   var knoepfe = "";
-  if (knopf.miete) knoepfe += '<a class="btn" href="' + esc(adresse(knopf.miete)) + '">Mieten</a>';
-  if (knopf.kauf) knoepfe += '<a class="btn btn-ghost" href="' + esc(adresse(knopf.kauf)) + '">Kaufen</a>';
+  if (knopf.miete) knoepfe += '<a class="btn suche-welt ist-miete" href="' + esc(adresse(knopf.miete)) + '">Mieten</a>';
+  if (knopf.kauf) knoepfe += '<a class="btn suche-welt ist-kauf" href="' + esc(adresse(knopf.kauf)) + '">Kaufen</a>';
   var nummer = eintrag.nr ? '<span>' + esc(eintrag.nr) + "</span>" : "";
   return '<article class="suche-karte">'
     + '<a class="suche-karte-haupt" href="' + esc(adresse(titelZiel)) + '">' + bild
@@ -127,9 +127,16 @@ function vorschlaege(liste, eingabe) {
     return;
   }
   box.innerHTML = state.liste.map(function (eintrag, index) {
-    var nummer = eintrag.nr ? " " + eintrag.nr : "";
+    var bild = eintrag.bild
+      ? '<img class="suche-thumb" src="' + esc(adresse(eintrag.bild)) + '" alt="" width="64" height="48">'
+      : '<span class="suche-thumb"></span>';
+    var welten = "";
+    if (eintrag.mieten) welten += '<span class="welt-badge ist-miete">Mieten</span>';
+    if (eintrag.kaufen) welten += '<span class="welt-badge ist-kauf">Kaufen</span>';
+    var gruppe = eintrag.gruppe ? '<span>' + esc(eintrag.gruppe) + "</span>" : "";
     return '<li role="presentation"><button type="button" role="option" id="suche-opt-' + index + '" aria-selected="false">'
-      + esc(eintrag.name + nummer) + "</button></li>";
+      + bild + '<span class="suche-opt-text"><strong>' + esc(eintrag.name) + "</strong>"
+      + '<span class="suche-opt-meta">' + gruppe + welten + "</span></span></button></li>";
   }).join("");
   box.hidden = false;
   eingabe.setAttribute("aria-expanded", "true");

@@ -1430,6 +1430,8 @@ test("Kaufbereich, Funktionsliste", { skip, timeout: 240000 }, async () => {
     const detailMiete = await open(1280, "/produkt/bauzaun-10075/?modus=miete");
     await detailMiete.page.waitForSelector("#menge-felder");
     const staenderKarte = await detailMiete.page.locator("#menge-staender").count();
+    await detailMiete.page.locator("#menge-staender").fill("0");
+    await detailMiete.page.locator("#menge-staender").dispatchEvent("input");
     await detailMiete.page.locator("#menge-felder").fill("2");
     await detailMiete.page.locator("#menge-felder").dispatchEvent("input");
     const detailKorb = await detailMiete.page.evaluate(() => JSON.parse(localStorage.getItem("amk-wunsch") || "[]").map((item) => item.id + ":" + item.qty));
@@ -1449,6 +1451,8 @@ test("Kaufbereich, Funktionsliste", { skip, timeout: 240000 }, async () => {
     const standMiete = await open(1280, "/produkt/bauzaun-10075/?modus=miete");
     await standMiete.page.evaluate(() => localStorage.removeItem("amk-wunsch"));
     await standMiete.page.reload({ waitUntil: "networkidle" });
+    await standMiete.page.locator("#menge-felder").fill("0");
+    await standMiete.page.locator("#menge-felder").dispatchEvent("input");
     await standMiete.page.locator("#menge-staender").fill("2");
     await standMiete.page.locator("#menge-staender").dispatchEvent("input");
     const standMieteKorb = await standMiete.page.evaluate(() => JSON.parse(localStorage.getItem("amk-wunsch") || "[]").map((item) => item.id + ":" + item.qty));
@@ -1562,9 +1566,9 @@ test("Kaufbereich, Funktionsliste", { skip, timeout: 240000 }, async () => {
     await autoKorb.page.close();
 
     const sprungAlt = await open(1280, "/mieten/bauzaun/");
-    await sprungAlt.page.waitForURL(/modus=miete/);
+    await sprungAlt.page.waitForURL(/\/mieten\/\?gruppe=zaun/);
     const sprungUrl = new URL(sprungAlt.page.url());
-    point("Bauzaun-Adresse", sprungUrl.pathname.endsWith("/kaufen/") && sprungUrl.searchParams.get("kat") === "bauzaune" && sprungUrl.searchParams.get("modus") === "miete", sprungUrl.pathname + sprungUrl.search);
+    point("Bauzaun-Adresse", sprungUrl.pathname.endsWith("/mieten/") && sprungUrl.searchParams.get("gruppe") === "zaun", sprungUrl.pathname + sprungUrl.search);
     await sprungAlt.page.close();
 
     const mietSeite = await open(390, "/mieten/?gruppe=anhaenger");
