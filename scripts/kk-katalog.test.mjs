@@ -17,8 +17,9 @@ test("ausgeblendete Artikel fehlen in Katalog und Kaufliste", () => {
   const kaufen = fs.readFileSync(path.join(root, "kaufen/index.html"), "utf8");
   const neu = produkte.filter((produkt) => produkt.herkunft === "kk-katalog");
   const verfuegbar = produkte.filter((produkt) => produkt.status === "verfuegbar");
-  assert.equal(neu.length, 53);
-  assert.ok(neu.every((produkt) => produkt.status === "ausgeblendet"));
+  assert.equal(neu.length, 54);
+  assert.equal(neu.filter((produkt) => produkt.status === "ausgeblendet").length, 53);
+  assert.deepEqual(neu.filter((produkt) => produkt.status === "verfuegbar").map((produkt) => produkt.slug), ["transportstaender-10059"]);
   assert.equal(verfuegbar.length, 69);
   for (const produkt of produkte) {
     if (produkt.status !== "ausgeblendet") continue;
@@ -35,13 +36,18 @@ test("Vorschau ist noindex und nicht im Menü", () => {
   const seite = fs.readFileSync(path.join(root, "vorschau/neue-produkte/index.html"), "utf8");
   assert.match(seite, /noindex,\s*nofollow/);
   assert.match(seite, /Neue Produkte/);
-  assert.match(seite, /Block 1 · Zaunzubehör, Kleinteile \(13\)/);
+  assert.match(seite, /Block 1 · Zaunzubehör, Kleinteile \(14\)/);
+  assert.match(seite, /Block 2 · Zaunzubehör, Paletten \(10\)/);
+  assert.match(seite, /Block 4 · Zaunzubehör, Zuordnung unklar \(4\)/);
   assert.match(seite, /Block 7 · Verkehrsabsicherung \(3\)/);
   assert.match(seite, /Offen: Kategorie unklar, Name unbestätigt\. Nur Foto/);
   assert.match(seite, /10050/);
   assert.match(seite, /Foto folgt/);
   assert.match(seite, /Text falsch: beschreibt Modell 10023/);
-  assert.match(seite, /10059 Transportständer/);
+  assert.match(seite, /Tragegriff für Zäune/);
+  assert.match(seite, /Transportpalette für geschlossene Paneele/);
+  assert.match(seite, /Geschlossenes Lauftor 1,2 × 2,0 m/);
+  assert.equal(seite.includes("Text falsch: der Platzhalter"), false);
   assert.equal(seite.includes("produkt/transportstaender-10059/"), false);
   assert.equal(seite.includes("10077.0"), false);
   assert.equal(seite.includes("Ohne Block"), false);

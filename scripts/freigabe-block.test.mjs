@@ -11,11 +11,14 @@ test("Freigabe-Blöcke decken genau die KK-Neuimporte", () => {
   const definition = ladeFreigabe();
   assert.deepEqual(pruefeFreigabe(produkte, definition), []);
   const neu = produkte.filter((produkt) => produkt.herkunft === "kk-katalog");
-  assert.equal(neu.length, 53);
-  assert.ok(neu.every((produkt) => produkt.status === "ausgeblendet"));
+  assert.equal(neu.length, 54);
+  assert.equal(neu.filter((produkt) => produkt.status === "ausgeblendet").length, 53);
   assert.equal(produkte.some((produkt) => produkt.artikelnummer === "10077.0"), false);
   assert.equal(definition.bloecke.some((block) => block.slugs.includes("hochlader")), false);
-  assert.equal(definition.bloecke.some((block) => block.slugs.includes("transportstaender-10059")), false);
+  const paletten = definition.bloecke.find((block) => block.nummer === 2);
+  assert.equal(paletten.slugs.includes("transportstaender-10059"), true);
+  assert.equal(paletten.slugs.includes("zubehoer-10067"), true);
+  assert.equal(definition.bloecke.find((block) => block.nummer === 1).slugs.includes("zubehoer-10036"), true);
 });
 
 test("Offene Punkte markieren Foto, Text und die bekannten Widersprüche", () => {
@@ -23,19 +26,19 @@ test("Offene Punkte markieren Foto, Text und die bekannten Widersprüche", () =>
   const definition = ladeFreigabe();
   const von = (nummer) => produkte.find((produkt) => produkt.artikelnummer === nummer);
   const punkte = (nummer) => offenePunkte(von(nummer), definition.offen[von(nummer).slug]).join(" | ");
-  assert.match(punkte("10059"), /Text falsch/);
+  assert.equal(punkte("10059"), "");
   assert.match(punkte("10019"), /Kategorie unklar/);
   assert.match(punkte("10032"), /Kategorie unklar/);
   assert.match(punkte("10035"), /Kategorie unklar/);
-  assert.match(punkte("10036"), /Kategorie unklar/);
-  assert.match(punkte("10067"), /Kategorie unklar/);
+  assert.match(punkte("10036"), /Kein Text und keine technischen Daten/);
+  assert.match(punkte("10067"), /Kein Text und keine technischen Daten/);
   for (const nummer of ["10022", "10033", "10046", "10049", "10049.1", "10069"]) {
     assert.match(punkte(nummer), /Nur Foto/, nummer);
   }
   assert.match(punkte("10050"), /Foto folgt/);
-  assert.match(punkte("10051.1"), /Foto folgt/);
+  assert.equal(punkte("10051.1"), "");
   assert.match(punkte("10023.2"), /Text falsch/);
-  assert.match(punkte("10072.1"), /Text falsch/);
+  assert.equal(punkte("10072.1"), "");
   for (const nummer of ["10027.2", "10045", "10056", "10066.2"]) {
     assert.match(punkte(nummer), /Kein Text und keine technischen Daten/, nummer);
   }

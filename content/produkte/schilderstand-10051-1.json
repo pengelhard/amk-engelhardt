@@ -20,11 +20,11 @@
   ],
   "bilder": [
     {
-      "pfad": "images/produkte/kein-foto.webp",
-      "alt": "Verkehrszeichenständer",
+      "pfad": "images/produkte/schilderstand-10051-1.webp",
+      "alt": "Verkehrszeichenständer mit Haltern, darauf zwei Haltverbote und zwei Zusatzschilder",
       "breite": 1200,
       "hoehe": 900,
-      "klein": "images/produkte/kein-foto-640.webp"
+      "klein": "images/produkte/schilderstand-10051-1-640.webp"
     }
   ],
   "zubehoer": [],
@@ -36,6 +36,5 @@
   "seite": true,
   "layout": "standard",
   "bildzuschnitt": "klein",
-  "herkunft": "kk-katalog",
-  "hinweis": "Foto folgt"
+  "herkunft": "kk-katalog"
 }

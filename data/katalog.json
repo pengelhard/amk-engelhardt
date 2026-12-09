@@ -4410,20 +4410,20 @@
   },
   {
     "slug": "transportstaender-10059",
-    "name": "Transportständer",
+    "name": "Mobilzaun-Palette TP30 3,5 m",
     "kat": "bauzaun",
     "gruppe": "Zubehör",
-    "lead": "Platzhalter. Die Mobilzaun-Palette TP30, Artikel 10059, ist im Katalog nicht vorhanden.",
-    "bild": "images/beispiel/transportstaender.svg",
-    "bildSmall": "",
-    "width": 800,
-    "height": 600,
-    "alt": "Platzhalter ohne Produktbild für den Transportständer",
-    "kicker": "Platzhalter · Palette TP30, 10059",
+    "lead": "Transportpalette TP30 für die Lagerung und den Transport von 30 Zäunen mit einer Länge von 3,5 m.",
+    "bild": "images/produkte/transportstaender-10059-kk-1.webp",
+    "bildSmall": "images/produkte/transportstaender-10059-kk-1-640.webp",
+    "width": 1200,
+    "height": 900,
+    "alt": "Mobilzaun-Palette TP30 3,5 m",
+    "kicker": "3500 mm · 95 kg",
     "specs": [
       [
         "Länge",
-        "3500mm"
+        "3500 mm"
       ],
       [
         "Gewicht",
@@ -4433,13 +4433,13 @@
     "quelle": "",
     "seite": "https://kkservice.at/mobilzaun-paletten/",
     "code": "10059",
-    "platzhalter": true,
+    "platzhalter": false,
     "preis": null,
     "bestand": null,
     "shop": "",
     "attr": {},
     "text": [
-      "Platzhalter. Im Katalog liegt kein Artikel Mobilzaun-Palette TP30, 10059. Es sind keine Maße, kein Gewicht und kein Produktbild hinterlegt."
+      "Die Transportpalette TP30, Artikel 10059, lagert und transportiert 30 Zäune mit einer Länge von 3500 mm. Das Gewicht der Palette beträgt 95 kg."
     ],
     "pdf": null,
     "modi": [
@@ -4447,31 +4447,25 @@
     ],
     "bilder": [
       {
-        "src": "images/beispiel/transportstaender.svg",
-        "w": 800,
-        "h": 600,
-        "alt": "Platzhalter ohne Produktbild für den Transportständer"
-      },
-      {
         "src": "images/produkte/transportstaender-10059-kk-1.webp",
         "small": "images/produkte/transportstaender-10059-kk-1-640.webp",
         "w": 1200,
         "h": 900,
-        "alt": "Mobilzaun- Palette TP30"
+        "alt": "Mobilzaun-Palette TP30 3,5 m"
       },
       {
         "src": "images/produkte/transportstaender-10059-kk-2.webp",
         "small": "images/produkte/transportstaender-10059-kk-2-640.webp",
         "w": 1200,
         "h": 900,
-        "alt": "Mobilzaun- Palette TP30"
+        "alt": "Mobilzaun-Palette TP30 3,5 m"
       },
       {
         "src": "images/produkte/transportstaender-10059-kk-3.webp",
         "small": "images/produkte/transportstaender-10059-kk-3-640.webp",
         "w": 1200,
         "h": 900,
-        "alt": "Mobilzaun- Palette TP30"
+        "alt": "Mobilzaun-Palette TP30 3,5 m"
       }
     ]
   }

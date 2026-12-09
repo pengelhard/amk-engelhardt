@@ -6721,12 +6721,12 @@
         "Verkehrszeichenständer"
       ],
       "img": {
-        "src": "../../images/produkte/kein-foto.webp",
-        "srcset": "../../images/produkte/kein-foto-640.webp 640w, ../../images/produkte/kein-foto.webp 1200w",
+        "src": "../../images/produkte/schilderstand-10051-1.webp",
+        "srcset": "../../images/produkte/schilderstand-10051-1-640.webp 640w, ../../images/produkte/schilderstand-10051-1.webp 1200w",
         "sizes": "(min-width: 800px) 46vw, 100vw",
         "width": "1200",
         "height": "900",
-        "alt": "Verkehrszeichenständer"
+        "alt": "Verkehrszeichenständer mit Haltern, darauf zwei Haltverbote und zwei Zusatzschilder"
       },
       "specs": [
         [
@@ -6740,7 +6740,7 @@
         "typ": "order",
         "slug": "schilderstand-10051-1",
         "name": "Verkehrszeichenständer",
-        "bild": "images/produkte/kein-foto.webp",
+        "bild": "images/produkte/schilderstand-10051-1.webp",
         "kat": "verkehrssicherung"
       },
       "skripte": [
@@ -7234,15 +7234,15 @@
       ]
     },
     "produkt/sichtschutz-10033/index.html": {
-      "title": "Blech-Sichtschutzzaun auf Fuß (Name aus Foto, unbestätigt) – AMK Engelhardt",
-      "description": "Blech-Sichtschutzzaun auf Fuß (Name aus Foto, unbestätigt)",
-      "h1": "Blech-Sichtschutzzaun auf Fuß (Name aus Foto, unbestätigt)",
+      "title": "Geschlossenes Lauftor 1,2 × 2,0 m – AMK Engelhardt",
+      "description": "Geschlossenes Lauftor 1,2 × 2,0 m",
+      "h1": "Geschlossenes Lauftor 1,2 × 2,0 m",
       "lead": [],
       "preis": "Preis auf Anfrage",
       "crumbs": [
         "Start",
         "Kaufen",
-        "Blech-Sichtschutzzaun auf Fuß (Name aus Foto, unbestätigt)"
+        "Geschlossenes Lauftor 1,2 × 2,0 m"
       ],
       "img": {
         "src": "../../images/produkte/sichtschutz-10033.webp",
@@ -7250,7 +7250,7 @@
         "sizes": "(min-width: 800px) 46vw, 100vw",
         "width": "1200",
         "height": "900",
-        "alt": "Blech-Sichtschutzzaun auf Fuß (Name aus Foto, unbestätigt)"
+        "alt": "Geschlossenes Lauftor 1,2 × 2,0 m"
       },
       "specs": [],
       "texte": [],
@@ -7258,7 +7258,7 @@
       "form": {
         "typ": "order",
         "slug": "sichtschutz-10033",
-        "name": "Blech-Sichtschutzzaun auf Fuß (Name aus Foto, unbestätigt)",
+        "name": "Geschlossenes Lauftor 1,2 × 2,0 m",
         "bild": "images/produkte/sichtschutz-10033.webp",
         "kat": "bauzaun"
       },
@@ -7654,6 +7654,59 @@
         "slug": "tor-10046",
         "name": "Holztor (Name aus Foto/Dateiname „Brama drewniana“, unbestätigt)",
         "bild": "images/produkte/tor-10046.webp",
+        "kat": "bauzaun"
+      },
+      "skripte": [
+        "../../js/nav.js?v=an",
+        "../../js/merkzettel.js",
+        "../../js/zeitraum.js",
+        "../../js/galerie.js?v=af",
+        "../../js/kauf-store.js?v=au",
+        "../../js/kauf-auswahl.js?v=at",
+        "../../js/produkt.js?v=ag",
+        "../../js/bestellen.js"
+      ]
+    },
+    "produkt/transportstaender-10059/index.html": {
+      "title": "Mobilzaun-Palette TP30 3,5 m – AMK Engelhardt",
+      "description": "3500 mm · 95 kg",
+      "h1": "Mobilzaun-Palette TP30 3,5 m",
+      "lead": [
+        "Transportpalette TP30 für die Lagerung und den Transport von 30 Zäunen mit einer Länge von 3,5 m."
+      ],
+      "preis": "Preis auf Anfrage",
+      "crumbs": [
+        "Start",
+        "Kaufen",
+        "Mobilzaun-Palette TP30 3,5 m"
+      ],
+      "img": {
+        "src": "../../images/produkte/transportstaender-10059-kk-1.webp",
+        "srcset": "../../images/produkte/transportstaender-10059-kk-1-640.webp 640w, ../../images/produkte/transportstaender-10059-kk-1.webp 1200w",
+        "sizes": "(min-width: 800px) 46vw, 100vw",
+        "width": "1200",
+        "height": "900",
+        "alt": "Mobilzaun-Palette TP30 3,5 m"
+      },
+      "specs": [
+        [
+          "Länge",
+          "3500 mm"
+        ],
+        [
+          "Gewicht",
+          "95 kg"
+        ]
+      ],
+      "texte": [
+        "Die Transportpalette TP30, Artikel 10059, lagert und transportiert 30 Zäune mit einer Länge von 3500 mm. Das Gewicht der Palette beträgt 95 kg."
+      ],
+      "pdf": "",
+      "form": {
+        "typ": "order",
+        "slug": "transportstaender-10059",
+        "name": "Mobilzaun-Palette TP30 3,5 m",
+        "bild": "images/produkte/transportstaender-10059-kk-1.webp",
         "kat": "bauzaun"
       },
       "skripte": [
@@ -9482,23 +9535,23 @@
       ]
     },
     "produkt/zubehoer-10036/index.html": {
-      "title": "Lager-/Transportgestell mit Streben (Name aus Foto, unbestätigt) – AMK Engelhardt",
-      "description": "Lager-/Transportgestell mit Streben (Name aus Foto, unbestätigt)",
-      "h1": "Lager-/Transportgestell mit Streben (Name aus Foto, unbestätigt)",
+      "title": "Tragegriff für Zäune – AMK Engelhardt",
+      "description": "Tragegriff für Zäune",
+      "h1": "Tragegriff für Zäune",
       "lead": [],
       "preis": "Preis auf Anfrage",
       "crumbs": [
         "Start",
         "Kaufen",
-        "Lager-/Transportgestell mit Streben (Name aus Foto, unbestätigt)"
+        "Tragegriff für Zäune"
       ],
       "img": {
-        "src": "../../images/produkte/zubehoer-10036.webp",
-        "srcset": "../../images/produkte/zubehoer-10036-640.webp 640w, ../../images/produkte/zubehoer-10036.webp 1200w",
+        "src": "../../images/produkte/zubehoer-10036-griff.webp",
+        "srcset": "../../images/produkte/zubehoer-10036-griff-640.webp 640w, ../../images/produkte/zubehoer-10036-griff.webp 1200w",
         "sizes": "(min-width: 800px) 46vw, 100vw",
         "width": "1200",
         "height": "900",
-        "alt": "Lager-/Transportgestell mit Streben (Name aus Foto, unbestätigt)"
+        "alt": "Tragegriff aus verzinktem Stahl an einem Gitter, mit Bügel und Rohrstück"
       },
       "specs": [],
       "texte": [],
@@ -9506,8 +9559,8 @@
       "form": {
         "typ": "order",
         "slug": "zubehoer-10036",
-        "name": "Lager-/Transportgestell mit Streben (Name aus Foto, unbestätigt)",
-        "bild": "images/produkte/zubehoer-10036.webp",
+        "name": "Tragegriff für Zäune",
+        "bild": "images/produkte/zubehoer-10036-griff.webp",
         "kat": "bauzaun"
       },
       "skripte": [
@@ -10048,15 +10101,15 @@
       ]
     },
     "produkt/zubehoer-10067/index.html": {
-      "title": "Verzinkter Rahmen / Bodenrahmen (Name aus Foto, unbestätigt) – AMK Engelhardt",
-      "description": "Verzinkter Rahmen / Bodenrahmen (Name aus Foto, unbestätigt)",
-      "h1": "Verzinkter Rahmen / Bodenrahmen (Name aus Foto, unbestätigt)",
+      "title": "Transportpalette für geschlossene Paneele – AMK Engelhardt",
+      "description": "Transportpalette für geschlossene Paneele",
+      "h1": "Transportpalette für geschlossene Paneele",
       "lead": [],
       "preis": "Preis auf Anfrage",
       "crumbs": [
         "Start",
         "Kaufen",
-        "Verzinkter Rahmen / Bodenrahmen (Name aus Foto, unbestätigt)"
+        "Transportpalette für geschlossene Paneele"
       ],
       "img": {
         "src": "../../images/produkte/zubehoer-10067.webp",
@@ -10064,7 +10117,7 @@
         "sizes": "(min-width: 800px) 46vw, 100vw",
         "width": "1200",
         "height": "900",
-        "alt": "Verzinkter Rahmen / Bodenrahmen (Name aus Foto, unbestätigt)"
+        "alt": "Transportpalette für geschlossene Paneele"
       },
       "specs": [],
       "texte": [],
@@ -10072,7 +10125,7 @@
       "form": {
         "typ": "order",
         "slug": "zubehoer-10067",
-        "name": "Verzinkter Rahmen / Bodenrahmen (Name aus Foto, unbestätigt)",
+        "name": "Transportpalette für geschlossene Paneele",
         "bild": "images/produkte/zubehoer-10067.webp",
         "kat": "bauzaun"
       },
@@ -10141,7 +10194,7 @@
       "description": "40 kg",
       "h1": "Mobilzaun- Palette für einen Polizeizaun",
       "lead": [
-        "Das Modell 10072 ist ein Transportgestell, das für die Lagerung und den Transport klappbarer Polizeigitter bestimmt ist."
+        "Das Modell 10072.1 ist ein Transportgestell, das für die Lagerung und den Transport klappbarer Polizeigitter bestimmt ist."
       ],
       "preis": "Preis auf Anfrage",
       "crumbs": [
@@ -10164,7 +10217,7 @@
         ]
       ],
       "texte": [
-        "Das Modell 10072 ist ein Transportgestell, das für die Lagerung und den Transport klappbarer Polizeigitter bestimmt ist. Das Gewicht der Palette beträgt 40 kg."
+        "Das Modell 10072.1 ist ein Transportgestell, das für die Lagerung und den Transport klappbarer Polizeigitter bestimmt ist. Das Gewicht der Palette beträgt 40 kg."
       ],
       "pdf": "",
       "form": {

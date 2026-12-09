@@ -1,6 +1,6 @@
 {
   "artikelnummer": "10067",
-  "name": "Verzinkter Rahmen / Bodenrahmen (Name aus Foto, unbestätigt)",
+  "name": "Transportpalette für geschlossene Paneele",
   "slug": "zubehoer-10067",
   "kategorie": "Bauzaun & Absperrgitter",
   "unterkategorie": "Zaunzubehör",
@@ -16,7 +16,7 @@
   "bilder": [
     {
       "pfad": "images/produkte/zubehoer-10067.webp",
-      "alt": "Verzinkter Rahmen / Bodenrahmen (Name aus Foto, unbestätigt)",
+      "alt": "Transportpalette für geschlossene Paneele",
       "breite": 1200,
       "hoehe": 900,
       "klein": "images/produkte/zubehoer-10067-640.webp"
@@ -31,6 +31,5 @@
   "seite": true,
   "layout": "standard",
   "bildzuschnitt": "klein",
-  "herkunft": "kk-katalog",
-  "hinweis": "Kategorie unklar, Name unbestätigt. Nur Foto"
+  "herkunft": "kk-katalog"
 }
