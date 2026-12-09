@@ -128,14 +128,20 @@
     var picture = img
       ? '<span class="frame"><img loading="lazy" src="' + esc(root + img) + '" srcset="' + srcset + '" sizes="(min-width: 1100px) 22vw, (min-width: 720px) 45vw, 100vw" width="' + width + '" height="' + height + '" alt="' + esc(entry.alt || title) + '" decoding="async"></span>'
       : "";
-    var badge = etikett(entry) ? '<span class="badge">' + esc(etikett(entry)) + "</span> " : "";
     var art = artOf(entry);
-    if (art === "miete" || art === "beides") badge += '<span class="badge badge--miete">Miete</span> ';
-    if (art === "kauf" || art === "beides") badge += '<span class="badge badge--kauf">Kauf</span> ';
+    var badges = [];
+    if (etikett(entry)) badges.push(etikett(entry));
+    if (art === "miete") badges.push("Miete");
+    else if (art === "kauf") badges.push("Kauf");
+    else if (art === "beides") badges.push("Miete und Kauf");
     var extra = String(entry.badge || "").trim();
-    if (extra) badge += '<span class="badge">' + esc(extra) + "</span> ";
+    if (extra) badges.push(extra);
+    var badge = badges.slice(0, 2).map(function (text) {
+      var klasse = text === "Miete" || text === "Miete und Kauf" ? " badge--miete" : (text === "Kauf" ? " badge--kauf" : "");
+      return '<span class="badge' + klasse + '">' + esc(text) + "</span> ";
+    }).join("");
     return (
-      '<article class="tile"><a href="' + esc(ziel(entry, root)) + '">' + picture +
+      '<article class="tile" data-art="' + esc(art) + '"><a href="' + esc(ziel(entry, root)) + '">' + picture +
       "<h3>" + esc(title) + "</h3></a><p>" + badge + esc(entry.text || "") + "</p>" + angebotPreis(entry) + "</article>"
     );
   }
@@ -167,6 +173,22 @@
     .then(function (entries) {
       if (!Array.isArray(entries)) throw new Error("shape");
       nodes.forEach(function (node) { paint(node, entries); });
+      document.querySelectorAll("[data-aktuell-filter]").forEach(function (leiste) {
+        var liste = document.querySelector(leiste.getAttribute("data-aktuell-filter"));
+        if (!liste) return;
+        leiste.addEventListener("click", function (event) {
+          var knopf = event.target.closest("button");
+          if (!knopf || !leiste.contains(knopf)) return;
+          var wert = knopf.getAttribute("data-art") || "";
+          leiste.querySelectorAll("button").forEach(function (el) {
+            el.setAttribute("aria-pressed", el === knopf ? "true" : "false");
+          });
+          liste.querySelectorAll("article[data-art]").forEach(function (karte) {
+            karte.hidden = !!(wert && karte.getAttribute("data-art") !== wert && !(wert === "beides" && karte.getAttribute("data-art") === "beides"));
+            if (wert && karte.getAttribute("data-art") !== wert) karte.hidden = true;
+          });
+        });
+      });
     })
     .catch(function () {
       nodes.forEach(function (node) {
