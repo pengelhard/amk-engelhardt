@@ -7,13 +7,15 @@ Keine Einkaufspreise und keine Fahrgestellnummer. Beides hat kein Feld. Das Repo
 ## Produkt anlegen
 
 1. Anmelden, Bereich Produkte, neuer Eintrag.
-2. **Name**, **Seitenadresse** (hinterer Teil der Adresse, kleine Buchstaben, Ziffern, Bindestrich, zum Beispiel `bauzaun-10075`), **Hauptkategorie** und **Unterkategorie**. Die **Sichtbarkeit** steht bei einem neuen Produkt auf Ausgeblendet. Auf Verfügbar stellen, wenn der Artikel in der Liste erscheinen soll.
+2. **Name**, **Seitenadresse** (am besten kurzname-nummer, z. B. `bauzaun-10075`; nach dem ersten Speichern nicht ändern), **Artikelnummer** (nur die Lieferantennummer, sonst leer lassen; nie selbst erfinden), **Hauptkategorie** und **Unterkategorie**. In der Unterkategorie steht die Hauptkategorie mit im Namen, gespeichert wird nur der hintere Teil, zum Beispiel `Kofferanhänger`. Die **Sichtbarkeit** steht bei einem neuen Produkt auf Ausgeblendet. Auf Verfügbar stellen, wenn der Artikel in der Liste erscheinen soll.
 3. Bild hochladen, wie unten in drei Schritten.
 4. Speichern. Die Seitenadresse wird die Datei `content/produkte/<adresse>.json` und die Seite `produkt/<adresse>/`. Nach dem ersten Speichern die Seitenadresse nicht mehr ändern.
 
-**Satz unter der Überschrift** ist ein kurzer Satz auf der Produktseite. **Zeile auf der Kachel** ist das kurze Maß, zum Beispiel 3,5 × 2,0 m · 14 kg. **Ausführliche Beschreibung:** Absätze durch eine Leerzeile. Fett als `**so**`. Eine Liste ist eine Zeile je Punkt und beginnt mit `- `.
+**Satz unter der Überschrift** ist ein kurzer Satz auf der Produktseite. **Zeile auf der Kachel** ist das kurze Maß, zum Beispiel 3,5 × 2,0 m · 14 kg. **Ausführliche Beschreibung:** Absätze durch eine Leerzeile. Fett als `**so**`. Eine Liste ist eine Zeile je Punkt und beginnt mit `- `. **Angaben in der Tabelle** sind Bezeichnung und Wert. **Link zum PDF-Datenblatt** ist das PDF vom Hersteller, für alle Produktarten, sonst leer.
 
-**Passendes Zubehör:** andere Produkte aus der Liste wählen. Auf der Produktseite werden das Links. Ältere Einträge dürfen noch Artikelnummern enthalten. **Andere Größen oder Varianten** sind Artikelnummern, nicht der Anzeigename.
+**Überschrift in der Kaufliste** ist die Zwischenüberschrift auf der Seite Kaufen. **Reihenfolge** ist die Stelle dort; eine kleine Zahl steht weiter vorn.
+
+**Passendes Zubehör:** andere Produkte aus der Liste wählen. Die Anzeige zeigt Name, Nummer und Unterkategorie, die Suche nimmt auch die Kategorie. Auf der Produktseite werden das Links. Ältere Einträge dürfen noch Artikelnummern enthalten. **Andere Größen oder Varianten** ist ausgeblendet. Die gespeicherten Artikelnummern bleiben.
 
 **Zum Mieten anbieten** und **Zum Kaufen anbieten** sind zwei getrennte Schalter. Kaufen ist meist an.
 
@@ -48,7 +50,7 @@ Der Preis steht nur auf Kacheln vom Typ Angebot.
 
 ## Anhänger
 
-Ganz unten am Produkt, nur bei Anhängern ausfüllen, sonst leer lassen: **Gebraucht und einzeln**, **Zustand** (`neu` oder `gebraucht`), **zGG**, **Nutzlast**, **Ladefläche**, **Baujahr**, **TÜV bis**. Der Preis erscheint bei gebraucht, bei Gebraucht und einzeln, oder wenn **Preis auf der Seite zeigen** gesetzt ist. Sonst steht „Preis auf Anfrage“. Die Fahrgestellnummer wird nicht erfasst.
+Ganz unten am Produkt, nur bei Anhängern ausfüllen, sonst leer lassen: **Zustand** (`neu` oder `gebraucht`), **zGG**, **Nutzlast**, **Ladefläche**, **Baujahr**, **TÜV bis**. Mieten und Kaufen regeln die Schalter oben, nicht der Zustand. **Gebraucht und einzeln** ist ausgeblendet. Der Wert bleibt in der Datei, weil die Seite ihn beim Speichern mitnimmt. Der Preis erscheint, wenn **Preis auf der Seite zeigen** gesetzt ist, oder bei einem Anhänger mit Zustand gebraucht, oder wenn Gebraucht und einzeln in der Datei wahr ist. Sonst steht „Preis auf Anfrage“. Kein bestehender Artikel hat heute einen Preis oder den Zustand gebraucht. Die Fahrgestellnummer wird nicht erfasst.
 
 ## Eigenes Login für AMK
 

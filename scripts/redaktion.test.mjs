@@ -146,16 +146,47 @@ test("Editor versteckt Technikfelder und hält die Pflichtfelder", () => {
   const status = feld(produkte, "status");
   assert.equal(status.default, "ausgeblendet");
   assert.deepEqual(status.options.values.map((wert) => wert.value), ["verfuegbar", "verkauft", "ausgeblendet"]);
+  assert.equal(feld(produkte, "varianten").hidden, true);
+  assert.equal(feld(produkte, "einzelstueck").hidden, true);
+  assert.equal(feld(produkte, "slug").description, "Am besten kurzname-nummer, z. B. bauzaun-10075; nach dem ersten Speichern nicht ändern.");
+  assert.equal(feld(produkte, "artikelnummer").description, "Nur Lieferantennummer eintragen, sonst leer lassen; nie selbst erfinden.");
+  assert.equal(feld(produkte, "unterkategorie").description, "Gespeichert wird nur der Name hinter der Hauptkategorie.");
+  assert.equal(feld(produkte, "technische_daten").label, "Angaben in der Tabelle");
+  assert.equal(feld(produkte, "pdf").label, "Link zum PDF-Datenblatt");
+  assert.equal(feld(produkte, "pdf").description, "PDF vom Hersteller, für alle Produktarten.");
+  assert.equal(feld(produkte, "abschnitt").description, "Zwischenüberschrift auf der Seite Kaufen, unter der die Kachel steht.");
+  assert.equal(feld(produkte, "sortierung").description, "Stelle auf der Seite Kaufen. Eine kleine Zahl steht weiter vorn.");
+  const unter = feld(produkte, "unterkategorie").options.values;
+  assert.deepEqual(unter.map((wert) => wert.value), [
+    "Bauzaun", "Absperrgitter", "Bodenleitschwellen", "Schleusen", "Bühnen", "Zaunzubehör",
+    "Türen & Tore", "Sichtschutz & Planen", "Verkehrsschilder", "Absperrschranken", "Leitbaken",
+    "Schilder", "Gefahrzeichen", "Vorschriftzeichen", "Richtzeichen", "Verkehrseinrichtungen",
+    "Hochlader", "Planenanhänger", "Kofferanhänger", "Fahrzeugtransporter", "Kühlanhänger",
+  ]);
+  assert.equal(unter.find((wert) => wert.value === "Kofferanhänger").label, "Anhänger › Kofferanhänger");
+  const zustand = feld(produkte, "zustand");
+  assert.equal(zustand.type, "select");
+  assert.equal(zustand.hidden, undefined);
+  assert.match(zustand.description, /Mieten und Kaufen regeln die Schalter oben/);
+  assert.deepEqual(zustand.options.values, [
+    { value: "neu", label: "neu" },
+    { value: "gebraucht", label: "gebraucht" },
+  ]);
+  const zubehoer = feld(produkte, "zubehoer");
+  assert.equal(zubehoer.options.label, "{fields.name} ({fields.artikelnummer}, {fields.unterkategorie})");
+  assert.equal(zubehoer.options.value, "{fields.slug}");
+  assert.match(String(zubehoer.options.search), /unterkategorie/);
+  assert.match(String(zubehoer.options.search), /kategorie/);
   assert.deepEqual(
     produkte.filter((eintrag) => eintrag.hidden !== true).map((eintrag) => eintrag.name),
     [
       "name", "artikelnummer", "slug", "kategorie", "unterkategorie", "mieten", "kaufen", "status",
       "kurzbeschreibung", "kurzmass", "beschreibung", "technische_daten", "bilder",
-      "preisAnzeigen", "preis", "zubehoer", "varianten", "abschnitt", "sortierung", "pdf",
-      "einzelstueck", "zustand", "zgg", "nutzlast", "ladeflaeche", "baujahr", "tuevBis",
+      "preisAnzeigen", "preis", "zubehoer", "abschnitt", "sortierung", "pdf",
+      "zustand", "zgg", "nutzlast", "ladeflaeche", "baujahr", "tuevBis",
     ],
   );
-  for (const name of ["einzelstueck", "zustand", "zgg", "nutzlast", "ladeflaeche", "baujahr", "tuevBis"]) {
+  for (const name of ["zgg", "nutzlast", "ladeflaeche", "baujahr", "tuevBis"]) {
     assert.match(feld(produkte, name).description, /Nur bei Anhängern ausfüllen, sonst leer lassen/);
   }
   assert.deepEqual(

@@ -186,13 +186,13 @@ content:
       - name: artikelnummer
         label: Artikelnummer
         type: string
-        description: "Nummer vom Lieferanten. Leer nur bei Anhängern oder Sammelposten ohne Nummer."
+        description: "Nur Lieferantennummer eintragen, sonst leer lassen; nie selbst erfinden."
       - name: slug
         label: Seitenadresse
         type: string
         required: true
         pattern: '^[a-z0-9-]+$'
-        description: "Hinterer Teil der Adresse, zum Beispiel produkt/bauzaun-10075/. Nach dem ersten Speichern nicht ändern. Beim Duplizieren neu vergeben."
+        description: "Am besten kurzname-nummer, z. B. bauzaun-10075; nach dem ersten Speichern nicht ändern."
       - name: kategorie
         label: Hauptkategorie
         type: select
@@ -207,30 +207,51 @@ content:
         label: Unterkategorie
         type: select
         required: true
-        description: "Passend zur Hauptkategorie. Bauzaun & Absperrgitter: Bauzaun, Absperrgitter, Bodenleitschwellen, Schleusen, Bühnen, Zaunzubehör, Türen & Tore, Sichtschutz & Planen. Verkehrsabsicherung & Schilder: Verkehrsschilder, Absperrschranken, Leitbaken, Schilder, Gefahrzeichen, Vorschriftzeichen, Richtzeichen, Verkehrseinrichtungen. Anhänger: Hochlader, Planenanhänger, Kofferanhänger, Fahrzeugtransporter, Kühlanhänger."
+        description: "Gespeichert wird nur der Name hinter der Hauptkategorie."
         options:
           values:
-            - Bauzaun
-            - Absperrgitter
-            - Bodenleitschwellen
-            - Schleusen
-            - Bühnen
-            - Zaunzubehör
-            - Türen & Tore
-            - Sichtschutz & Planen
-            - Verkehrsschilder
-            - Absperrschranken
-            - Leitbaken
-            - Schilder
-            - Gefahrzeichen
-            - Vorschriftzeichen
-            - Richtzeichen
-            - Verkehrseinrichtungen
-            - Hochlader
-            - Planenanhänger
-            - Kofferanhänger
-            - Fahrzeugtransporter
-            - Kühlanhänger
+            - value: Bauzaun
+              label: "Bauzaun & Absperrgitter › Bauzaun"
+            - value: Absperrgitter
+              label: "Bauzaun & Absperrgitter › Absperrgitter"
+            - value: Bodenleitschwellen
+              label: "Bauzaun & Absperrgitter › Bodenleitschwellen"
+            - value: Schleusen
+              label: "Bauzaun & Absperrgitter › Schleusen"
+            - value: Bühnen
+              label: "Bauzaun & Absperrgitter › Bühnen"
+            - value: Zaunzubehör
+              label: "Bauzaun & Absperrgitter › Zaunzubehör"
+            - value: "Türen & Tore"
+              label: "Bauzaun & Absperrgitter › Türen & Tore"
+            - value: "Sichtschutz & Planen"
+              label: "Bauzaun & Absperrgitter › Sichtschutz & Planen"
+            - value: Verkehrsschilder
+              label: "Verkehrsabsicherung & Schilder › Verkehrsschilder"
+            - value: Absperrschranken
+              label: "Verkehrsabsicherung & Schilder › Absperrschranken"
+            - value: Leitbaken
+              label: "Verkehrsabsicherung & Schilder › Leitbaken"
+            - value: Schilder
+              label: "Verkehrsabsicherung & Schilder › Schilder"
+            - value: Gefahrzeichen
+              label: "Verkehrsabsicherung & Schilder › Gefahrzeichen"
+            - value: Vorschriftzeichen
+              label: "Verkehrsabsicherung & Schilder › Vorschriftzeichen"
+            - value: Richtzeichen
+              label: "Verkehrsabsicherung & Schilder › Richtzeichen"
+            - value: Verkehrseinrichtungen
+              label: "Verkehrsabsicherung & Schilder › Verkehrseinrichtungen"
+            - value: Hochlader
+              label: "Anhänger › Hochlader"
+            - value: Planenanhänger
+              label: "Anhänger › Planenanhänger"
+            - value: Kofferanhänger
+              label: "Anhänger › Kofferanhänger"
+            - value: Fahrzeugtransporter
+              label: "Anhänger › Fahrzeugtransporter"
+            - value: Kühlanhänger
+              label: "Anhänger › Kühlanhänger"
       - name: mieten
         label: Zum Mieten anbieten
         type: boolean
@@ -268,10 +289,10 @@ content:
         type: text
         description: "Längerer Text. Absätze mit einer Leerzeile. Fett mit **so**. Eine Liste ist eine Zeile je Punkt, beginnend mit - . Kein HTML."
       - name: technische_daten
-        label: Technische Daten
+        label: Angaben in der Tabelle
         type: object
         list: true
-        description: "Tabelle aus Bezeichnung und Wert, zum Beispiel Gewicht und 14 kg. Keine Fahrgestellnummer."
+        description: "Bezeichnung und Wert, zum Beispiel Gewicht und 14 kg. Keine Fahrgestellnummer."
         fields:
           - name: schluessel
             label: Bezeichnung
@@ -324,42 +345,50 @@ content:
       - name: zubehoer
         label: Passendes Zubehör
         type: reference
-        description: "Andere Produkte, die auf der Seite verlinkt werden. Gespeichert wird die Seitenadresse. Bestehende Artikelnummern bleiben gültig."
+        description: "Andere Produkte, die auf der Seite verlinkt werden. Gespeichert wird die Seitenadresse."
         options:
           collection: produkte
           multiple: true
           value: "{fields.slug}"
-          label: "{fields.name}"
-          search: name,slug,artikelnummer
+          label: "{fields.name} ({fields.artikelnummer}, {fields.unterkategorie})"
+          search: name,slug,artikelnummer,unterkategorie,kategorie
       - name: varianten
         label: Andere Größen oder Varianten
         type: string
         list: true
-        description: "Artikelnummern verwandter Ausführungen, nicht der Anzeigename."
+        hidden: true
+        description: "Bleibt in der Datei. Artikelnummern verwandter Ausführungen."
       - name: abschnitt
         label: Überschrift in der Kaufliste
         type: string
-        description: "Unter welcher Überschrift der Artikel steht, zum Beispiel 2,0 m oder Zubehör."
+        description: "Zwischenüberschrift auf der Seite Kaufen, unter der die Kachel steht."
       - name: sortierung
         label: Reihenfolge
         type: number
         default: 1000
-        description: "Kleine Zahl steht weiter vorn in der Liste."
+        description: "Stelle auf der Seite Kaufen. Eine kleine Zahl steht weiter vorn."
       - name: pdf
-        label: Datenblatt
+        label: Link zum PDF-Datenblatt
         type: string
         required: false
-        description: "Link zum PDF, oder leer lassen."
+        description: "PDF vom Hersteller, für alle Produktarten."
       - name: einzelstueck
         label: Gebraucht und einzeln
         type: boolean
         default: false
-        description: "Nur bei Anhängern ausfüllen, sonst leer lassen. Einschalten bei einem bestimmten gebrauchten Anhänger. Dann darf der Preis auf der Seite stehen."
+        hidden: true
+        description: "Bleibt in der Datei. Der Preis eines gebrauchten Anhängers nutzt dieses Feld oder den Zustand."
       - name: zustand
         label: Zustand
-        type: string
+        type: select
         required: false
-        description: "Nur bei Anhängern ausfüllen, sonst leer lassen. neu oder gebraucht."
+        description: "neu oder gebraucht. Mieten und Kaufen regeln die Schalter oben."
+        options:
+          values:
+            - value: neu
+              label: neu
+            - value: gebraucht
+              label: gebraucht
       - name: zgg
         label: zGG
         type: string
