@@ -3,6 +3,7 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { ladeFreigabe, offenePunkte } from "./freigabe-block.mjs";
 import { root } from "./lib.mjs";
+import { baueIndex } from "./suche-kern.mjs";
 import {
   ABSCHNITTE,
   STANDARD_SKRIPTE,
@@ -275,7 +276,9 @@ export function erzeuge(start, { pruefen = false } = {}) {
   const kaufen = fs.readFileSync(path.join(start, "kaufen/index.html"), "utf8");
   const abweichungen = [];
   const katalogText = `${JSON.stringify(katalogListe(produkte), null, 2)}\n`;
+  const sucheText = `${JSON.stringify(baueIndex(produkte))}\n`;
   ziel(path.join(start, "data/katalog.json"), katalogText, pruefen, abweichungen);
+  ziel(path.join(start, "data/suche.json"), sucheText, pruefen, abweichungen);
   ziel(path.join(start, "kaufen/index.html"), kaufenHtml(kaufen, produkte), pruefen, abweichungen);
   ziel(path.join(start, "vorschau/neue-produkte/index.html"), vorschauHtml(produkte, vorlage), pruefen, abweichungen);
   for (const produkt of produkte) {
