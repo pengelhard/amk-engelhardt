@@ -533,5 +533,11 @@
     exported.teile[gruppe] = ids(gruppe);
   });
   window.AMK_AUSWAHL = exported;
+  document.addEventListener("amk-katalog", function (event) {
+    var data = event.detail;
+    if (!Array.isArray(data)) return;
+    if (!products) products = data;
+    waiters.splice(0).forEach(function (fn) { fn(); });
+  });
   sync();
 })();

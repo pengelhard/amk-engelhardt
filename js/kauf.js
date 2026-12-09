@@ -529,6 +529,7 @@
   }
 
   function aktuelle() {
+    if (window.matchMedia("(max-width: 979px)").matches) return;
     if (sprung || pendingSprung || !stapelAn()) return;
     var nodes = [];
     document.querySelectorAll("#kauf-stapel .kauf-abschnitt, #schilder-bereich .kauf-abschnitt").forEach(function (section) {
@@ -1786,6 +1787,7 @@
     schmuecke();
     readUrl();
     streicheKaufFeldAutomatik();
+    document.dispatchEvent(new CustomEvent("amk-katalog", { detail: data }));
     render({ sprung: true, sanft: false });
     writeUrl("replace");
   }).catch(function () {

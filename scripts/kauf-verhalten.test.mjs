@@ -726,6 +726,11 @@ test("Kaufbereich, Funktionsliste", { skip, timeout: 240000 }, async () => {
 
     async function namen(url) {
       const view = await open(1280, url);
+      const bereit = url.includes("gruppe=verkehr") ? "#kauf-teil-schranken h2"
+        : url.includes("gruppe=anhaenger") ? "#kauf-teil-hochlader h2"
+        : url.includes("kat=gitter") ? "#kauf-teil-gitter h2"
+        : "#kauf-liste article";
+      await view.page.waitForSelector(bereit, { timeout: 15000 });
       const info = await view.page.evaluate(() => {
         function sichtbar(el) {
           return !el.hidden && !el.closest("[hidden]") && el.getBoundingClientRect().height > 0;
