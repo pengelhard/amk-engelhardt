@@ -431,7 +431,7 @@
     var schrift = document.getElementById("kauf-schrift");
     var hoch = kopf ? kopf.offsetHeight : 0;
     if (gruppen && getComputedStyle(gruppen).position === "sticky") hoch += gruppen.offsetHeight;
-    if (bar && !bar.hidden && getComputedStyle(bar).display !== "none") hoch += bar.offsetHeight;
+    if (bar && !bar.hidden && getComputedStyle(bar).position === "sticky") hoch += bar.offsetHeight;
     if (schrift && window.matchMedia("(min-width: 980px)").matches) hoch += schrift.offsetHeight;
     return hoch + 8;
   }
@@ -640,7 +640,71 @@
     maleLeiste();
   }
 
+  var katalogMehr = {};
+
+  function aktiverAbschnitt() {
+    var id = zielId();
+    if (id) return id;
+    var kandidat = document.querySelector("#kauf-stapel .kauf-abschnitt:not([hidden]), #schilder-bereich .kauf-abschnitt:not([hidden])");
+    return kandidat ? (kandidat.getAttribute("data-abschnitt") || "") : "";
+  }
+
+  function katalogSeite() {
+    var mobil = window.matchMedia("(max-width: 979px)").matches;
+    document.querySelectorAll(".mehr-laden").forEach(function (knopf) { knopf.remove(); });
+    var abschnitt = mobil && stapelAn() ? aktiverAbschnitt() : "";
+    document.querySelectorAll("#kauf-stapel .kauf-abschnitt, #schilder-bereich .kauf-abschnitt").forEach(function (section) {
+      var key = section.getAttribute("data-abschnitt") || "";
+      section.classList.toggle("katalog-weg", !!(mobil && abschnitt && key && key !== abschnitt));
+    });
+    if (!mobil) {
+      document.querySelectorAll(".katalog-spaeter").forEach(function (el) { el.classList.remove("katalog-spaeter"); });
+      document.querySelectorAll(".katalog-stand").forEach(function (el) { el.hidden = true; });
+      return;
+    }
+    document.querySelectorAll("#kauf-liste, #kauf-stapel .tiles, #schilder-bereich .tiles").forEach(function (liste) {
+      if (liste.closest(".katalog-weg") || liste.closest("[hidden]")) return;
+      var karten = Array.prototype.filter.call(liste.children, function (el) {
+        return el.tagName === "ARTICLE" || (el.classList && (el.classList.contains("tile") || el.classList.contains("kauf-produkt")));
+      });
+      var sichtbar = karten.filter(function (el) {
+        return !el.hidden && !el.classList.contains("filter-aus");
+      });
+      var id = (liste.closest("[id]") && liste.closest("[id]").id) || "liste";
+      var max = katalogMehr[id] || 24;
+      var nummer = 0;
+      sichtbar.forEach(function (el) {
+        nummer += 1;
+        el.classList.toggle("katalog-spaeter", nummer > max);
+      });
+      karten.forEach(function (el) {
+        if (el.hidden || el.classList.contains("filter-aus")) el.classList.remove("katalog-spaeter");
+      });
+      var gezeigt = Math.min(max, sichtbar.length);
+      var status = liste.previousElementSibling;
+      if (!status || !status.classList.contains("katalog-stand")) {
+        status = document.createElement("p");
+        status.className = "katalog-stand";
+        liste.insertAdjacentElement("beforebegin", status);
+      }
+      status.textContent = gezeigt + " von " + sichtbar.length;
+      status.hidden = sichtbar.length <= 24;
+      if (sichtbar.length > max) {
+        var knopf = document.createElement("button");
+        knopf.type = "button";
+        knopf.className = "btn btn-ghost mehr-laden";
+        knopf.textContent = "Mehr anzeigen";
+        knopf.addEventListener("click", function () {
+          katalogMehr[id] = max + 24;
+          katalogSeite();
+        });
+        liste.insertAdjacentElement("afterend", knopf);
+      }
+    });
+  }
+
   function nachPaint() {
+    katalogSeite();
     if (stapelAn()) {
       var n = 0;
       document.querySelectorAll("#kauf-stapel article.kauf-produkt, #schilder-bereich article.kauf-produkt").forEach(function (el) {
@@ -666,6 +730,8 @@
     beobachte();
     kaufLeiste();
   }
+
+  window.AMK_KATALOG = { seite: katalogSeite };
 
   function render(opts) {
     maleNav();
@@ -998,11 +1064,10 @@
       var id = canonGruppe(link.getAttribute("data-gruppe") || "");
       if (!hoverFein()) {
         if (!desktopBreit()) {
-          if (offen === id) closePanel();
-          else {
-            openPanel(id);
-            markiereGruppe(id);
-          }
+          setzeUnter(id, gemerkteUnter(id));
+          closePanel();
+          writeUrl("push");
+          render({ sprung: true, sanft: false });
           return;
         }
         if (offen === id) closePanel();

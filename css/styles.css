@@ -94,10 +94,34 @@
   --max: 1180px;
   --font: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
   --display: "Barlow Condensed", "Arial Narrow", Impact, sans-serif;
-  --kachel-radius: 1rem;
-  --kachel-rand: 2px solid var(--ink);
-  --kachel-schatten: 4px 4px 0 var(--ink);
-  --kachel-schatten-ruhe: 1px 1px 0 var(--ink);
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-48: 48px;
+  --page: 16px;
+  --type-h1: 32px;
+  --leading-h1: 36px;
+  --type-h2: 24px;
+  --leading-h2: 28px;
+  --type-h3: 20px;
+  --leading-h3: 24px;
+  --type-body: 16px;
+  --leading-body: 24px;
+  --type-small: 14px;
+  --leading-small: 20px;
+  --type-min: 12px;
+  --leading-min: 16px;
+  --btn-h: 48px;
+  --card-radius: 16px;
+  --card-border: #d8d3c6;
+  --chip-h: 44px;
+  --kachel-radius: 16px;
+  --kachel-rand: 1px solid var(--card-border);
+  --kachel-schatten: none;
+  --kachel-schatten-ruhe: none;
   --kachel-luecke: 1rem;
   --bild-quer: 16 / 10;
   --bild-produkt: 4 / 3;
@@ -354,30 +378,32 @@ a.home-back:hover { text-decoration: underline; text-underline-offset: 0.18em; }
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 3rem;
+  min-height: var(--btn-h);
   padding: 0.5rem 1.25rem;
   border-radius: 999px;
-  border: 2px solid var(--ink);
+  border: 2px solid transparent;
   background: var(--signal);
   color: var(--signal-ink);
   font: inherit;
+  font-size: var(--type-body);
   font-weight: 600;
+  line-height: 1.2;
   text-decoration: none;
   cursor: pointer;
-  box-shadow: 4px 4px 0 var(--ink);
-  transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease, color 180ms ease;
+  box-shadow: none;
+  transition: transform 80ms ease, background 180ms ease, color 180ms ease;
 }
 .btn:hover {
   background: var(--signal);
   color: var(--signal-ink);
-  transform: translate(3px, 3px);
-  box-shadow: 1px 1px 0 var(--ink);
+  transform: none;
+  box-shadow: none;
 }
 .btn-ghost {
   background: transparent;
   color: var(--ink);
   border-color: var(--ink);
-  box-shadow: 4px 4px 0 var(--ink);
+  box-shadow: none;
 }
 .btn-ghost:hover { background: var(--paper-deep); color: var(--ink); }
 .btn-line {

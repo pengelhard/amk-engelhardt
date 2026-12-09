@@ -1,0 +1,306 @@
+/* Design-System und kritische Mobil-Korrekturen.
+   Abstand 4/8/12/16/24/32/48, Seite 16, Typo, Buttons 48 ohne Versatz,
+   Karten flach, Chips 44, eine Steuerzeile, Kontrast der Hero-Kinder. */
+
+@media (max-width: 767px) {
+  .wrap { width: min(100% - 32px, var(--max)); }
+  h1, .hero h1, .hero--band h1 { font-size: var(--type-h1); line-height: var(--leading-h1); }
+  h2, .cart-group h2 { font-size: var(--type-h2); line-height: var(--leading-h2); }
+  h3, .cart-group h3 { font-size: var(--type-h3); line-height: var(--leading-h3); }
+  body { font-size: var(--type-body); line-height: var(--leading-body); }
+}
+
+.btn,
+.btn:hover,
+.btn-ghost,
+.btn-ghost:hover,
+.header-bar .inquiry,
+.header-bar .inquiry:hover {
+  box-shadow: none;
+  transform: none;
+}
+.btn:active,
+button:active,
+.header-bar .inquiry:active {
+  transform: scale(0.98);
+}
+
+.tile,
+.kachel,
+.kauf-karte,
+.card,
+.kauf-board .tile,
+.kauf-board .tile:hover,
+.kachel--produkt,
+.kachel--produkt:hover,
+.konfig-summary,
+.beispiel-korb {
+  border-radius: var(--card-radius);
+  box-shadow: none;
+}
+.kauf-board .tile,
+.kachel--produkt,
+.tile {
+  border: 1px solid var(--card-border);
+  background: #fff;
+}
+.frame,
+.kauf-board .tile .frame,
+.kachel--produkt .frame {
+  background: var(--bild-grund, #e7e4dc);
+}
+.kauf-board .tile .frame img,
+.kachel--produkt .frame img,
+.frame img {
+  object-fit: contain;
+}
+
+.hero a { color: #fff; }
+.hero .btn { color: var(--signal-ink); }
+.hero .btn-line,
+.hero .btn-line:hover { color: #fff; background: transparent; border-color: #fff; box-shadow: none; }
+.hero .crumbs,
+.hero .crumbs a,
+.hero .crumbs span,
+.hero .crumbs [aria-current="page"] {
+  color: #fff;
+  font-size: var(--type-small);
+  line-height: var(--leading-small);
+}
+.hero h1,
+.hero--band h1 { color: #fff; }
+.hero .more-fold summary {
+  color: #fff;
+  font-family: var(--font);
+  font-size: var(--type-body);
+  font-weight: 600;
+  line-height: var(--leading-body);
+  min-height: var(--btn-h);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+.hero .more-fold summary::before {
+  width: 12px;
+  height: 12px;
+  border-right-width: 2px;
+  border-bottom-width: 2px;
+}
+.hero .more-fold p {
+  color: #fff;
+  max-width: 36ch;
+  margin: 8px 0 0;
+  font-family: var(--font);
+  font-size: var(--type-body);
+  font-weight: 400;
+  line-height: var(--leading-body);
+  letter-spacing: 0;
+}
+
+.crumbs {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0;
+  overflow: hidden;
+  font-size: var(--type-small);
+  line-height: var(--leading-small);
+  white-space: nowrap;
+}
+.crumbs > * { min-width: 0; }
+.crumbs a,
+.crumbs span {
+  min-height: 0;
+  white-space: nowrap;
+}
+.crumbs [aria-current="page"] {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.crumbs span[aria-hidden="true"] { margin-inline: 0.35em; flex: 0 0 auto; }
+.beispiel-kauf { box-shadow: none; }
+
+@media (hover: none) {
+  .eck-leiste { display: none !important; }
+  .kauf-board .tile:hover,
+  .kauf-board .tile:focus-within,
+  .kachel--produkt:hover,
+  .kachel--produkt:focus-within {
+    transform: none;
+    box-shadow: none;
+  }
+}
+.kauf-board .tile > p,
+.kachel--produkt > p {
+  margin: 8px 0 0;
+  color: #555;
+  font-size: var(--type-small);
+  line-height: var(--leading-small);
+}
+
+.welt-schalter a,
+.welt-schalter a[aria-current="true"] {
+  min-height: var(--btn-h);
+  font-family: var(--font);
+  font-size: var(--type-body);
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.katalog-spaeter,
+.katalog-weg { display: none !important; }
+.katalog-stand {
+  margin: 8px 0;
+  color: #555;
+  font-size: var(--type-small);
+  line-height: var(--leading-small);
+}
+.mehr-laden { min-height: var(--btn-h); }
+
+@media (max-width: 979px) {
+  #miete-gruppen,
+  #miete-unter,
+  html.js-kauf #kauf-gruppen,
+  html.js-kauf .kauf-leiste {
+    position: static;
+    top: auto;
+  }
+  html.js-kauf .kauf-leiste-wahl { display: none; }
+  html.js-kauf .kauf-ebene { display: none !important; }
+  html.js-kauf #kauf-gruppen {
+    display: flex;
+    gap: 8px;
+    margin: 12px 0 8px;
+    padding: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    background: transparent;
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 16px), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 16px), transparent);
+  }
+  html.js-kauf #kauf-gruppen > .kauf-karte,
+  html.js-kauf #kauf-gruppen > .kauf-karte:hover,
+  html.js-kauf #kauf-gruppen > .kauf-karte:focus,
+  html.js-kauf #kauf-gruppen > .kauf-karte:focus-visible {
+    flex: 0 0 auto;
+    width: auto;
+    max-width: none;
+    min-height: var(--chip-h);
+    height: var(--chip-h);
+    padding: 0 14px;
+    overflow: visible;
+    border: 2px solid var(--ink);
+    border-radius: 999px;
+    background: #fff;
+    box-shadow: none;
+    transform: none;
+  }
+  html.js-kauf #kauf-gruppen > .kauf-karte img { display: none; }
+  html.js-kauf #kauf-gruppen > .kauf-karte strong {
+    min-height: 0;
+    padding: 0;
+    background: transparent;
+    color: var(--ink);
+    font-family: var(--font);
+    font-size: var(--type-small);
+    font-weight: 600;
+    line-height: var(--leading-small);
+    letter-spacing: 0;
+    white-space: nowrap;
+  }
+  html.js-kauf #kauf-gruppen > .kauf-karte[aria-current="true"],
+  html.js-kauf #kauf-gruppen > .kauf-karte[aria-current="true"]:hover,
+  html.js-kauf #kauf-gruppen > .kauf-karte[aria-current="true"]:focus {
+    background: var(--welt, #2e3236);
+    box-shadow: none;
+  }
+  html.js-kauf #kauf-gruppen > .kauf-karte[aria-current="true"]::after {
+    content: none;
+    border: 0;
+  }
+  html.js-kauf #kauf-gruppen > .kauf-karte[aria-current="true"] strong {
+    background: transparent;
+    color: var(--welt-ink, #fff);
+  }
+  html.js-kauf .kauf-leiste-menu.kat-chips {
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 16px), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 16px), transparent);
+  }
+  html.js-kauf .kauf-leiste-menu.kat-chips a {
+    min-height: var(--chip-h);
+    border-radius: 999px;
+  }
+  html.js-kauf .filter-auf {
+    width: auto;
+    min-height: var(--chip-h);
+    border: 2px solid var(--ink);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--ink);
+    box-shadow: none;
+  }
+  #miete-gruppen .kauf-karte,
+  #miete-unter .kauf-karte {
+    min-height: var(--chip-h);
+    border: 2px solid var(--ink);
+    border-radius: 999px;
+    background: #fff;
+  }
+  #miete-gruppen .kauf-karte[aria-current="true"],
+  #miete-unter .kauf-karte[aria-current="true"],
+  #miete-gruppen .kauf-karte[aria-current="true"] strong,
+  #miete-unter .kauf-karte[aria-current="true"] strong {
+    background: var(--welt-miete);
+    color: var(--welt-miete-ink);
+  }
+
+  body.ist-produkt .tabbar { display: none; }
+  body.ist-produkt { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
+  body.ist-produkt .beispiel-leiste {
+    position: fixed;
+    z-index: 40;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 72px;
+    margin: 0;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    box-sizing: border-box;
+    border: 0;
+    border-top: 1px solid var(--card-border);
+    border-radius: 0;
+    background: #fff;
+    box-shadow: none;
+  }
+  body.ist-produkt .beispiel-leiste .btn {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: var(--btn-h);
+    margin: 0;
+    white-space: nowrap;
+  }
+  body.ist-produkt .produkt-step .beispiel-step {
+    display: grid;
+    grid-template-columns: 48px 48px 48px;
+    gap: 0;
+    align-items: center;
+    height: var(--btn-h);
+    margin: 0;
+  }
+  body.ist-produkt:has(.beispiel-art-karte:nth-child(2)) .produkt-step { display: none; }
+  body.ist-produkt:has(.beispiel-art-karte:only-child) .beispiel-arten { display: none; }
+  body.ist-produkt .produkt-step .beispiel-step button,
+  body.ist-produkt .produkt-step .beispiel-step input {
+    min-width: 48px;
+    min-height: 48px;
+    font-size: var(--type-body);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn:active,
+  button:active,
+  a:active,
+  .header-bar .inquiry:active { transform: none; }
+}

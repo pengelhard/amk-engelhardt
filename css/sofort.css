@@ -121,10 +121,18 @@ html.logo-klein .brand img {
 .kontakt-block p { flex: 1 1 100%; margin: 0; font-size: 0.95rem; }
 body:has(#anfrage-leer:not([hidden])) .hero--band {
   min-height: 0;
-  padding-top: calc(var(--top, 5rem) + 0.35rem);
-  padding-bottom: 0.45rem;
-  background: var(--paper);
-  color: var(--ink);
+  padding-top: calc(var(--top, 4rem) + 24px);
+  padding-bottom: 24px;
+  background: var(--ink);
+  color: #fff;
+}
+body:has(#anfrage-leer:not([hidden])) .hero--band h1,
+body:has(#anfrage-leer:not([hidden])) .hero--band p,
+body:has(#anfrage-leer:not([hidden])) .hero--band a,
+body:has(#anfrage-leer:not([hidden])) .hero--band .crumbs,
+body:has(#anfrage-leer:not([hidden])) .hero--band .crumbs a,
+body:has(#anfrage-leer:not([hidden])) .hero--band .crumbs span {
+  color: #fff;
 }
 @media (max-width: 799px) {
   #miete-gruppen, #miete-unter {
