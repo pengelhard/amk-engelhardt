@@ -1,0 +1,62 @@
+{
+  "artikelnummer": "",
+  "name": "Kühlanhänger",
+  "slug": "kuehlanhaenger",
+  "kategorie": "Anhänger",
+  "unterkategorie": "Kühlanhänger",
+  "mieten": true,
+  "kaufen": true,
+  "status": "ausgeblendet",
+  "einzelstueck": false,
+  "preis": null,
+  "kurzbeschreibung": "Kühlanhänger für Events.",
+  "kurzmass": "",
+  "beschreibung": "",
+  "technische_daten": [],
+  "bilder": [
+    {
+      "pfad": "images/kuehlanhaenger-13.webp",
+      "alt": "Einachsiger Kühlanhänger mit Kühlaggregat über der Tür",
+      "breite": 540,
+      "hoehe": 405
+    }
+  ],
+  "zubehoer": [],
+  "varianten": [],
+  "sortierung": 73,
+  "quelle": "",
+  "abschnitt": "Anhänger",
+  "liste": true,
+  "seite": true,
+  "layout": "standard",
+  "bildzuschnitt": "einzeln",
+  "katalog": {
+    "slug": "kuehlanhaenger",
+    "name": "Kühlanhänger",
+    "kat": "anhaenger",
+    "gruppe": "Anhänger",
+    "lead": "Kühlanhänger für Events.",
+    "bild": "images/kuehlanhaenger-13.webp",
+    "bildSmall": "",
+    "width": 540,
+    "height": 405,
+    "alt": "Einachsiger Kühlanhänger mit Kühlaggregat über der Tür",
+    "kicker": "",
+    "specs": [],
+    "quelle": "",
+    "seite": "",
+    "code": "",
+    "preis": null,
+    "bestand": null,
+    "shop": "anhaenger",
+    "attr": {
+      "art": "Kühlanhänger"
+    },
+    "text": [],
+    "pdf": null,
+    "modi": [
+      "kauf",
+      "miete"
+    ]
+  }
+}

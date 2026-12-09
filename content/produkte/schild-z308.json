@@ -1,0 +1,34 @@
+{
+  "artikelnummer": "Z 308",
+  "name": "Z 308 Vorrang vor dem Gegenverkehr",
+  "slug": "schild-z308",
+  "kategorie": "Verkehrsabsicherung & Schilder",
+  "unterkategorie": "Vorschriftzeichen",
+  "mieten": true,
+  "kaufen": true,
+  "status": "ausgeblendet",
+  "einzelstueck": false,
+  "preis": null,
+  "kurzbeschreibung": "Vorschriftzeichen",
+  "kurzmass": "",
+  "beschreibung": "",
+  "technische_daten": [],
+  "bilder": [
+    {
+      "pfad": "images/schilder/z308.svg",
+      "alt": "Z 308 Vorrang vor dem Gegenverkehr",
+      "breite": 200,
+      "hoehe": 200
+    }
+  ],
+  "zubehoer": [],
+  "varianten": [],
+  "sortierung": 10016,
+  "quelle": "",
+  "abschnitt": "",
+  "liste": false,
+  "seite": true,
+  "layout": "schild",
+  "bildzuschnitt": "keins",
+  "bestellslug": "schild:z308"
+}

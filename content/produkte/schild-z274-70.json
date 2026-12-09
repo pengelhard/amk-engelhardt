@@ -1,0 +1,34 @@
+{
+  "artikelnummer": "Z 274-70",
+  "name": "Z 274-70 Zulässige Höchstgeschwindigkeit 70",
+  "slug": "schild-z274-70",
+  "kategorie": "Verkehrsabsicherung & Schilder",
+  "unterkategorie": "Vorschriftzeichen",
+  "mieten": true,
+  "kaufen": true,
+  "status": "ausgeblendet",
+  "einzelstueck": false,
+  "preis": null,
+  "kurzbeschreibung": "Vorschriftzeichen",
+  "kurzmass": "",
+  "beschreibung": "",
+  "technische_daten": [],
+  "bilder": [
+    {
+      "pfad": "images/schilder/z274-70.svg",
+      "alt": "Z 274-70 Zulässige Höchstgeschwindigkeit 70",
+      "breite": 200,
+      "hoehe": 200
+    }
+  ],
+  "zubehoer": [],
+  "varianten": [],
+  "sortierung": 10012,
+  "quelle": "",
+  "abschnitt": "",
+  "liste": false,
+  "seite": true,
+  "layout": "schild",
+  "bildzuschnitt": "keins",
+  "bestellslug": "schild:z274-70"
+}

@@ -53,5 +53,23 @@
     "datum": "2026-11-17",
     "bis": "",
     "sichtbar": true
+  },
+  {
+    "slug": "fahrzeugtransporter",
+    "titel": "Fahrzeugtransporter",
+    "text": "Transporter, wenn ein Fahrzeug auf der Ladefläche steht.",
+    "bild": "images/fahrzeugtransporter.webp",
+    "bildKlein": "",
+    "breite": 800,
+    "hoehe": 534,
+    "alt": "Kippbarer Autotransporter mit einem Pkw auf der Ladefläche",
+    "typ": "Angebot",
+    "weg": "Beides",
+    "art": "kauf",
+    "gruppe": "Anhänger",
+    "preis": "",
+    "datum": "2026-11-16",
+    "bis": "",
+    "sichtbar": true
   }
 ]
