@@ -83,16 +83,17 @@
     var path = probe.pathname || "";
     if (path.slice(-11) === "/index.html") path = path.slice(0, -10);
     if (path.charAt(path.length - 1) !== "/") path += "/";
-    if (/\/mieten\/$/.test(path)) return "miete";
-    if (/\/kaufen\/$/.test(path)) return "kauf";
+    if (/\/mieten\//.test(path)) return "miete";
+    if (/\/kaufen\//.test(path)) return "kauf";
     return "";
   }
 
   function seitenModus() {
     var path = location.pathname || "";
-    var katalog = /\/kaufen\/$/.test(path) || /\/kaufen\/index\.html$/.test(path);
+    if (/\/mieten\//.test(path)) return "miete";
+    if (/\/kaufen\//.test(path)) return "kauf";
     var produkt = path.indexOf("/produkt/") !== -1;
-    if (!katalog && !produkt) return "";
+    if (!produkt) return "";
     return new URLSearchParams(location.search).get("modus") === "miete" ? "miete" : "kauf";
   }
 

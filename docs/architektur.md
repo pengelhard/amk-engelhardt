@@ -16,7 +16,7 @@ Alles, was eine andere Seite umbenennen oder abschalten will, steht in `site/bra
 - `indexieren` steuert `noindex`, `robots.txt` und die Sitemap.
 - Beschriftungen kommen aus `texte.json`.
 
-## Katalog bis zur nächsten Etappe
+## Katalog
 
-`css/legacy-katalog.css` hält die bisherige Katalogdarstellung. Die Datei darf nicht wachsen und fällt in der nächsten Etappe weg.
+Mieten und Kaufen sind dieselbe Hülse. `engine/js/modules/catalog.js` liest `dist/data/catalog.json`. Gruppen, Texte und der Rechner kommen aus `site/taxonomie.json` und `site/texte.json`.
 `engine/admin/` ist nur der reservierte Einstieg, ohne Anmeldung.

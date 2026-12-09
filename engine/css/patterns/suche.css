@@ -34,3 +34,55 @@
 }
 
 .suche-leer a { font-weight: 700; }
+
+.kopf-suche { display: flex; align-items: center; margin-left: auto; }
+.kopf-suche-feld { position: relative; }
+.kopf-suche-feld input {
+  width: min(16rem, 70vw);
+  padding-right: var(--tap-lg);
+  border-radius: var(--r-pill);
+}
+.suche-zu {
+  position: absolute;
+  top: 50%;
+  right: var(--s-1);
+  width: var(--tap);
+  height: var(--tap);
+  border: 0;
+  background: transparent;
+  color: var(--on-page);
+  transform: translateY(-50%);
+}
+.suche-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+ul[role="listbox"] {
+  position: absolute;
+  z-index: var(--z-header);
+  top: calc(100% + var(--s-2));
+  right: 0;
+  width: min(22rem, calc(100vw - var(--s-6)));
+  margin: 0;
+  padding: var(--s-2);
+  list-style: none;
+  background: var(--surface-card);
+  color: var(--on-card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+}
+ul[role="listbox"] button {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  width: 100%;
+  min-height: var(--tap-lg);
+  border: 0;
+  background: transparent;
+  color: var(--on-card);
+  font: inherit;
+  text-align: left;
+}

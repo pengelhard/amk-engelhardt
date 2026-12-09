@@ -6,7 +6,7 @@
   "unterkategorie": "Planenanhänger",
   "mieten": true,
   "kaufen": true,
-  "status": "ausgeblendet",
+  "status": "demnaechst",
   "einzelstueck": false,
   "preis": null,
   "kurzbeschreibung": "Anhänger mit Plane über der Ladefläche.",
@@ -57,6 +57,7 @@
     "modi": [
       "kauf",
       "miete"
-    ]
+    ],
+    "status": "demnaechst"
   }
 }

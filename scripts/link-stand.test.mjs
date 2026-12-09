@@ -10,11 +10,9 @@ const STALE = new Set([
   "absperrung",
   "verkehrssicherung",
   "anhaenger",
-  "mieten/bauzaun",
   "mieten/absperrung",
   "mieten/verkehrssicherung",
   "mieten/mietpark",
-  "kaufen/anhaenger",
   "kaufen/anhaenger/fahrzeugtransporter",
   "kaufen/anhaenger/hochlader",
   "kaufen/anhaenger/kofferanhaenger",
@@ -135,7 +133,7 @@ test("Neuheiten nutzen dieselben Katalogprodukte", () => {
   const bySlug = Object.fromEntries(entries.map((entry) => [entry.slug, entry]));
   assert.equal(bySlug["bauzaun-10075"].art, "miete");
   assert.equal(bySlug["bauzaun-10075"].badge, "VDE-zertifiziert");
-  assert.equal(bySlug["fahrzeugtransporter"].art, "kauf");
+  assert.equal(bySlug["fahrzeugtransporter"].art, "beides");
   assert.equal(bySlug["plane-10012"].art, "beides");
   assert.equal(bySlug["schranke-10024-1"].art, "beides");
   assert.equal(bySlug["plane-10012"].badge, undefined);

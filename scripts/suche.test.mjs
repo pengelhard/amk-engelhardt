@@ -28,14 +28,14 @@ test("Mieten und Kaufen erscheinen nur, wenn der Artikel das anbietet", () => {
     const knopf = aktionen(eintrag);
     assert.equal(Boolean(knopf.miete), quelle.mieten === true, eintrag.slug);
     assert.equal(Boolean(knopf.kauf), quelle.kaufen === true, eintrag.slug);
-    if (knopf.miete) assert.match(knopf.miete, /^(?:mieten\/\?gruppe=|produkt\/[^/]+\/\?modus=miete$)/);
-    if (knopf.kauf) assert.match(knopf.kauf, /^(produkt\/|kaufen\/\?gruppe=)/);
+    if (knopf.miete) assert.match(knopf.miete, /^(?:mieten\/|produkt\/[^/]+\/\?modus=miete$)/);
+    if (knopf.kauf) assert.match(knopf.kauf, /^(produkt\/|kaufen\/)/);
   }
-  const nurKauf = aktionen({ mieten: false, kaufen: true, miete: "mieten/?gruppe=zaun", kauf: "produkt/x/" });
+  const nurKauf = aktionen({ mieten: false, kaufen: true, miete: "mieten/bauzaun/", kauf: "produkt/x/" });
   assert.equal(nurKauf.miete, "");
   assert.equal(nurKauf.kauf, "produkt/x/");
-  const nurMiete = aktionen({ mieten: true, kaufen: false, miete: "mieten/?gruppe=zaun", kauf: "produkt/x/" });
-  assert.equal(nurMiete.miete, "mieten/?gruppe=zaun");
+  const nurMiete = aktionen({ mieten: true, kaufen: false, miete: "mieten/bauzaun/", kauf: "produkt/x/" });
+  assert.equal(nurMiete.miete, "mieten/bauzaun/");
   assert.equal(nurMiete.kauf, "");
 });
 

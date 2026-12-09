@@ -17,6 +17,7 @@ export function falte(value) {
 const GRUPPE = {
   "Anhänger": "anhaenger",
   "Verkehrsabsicherung & Schilder": "verkehr",
+  "Bauzaun & Absperrgitter": "bauzaun",
 };
 
 const TEIL = {
@@ -27,7 +28,7 @@ const TEIL = {
   Zusatzzeichen: "zusatz",
   Absperrschranken: "schranken",
   Leitbaken: "baken",
-  Schilder: "schilderstand",
+  Schilder: "schilder",
 };
 
 function suchtext(produkt) {
@@ -53,12 +54,12 @@ function suchtext(produkt) {
 }
 
 function ziel(produkt) {
-  const gruppe = GRUPPE[produkt.kategorie] || "zaun";
+  const gruppe = GRUPPE[produkt.kategorie] || "bauzaun";
   const teil = gruppe === "verkehr" ? TEIL[produkt.unterkategorie] || "" : "";
-  const frage = `gruppe=${gruppe}${teil ? `&teil=${teil}` : ""}`;
+  const liste = teil ? `/${teil}` : "";
   return {
-    miete: produkt.seite === false ? `mieten/?${frage}` : `produkt/${produkt.slug}/?modus=miete`,
-    kauf: produkt.seite === false ? `kaufen/?${frage}` : `produkt/${produkt.slug}/`,
+    miete: produkt.seite === false ? `mieten/${gruppe}${liste}/` : `produkt/${produkt.slug}/?modus=miete`,
+    kauf: produkt.seite === false ? `kaufen/${gruppe}${liste}/` : `produkt/${produkt.slug}/`,
   };
 }
 

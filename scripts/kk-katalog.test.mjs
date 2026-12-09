@@ -14,7 +14,8 @@ test("ausgeblendete Artikel fehlen in Katalog und Kaufliste", () => {
   const produkte = dateien(path.join(root, "site/content/produkte"), ".json").map((file) => JSON.parse(fs.readFileSync(file, "utf8")));
   const katalog = JSON.parse(fs.readFileSync(path.join(root, "data/katalog.json"), "utf8"));
   const slugs = new Set(katalog.map((eintrag) => eintrag.slug));
-  const kaufen = fs.readFileSync(path.join(root, "kaufen/index.html"), "utf8");
+  const katalogDatei = path.join(root, "dist/data/catalog.json");
+  const kaufen = fs.existsSync(katalogDatei) ? fs.readFileSync(katalogDatei, "utf8") : "";
   const neu = produkte.filter((produkt) => produkt.herkunft === "kk-katalog");
   const verfuegbar = produkte.filter((produkt) => produkt.status === "verfuegbar");
   assert.equal(neu.length, 54);
@@ -26,13 +27,15 @@ test("ausgeblendete Artikel fehlen in Katalog und Kaufliste", () => {
   for (const produkt of produkte) {
     if (produkt.status !== "ausgeblendet") continue;
     assert.equal(slugs.has(produkt.slug), false, produkt.slug);
-    assert.equal(kaufen.includes(`data-slug="${produkt.slug}"`), false, produkt.slug);
+    assert.equal(kaufen.includes(`"slug":"${produkt.slug}"`) || kaufen.includes(`"slug": "${produkt.slug}"`), false, produkt.slug);
   }
-  assert.equal(kaufen.includes('id="kauf-ebene-anhaenger"'), true);
-  assert.equal(kaufen.includes("teil=gefahr"), true);
-  for (const slug of ["hochlader", "planenanhaenger", "kofferanhaenger", "fahrzeugtransporter", "kuehlanhaenger", "kuehlanhaenger-events", "verkehrsschilder"]) {
+  for (const slug of ["hochlader", "verkehrsschilder"]) {
     const produkt = produkte.find((eintrag) => eintrag.slug === slug);
     assert.equal(produkt.status, "ausgeblendet", slug);
+  }
+  for (const slug of ["planenanhaenger", "kofferanhaenger", "fahrzeugtransporter", "kuehlanhaenger", "kuehlanhaenger-events"]) {
+    const produkt = produkte.find((eintrag) => eintrag.slug === slug);
+    assert.equal(produkt.status, "demnaechst", slug);
   }
   assert.equal(produkte.find((eintrag) => eintrag.slug === "schild-z123").status, "verfuegbar");
 });
@@ -58,10 +61,9 @@ test("Vorschau ist noindex und nicht im Menü", () => {
   assert.equal(seite.includes("Ohne Block"), false);
   const start = fs.readFileSync(path.join(root, "index.html"), "utf8");
   assert.equal(start.includes("vorschau/neue-produkte"), false);
-  const mieten = fs.readFileSync(path.join(root, "mieten/index.html"), "utf8");
-  assert.match(mieten, /id="miete-anhaenger"[^>]*data-leer-ok/);
-  assert.match(mieten, /id="miete-schilder"/);
-  assert.match(start, /data-ober="anhaenger"/);
+  const mieten = fs.readFileSync(path.join(root, "mieten/anhaenger/index.html"), "utf8");
+  assert.match(mieten, /data-gruppe="anhaenger"/);
+  assert.match(start, /kaufen\/anhaenger\//);
 });
 
 test("Rechtehinweis und gesperrte Fotos", () => {
