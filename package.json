@@ -5,6 +5,7 @@
   "scripts": {
     "verify": "node scripts/verify.mjs",
     "produkte": "node scripts/generate-produkte.mjs",
+    "freigabe": "node scripts/freigabe-block.mjs",
     "kauf": "node --test --test-timeout 180000 scripts/kauf-verhalten.test.mjs"
   },
   "engines": {

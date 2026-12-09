@@ -35,6 +35,16 @@ test("Vorschau ist noindex und nicht im Menü", () => {
   const seite = fs.readFileSync(path.join(root, "vorschau/neue-produkte/index.html"), "utf8");
   assert.match(seite, /noindex,\s*nofollow/);
   assert.match(seite, /Neue Produkte/);
+  assert.match(seite, /Block 1 · Zaunzubehör, Kleinteile \(13\)/);
+  assert.match(seite, /Block 7 · Verkehrsabsicherung \(3\)/);
+  assert.match(seite, /Offen: Kategorie unklar, Name unbestätigt\. Nur Foto/);
+  assert.match(seite, /10050/);
+  assert.match(seite, /Foto folgt/);
+  assert.match(seite, /Text falsch: beschreibt Modell 10023/);
+  assert.match(seite, /10059 Transportständer/);
+  assert.equal(seite.includes("produkt/transportstaender-10059/"), false);
+  assert.equal(seite.includes("10077.0"), false);
+  assert.equal(seite.includes("Ohne Block"), false);
   const start = fs.readFileSync(path.join(root, "index.html"), "utf8");
   assert.equal(start.includes("vorschau/neue-produkte"), false);
   const mieten = fs.readFileSync(path.join(root, "mieten/index.html"), "utf8");
