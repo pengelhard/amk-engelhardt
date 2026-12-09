@@ -19,8 +19,10 @@ test("ausgeblendete Artikel fehlen in Katalog und Kaufliste", () => {
   const verfuegbar = produkte.filter((produkt) => produkt.status === "verfuegbar");
   assert.equal(neu.length, 54);
   assert.equal(neu.filter((produkt) => produkt.status === "ausgeblendet").length, 17);
-  assert.equal(verfuegbar.length, 105);
+  const zeichen = verfuegbar.filter((produkt) => produkt.layout === "schild");
   assert.equal(verfuegbar.filter((produkt) => produkt.liste === true).length, 105);
+  assert.equal(zeichen.length, 989);
+  assert.equal(zeichen.every((produkt) => produkt.liste === false && produkt.preis == null), true);
   for (const produkt of produkte) {
     if (produkt.status !== "ausgeblendet") continue;
     assert.equal(slugs.has(produkt.slug), false, produkt.slug);
@@ -28,10 +30,11 @@ test("ausgeblendete Artikel fehlen in Katalog und Kaufliste", () => {
   }
   assert.equal(kaufen.includes('id="kauf-ebene-anhaenger"'), true);
   assert.equal(kaufen.includes("teil=gefahr"), true);
-  for (const slug of ["hochlader", "planenanhaenger", "kofferanhaenger", "fahrzeugtransporter", "kuehlanhaenger", "kuehlanhaenger-events", "verkehrsschilder", "schild-z123"]) {
+  for (const slug of ["hochlader", "planenanhaenger", "kofferanhaenger", "fahrzeugtransporter", "kuehlanhaenger", "kuehlanhaenger-events", "verkehrsschilder"]) {
     const produkt = produkte.find((eintrag) => eintrag.slug === slug);
     assert.equal(produkt.status, "ausgeblendet", slug);
   }
+  assert.equal(produkte.find((eintrag) => eintrag.slug === "schild-z123").status, "verfuegbar");
 });
 
 test("Vorschau ist noindex und nicht im Menü", () => {

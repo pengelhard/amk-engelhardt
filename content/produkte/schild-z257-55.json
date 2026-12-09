@@ -1,0 +1,34 @@
+{
+  "artikelnummer": "Z 257-55",
+  "name": "Zeichen 257-55 – Verbot für Personenkraftwagen",
+  "slug": "schild-z257-55",
+  "kategorie": "Verkehrsabsicherung & Schilder",
+  "unterkategorie": "Vorschriftzeichen",
+  "mieten": true,
+  "kaufen": true,
+  "status": "verfuegbar",
+  "einzelstueck": false,
+  "preis": null,
+  "kurzbeschreibung": "Vorschriftzeichen",
+  "kurzmass": "",
+  "beschreibung": "Vorschriftzeichen nach der Straßenverkehrs-Ordnung. Verbot für Personenkraftwagen. Typisch an Baustellen und Absperrungen. Miete und Kauf auf Anfrage.",
+  "technische_daten": [],
+  "bilder": [
+    {
+      "pfad": "images/schilder/z257-55.svg",
+      "alt": "Zeichen 257-55 – Verbot für Personenkraftwagen",
+      "breite": 601,
+      "hoehe": 601
+    }
+  ],
+  "zubehoer": [],
+  "varianten": [],
+  "sortierung": 277055,
+  "quelle": "Wikimedia Commons, Zeichen 257-55 - Verbot für Personenkraftwagen, StVO 2017.svg. Amtliche Darstellung, gemeinfrei nach § 5 UrhG.",
+  "abschnitt": "Vorschriftzeichen",
+  "liste": false,
+  "seite": true,
+  "layout": "schild",
+  "bildzuschnitt": "keins",
+  "bestellslug": "schild:z257-55"
+}

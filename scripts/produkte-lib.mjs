@@ -30,6 +30,7 @@ export const UNTERKATEGORIE = {
   "Vorschriftzeichen": { kategorie: "Verkehrsabsicherung & Schilder", shop: "schilder", kat: "verkehrssicherung", zeichen: true },
   "Richtzeichen": { kategorie: "Verkehrsabsicherung & Schilder", shop: "schilder", kat: "verkehrssicherung", zeichen: true },
   "Verkehrseinrichtungen": { kategorie: "Verkehrsabsicherung & Schilder", shop: "schilder", kat: "verkehrssicherung", zeichen: true },
+  "Zusatzzeichen": { kategorie: "Verkehrsabsicherung & Schilder", shop: "schilder", kat: "verkehrssicherung", zeichen: true },
   "Hochlader": { kategorie: "Anhänger", shop: "anhaenger", kat: "anhaenger", art: "Hochlader", abschnitt: "Anhänger" },
   "Planenanhänger": { kategorie: "Anhänger", shop: "anhaenger", kat: "anhaenger", art: "Planenanhänger", abschnitt: "Anhänger" },
   "Kofferanhänger": { kategorie: "Anhänger", shop: "anhaenger", kat: "anhaenger", art: "Kofferanhänger", abschnitt: "Anhänger" },
@@ -218,7 +219,6 @@ function katalogAusUnterkategorie(produkt) {
 /** Katalogeintrag für data/katalog.json. Verkaufte und ausgeblendete Artikel fehlen. */
 export function katalogEintrag(produkt) {
   if (produkt.status !== "verfuegbar") return null;
-  if (!produkt.katalog && produkt.layout === "schild") return null;
   const basis = produkt.katalog ? structuredClone(produkt.katalog) : katalogAusUnterkategorie(produkt);
   if (!basis) return null;
   basis.slug = produkt.slug;
@@ -251,7 +251,6 @@ export function katalogEintrag(produkt) {
 export function katalogListe(produkte) {
   const liste = [];
   for (const produkt of produkte) {
-    if (produkt.layout === "schild" && !produkt.katalog) continue;
     const eintrag = katalogEintrag(produkt);
     if (eintrag) liste.push(eintrag);
   }

@@ -72,9 +72,9 @@ function meldungen(start, ...liste) {
   return pruefeAgentProdukte(liste, start);
 }
 
-test("alle 151 Produkte bestehen, fünf Schilder-Slugs bleiben Warnung", () => {
+test("alle Produkte bestehen, fünf Schilder-Slugs bleiben Warnung", () => {
   const produkte = ladeProdukte(root);
-  assert.equal(produkte.length, 151);
+  assert.equal(produkte.length, 1118);
   const { fehler, warnungen } = pruefeAgentProdukte(produkte, root);
   assert.deepEqual(fehler, []);
   assert.deepEqual(warnungen.map((zeile) => zeile.split(": ")[0]).sort(), ALTLAST);
@@ -83,7 +83,7 @@ test("alle 151 Produkte bestehen, fünf Schilder-Slugs bleiben Warnung", () => {
 test("Aufruf ohne Argumente endet bei Warnungen mit Code 0", () => {
   const lauf = spawnSync(process.execPath, ["scripts/pruefe-produkt.mjs"], { cwd: root, encoding: "utf8" });
   assert.equal(lauf.status, 0);
-  assert.match(lauf.stdout, /151 Dateien, 0 Fehler, 5 Warnungen/);
+  assert.match(lauf.stdout, /1118 Dateien, 0 Fehler, 5 Warnungen/);
   assert.equal(lauf.stderr, "");
 });
 

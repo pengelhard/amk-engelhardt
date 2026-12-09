@@ -1,0 +1,34 @@
+{
+  "artikelnummer": "Z 103-10",
+  "name": "Zeichen 103-10 – Kurve – links",
+  "slug": "schild-z103-10",
+  "kategorie": "Verkehrsabsicherung & Schilder",
+  "unterkategorie": "Gefahrzeichen",
+  "mieten": true,
+  "kaufen": true,
+  "status": "verfuegbar",
+  "einzelstueck": false,
+  "preis": null,
+  "kurzbeschreibung": "Gefahrzeichen",
+  "kurzmass": "",
+  "beschreibung": "Gefahrzeichen nach der Straßenverkehrs-Ordnung. Kurve – links. Typisch an Baustellen und Absperrungen. Miete und Kauf auf Anfrage.",
+  "technische_daten": [],
+  "bilder": [
+    {
+      "pfad": "images/schilder/z103-10.svg",
+      "alt": "Zeichen 103-10 – Kurve – links",
+      "breite": 847,
+      "hoehe": 744
+    }
+  ],
+  "zubehoer": [],
+  "varianten": [],
+  "sortierung": 123010,
+  "quelle": "Wikimedia Commons, Zeichen 103-10 - Kurve (links), StVO 1992.svg. Amtliche Darstellung, gemeinfrei nach § 5 UrhG.",
+  "abschnitt": "Gefahrzeichen",
+  "liste": false,
+  "seite": true,
+  "layout": "schild",
+  "bildzuschnitt": "keins",
+  "bestellslug": "schild:z103-10"
+}

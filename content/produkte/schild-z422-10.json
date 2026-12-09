@@ -1,0 +1,34 @@
+{
+  "artikelnummer": "Z 422-10",
+  "name": "Zeichen 422-10 – KFZ mit einer zulässigen Gesamtmasse über 3,5 t – hier links",
+  "slug": "schild-z422-10",
+  "kategorie": "Verkehrsabsicherung & Schilder",
+  "unterkategorie": "Richtzeichen",
+  "mieten": true,
+  "kaufen": true,
+  "status": "verfuegbar",
+  "einzelstueck": false,
+  "preis": null,
+  "kurzbeschreibung": "Richtzeichen",
+  "kurzmass": "",
+  "beschreibung": "Richtzeichen nach der Straßenverkehrs-Ordnung. KFZ mit einer zulässigen Gesamtmasse über 3,5 t – hier links. Typisch an Baustellen und Absperrungen. Miete und Kauf auf Anfrage.",
+  "technische_daten": [],
+  "bilder": [
+    {
+      "pfad": "images/schilder/z422-10.svg",
+      "alt": "Zeichen 422-10 – KFZ mit einer zulässigen Gesamtmasse über 3,5 t – hier links",
+      "breite": 669,
+      "hoehe": 1004
+    }
+  ],
+  "zubehoer": [],
+  "varianten": [],
+  "sortierung": 442010,
+  "quelle": "Wikimedia Commons, Zeichen 422-10 - Wegweiser für bestimmte Verkehrsarten „KFZ mit einer zulässigen Gesamtmasse über 3,5 t“ - hier links; StVO 2013.svg. Amtliche Darstellung, gemeinfrei nach § 5 UrhG.",
+  "abschnitt": "Richtzeichen",
+  "liste": false,
+  "seite": true,
+  "layout": "schild",
+  "bildzuschnitt": "keins",
+  "bestellslug": "schild:z422-10"
+}

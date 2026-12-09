@@ -1,0 +1,34 @@
+{
+  "artikelnummer": "ZZ 1031-52",
+  "name": "Zusatzzeichen 1031-52 – Freistellung vom Verkehrsverbot nach § 40 Abs",
+  "slug": "schild-zz1031-52",
+  "kategorie": "Verkehrsabsicherung & Schilder",
+  "unterkategorie": "Zusatzzeichen",
+  "mieten": true,
+  "kaufen": true,
+  "status": "verfuegbar",
+  "einzelstueck": false,
+  "preis": null,
+  "kurzbeschreibung": "Zusatzzeichen",
+  "kurzmass": "",
+  "beschreibung": "Zusatzzeichen nach der Straßenverkehrs-Ordnung. Freistellung vom Verkehrsverbot nach § 40 Abs. 1 des Bundes-Immissionsschutzgesetzes – grüne Plakette; vor 29. Mai 2017 Zusatzzeichen 1031-51. Typisch an Baustellen und Absperrungen. Miete und Kauf auf Anfrage.",
+  "technische_daten": [],
+  "bilder": [
+    {
+      "pfad": "images/schilder/zz1031-52.svg",
+      "alt": "Zusatzzeichen 1031-52 – Freistellung vom Verkehrsverbot nach § 40 Abs",
+      "breite": 600,
+      "hoehe": 450
+    }
+  ],
+  "zubehoer": [],
+  "varianten": [],
+  "sortierung": 1051052,
+  "quelle": "Wikimedia Commons, Zusatzzeichen 1031-52 - Freistellung vom Verkehrsverbot nach § 40 Abs. 1 BlmSchG – grüne Plakette, StVO 2017.svg. Amtliche Darstellung, gemeinfrei nach § 5 UrhG.",
+  "abschnitt": "Zusatzzeichen",
+  "liste": false,
+  "seite": true,
+  "layout": "schild",
+  "bildzuschnitt": "keins",
+  "bestellslug": "schild:zz1031-52"
+}

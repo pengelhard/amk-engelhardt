@@ -1,0 +1,34 @@
+{
+  "artikelnummer": "Z 112",
+  "name": "Zeichen 112 – Unebene Fahrbahn",
+  "slug": "schild-z112",
+  "kategorie": "Verkehrsabsicherung & Schilder",
+  "unterkategorie": "Gefahrzeichen",
+  "mieten": true,
+  "kaufen": true,
+  "status": "verfuegbar",
+  "einzelstueck": false,
+  "preis": null,
+  "kurzbeschreibung": "Gefahrzeichen",
+  "kurzmass": "",
+  "beschreibung": "Gefahrzeichen nach der Straßenverkehrs-Ordnung. Unebene Fahrbahn. Typisch an Baustellen und Absperrungen. Miete und Kauf auf Anfrage.",
+  "technische_daten": [],
+  "bilder": [
+    {
+      "pfad": "images/schilder/z112.svg",
+      "alt": "Zeichen 112 – Unebene Fahrbahn",
+      "breite": 847,
+      "hoehe": 744
+    }
+  ],
+  "zubehoer": [],
+  "varianten": [],
+  "sortierung": 132000,
+  "quelle": "Wikimedia Commons, Zeichen 112 – Unebene Fahrbahn, StVO 1970.svg. Amtliche Darstellung, gemeinfrei nach § 5 UrhG.",
+  "abschnitt": "Gefahrzeichen",
+  "liste": false,
+  "seite": true,
+  "layout": "schild",
+  "bildzuschnitt": "keins",
+  "bestellslug": "schild:z112"
+}

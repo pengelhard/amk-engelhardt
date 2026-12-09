@@ -1,0 +1,34 @@
+{
+  "artikelnummer": "Z 422-26",
+  "name": "Zeichen 422-26 – Radverkehr – hier rechts",
+  "slug": "schild-z422-26",
+  "kategorie": "Verkehrsabsicherung & Schilder",
+  "unterkategorie": "Richtzeichen",
+  "mieten": true,
+  "kaufen": true,
+  "status": "verfuegbar",
+  "einzelstueck": false,
+  "preis": null,
+  "kurzbeschreibung": "Richtzeichen",
+  "kurzmass": "",
+  "beschreibung": "Richtzeichen nach der Straßenverkehrs-Ordnung. Radverkehr – hier rechts. Typisch an Baustellen und Absperrungen. Miete und Kauf auf Anfrage.",
+  "technische_daten": [],
+  "bilder": [
+    {
+      "pfad": "images/schilder/z422-26.svg",
+      "alt": "Zeichen 422-26 – Radverkehr – hier rechts",
+      "breite": 669,
+      "hoehe": 1004
+    }
+  ],
+  "zubehoer": [],
+  "varianten": [],
+  "sortierung": 442026,
+  "quelle": "Wikimedia Commons, Zeichen 422-26 - Wegweiser für bestimmte Verkehrsarten „Radverkehr“ − hier rechts; StVO 2017.svg. Amtliche Darstellung, gemeinfrei nach § 5 UrhG.",
+  "abschnitt": "Richtzeichen",
+  "liste": false,
+  "seite": true,
+  "layout": "schild",
+  "bildzuschnitt": "keins",
+  "bestellslug": "schild:z422-26"
+}

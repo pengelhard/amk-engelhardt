@@ -1,0 +1,34 @@
+{
+  "artikelnummer": "Z 327",
+  "name": "Zeichen 327 – Tunnel",
+  "slug": "schild-z327",
+  "kategorie": "Verkehrsabsicherung & Schilder",
+  "unterkategorie": "Richtzeichen",
+  "mieten": true,
+  "kaufen": true,
+  "status": "verfuegbar",
+  "einzelstueck": false,
+  "preis": null,
+  "kurzbeschreibung": "Richtzeichen",
+  "kurzmass": "",
+  "beschreibung": "Richtzeichen nach der Straßenverkehrs-Ordnung. Tunnel. Typisch an Baustellen und Absperrungen. Miete und Kauf auf Anfrage.",
+  "technische_daten": [],
+  "bilder": [
+    {
+      "pfad": "images/schilder/z327.svg",
+      "alt": "Zeichen 327 – Tunnel",
+      "breite": 601,
+      "hoehe": 601
+    }
+  ],
+  "zubehoer": [],
+  "varianten": [],
+  "sortierung": 347000,
+  "quelle": "Wikimedia Commons, Zeichen 327 - Tunnel, StVO 2017.svg. Amtliche Darstellung, gemeinfrei nach § 5 UrhG.",
+  "abschnitt": "Richtzeichen",
+  "liste": false,
+  "seite": true,
+  "layout": "schild",
+  "bildzuschnitt": "keins",
+  "bestellslug": "schild:z327"
+}

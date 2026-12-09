@@ -1,0 +1,34 @@
+{
+  "artikelnummer": "ZZ 1000-31",
+  "name": "Zusatzzeichen 1000-31 – Beide Richtungen, zwei gegengerichtete senkrechte Pfeile",
+  "slug": "schild-zz1000-31",
+  "kategorie": "Verkehrsabsicherung & Schilder",
+  "unterkategorie": "Zusatzzeichen",
+  "mieten": true,
+  "kaufen": true,
+  "status": "verfuegbar",
+  "einzelstueck": false,
+  "preis": null,
+  "kurzbeschreibung": "Zusatzzeichen",
+  "kurzmass": "",
+  "beschreibung": "Zusatzzeichen nach der Straßenverkehrs-Ordnung. Beide Richtungen, zwei gegengerichtete senkrechte Pfeile. Typisch an Baustellen und Absperrungen. Miete und Kauf auf Anfrage.",
+  "technische_daten": [],
+  "bilder": [
+    {
+      "pfad": "images/schilder/zz1000-31.svg",
+      "alt": "Zusatzzeichen 1000-31 – Beide Richtungen, zwei gegengerichtete senkrechte Pfeile",
+      "breite": 600,
+      "hoehe": 330
+    }
+  ],
+  "zubehoer": [],
+  "varianten": [],
+  "sortierung": 1020031,
+  "quelle": "Wikimedia Commons, Zusatzzeichen 1000-31 - beide Richtungen, zwei gegengerichtete senkrechte Pfeile, StVO 1992.svg. Amtliche Darstellung, gemeinfrei nach § 5 UrhG.",
+  "abschnitt": "Zusatzzeichen",
+  "liste": false,
+  "seite": true,
+  "layout": "schild",
+  "bildzuschnitt": "keins",
+  "bestellslug": "schild:zz1000-31"
+}
