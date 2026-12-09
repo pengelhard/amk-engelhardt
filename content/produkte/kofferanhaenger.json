@@ -1,0 +1,62 @@
+{
+  "artikelnummer": "",
+  "name": "Kofferanhänger",
+  "slug": "kofferanhaenger",
+  "kategorie": "Anhänger",
+  "unterkategorie": "Kofferanhänger",
+  "mieten": true,
+  "kaufen": true,
+  "status": "ausgeblendet",
+  "einzelstueck": false,
+  "preis": null,
+  "kurzbeschreibung": "Geschlossener Kofferanhänger.",
+  "kurzmass": "",
+  "beschreibung": "",
+  "technische_daten": [],
+  "bilder": [
+    {
+      "pfad": "images/kofferanhaenger.webp",
+      "alt": "Geschlossener Kofferanhänger",
+      "breite": 800,
+      "hoehe": 534
+    }
+  ],
+  "zubehoer": [],
+  "varianten": [],
+  "sortierung": 71,
+  "quelle": "",
+  "abschnitt": "Anhänger",
+  "liste": true,
+  "seite": true,
+  "layout": "standard",
+  "bildzuschnitt": "einzeln",
+  "katalog": {
+    "slug": "kofferanhaenger",
+    "name": "Kofferanhänger",
+    "kat": "anhaenger",
+    "gruppe": "Anhänger",
+    "lead": "Geschlossener Kofferanhänger.",
+    "bild": "images/kofferanhaenger.webp",
+    "bildSmall": "",
+    "width": 800,
+    "height": 534,
+    "alt": "Geschlossener Kofferanhänger",
+    "kicker": "",
+    "specs": [],
+    "quelle": "",
+    "seite": "",
+    "code": "",
+    "preis": null,
+    "bestand": null,
+    "shop": "anhaenger",
+    "attr": {
+      "art": "Kofferanhänger"
+    },
+    "text": [],
+    "pdf": null,
+    "modi": [
+      "kauf",
+      "miete"
+    ]
+  }
+}

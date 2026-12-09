@@ -1,0 +1,62 @@
+{
+  "artikelnummer": "",
+  "name": "Fahrzeugtransporter",
+  "slug": "fahrzeugtransporter",
+  "kategorie": "Anhänger",
+  "unterkategorie": "Fahrzeugtransporter",
+  "mieten": true,
+  "kaufen": true,
+  "status": "ausgeblendet",
+  "einzelstueck": false,
+  "preis": null,
+  "kurzbeschreibung": "Transporter, wenn ein Fahrzeug auf der Ladefläche steht.",
+  "kurzmass": "",
+  "beschreibung": "",
+  "technische_daten": [],
+  "bilder": [
+    {
+      "pfad": "images/fahrzeugtransporter.webp",
+      "alt": "Kippbarer Autotransporter mit einem Pkw auf der Ladefläche",
+      "breite": 800,
+      "hoehe": 534
+    }
+  ],
+  "zubehoer": [],
+  "varianten": [],
+  "sortierung": 72,
+  "quelle": "",
+  "abschnitt": "Anhänger",
+  "liste": true,
+  "seite": true,
+  "layout": "standard",
+  "bildzuschnitt": "einzeln",
+  "katalog": {
+    "slug": "fahrzeugtransporter",
+    "name": "Fahrzeugtransporter",
+    "kat": "anhaenger",
+    "gruppe": "Anhänger",
+    "lead": "Transporter, wenn ein Fahrzeug auf der Ladefläche steht.",
+    "bild": "images/fahrzeugtransporter.webp",
+    "bildSmall": "",
+    "width": 800,
+    "height": 534,
+    "alt": "Kippbarer Autotransporter mit einem Pkw auf der Ladefläche",
+    "kicker": "",
+    "specs": [],
+    "quelle": "",
+    "seite": "",
+    "code": "",
+    "preis": null,
+    "bestand": null,
+    "shop": "anhaenger",
+    "attr": {
+      "art": "Fahrzeugtransporter"
+    },
+    "text": [],
+    "pdf": null,
+    "modi": [
+      "kauf",
+      "miete"
+    ]
+  }
+}

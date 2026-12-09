@@ -50,6 +50,7 @@
         <nav class="kauf-einstieg" id="kauf-gruppen" aria-label="Hauptgruppen">
           <a class="kauf-karte kachel kachel--ober" href="?gruppe=zaun" data-gruppe="zaun" data-ober="zaun" aria-expanded="false" aria-controls="kauf-ebene"><strong>Bauzaun &amp; Absperrgitter</strong></a>
           <a class="kauf-karte kachel kachel--ober" href="?gruppe=verkehr" data-gruppe="verkehr" data-ober="verkehr" aria-expanded="false" aria-controls="kauf-ebene-verkehr"><strong>Verkehrsabsicherung &amp; Schilder</strong></a>
+          <a class="kauf-karte kachel kachel--ober" href="?gruppe=anhaenger" data-gruppe="anhaenger" data-ober="anhaenger" aria-expanded="false" aria-controls="kauf-ebene-anhaenger"><strong>Anhänger</strong></a>
         </nav>
         <script src="../js/ober-kacheln.js?v=au"></script>
         <nav class="kauf-einstieg kauf-ebene" id="kauf-ebene" data-fuer="zaun" aria-label="Kategorien" hidden>
@@ -65,6 +66,17 @@
         <nav class="kauf-einstieg kauf-ebene" id="kauf-ebene-verkehr" data-fuer="verkehr" aria-label="Kategorien" hidden>
               <a class="kauf-karte kachel kachel--unter" href="?gruppe=verkehr&amp;teil=schranken" data-teil="schranken"><img src="../images/schranke-folie-ra1.webp" width="610" height="420" alt="" decoding="async"><strong>Absperr&shy;schranken</strong></a>
               <a class="kauf-karte kachel kachel--unter kauf-foto-hoch" href="?gruppe=verkehr&amp;teil=baken" data-teil="baken"><img src="../images/leitbake-hell.webp" width="429" height="1024" alt="" decoding="async"><strong>Leitbaken</strong></a>
+              <a class="kauf-karte kachel kachel--unter kauf-piktogramm" href="?gruppe=verkehr&amp;teil=gefahr" data-teil="gefahr"><img src="../images/schilder/z123.svg" width="96" height="96" alt="" decoding="async"><strong>Gefahr&shy;zeichen</strong></a>
+              <a class="kauf-karte kachel kachel--unter kauf-piktogramm" href="?gruppe=verkehr&amp;teil=vorschrift" data-teil="vorschrift"><img src="../images/schilder/z250.svg" width="96" height="96" alt="" decoding="async"><strong>Vorschrift&shy;zeichen</strong></a>
+              <a class="kauf-karte kachel kachel--unter kauf-piktogramm" href="?gruppe=verkehr&amp;teil=richt" data-teil="richt"><img src="../images/schilder/z454.svg" width="96" height="96" alt="" decoding="async"><strong>Richt&shy;zeichen</strong></a>
+              <a class="kauf-karte kachel kachel--unter kauf-piktogramm" href="?gruppe=verkehr&amp;teil=einrichtung" data-teil="einrichtung"><img src="../images/schilder/z600.svg" width="96" height="96" alt="" decoding="async"><strong>Verkehrs&shy;einrichtungen</strong></a>
+        </nav>
+        <nav class="kauf-einstieg kauf-ebene" id="kauf-ebene-anhaenger" data-fuer="anhaenger" aria-label="Kategorien" hidden>
+              <a class="kauf-karte kachel kachel--unter" href="?gruppe=anhaenger&amp;teil=hochlader" data-teil="hochlader"><img src="../images/anhaenger-offen.webp" width="720" height="481" alt="" decoding="async"><strong>Hochlader</strong></a>
+              <a class="kauf-karte kachel kachel--unter" href="?gruppe=anhaenger&amp;teil=plane" data-teil="plane"><img src="../images/anhaenger-plane.webp" width="2440" height="1580" alt="" decoding="async"><strong>Planen&shy;anhänger</strong></a>
+              <a class="kauf-karte kachel kachel--unter" href="?gruppe=anhaenger&amp;teil=koffer" data-teil="koffer"><img src="../images/kofferanhaenger.webp" width="800" height="534" alt="" decoding="async"><strong>Koffer&shy;anhänger</strong></a>
+              <a class="kauf-karte kachel kachel--unter" href="?gruppe=anhaenger&amp;teil=transporter" data-teil="transporter"><img src="../images/fahrzeugtransporter.webp" width="800" height="534" alt="" decoding="async"><strong>Fahrzeug&shy;transporter</strong></a>
+              <a class="kauf-karte kachel kachel--unter" href="?gruppe=anhaenger&amp;teil=kuehl" data-teil="kuehl"><img src="../images/kuehlanhaenger-13.webp" width="540" height="405" alt="" decoding="async"><strong>Kühl&shy;anhänger</strong></a>
         </nav>
         </div>
         <nav id="kauf-schrift" class="kauf-schrift is-weg" aria-label="Hauptgruppen" aria-hidden="true">
@@ -72,6 +84,7 @@
             <div class="kauf-einstieg">
               <a class="kauf-karte kachel kachel--ober" href="?gruppe=zaun" data-gruppe="zaun" aria-expanded="false" aria-controls="kauf-ebene" tabindex="-1"><strong>Bauzaun &amp; Absperrgitter</strong></a>
               <a class="kauf-karte kachel kachel--ober" href="?gruppe=verkehr" data-gruppe="verkehr" aria-expanded="false" aria-controls="kauf-ebene-verkehr" tabindex="-1"><strong>Verkehrsabsicherung &amp; Schilder</strong></a>
+              <a class="kauf-karte kachel kachel--ober" href="?gruppe=anhaenger" data-gruppe="anhaenger" aria-expanded="false" aria-controls="kauf-ebene-anhaenger" tabindex="-1"><strong>Anhänger</strong></a>
             </div>
           </div>
         </nav>
@@ -100,7 +113,14 @@
               <div id="kauf-stapel-verkehr" data-gruppe-stapel="verkehr" hidden>
                 <div data-auswahl data-vorgang="kauf" data-gruppe="absperrung" data-gleiche-kachel data-stapel data-root="../" data-ohne-pills data-ohne-leiste data-leer-ok></div>
               </div>
+              <div id="kauf-stapel-anhaenger" data-gruppe-stapel="anhaenger" hidden>
+                <div data-auswahl data-vorgang="kauf" data-gruppe="anhaenger" data-gleiche-kachel data-stapel data-root="../" data-ohne-pills data-ohne-leiste data-leer-ok></div>
+              </div>
             </div>
+            <form class="schilder" id="schilder-bereich" data-schilder data-stapel data-vorgang="kauf" data-leer-ok data-ohne-pills hidden>
+              <div class="schild-liste" data-schild-liste></div>
+              <div class="field"><label for="hinweis-schilder">Größe, Folie, Ständer</label><textarea id="hinweis-schilder" name="hinweis"></textarea></div>
+            </form>
             <div id="kauf-liste" class="tiles"></div>
             </div>
             <aside class="konfig-summary beispiel-korb is-leer" id="kauf-verkehr-summe" hidden aria-live="polite">

@@ -1,0 +1,34 @@
+{
+  "artikelnummer": "Z 123",
+  "name": "Z 123 Arbeitsstelle",
+  "slug": "schild-z123",
+  "kategorie": "Verkehrsabsicherung & Schilder",
+  "unterkategorie": "Gefahrzeichen",
+  "mieten": true,
+  "kaufen": true,
+  "status": "ausgeblendet",
+  "einzelstueck": false,
+  "preis": null,
+  "kurzbeschreibung": "Gefahrzeichen",
+  "kurzmass": "",
+  "beschreibung": "",
+  "technische_daten": [],
+  "bilder": [
+    {
+      "pfad": "images/schilder/z123.svg",
+      "alt": "Z 123 Arbeitsstelle",
+      "breite": 200,
+      "hoehe": 200
+    }
+  ],
+  "zubehoer": [],
+  "varianten": [],
+  "sortierung": 10003,
+  "quelle": "",
+  "abschnitt": "",
+  "liste": false,
+  "seite": true,
+  "layout": "schild",
+  "bildzuschnitt": "keins",
+  "bestellslug": "schild:z123"
+}

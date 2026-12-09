@@ -116,7 +116,7 @@ test("Inhaltsseiten verlinken keine alten Zwischenseiten", () => {
 test("Neuheiten nutzen dieselben Katalogprodukte", () => {
   const entries = JSON.parse(fs.readFileSync(path.join(root, "data/aktuelles.json"), "utf8"));
   const slugs = entries.filter((entry) => entry.sichtbar !== false).map((entry) => entry.slug);
-  assert.deepEqual(slugs, ["bauzaun-10075", "plane-10012", "schranke-10024-1"]);
+  assert.deepEqual(slugs, ["bauzaun-10075", "plane-10012", "schranke-10024-1", "fahrzeugtransporter"]);
   const katalog = JSON.parse(fs.readFileSync(path.join(root, "data/katalog.json"), "utf8"));
   const mietbar = new Set(katalog.filter((item) => Array.isArray(item.modi) && item.modi.includes("miete")).map((item) => item.slug));
   for (const entry of entries) {
@@ -137,6 +137,7 @@ test("Neuheiten nutzen dieselben Katalogprodukte", () => {
   const bySlug = Object.fromEntries(entries.map((entry) => [entry.slug, entry]));
   assert.equal(bySlug["bauzaun-10075"].art, "miete");
   assert.equal(bySlug["bauzaun-10075"].badge, "VDE-zertifiziert");
+  assert.equal(bySlug["fahrzeugtransporter"].art, "kauf");
   assert.equal(bySlug["plane-10012"].art, "beides");
   assert.equal(bySlug["schranke-10024-1"].art, "beides");
   assert.equal(bySlug["plane-10012"].badge, undefined);

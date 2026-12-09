@@ -1,6 +1,30 @@
 (function () {
-  /* Schilderliste. Die Verkehrszeichen sind nicht von KK Service und liegen nicht mehr im Repo. */
-  var ZEICHEN = [];
+  /* Schilderliste. Die Kauf-Kachel kommt über die gemeinsame Typ-Karte.
+     Dateien und Lizenz: images/schilder/CREDITS.md */
+  var ZEICHEN = [
+    { id: "z123", nr: "Z 123", name: "Arbeitsstelle", art: "gefahr", bild: "images/schilder/z123.svg" },
+    { id: "z120", nr: "Z 120", name: "Verengte Fahrbahn", art: "gefahr", bild: "images/schilder/z120.svg" },
+    { id: "z121-10", nr: "Z 121-10", name: "Einseitig verengte Fahrbahn, rechts", art: "gefahr", bild: "images/schilder/z121-10.svg" },
+    { id: "z121-20", nr: "Z 121-20", name: "Einseitig verengte Fahrbahn, links", art: "gefahr", bild: "images/schilder/z121-20.svg" },
+    { id: "z208", nr: "Z 208", name: "Dem Gegenverkehr Vorrang gewähren", art: "quadrat", bild: "images/schilder/z208.svg" },
+    { id: "z308", nr: "Z 308", name: "Vorrang vor dem Gegenverkehr", art: "quadrat", bild: "images/schilder/z308.svg" },
+    { id: "z222", nr: "Z 222", name: "Rechts vorbei", art: "gebot", bild: "images/schilder/z222.svg" },
+    { id: "z250", nr: "Z 250", name: "Verbot für Fahrzeuge aller Art", art: "verbot", bild: "images/schilder/z250.svg" },
+    { id: "z255", nr: "Z 255", name: "Verbot für Krafträder", art: "verbot", bild: "images/schilder/z255.svg" },
+    { id: "z267", nr: "Z 267", name: "Verbot der Einfahrt", art: "verbot", bild: "images/schilder/z267.svg" },
+    { id: "z274-30", nr: "Z 274-30", name: "Zulässige Höchstgeschwindigkeit 30", art: "verbot", bild: "images/schilder/z274-30.svg" },
+    { id: "z274-50", nr: "Z 274-50", name: "Zulässige Höchstgeschwindigkeit 50", art: "verbot", bild: "images/schilder/z274-50.svg" },
+    { id: "z274-70", nr: "Z 274-70", name: "Zulässige Höchstgeschwindigkeit 70", art: "verbot", bild: "images/schilder/z274-70.svg" },
+    { id: "z276", nr: "Z 276", name: "Überholverbot", art: "verbot", bild: "images/schilder/z276.svg" },
+    { id: "z283", nr: "Z 283", name: "Absolutes Haltverbot", art: "halt", bild: "images/schilder/z283.svg" },
+    { id: "z286", nr: "Z 286", name: "Eingeschränktes Haltverbot", art: "halt", bild: "images/schilder/z286.svg" },
+    { id: "z259", nr: "Z 259", name: "Verbot für Fußgänger", art: "verbot", bild: "images/schilder/z259.svg" },
+    { id: "z454", nr: "Z 454-20", name: "Umleitungswegweiser", art: "umleitung", bild: "images/schilder/z454.svg" },
+    { id: "z455", nr: "Z 455.1", name: "Ankündigung der Umleitung", art: "umleitung", bild: "images/schilder/z455.svg" },
+    { id: "z457", nr: "Z 457.1", name: "Umleitungsankündigung", art: "umleitung", bild: "images/schilder/z457.svg" },
+    { id: "z600", nr: "Z 600-30", name: "Absperrschranke", art: "einrichtung", bild: "images/schilder/z600.svg" },
+    { id: "z605", nr: "Z 605-10", name: "Leitbake", art: "einrichtung", bild: "images/schilder/z605.svg" }
+  ];
 
   var TEILE = [
     { id: "gefahr", label: "Gefahrzeichen", art: { gefahr: 1 } },

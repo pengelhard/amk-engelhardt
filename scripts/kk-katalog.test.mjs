@@ -26,8 +26,12 @@ test("ausgeblendete Artikel fehlen in Katalog und Kaufliste", () => {
     assert.equal(slugs.has(produkt.slug), false, produkt.slug);
     assert.equal(kaufen.includes(`data-slug="${produkt.slug}"`), false, produkt.slug);
   }
-  assert.equal(kaufen.includes('id="anhaenger"'), false);
-  assert.equal(kaufen.includes("Demnächst"), false);
+  assert.equal(kaufen.includes('id="kauf-ebene-anhaenger"'), true);
+  assert.equal(kaufen.includes("teil=gefahr"), true);
+  for (const slug of ["hochlader", "planenanhaenger", "kofferanhaenger", "fahrzeugtransporter", "kuehlanhaenger", "kuehlanhaenger-events", "verkehrsschilder", "schild-z123"]) {
+    const produkt = produkte.find((eintrag) => eintrag.slug === slug);
+    assert.equal(produkt.status, "ausgeblendet", slug);
+  }
 });
 
 test("Vorschau ist noindex und nicht im Menü", () => {
@@ -52,7 +56,9 @@ test("Vorschau ist noindex und nicht im Menü", () => {
   const start = fs.readFileSync(path.join(root, "index.html"), "utf8");
   assert.equal(start.includes("vorschau/neue-produkte"), false);
   const mieten = fs.readFileSync(path.join(root, "mieten/index.html"), "utf8");
-  assert.equal(mieten.includes('id="miete-anhaenger"'), false);
+  assert.match(mieten, /id="miete-anhaenger"[^>]*data-leer-ok/);
+  assert.match(mieten, /id="miete-schilder"/);
+  assert.match(start, /data-ober="anhaenger"/);
 });
 
 test("Rechtehinweis und gesperrte Fotos", () => {
