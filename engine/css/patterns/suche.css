@@ -1,0 +1,36 @@
+.suche-welt.ist-miete {
+  background: var(--mode-1-bg);
+  color: var(--mode-1-fg);
+}
+
+.suche-welt.ist-kauf {
+  background: var(--mode-2-bg);
+  color: var(--mode-2-fg);
+}
+
+.suche-feld-ort .kopf-suche-feld,
+.suche-feld-ort .kopf-suche-feld:not([hidden]) {
+  position: relative;
+  top: auto;
+  left: auto;
+  right: auto;
+  z-index: auto;
+  display: block;
+  width: 100%;
+  max-width: none;
+  margin: 0 0 var(--s-4);
+  background: transparent;
+  color: var(--on-page);
+}
+
+.suche-feld-ort .kopf-suche-feld input {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.suche-leer {
+  margin: var(--s-5) 0;
+  color: var(--on-page);
+}
+
+.suche-leer a { font-weight: 700; }

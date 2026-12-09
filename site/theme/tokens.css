@@ -1,0 +1,81 @@
+/* Einzige Datei mit Farbwerten. Paare prüft der Build auf WCAG AA. */
+:root {
+  --c-ink: #1a1a18;
+  --c-paper: #f3f1eb;
+  --c-card: #fffdf8;
+  --c-white: #ffffff;
+  --c-brand-green: #76b729;
+  --c-forest: #1f4d3a;
+  --c-forest-deep: #12281e;
+  --c-signal-yellow: #f5b400;
+  --c-anthracite: #2e3236;
+  --c-barrier-red: #8e1b1b;
+  --c-line: #d9d4c8;
+  --c-muted: #5c584f;
+
+  /* pair: --surface-page --on-page text */
+  --surface-page: var(--c-paper);
+  --on-page: var(--c-ink);
+  /* pair: --surface-card --on-card text */
+  --surface-card: var(--c-card);
+  --on-card: var(--c-ink);
+  /* pair: --surface-inverse --on-inverse text */
+  --surface-inverse: var(--c-forest);
+  --on-inverse: var(--c-white);
+  /* pair: --surface-brand --on-brand text */
+  --surface-brand: var(--c-brand-green);
+  --on-brand: var(--c-ink);
+  /* pair: --action-primary-bg --action-primary-fg text */
+  --action-primary-bg: var(--c-brand-green);
+  --action-primary-fg: var(--c-ink);
+  --action-secondary-fg: var(--c-ink);
+  /* pair: --surface-page --muted text */
+  --muted: var(--c-muted);
+  /* pair: --danger --on-danger text */
+  --danger: var(--c-barrier-red);
+  --on-danger: var(--c-white);
+  /* pair: --mode-1-bg --mode-1-fg text */
+  --mode-1-bg: var(--c-signal-yellow);
+  --mode-1-fg: var(--c-ink);
+  /* pair: --mode-2-bg --mode-2-fg text */
+  --mode-2-bg: var(--c-anthracite);
+  --mode-2-fg: var(--c-white);
+  --mode-1-accent: var(--c-anthracite);
+  --mode-2-accent: var(--c-signal-yellow);
+  --border: var(--c-line);
+  --focus-ring: var(--c-ink);
+
+  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-text: "IBM Plex Sans", "Segoe UI", sans-serif;
+  --fs-1: 0.75rem;
+  --fs-2: 0.875rem;
+  --fs-3: 1rem;
+  --fs-4: 1.25rem;
+  --fs-5: 1.5rem;
+  --fs-6: 2rem;
+  --fs-display: clamp(2rem, 6vw, 3.25rem);
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --tap: 44px;
+  --tap-lg: 48px;
+  --r-sm: 4px;
+  --r-md: 8px;
+  --r-lg: 16px;
+  --r-pill: 999px;
+  --z-sticky: 20;
+  --z-header: 30;
+  --z-sheet: 40;
+  --z-overlay: 50;
+  --z-toast: 60;
+  --dur-fast: 120ms;
+  --dur: 200ms;
+  --ease: ease;
+  --h-header: 72px;
+  --h-bar-compact: 48px;
+  --h-tabbar: 49px;
+}

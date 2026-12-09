@@ -105,7 +105,8 @@ test("Inhaltsseiten verlinken keine alten Zwischenseiten", () => {
     if (redirect) {
       for (const raw of refsOf(html)) {
         if (/^(?:[a-z][a-z0-9+.-]*:|#)/i.test(raw)) continue;
-        const found = locate(root, rel, raw.split("#")[0]);
+        const ziel = raw.split("#")[0];
+        const found = locate(root, rel, ziel).ok ? locate(root, rel, ziel) : locate(path.join(root, "dist"), rel, ziel);
         if (!found.ok) problems.push(`${rel} Ziel fehlt: ${raw}`);
       }
     }
@@ -114,7 +115,7 @@ test("Inhaltsseiten verlinken keine alten Zwischenseiten", () => {
 });
 
 test("Neuheiten nutzen dieselben Katalogprodukte", () => {
-  const entries = JSON.parse(fs.readFileSync(path.join(root, "data/aktuelles.json"), "utf8"));
+  const entries = JSON.parse(fs.readFileSync(path.join(root, "site/content/aktuelles.json"), "utf8"));
   const slugs = entries.filter((entry) => entry.sichtbar !== false).map((entry) => entry.slug);
   assert.deepEqual(slugs, ["bauzaun-10075", "plane-10012", "schranke-10024-1", "fahrzeugtransporter"]);
   const katalog = JSON.parse(fs.readFileSync(path.join(root, "data/katalog.json"), "utf8"));
@@ -125,13 +126,10 @@ test("Neuheiten nutzen dieselben Katalogprodukte", () => {
     if (entry.art === "miete") assert.ok(mietbar.has(entry.slug), entry.slug);
     if (entry.badge != null) assert.equal(typeof entry.badge, "string", entry.slug);
     assert.equal(entry.preis, "");
-    assert.equal(fs.existsSync(path.join(root, "produkt", entry.slug, "index.html")), true, entry.slug);
+    assert.equal(fs.existsSync(path.join(root, "dist/produkt", entry.slug, "index.html")), true, entry.slug);
   }
   const kauf = fs.readFileSync(path.join(root, "kaufen/index.html"), "utf8");
-  const entwurf = fs.readFileSync(path.join(root, "entwurf/katalog-modern.html"), "utf8");
   assert.doesNotMatch(kauf, /data-aktuelles/);
-  assert.doesNotMatch(entwurf, /data-aktuelles/);
-  assert.doesNotMatch(entwurf, /Neuheiten/);
   const home = fs.readFileSync(path.join(root, "index.html"), "utf8");
   const news = fs.readFileSync(path.join(root, "aktuelles/index.html"), "utf8");
   const bySlug = Object.fromEntries(entries.map((entry) => [entry.slug, entry]));

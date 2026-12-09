@@ -191,7 +191,7 @@ function produktAusSchild(slug, html, index) {
 export function migriere(start, { force = false } = {}) {
   const dir = path.join(start, PRODUKT_DIR);
   if (fs.existsSync(dir) && fs.readdirSync(dir).some((name) => name.endsWith(".json")) && !force) {
-    throw new Error("content/produkte ist schon gefüllt. --force überschreibt.");
+    throw new Error("site/content/produkte ist schon gefüllt. --force überschreibt.");
   }
   const katalog = JSON.parse(fs.readFileSync(path.join(start, "data/katalog.json"), "utf8"));
   const kaufen = fs.readFileSync(path.join(start, "kaufen/index.html"), "utf8");

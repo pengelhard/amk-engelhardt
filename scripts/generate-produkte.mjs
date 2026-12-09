@@ -270,7 +270,7 @@ ${restHtml && bloecke ? restHtml : ""}
     .replaceAll("{{SKRIPTE}}", "  <script src=\"../../js/nav.js?v=an\"></script>\n  <script src=\"../../js/merkzettel.js\"></script>");
 }
 
-export function erzeuge(start, { pruefen = false } = {}) {
+export function erzeuge(start, { pruefen = false, htmlWurzel = null } = {}) {
   const produkte = ladeProdukte(start);
   const vorlage = fs.readFileSync(path.join(start, "scripts/vorlagen/produkt.html"), "utf8");
   const kaufen = fs.readFileSync(path.join(start, "kaufen/index.html"), "utf8");
@@ -283,9 +283,10 @@ export function erzeuge(start, { pruefen = false } = {}) {
   ziel(path.join(start, "data/sichtbar.json"), sichtbarText, pruefen, abweichungen);
   ziel(path.join(start, "kaufen/index.html"), kaufenHtml(kaufen, produkte), pruefen, abweichungen);
   ziel(path.join(start, "vorschau/neue-produkte/index.html"), vorschauHtml(produkte, vorlage), pruefen, abweichungen);
+  const seitenWurzel = htmlWurzel || start;
   for (const produkt of produkte) {
     if (produkt.seite === false) continue;
-    const datei = path.join(start, "produkt", produkt.slug, "index.html");
+    const datei = path.join(seitenWurzel, "produkt", produkt.slug, "index.html");
     ziel(datei, seitenHtml(produkt, vorlage, produkte), pruefen, abweichungen);
   }
   return abweichungen;
@@ -295,12 +296,12 @@ function main() {
   const pruefen = process.argv.includes("--check");
   const abweichungen = erzeuge(root, { pruefen });
   if (pruefen && abweichungen.length) {
-    console.error(`Generator: ${abweichungen.length} Datei(en) weichen von content/produkte ab`);
+    console.error(`Generator: ${abweichungen.length} Datei(en) weichen von site/content/produkte ab`);
     for (const datei of abweichungen.slice(0, 40)) console.error(`  ${datei}`);
     if (abweichungen.length > 40) console.error(`  … ${abweichungen.length - 40} weitere`);
     process.exit(1);
   }
-  console.log(pruefen ? "Generator: Ausgabe stimmt mit content/produkte überein" : "Generator: Kaufliste, Produktseiten und data/katalog.json geschrieben");
+  console.log(pruefen ? "Generator: Ausgabe stimmt mit site/content/produkte überein" : "Generator: Kaufliste, Produktseiten und data/katalog.json geschrieben");
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) main();

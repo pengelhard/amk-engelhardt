@@ -32,7 +32,7 @@ function box(el) {
 test("Kaufbereich, Funktionsliste", { skip, timeout: 240000 }, async () => {
   const { chromium } = createRequire(playwrightPkg)("playwright-core");
   const port = 8899;
-  const server = spawn("python3", ["-m", "http.server", String(port), "--bind", "127.0.0.1"], { cwd: root, stdio: "ignore" });
+  const server = spawn("python3", ["-m", "http.server", String(port), "--bind", "127.0.0.1"], { cwd: path.join(root, "dist"), stdio: "ignore" });
   const base = `http://127.0.0.1:${port}`;
   const browser = await chromium.launch({ executablePath: chrome, headless: true, args: ["--no-sandbox"] });
   const points = [];
@@ -277,7 +277,7 @@ test("Kaufbereich, Funktionsliste", { skip, timeout: 240000 }, async () => {
 
     const desktop = await open(1280, "/kaufen/?gruppe=zaun&kat=bauzaune");
     const html = await desktop.page.content();
-    point("Cache-Busting", /styles\.css\?v=/.test(html) && /kauf\.js\?v=/.test(html), "");
+    point("Cache-Busting", /assets\/app\.[a-f0-9]+\.css/.test(html) && /kauf\.js\?v=/.test(html), "");
     const werkzeug = await desktop.page.evaluate(() => ({
       suche: !!document.getElementById("kauf-q"),
       sort: !!document.getElementById("kauf-sort"),

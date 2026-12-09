@@ -1,0 +1,107 @@
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-header);
+  background: var(--surface-page);
+  color: var(--on-page);
+}
+
+.header-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: var(--h-header);
+  padding: var(--s-2) var(--s-4);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  color: var(--on-page);
+}
+
+.brand img,
+html.logo-klein .brand img {
+  display: block;
+  height: 56px;
+  width: auto;
+  max-width: 62vw;
+  aspect-ratio: 401 / 120;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.nav a,
+.menu-nav a,
+.footer-links a,
+.tabbar a,
+.tabbar .tab-menu {
+  color: var(--on-page);
+  text-decoration: none;
+}
+
+.nav a[aria-current="page"],
+.menu-nav a[aria-current="page"] {
+  color: var(--on-page);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.site-footer {
+  background: var(--surface-page);
+  color: var(--on-page);
+}
+
+.site-footer .wrap {
+  display: grid;
+  gap: var(--s-5);
+  align-items: start;
+}
+
+.site-footer h2 {
+  margin: 0 0 var(--s-2);
+  color: var(--on-page);
+  font-size: var(--fs-2);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+@media (min-width: 800px) {
+  .site-footer .wrap {
+    grid-template-columns: minmax(14rem, 22rem) minmax(0, 1fr);
+    column-gap: var(--s-6);
+  }
+  .footer-nav { justify-self: end; }
+}
+
+.footer-links::before,
+.footer-links::after { content: none; }
+
+.tabbar {
+  background: var(--surface-page);
+  color: var(--on-page);
+  border-top: 1px solid var(--border);
+}
+
+.tabbar a[aria-current="page"],
+.tabbar .tab-menu[aria-expanded="true"] {
+  color: var(--on-page);
+  font-weight: 700;
+  box-shadow: inset 0 3px 0 var(--on-page);
+}
+
+.menu {
+  background: var(--surface-page);
+  color: var(--on-page);
+  z-index: var(--z-sheet);
+}
+
+@media (min-width: 980px) {
+  .tabbar { display: none; }
+  .brand img,
+  html.logo-klein .brand img { height: var(--h-bar-compact); max-width: none; }
+}
+
+body.ist-produkt .tabbar { display: none; }

@@ -15,9 +15,9 @@ test("der Index enthält jedes verfügbare Produkt genau einmal", () => {
   const ist = index.map((eintrag) => eintrag.slug).sort();
   assert.deepEqual(ist, soll);
   assert.equal(new Set(ist).size, ist.length);
-  const ausgeblendet = produkte.filter((produkt) => produkt.status !== "verfuegbar" && produkt.kategorie !== "Anhänger").map((produkt) => produkt.slug);
+  const ausgeblendet = produkte.filter((produkt) => produkt.status === "ausgeblendet" || produkt.status === "verkauft").map((produkt) => produkt.slug);
   for (const slug of ausgeblendet) assert.equal(ist.includes(slug), false, slug);
-  assert.equal(ist.includes("hochlader"), true);
+  assert.equal(ist.includes("hochlader"), false);
 });
 
 test("Mieten und Kaufen erscheinen nur, wenn der Artikel das anbietet", () => {
@@ -56,7 +56,7 @@ test("Bauzaun, Zeichen 123 und der Tippfehler Bauzuan treffen", () => {
   const z101 = suchen(index, "z101", "alle").map((eintrag) => eintrag.slug);
   assert.ok(z101.includes("schild-z101"), z101.slice(0, 5).join(","));
   const hochlader = suchen(index, "hochlader", "alle").map((eintrag) => eintrag.slug);
-  assert.ok(hochlader.includes("hochlader"), hochlader.slice(0, 5).join(","));
+  assert.equal(hochlader.includes("hochlader"), false);
   const tempo = suchen(index, "tempo 30", "alle").map((eintrag) => eintrag.name);
   assert.ok(tempo.some((name) => /tempo 30/i.test(name) && !name.includes("|")), tempo.slice(0, 3).join(","));
 });

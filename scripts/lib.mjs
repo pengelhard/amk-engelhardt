@@ -59,7 +59,7 @@ export function walkFiles(start = root) {
   function walk(abs, rel) {
     if (!fs.existsSync(abs)) return;
     for (const ent of fs.readdirSync(abs, { withFileTypes: true })) {
-      if (ent.name === ".git" || ent.name === "node_modules") continue;
+      if (ent.name === ".git" || ent.name === "node_modules" || ent.name === "dist") continue;
       const childRel = rel ? `${rel}/${ent.name}` : ent.name;
       const childAbs = path.join(abs, ent.name);
       if (ent.isDirectory()) walk(childAbs, childRel);
@@ -80,7 +80,7 @@ function scriptFiles(start) {
     .filter((rel) => {
       if (rel.endsWith(".mjs")) return true;
       if (!rel.endsWith(".js")) return false;
-      return rel.startsWith("js/") || rel.startsWith("data/") || rel === "assets/leaflet/leaflet.js";
+      return rel.startsWith("js/") || rel.startsWith("data/") || rel.startsWith("engine/") || rel === "assets/leaflet/leaflet.js";
     });
 }
 

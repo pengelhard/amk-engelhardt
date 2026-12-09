@@ -9,11 +9,11 @@ import { KATEGORIEN, UNTERKATEGORIE, ladeProdukte } from "./produkte-lib.mjs";
 import { MAX_BILD_BYTES, pruefeAgentProdukte } from "./pruefe-produkt.mjs";
 
 const ALTLAST = [
-  "content/produkte/schild-z454.json",
-  "content/produkte/schild-z455.json",
-  "content/produkte/schild-z457.json",
-  "content/produkte/schild-z600.json",
-  "content/produkte/schild-z605.json",
+  "site/content/produkte/schild-z454.json",
+  "site/content/produkte/schild-z455.json",
+  "site/content/produkte/schild-z457.json",
+  "site/content/produkte/schild-z600.json",
+  "site/content/produkte/schild-z605.json",
 ];
 
 function webp(breite, hoehe, extra = "") {
@@ -29,7 +29,7 @@ function webp(breite, hoehe, extra = "") {
 }
 
 function ablage(start, slug) {
-  const dir = path.join(start, "content/produkte");
+  const dir = path.join(start, "site/content/produkte");
   const img = path.join(start, "images/produkte");
   fs.mkdirSync(dir, { recursive: true });
   fs.mkdirSync(img, { recursive: true });
@@ -58,7 +58,7 @@ function produkt(start, felder = {}) {
     zubehoer: [],
     varianten: [],
     sortierung: 1000,
-    _datei: `content/produkte/${slug}.json`,
+    _datei: `site/content/produkte/${slug}.json`,
   };
   return {
     ...grund,
@@ -88,7 +88,7 @@ test("Aufruf ohne Argumente endet bei Warnungen mit Code 0", () => {
 });
 
 test("fehlende Datei ist ein Fehler", () => {
-  const lauf = spawnSync(process.execPath, ["scripts/pruefe-produkt.mjs", "content/produkte/gibt-es-nicht.json"], {
+  const lauf = spawnSync(process.execPath, ["scripts/pruefe-produkt.mjs", "site/content/produkte/gibt-es-nicht.json"], {
     cwd: root,
     encoding: "utf8",
   });
@@ -127,7 +127,7 @@ test("Pflicht, Kategorie, Slug, Nummer, Preis, Zubehör und Anhängerfelder", ()
   const start = fs.mkdtempSync(path.join(os.tmpdir(), "amk-produkt-"));
   const ohneName = produkt(start, { name: "  " });
   const kombi = produkt(start, { slug: "kombi-90002", artikelnummer: "90002", kategorie: "Anhänger", unterkategorie: "Bauzaun" });
-  const slug = produkt(start, { slug: "Bauzaun", artikelnummer: "90003", _datei: "content/produkte/Bauzaun.json" });
+  const slug = produkt(start, { slug: "Bauzaun", artikelnummer: "90003", _datei: "site/content/produkte/Bauzaun.json" });
   const doppeltA = produkt(start, { slug: "doppel-a", artikelnummer: "90004" });
   const doppeltB = produkt(start, { slug: "doppel-b", artikelnummer: "90004" });
   const verweis = produkt(start, { slug: "verweis-90005", artikelnummer: "90005", zubehoer: ["fehlt-slug"] });

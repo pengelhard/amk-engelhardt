@@ -1,0 +1,39 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--tap-lg);
+  padding: var(--s-2) var(--s-4);
+  border: 2px solid var(--action-primary-bg);
+  border-radius: var(--r-pill);
+  background: var(--action-primary-bg);
+  color: var(--action-primary-fg);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.btn-line,
+.btn-ghost {
+  background: transparent;
+  color: inherit;
+  border-color: currentColor;
+}
+
+[data-surface="inverse"] .btn,
+[data-surface="inverse"] .btn-line,
+[data-surface="inverse"] .btn-ghost,
+.sicherung .btn,
+.sicherung .btn-line,
+.sicherung .btn-ghost {
+  background: transparent;
+  color: var(--on-inverse);
+  border-color: var(--on-inverse);
+}
+
+[data-surface="inverse"] .btn,
+.sicherung .btn:not(.btn-line):not(.btn-ghost) {
+  background: var(--on-inverse);
+  color: var(--surface-inverse);
+  border-color: var(--on-inverse);
+}

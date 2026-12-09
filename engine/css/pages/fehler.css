@@ -1,0 +1,16 @@
+.seite-404 .hero--band,
+.seite-404 .hero--band .hero-copy {
+  background: var(--surface-page);
+  color: var(--on-page);
+  font-size: var(--fs-3);
+}
+
+.seite-404 .hero--band h1,
+.seite-404 .hero .lead,
+.seite-404 .hero label {
+  color: var(--on-page);
+}
+
+.seite-404 .hero--band h1 {
+  font-size: var(--fs-display);
+}

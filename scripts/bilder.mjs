@@ -122,7 +122,7 @@ async function main() {
   ];
   produkt.bildzuschnitt = "klein";
   delete produkt._datei;
-  schreibeJson(path.join(root, "content/produkte", `${slug}.json`), produkt);
+  schreibeJson(path.join(root, "site/content/produkte", `${slug}.json`), produkt);
   console.log(`Bild geschrieben: ${bild.pfad} und ${bild.klein}`);
 }
 

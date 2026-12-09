@@ -9,7 +9,7 @@ Keine Einkaufspreise und keine Fahrgestellnummer. Beides hat kein Feld. Das Repo
 1. Anmelden, Bereich Produkte, neuer Eintrag.
 2. **Name**, **Seitenadresse** (am besten kurzname-nummer, z. B. `bauzaun-10075`; nach dem ersten Speichern nicht ändern), **Artikelnummer** (nur die Lieferantennummer, sonst leer lassen; nie selbst erfinden), **Hauptkategorie** und **Unterkategorie**. In der Unterkategorie steht die Hauptkategorie mit im Namen, gespeichert wird nur der hintere Teil, zum Beispiel `Kofferanhänger`. Die **Sichtbarkeit** steht bei einem neuen Produkt auf Ausgeblendet. Auf Verfügbar stellen, wenn der Artikel in der Liste erscheinen soll.
 3. Bild hochladen, wie unten in drei Schritten.
-4. Speichern. Die Seitenadresse wird die Datei `content/produkte/<adresse>.json` und die Seite `produkt/<adresse>/`. Nach dem ersten Speichern die Seitenadresse nicht mehr ändern.
+4. Speichern. Die Seitenadresse wird die Datei `site/content/produkte/<adresse>.json` und die Seite `produkt/<adresse>/`. Nach dem ersten Speichern die Seitenadresse nicht mehr ändern.
 
 **Satz unter der Überschrift** ist ein kurzer Satz auf der Produktseite. **Zeile auf der Kachel** ist das kurze Maß, zum Beispiel 3,5 × 2,0 m · 14 kg. **Ausführliche Beschreibung:** Absätze durch eine Leerzeile. Fett als `**so**`. Eine Liste ist eine Zeile je Punkt und beginnt mit `- `. **Angaben in der Tabelle** sind Bezeichnung und Wert. **Link zum PDF-Datenblatt** ist das PDF vom Hersteller, für alle Produktarten, sonst leer.
 

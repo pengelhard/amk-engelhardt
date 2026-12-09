@@ -1,0 +1,9 @@
+[data-surface="inverse"] {
+  background: var(--surface-inverse);
+  color: var(--on-inverse);
+}
+
+.hero--start {
+  background: var(--surface-page);
+  color: var(--on-page);
+}

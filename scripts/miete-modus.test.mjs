@@ -25,9 +25,9 @@ test("jedes Katalogprodukt ist kaufbar, die Testauswahl zusätzlich mietbar", ()
     assert.equal(product.preis, null, product.slug);
   }
   const marked = katalog.filter((product) => product.modi.includes("miete")).map((product) => product.slug).sort();
-  const erwartet = readdirSync(path.join(root, "content/produkte"))
+  const erwartet = readdirSync(path.join(root, "site/content/produkte"))
     .filter((name) => name.endsWith(".json"))
-    .map((name) => JSON.parse(readFileSync(path.join(root, "content/produkte", name), "utf8")))
+    .map((name) => JSON.parse(readFileSync(path.join(root, "site/content/produkte", name), "utf8")))
     .filter((produkt) => produkt.status === "verfuegbar" && produkt.mieten === true)
     .map((produkt) => produkt.slug)
     .sort();

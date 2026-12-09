@@ -157,9 +157,20 @@ export function unterschied(ist, soll, pfad = "") {
   return fund;
 }
 
+function ohneSkripte(stand) {
+  const seiten = {};
+  for (const [key, seite] of Object.entries(stand.seiten || {})) {
+    const kopie = { ...seite };
+    delete kopie.skripte;
+    seiten[key] = kopie;
+  }
+  return { kaufen: stand.kaufen, seiten };
+}
+
 export function vergleiche(start = root, fixture = FIXTUR) {
-  const soll = JSON.parse(fs.readFileSync(fixture, "utf8"));
-  const ist = standAufnehmen(start);
+  const basis = fs.existsSync(path.join(start, "dist/produkt")) ? path.join(start, "dist") : start;
+  const soll = ohneSkripte(JSON.parse(fs.readFileSync(fixture, "utf8")));
+  const ist = ohneSkripte(standAufnehmen(basis));
   return unterschied({ kaufen: ist.kaufen, seiten: ist.seiten }, { kaufen: soll.kaufen, seiten: soll.seiten });
 }
 

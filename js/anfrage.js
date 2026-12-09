@@ -745,7 +745,8 @@
     }
     var trap = form.querySelector('[name="botcheck"]');
     if (trap && String(trap.value || "").trim()) {
-      if (window.AMK_FORMULAR) window.AMK_FORMULAR.send({ honeypot: true, thanks: "danke/", status: status, mailto: "mailto:info@bauzaun-mieten.net" });
+      var adapterFrueh = window.FORM_ADAPTER || window.AMK_FORMULAR;
+      if (adapterFrueh) adapterFrueh.send({ honeypot: true, thanks: "danke/", status: status, mailto: "mailto:" + ((window.SITE && window.SITE.formular && window.SITE.formular.ziel) || "info@bauzaun-mieten.net") });
       else window.location.href = "danke/";
       return;
     }
@@ -796,8 +797,9 @@
     lines.push("E-Mail: " + val("email"));
     if (val("nachricht")) lines.push("", "Nachricht:", val("nachricht"));
     lines.push("", "Preis auf Anfrage");
-    var href = "mailto:info@bauzaun-mieten.net?subject=" +
-      encodeURIComponent("Anfrage – AMK Engelhardt") +
+    var formular = (window.SITE && window.SITE.formular) || {};
+    var href = "mailto:" + (formular.ziel || "info@bauzaun-mieten.net") + "?subject=" +
+      encodeURIComponent(formular.betreff || "Anfrage – AMK Engelhardt") +
       "&body=" + encodeURIComponent(lines.join("\n"));
     var message = lines.join("\n");
     var kopie = document.getElementById("anfrage-kopie");
@@ -805,16 +807,17 @@
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(message);
       status.textContent = "Text kopiert. Ihr E-Mail-Programm öffnet sich über Anfrage senden.";
     };
-    if (!window.AMK_FORMULAR) {
+    var adapter = window.FORM_ADAPTER || window.AMK_FORMULAR;
+    if (!adapter) {
       status.textContent = "Ihr E-Mail-Programm öffnet sich.";
       window.location.href = href;
       return;
     }
-    window.AMK_FORMULAR.send({
+    adapter.send({
       status: status,
       thanks: "danke/",
       mailto: href,
-      subject: "Anfrage – AMK Engelhardt",
+      subject: formular.betreff || "Anfrage – AMK Engelhardt",
       name: val("name"),
       email: val("email"),
       message: message,

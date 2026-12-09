@@ -1,6 +1,6 @@
 # AMK Engelhardt – Prototyp
 
-Statische Testseite für AMK Engelhardt (Absperrungen Mieten Kaufen), Oberer Kesselweg 1, 86744 Hainsfarth. Kein Framework. Die Produktseiten und die Kaufliste erzeugt `npm run produkte` aus `content/produkte/`. Alle Links sind relativ und funktionieren unter `/amk-engelhardt/`. Die Action `.github/workflows/site.yml` prüft den Stand und veröffentlicht ihn. Eine Vercel-Konfiguration gibt es nicht. Die Datei `.nojekyll` liegt bereit.
+Statische Testseite für AMK Engelhardt (Absperrungen Mieten Kaufen), Oberer Kesselweg 1, 86744 Hainsfarth. Kein Framework. Die Produktseiten und die Kaufliste erzeugt `npm run produkte` aus `site/content/produkte/`. Alle Links sind relativ und funktionieren unter `/amk-engelhardt/`. Die Action `.github/workflows/site.yml` prüft den Stand und veröffentlicht ihn. Eine Vercel-Konfiguration gibt es nicht. Die Datei `.nojekyll` liegt bereit.
 
 Suchmaschinen sind ausgesperrt: `meta name="robots" content="noindex, nofollow"` auf jeder Seite und `robots.txt` mit `Disallow: /`. Beides ist unsichtbar. Auf den Seiten steht kein „Prototyp“, kein „Beispiel“ und kein grüner Testbalken. Zoomen ist nicht gesperrt (`width=device-width, initial-scale=1, viewport-fit=cover`, ohne `maximum-scale`).
 
@@ -13,7 +13,7 @@ Die Startadresse `index.html` ist der Einstieg, mit zwei Flächen Mieten und Kau
 | URL | Inhalt |
 | --- | --- |
 | `index.html` | Einstieg: Diashow, Angebote, Mieten/Kaufen, Ablauf, Leistungen |
-| `aktuelles/` | Sonderangebote, Neuheiten und besondere Produkte aus `data/aktuelles.json` |
+| `aktuelles/` | Sonderangebote, Neuheiten und besondere Produkte aus `site/content/aktuelles.json` |
 | `angebote/` | Weiterleitung auf `aktuelles/` (meta refresh und canonical) |
 | `mieten/` | Dieselben vier Hauptgruppen wie `kaufen/`. Bauzaun als Konfigurator. Absperrgitter, Schilder, Absperreinrichtungen und Anhänger mit derselben Auswahl wie auf der Kaufseite: Pills, Typ-Karten zur Mehrfachauswahl. Die Menge erscheint erst nach dem Anhaken, bei der Miete zusätzlich der Zeitraum |
 | `mieten/verkehrssicherung/` | Weiterleitung auf `mieten/?gruppe=absperrung` |
@@ -28,15 +28,15 @@ Die Startadresse `index.html` ist der Einstieg, mit zwei Flächen Mieten und Kau
 
 Der Kopf trägt auf jeder Seite oben rechts ein Hamburger-Menü. Es öffnet dasselbe Panel: Startseite, Mieten, Kaufen, Aktuelles & Angebote, Kontakt, dazu „Anrufen 09082 921777“ und „Anfrage stellen“. Die aktuelle Seite ist markiert. Ab 980 px bleiben Mieten, Kaufen, Aktuelles & Angebote und Kontakt zusätzlich sichtbar, rechts daneben das Anfrage-Zeichen mit Zähler und der Hamburger. Unter 980 px liegt eine Leiste mit Anrufen, Anfrage und Menü. Service, Über uns, Impressum und Datenschutz bleiben in der Fußzeile erreichbar. Unterseiten haben eine Brotkrume statt „Zurück“-Links.
 
-JavaScript ergänzt nur: Merkzettel in `localStorage`, die Bauzaun-Konfiguration als eine Position, den Formularversand, Einlesen von `data/aktuelles.json` und auf der Kontaktseite die Karte nach „Karte laden“. Die Seiten, die Kacheln und das Formular stehen im HTML. Ein VDE-Häkchen gibt es nicht, solange kein Artikel `data-vde="ja"` trägt. `js/rechner.js` und `js/karussell.js` sind nicht mehr eingebunden.
+JavaScript ergänzt nur: Merkzettel in `localStorage`, die Bauzaun-Konfiguration als eine Position, den Formularversand, Einlesen von `site/content/aktuelles.json` und auf der Kontaktseite die Karte nach „Karte laden“. Die Seiten, die Kacheln und das Formular stehen im HTML. Ein VDE-Häkchen gibt es nicht, solange kein Artikel `data-vde="ja"` trägt. `js/rechner.js` und `js/karussell.js` sind nicht mehr eingebunden.
 
 Die Startseite hat fünf Blöcke: ein Einsatzfoto, vier Leistungskacheln, Neuheiten & Angebote, ein Vertrauensband und den Telefonabschluss. Das Hero-Foto ist `images/hero/leuchten` (AVIF und WebP, 768 bis 2560). Es wird vorgeladen. `?hero=2` tauscht es gegen `images/hero/schranke2`. Die Schatten über dem Foto fangen Klicks nicht ab: `.hero-media` bildet einen eigenen Stapel, der Text liegt darüber. Quellen in `docs/bildquellen.md`. Kein CDN.
 
-Darunter die vier Gruppen, jede mit Mieten und Kaufen. Neuheiten & Angebote liest `data/aktuelles.json`. Jeder Eintrag zeigt Mieten, Kaufen oder beides und führt in die hinterlegte Gruppe. Ohne sichtbaren Eintrag bleibt der Abschnitt zu. Das Vertrauensband nennt den Einsatz, den Rundum-Service, das Jahr 2011 und zwei kurze Stimmen. Service, Über uns und die Karte bleiben auf ihren Unterseiten.
+Darunter die vier Gruppen, jede mit Mieten und Kaufen. Neuheiten & Angebote liest `site/content/aktuelles.json`. Jeder Eintrag zeigt Mieten, Kaufen oder beides und führt in die hinterlegte Gruppe. Ohne sichtbaren Eintrag bleibt der Abschnitt zu. Das Vertrauensband nennt den Einsatz, den Rundum-Service, das Jahr 2011 und zwei kurze Stimmen. Service, Über uns und die Karte bleiben auf ihren Unterseiten.
 
 ## Aktuelles und Angebote
 
-Michael Engelhardt pflegt Aktuelles und Produkte über [Pages CMS](https://pagescms.org). Der Einstieg der Testseite ist `/admin/`. Pages CMS schreibt Aktuelles nach `data/aktuelles.json` und Produkte nach `content/produkte/`. Die Action `.github/workflows/site.yml` veröffentlicht danach. Die Anleitung steht in `docs/editor-anleitung.md`.
+Michael Engelhardt pflegt Aktuelles und Produkte über [Pages CMS](https://pagescms.org). Der Einstieg der Testseite ist `/admin/`. Pages CMS schreibt Aktuelles nach `site/content/aktuelles.json` und Produkte nach `site/content/produkte/`. Die Action `.github/workflows/site.yml` veröffentlicht danach. Die Anleitung steht in `docs/editor-anleitung.md`.
 
 Ein eigenes Login für AMK ist noch nicht eingerichtet. Niemand ist eingeladen. Später entweder ein GitHub-Konto mit Schreibrecht auf dieses Repository, Anmeldung unter https://app.pagescms.org/github/pengelhard/amk-engelhardt/main, oder eine Einladung per E-Mail in Pages CMS. Die Einladung verschickt Peter, wenn er es will. Bis dahin sieht ein Gast nichts.
 

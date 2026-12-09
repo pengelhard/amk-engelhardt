@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { root as repoRoot } from "./lib.mjs";
 
-export const PRODUKT_DIR = "content/produkte";
+export const PRODUKT_DIR = "site/content/produkte";
 
 export const KATEGORIEN = [
   "Bauzaun & Absperrgitter",

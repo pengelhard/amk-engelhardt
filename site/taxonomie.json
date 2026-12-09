@@ -1,0 +1,11 @@
+{
+  "welten": [
+    { "id": "miete", "labelKey": "mieten" },
+    { "id": "kauf", "labelKey": "kaufen" }
+  ],
+  "gruppen": [
+    { "id": "zaun", "label": "Bauzaun & Absperrgitter" },
+    { "id": "verkehr", "label": "Verkehrsabsicherung & Schilder" },
+    { "id": "anhaenger", "label": "Anhänger" }
+  ]
+}

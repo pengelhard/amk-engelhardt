@@ -1,0 +1,12 @@
+article.tile,
+.card {
+  background: var(--surface-card);
+  color: var(--on-card);
+  overflow-wrap: anywhere;
+}
+
+article.tile p,
+article.tile h3,
+.card p {
+  overflow-wrap: anywhere;
+}

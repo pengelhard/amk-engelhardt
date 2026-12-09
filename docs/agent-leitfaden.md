@@ -1,18 +1,18 @@
 # Produkte per Agent
 
-Verbindlich für jeden Agenten, der unter `content/produkte/` ein Produkt anlegt oder ändert. Die Regeln stammen aus `scripts/produkte-lib.mjs`, `scripts/generate-produkte.mjs`, `scripts/bilder.mjs`, `scripts/import-kk.mjs`, `.pages.yml` und den Dateien in `content/produkte/`. Was hier nicht steht, wird nicht geraten.
+Verbindlich für jeden Agenten, der unter `site/content/produkte/` ein Produkt anlegt oder ändert. Die Regeln stammen aus `scripts/produkte-lib.mjs`, `scripts/generate-produkte.mjs`, `scripts/bilder.mjs`, `scripts/import-kk.mjs`, `.pages.yml` und den Dateien in `site/content/produkte/`. Was hier nicht steht, wird nicht geraten.
 
-Ein Produkt ist eine Datei `content/produkte/<slug>.json`. `npm run produkte` (`scripts/generate-produkte.mjs`) schreibt daraus `produkt/<slug>/index.html`, die Kacheln in `kaufen/index.html`, `data/katalog.json` und `vorschau/neue-produkte/index.html`. Mieten, Kaufen und der Anfragekorb lesen dieselben Seiten.
+Ein Produkt ist eine Datei `site/content/produkte/<slug>.json`. `npm run produkte` (`scripts/generate-produkte.mjs`) schreibt daraus `produkt/<slug>/index.html`, die Kacheln in `kaufen/index.html`, `data/katalog.json` und `vorschau/neue-produkte/index.html`. Mieten, Kaufen und der Anfragekorb lesen dieselben Seiten.
 
-Neuheit und Angebot bleiben in `data/aktuelles.json`. Die Produktdatei hat keinen Neuheit-Schalter.
+Neuheit und Angebot bleiben in `site/content/aktuelles.json`. Die Produktdatei hat keinen Neuheit-Schalter.
 
 ## Ablauf
 
 1. **Input sichten.** Fotos, Fließtext und Lieferanten-PDF auseinandernehmen. Nur übernehmen, was dort steht: Name, Artikelnummer, Maße, Gewicht, Kategorie, ob Miete, Kauf oder beides, ein öffentlich gemeinter Verkaufspreis, bei Anhängern die Eckdaten aus dem Fahrzeugschein. Einkaufspreise, Fahrgestellnummern und Kontaktdaten von Personen streichen, bevor etwas ins Repo kommt.
 2. **Fehlendes erfragen.** Pflichtangaben, die der Input nicht hergibt, als Fragen an den Menschen zurückgeben. Nicht raten, nicht aus ähnlichen Artikeln kopieren, keine Zahl glätten. Offene Punkte bleiben offen, der Status bleibt `ausgeblendet`.
-3. **JSON anlegen oder ändern.** Neue Datei `content/produkte/<slug>.json`. Beim Ändern den Slug nicht anfassen. Einen vorhandenen Block `katalog` stehen lassen und nicht von Hand umbauen. `settings.content.merge` in `.pages.yml` behält versteckte Felder beim Speichern im Editor.
+3. **JSON anlegen oder ändern.** Neue Datei `site/content/produkte/<slug>.json`. Beim Ändern den Slug nicht anfassen. Einen vorhandenen Block `katalog` stehen lassen und nicht von Hand umbauen. `settings.content.merge` in `.pages.yml` behält versteckte Felder beim Speichern im Editor.
 4. **Bilder vorbereiten.** Neue Fotos nach `images/produkte/` als WebP ohne EXIF, siehe unten. Die Bildbeschreibung aus dem Foto formulieren, nicht aus einem Wunschnamen.
-5. **Prüfskript.** `node scripts/pruefe-produkt.mjs content/produkte/<slug>.json`. Fehler beheben. Warnungen nur stehen lassen, wenn es eine dokumentierte Altlast ist. Danach `npm run produkte`, damit die HTML-Seite zum JSON passt. `npm run verify` muss grün sein, bevor der PR entsteht.
+5. **Prüfskript.** `node scripts/pruefe-produkt.mjs site/content/produkte/<slug>.json`. Fehler beheben. Warnungen nur stehen lassen, wenn es eine dokumentierte Altlast ist. Danach `npm run produkte`, damit die HTML-Seite zum JSON passt. `npm run verify` muss grün sein, bevor der PR entsteht.
 6. **PR mit Vorschau.** Ein PR, ein Produkt oder eine zusammengehörige Änderung. Die Seite `produkt/<slug>/index.html` liegt im PR und ist die Vorschau. Lokal im Browser öffnen: Bild, Name, Daten, Zubehörlinks. Die Kaufliste zeigt den Artikel erst bei `status` `verfuegbar` und `liste` `true`.
 7. **Freigabe durch einen Menschen.** Der Agent setzt neue Produkte nicht auf `verfuegbar`. Ein Mensch prüft Text, Bild und Preis und stellt die Sichtbarkeit danach selbst um. Ein Merge auf `main` veröffentlicht die Testseite.
 
@@ -25,7 +25,7 @@ Gespeichert wird JSON. `true` und `false` sind Booleans, nicht die Wörter `"tru
 | Feld | Pflicht | Werte | Bedeutung |
 | --- | --- | --- | --- |
 | `name` | ja | Text | Überschrift auf der Seite und auf der Kachel. |
-| `slug` | ja | `^[a-z0-9]+(?:-[a-z0-9]+)*$`, eindeutig, Dateiname gleich `content/produkte/<slug>.json` | Seitenadresse `produkt/<slug>/`. Nach dem ersten Speichern nicht ändern. |
+| `slug` | ja | `^[a-z0-9]+(?:-[a-z0-9]+)*$`, eindeutig, Dateiname gleich `site/content/produkte/<slug>.json` | Seitenadresse `produkt/<slug>/`. Nach dem ersten Speichern nicht ändern. |
 | `artikelnummer` | nein | Text, eindeutig sobald gefüllt, sonst `""` | Nummer vom Lieferanten. KK-Nummern `10002`–`10077` nie erfinden. |
 | `kategorie` | ja | eine der drei Hauptkategorien unten | Muss zur Unterkategorie passen. |
 | `unterkategorie` | ja | einer der gespeicherten Werte unten | Steuert Kataloggruppe, `shop`, `kat` und den Standard-`abschnitt`. |
@@ -198,10 +198,10 @@ Die öffentliche Adresse von AMK auf den bestehenden Seiten bleibt, wo sie schon
 
 ```
 node scripts/pruefe-produkt.mjs
-node scripts/pruefe-produkt.mjs content/produkte/bauzaun-10075.json
+node scripts/pruefe-produkt.mjs site/content/produkte/bauzaun-10075.json
 ```
 
-Ohne Argumente alle Dateien unter `content/produkte/`. Mit Argumenten nur diese Dateien, Eindeutigkeit und Zubehör gegen den ganzen Bestand. Fehler auf stderr, Warnungen auf stdout, letzte Zeile `Produktprüfung: N Dateien, F Fehler, W Warnungen`. Exit-Code ungleich 0, sobald ein Fehler vorliegt. Warnungen allein lassen den Lauf grün. `scripts/build.mjs` hängt den Aufruf in `npm run verify` ein.
+Ohne Argumente alle Dateien unter `site/content/produkte/`. Mit Argumenten nur diese Dateien, Eindeutigkeit und Zubehör gegen den ganzen Bestand. Fehler auf stderr, Warnungen auf stdout, letzte Zeile `Produktprüfung: N Dateien, F Fehler, W Warnungen`. Exit-Code ungleich 0, sobald ein Fehler vorliegt. Warnungen allein lassen den Lauf grün. `scripts/build.mjs` hängt den Aufruf in `npm run verify` ein.
 
 Fehler sind: fehlende Pflichtfelder, ungültige oder widersprüchliche Kategorie, Slug-Zeichen oder Dateiname, doppelter Slug, doppelte Artikelnummer, Zubehör oder Variante ohne Ziel, fehlende Bilddatei, fehlende Bildbeschreibung, Datei über 500 KiB, kein WebP (SVG ausgenommen), EXIF, neue Produktbilder nicht 4:3, fehlende kleine Datei unter `images/produkte/`, Preis weder leer noch im Format `129,00 €` oder `1.200,00 €`, Anhängerfelder oder `einzelstueck` `true` außerhalb von Anhängern, `zustand` außer `neu` und `gebraucht`, `tuevBis` kein Datum `JJJJ-MM-TT`, `pdf` keine `https`-Adresse, verbotene Feldnamen und die Muster von oben.
 
@@ -239,7 +239,7 @@ Diese fünf Warnungen bleiben, bis ein Mensch die Adressen bewusst ändert. Ein 
 
 ## Beispiel Kaufprodukt
 
-Quelle `content/produkte/bauzaun-10075.json`. Kauf und Miete, Status im Bestand bereits `verfuegbar`, weil der Artikel freigegeben ist. Ein neu angelegtes Produkt startet mit `ausgeblendet`. Die Datei im Repo enthält zusätzlich `skripte` und `katalog`. Beides nicht abschreiben. `katalog` wiederholt Name, Text und Bild für die ältere Kauflogik. `quelle` darin ist die Bildherkunft, `rechte` die Freigabe des Lieferantenfotos.
+Quelle `site/content/produkte/bauzaun-10075.json`. Kauf und Miete, Status im Bestand bereits `verfuegbar`, weil der Artikel freigegeben ist. Ein neu angelegtes Produkt startet mit `ausgeblendet`. Die Datei im Repo enthält zusätzlich `skripte` und `katalog`. Beides nicht abschreiben. `katalog` wiederholt Name, Text und Bild für die ältere Kauflogik. `quelle` darin ist die Bildherkunft, `rechte` die Freigabe des Lieferantenfotos.
 
 ```json
 {
@@ -298,7 +298,7 @@ Zubehör als Artikelnummer steht zum Beispiel in `bauzaun-10045`: der Eintrag `1
 
 ## Beispiel Mietanhänger
 
-Quelle `content/produkte/hochlader.json`. Typkarte ohne Artikelnummer, Miete und Kauf beide an, noch `ausgeblendet`, `einzelstueck` `false`. Die Anhängerfelder fehlen in der Datei, weil kein Schein hinterlegt ist. Sie bleiben leer. Die Datei im Repo enthält zusätzlich `katalog` mit `attr.art` `Hochlader`. Diesen Block nicht neu schreiben.
+Quelle `site/content/produkte/hochlader.json`. Typkarte ohne Artikelnummer, Miete und Kauf beide an, noch `ausgeblendet`, `einzelstueck` `false`. Die Anhängerfelder fehlen in der Datei, weil kein Schein hinterlegt ist. Sie bleiben leer. Die Datei im Repo enthält zusätzlich `katalog` mit `attr.art` `Hochlader`. Diesen Block nicht neu schreiben.
 
 ```json
 {
