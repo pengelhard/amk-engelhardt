@@ -179,6 +179,64 @@ html[data-welt="kauf"] {
   font-size: var(--fs-4);
   line-height: 1.3;
 }
+.katalog-highlight {
+  margin: 0 0 var(--s-4);
+  overflow: hidden;
+  border: 2px solid var(--c-forest);
+  border-radius: var(--r-lg);
+  background: var(--surface-card);
+  color: var(--on-card);
+}
+.katalog-highlight-link {
+  display: grid;
+  grid-template-columns: minmax(7.5rem, 38%) minmax(0, 1fr);
+  gap: var(--s-3);
+  align-items: center;
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
+}
+.katalog-highlight-bild {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 3;
+  max-height: 168px;
+  overflow: hidden;
+  background: var(--c-white);
+}
+.katalog-highlight-bild img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  padding: var(--s-2);
+  box-sizing: border-box;
+  object-fit: contain;
+}
+.katalog-highlight-text {
+  display: grid;
+  gap: var(--s-1);
+  min-width: 0;
+  padding: var(--s-3) var(--s-3) var(--s-3) 0;
+}
+.katalog-highlight-text h3 {
+  margin: 0;
+  font-family: var(--font-text);
+  font-size: var(--fs-4);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.katalog-highlight-zeile {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--fs-2);
+}
+.katalog-highlight-badge {
+  background: var(--c-forest);
+  color: var(--c-white);
+}
 .katalog-karussell { min-width: 0; }
 .katalog-schiene {
   display: flex;

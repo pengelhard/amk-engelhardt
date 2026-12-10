@@ -221,7 +221,25 @@ fieldset.choices .choice {
   gap: var(--s-2);
   min-width: 0;
 }
-.korb-weiter { width: 100%; }
+.korb-weiter-leiste {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  width: 100%;
+  min-width: 0;
+}
+.korb-weiter-zahl {
+  flex: none;
+  margin: 0;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.korb-weiter {
+  width: auto;
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 28rem;
+}
 .korb-weitere,
 .korb-zurueck {
   display: inline-flex;
@@ -335,13 +353,154 @@ fieldset.choices .choice {
 }
 .korb-mehr summary::-webkit-details-marker { display: none; }
 .korb-mehr summary::marker { content: ""; }
+.korb-weiter,
 .korb-senden {
-  background: var(--mode-1-bg);
-  color: var(--mode-1-fg);
-  border-color: var(--mode-1-bg);
+  background: var(--c-forest);
+  color: var(--c-white);
+  border-color: var(--c-forest);
+}
+.korb-wa {
+  background: var(--surface-card);
+  color: var(--on-card);
+  border-color: var(--c-forest);
+}
+.form-hinweis {
+  margin: 0;
+  color: var(--on-page);
+  font-size: var(--fs-2);
+  font-weight: 700;
+}
+.korb-toast {
+  position: fixed;
+  z-index: var(--z-toast);
+  top: calc(var(--h-header) + var(--s-3));
+  left: 50%;
+  max-width: calc(100% - 2 * var(--s-4));
+  margin: 0;
+  padding: var(--s-2) var(--s-4);
+  transform: translateX(-50%);
+  border-radius: var(--r-pill);
+  background: var(--c-forest);
+  color: var(--c-white);
+  font-size: var(--fs-2);
+  font-weight: 700;
+  white-space: nowrap;
+  pointer-events: none;
 }
 .korb-schritt { display: grid; gap: var(--s-4); }
+.korb-formular {
+  display: grid;
+  gap: var(--s-4);
+  min-width: 0;
+}
+.korb-auswahl {
+  margin: 0;
+  padding: 0 var(--s-3);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  background: var(--surface-card);
+  color: var(--on-card);
+}
+.korb-auswahl:not([open]) > :not(summary) { display: none; }
+.korb-auswahl[open] {
+  display: grid;
+  gap: var(--s-3);
+  padding-bottom: var(--s-3);
+}
+.korb-auswahl summary {
+  display: flex;
+  align-items: center;
+  min-height: var(--tap-lg);
+  font-weight: 700;
+  list-style: none;
+  cursor: pointer;
+}
+.korb-auswahl summary::-webkit-details-marker { display: none; }
+.korb-auswahl summary::marker { content: ""; }
+.korb-auswahl-liste {
+  display: grid;
+  gap: var(--s-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.korb-auswahl-zeile {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--s-2);
+  min-width: 0;
+}
+.korb-auswahl-name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.korb-aendern {
+  justify-self: start;
+  min-height: var(--tap);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.korb-seite-karte { display: none; }
+.korb-seite-titel { margin: 0; }
 
-@media (min-width: 768px) {
-  .korb-weiter { width: min(100%, 28rem); }
+@media (max-width: 979px) {
+  .korb-weiter-leiste {
+    position: fixed;
+    z-index: var(--z-sticky);
+    right: 0;
+    bottom: var(--h-tabbar);
+    left: 0;
+    padding: var(--s-2) var(--s-4);
+    background: var(--surface-page);
+    color: var(--on-page);
+    border-top: 1px solid var(--border);
+  }
+  .korb-weiter-leiste .korb-weiter {
+    max-width: none;
+    min-height: var(--tap);
+    padding-inline: var(--s-3);
+    font-size: var(--fs-2);
+  }
+  .korb-weiter-block { padding-bottom: calc(var(--tap) + var(--s-7)); }
+  .korb-weitere { scroll-margin-bottom: calc(var(--h-tabbar) + var(--tap) + var(--s-7)); }
+}
+
+@media (min-width: 960px) {
+  .korb-angaben {
+    display: grid;
+    grid-template-columns: minmax(0, 42.5rem) minmax(16rem, 1fr);
+    gap: var(--s-5);
+    align-items: start;
+  }
+  .korb-auswahl,
+  .korb-auswahl[open] { display: none; }
+  .korb-seite-karte {
+    position: sticky;
+    top: calc(var(--h-header) + var(--s-4));
+    display: grid;
+    gap: var(--s-3);
+    align-self: start;
+    min-width: 0;
+    padding: var(--s-4);
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    background: var(--surface-card);
+    color: var(--on-card);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .korb-toast { animation: korb-toast-ein var(--dur) var(--ease); }
+}
+@keyframes korb-toast-ein {
+  from { opacity: 0; transform: translateX(-50%) translateY(calc(var(--s-2) * -1)); }
+  to { opacity: 1; transform: translateX(-50%); }
 }

@@ -239,6 +239,7 @@ test("Bauzaun-Set, +30-Chip und Füße/Schellen", { skip, timeout: 180000 }, asy
     const seite = await browser.newPage({ viewport: { width: 390, height: 844, isMobile: true, hasTouch: true } });
     await seite.goto(`${base}/mieten/bauzaun/`, { waitUntil: "networkidle" });
     assert.equal(await seite.locator(".pkarte h3", { hasText: "Komplett-Set" }).count(), 0);
+    assert.equal(await seite.locator(".katalog-highlight").count(), 0);
     await seite.locator(".pkarte").filter({
       has: seite.locator("h3", { hasText: /^Bauzaun Profi 3,5 × 2,0 m$/ }),
     }).locator(".pkarte-link").click();
@@ -374,9 +375,18 @@ test("Bauzaun-Set, +30-Chip und Füße/Schellen", { skip, timeout: 180000 }, asy
     assert.equal(nurZaun.length, 1);
     assert.equal(nurZaun[0].slug, "bauzaun-10075");
     await seite.goto(`${base}/kaufen/bauzaun/`, { waitUntil: "networkidle" });
-    const setKarte = seite.locator(".pkarte h3", { hasText: "Bauzaun Profi Komplett-Set (30 Felder)" });
-    assert.equal(await setKarte.count(), 1);
-    await setKarte.first().click();
+    const highlight = seite.locator(".katalog-highlight");
+    assert.equal(await highlight.count(), 1);
+    assert.equal(await seite.locator(".katalog-schiene h3", { hasText: "Komplett-Set" }).count(), 0);
+    assert.equal((await highlight.locator(".katalog-highlight-badge").innerText()).trim(), "Komplett-Set");
+    assert.match(await highlight.locator(".katalog-highlight-zeile").innerText(), /^30 Felder · 105 m · Palette, Füße, Schellen inklusive$/);
+    assert.doesNotMatch(await highlight.innerText(), /Preis|€/);
+    assert.equal(await highlight.evaluate((el) => {
+      const box = el.getBoundingClientRect();
+      const schiene = document.querySelector(".katalog-schiene");
+      return box.width > window.innerWidth * 0.7 && (!schiene || !schiene.contains(el));
+    }), true);
+    await highlight.locator("a").click();
     await seite.waitForSelector(".produkt-panel.ist-offen [data-paket-menge]");
     assert.equal(await seite.locator(".produkt-panel [data-plus30]").count(), 0);
     assert.equal(await seite.locator(".produkt-panel [data-zubehoer-mit]").isChecked(), true);
@@ -394,12 +404,110 @@ test("Bauzaun-Set, +30-Chip und Füße/Schellen", { skip, timeout: 180000 }, asy
     await seite.evaluate(() => localStorage.clear());
     await seite.locator(".produkt-panel [data-legen]").click();
     await seite.waitForFunction(() => window.CART && window.CART.all().length === 3);
+    assert.equal((await seite.locator(".korb-toast").innerText()).trim(), "✓ Im Anfragekorb");
+    assert.equal(await seite.locator(".tabbar [data-wunsch-count].ist-puls").count(), 1);
+    assert.equal(await seite.locator(".tabbar a.inquiry.ist-korb-hinweis").count(), 1);
     const kauf = await seite.evaluate(() => window.CART.all());
     assert.equal(kauf.every((zeile) => zeile.welt === "kauf"), true);
     assert.equal(kauf[0].slug, "bauzaun-profi-set-30");
     assert.equal(kauf[0].qty, 2);
     assert.equal(kauf[1].qty, 62);
     assert.equal(kauf[2].qty, 60);
+    assert.equal(await seite.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), true);
+    await seite.evaluate(() => {
+      const posten = [1, 2, 3, 4, 5, 6].map((n) => ({
+        id: `kauf:artikel-${n}`,
+        name: `Artikel ${n}`,
+        qty: 1,
+        welt: "kauf",
+        slug: `artikel-${n}`,
+      }));
+      localStorage.setItem("amk-wunsch", JSON.stringify(posten));
+    });
+    await seite.goto(`${base}/anfrage/`, { waitUntil: "networkidle" });
+    await seite.waitForSelector(".korb-zeile");
+    const leiste = await seite.evaluate(() => {
+      const bar = document.querySelector(".korb-weiter-leiste");
+      const tab = document.querySelector(".tabbar");
+      const barBox = bar.getBoundingClientRect();
+      const tabBox = tab.getBoundingClientRect();
+      const stil = getComputedStyle(bar);
+      return {
+        fixed: stil.position === "fixed",
+        sichtbar: barBox.top >= 0 && barBox.bottom <= window.innerHeight + 1 && barBox.width > 200,
+        ueber: Math.abs(barBox.bottom - tabBox.top) <= 1,
+        zahl: document.querySelector("#anfrage-weiter-zahl").textContent,
+        text: document.querySelector("#anfrage-weiter").textContent,
+        overflow: document.documentElement.scrollWidth <= window.innerWidth + 1,
+        bg: getComputedStyle(document.querySelector("#anfrage-weiter")).backgroundColor,
+        fg: getComputedStyle(document.querySelector("#anfrage-weiter")).color,
+      };
+    });
+    assert.equal(leiste.fixed, true);
+    assert.equal(leiste.sichtbar, true);
+    assert.equal(leiste.ueber, true);
+    assert.equal(leiste.zahl, "6 Artikel");
+    assert.match(leiste.text, /Weiter zu Ihren Angaben/);
+    assert.equal(leiste.overflow, true);
+    assert.equal(leiste.bg, "rgb(31, 77, 58)");
+    assert.equal(leiste.fg, "rgb(255, 255, 255)");
+    await seite.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    assert.equal(await seite.evaluate(() => {
+      const link = document.querySelector("#anfrage-weitere").getBoundingClientRect();
+      const bar = document.querySelector(".korb-weiter-leiste").getBoundingClientRect();
+      return link.height > 20 && link.bottom <= bar.top + 1 && link.top >= 0;
+    }), true);
+    await seite.locator("#anfrage-weiter").click();
+    await seite.waitForSelector("#anfrage-auswahl");
+    const details = seite.locator("#anfrage-auswahl");
+    assert.equal(await details.evaluate((el) => el.open), false);
+    assert.match(await seite.locator("#anfrage-summe").innerText(), /Ihre Auswahl \(6× Kaufen\)/);
+    await details.locator("summary").click();
+    assert.match(await details.innerText(), /1× Artikel 1/);
+    assert.equal(await seite.locator("#anfrage-aendern").isVisible(), true);
+    assert.equal(await seite.evaluate(() => {
+      const hinweis = document.querySelector(".form-hinweis");
+      const senden = document.querySelector(".korb-senden");
+      return !!(hinweis && senden && (hinweis.compareDocumentPosition(senden) & Node.DOCUMENT_POSITION_FOLLOWING));
+    }), true);
+    assert.match(await seite.locator(".form-hinweis").innerText(), /öffnet Ihr E-Mail-Programm mit fertiger Artikelliste/);
+    const sendenFarbe = await seite.evaluate(() => {
+      const stil = getComputedStyle(document.querySelector(".korb-senden"));
+      return { bg: stil.backgroundColor, fg: stil.color };
+    });
+    assert.equal(sendenFarbe.bg, "rgb(31, 77, 58)");
+    assert.equal(sendenFarbe.fg, "rgb(255, 255, 255)");
+    assert.equal(await seite.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), true);
+    await seite.locator("#anfrage-aendern").click();
+    await seite.waitForSelector("#anfrage-weiter", { state: "visible" });
+    await seite.locator("#anfrage-weiter").click();
+    await seite.setViewportSize({ width: 1440, height: 900 });
+    await seite.waitForSelector(".korb-seite-karte");
+    const spalten = await seite.evaluate(() => {
+      const form = document.querySelector(".korb-formular").getBoundingClientRect();
+      const karte = document.querySelector(".korb-seite-karte").getBoundingClientRect();
+      const senden = document.querySelector(".korb-senden").getBoundingClientRect();
+      const wa = document.querySelector("#anfrage-wa").getBoundingClientRect();
+      return {
+        nebeneinander: karte.left >= form.right - 2 && Math.abs(karte.top - form.top) < 80,
+        formBreit: form.width <= 700 && form.width >= 400,
+        karte: karte.width > 180 && karte.height > 40,
+        detailsWeg: getComputedStyle(document.querySelector(".korb-auswahl")).display === "none",
+        aendern: document.querySelector("#anfrage-seite-aendern").getClientRects().length > 0,
+        zeile: /1× Artikel 1/.test(document.querySelector("#anfrage-seite-liste").innerText),
+        overflow: document.documentElement.scrollWidth <= window.innerWidth + 1,
+        knoepfe: Math.abs(senden.top - wa.top) < 4 && wa.left >= senden.right - 2,
+      };
+    });
+    assert.equal(spalten.nebeneinander, true);
+    assert.equal(spalten.formBreit, true);
+    assert.equal(spalten.karte, true);
+    assert.equal(spalten.detailsWeg, true);
+    assert.equal(spalten.aendern, true);
+    assert.equal(spalten.zeile, true);
+    assert.equal(spalten.overflow, true);
+    assert.equal(spalten.knoepfe, true);
+    await seite.setViewportSize({ width: 390, height: 844 });
     assert.equal(await seite.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), true);
   } finally {
     await browser.close();

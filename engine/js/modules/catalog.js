@@ -163,6 +163,21 @@
     return '<article class="pkarte' + klasse + '"><a class="pkarte-link" href="' + esc(href) + '">' + bild + '<div class="pkarte-text">' + badge + nr + "<h3>" + esc(produkt.name) + "</h3>" + mass + teaser + "</div></a></article>";
   }
 
+  function istHighlight(produkt) {
+    return welt.id === "kauf" && produkt.paket && Number(produkt.paket.felder) > 0;
+  }
+
+  function highlightKarte(produkt) {
+    var href = prefix + "produkt/" + produkt.slug + "/";
+    var bild = produkt.bild
+      ? '<span class="katalog-highlight-bild"><img src="' + esc(prefix + produkt.bild) + '" alt="' + esc(produkt.alt) + '" width="640" height="480" loading="lazy" decoding="async"></span>'
+      : '<span class="katalog-highlight-bild"></span>';
+    var zeile = (produkt.kurz ? produkt.kurz + " · " : "") + "Palette, Füße, Schellen inklusive";
+    return '<article class="katalog-highlight"><a class="katalog-highlight-link" href="' + esc(href) + '">' + bild
+      + '<div class="katalog-highlight-text"><span class="badge katalog-highlight-badge">Komplett-Set</span><h3>'
+      + esc(produkt.name) + '</h3><p class="katalog-highlight-zeile">' + esc(zeile) + "</p></div></a></article>";
+  }
+
   function abschnitteVon(liste) {
     var map = new Map();
     liste.forEach(function (produkt) {
@@ -259,12 +274,16 @@
       raster.innerHTML = abschnitte.map(function (abschnitt) {
         var id = "abschnitt-" + abschnitt.id;
         var titel = esc(abschnitt.label) + " · " + abschnitt.produkte.length + " " + esc(t("artikel"));
+        var highlights = abschnitt.produkte.filter(istHighlight);
+        var karten = abschnitt.produkte.filter(function (produkt) { return !istHighlight(produkt); });
+        var karussell = karten.length
+          ? '<div class="katalog-karussell"><div class="katalog-schiene" tabindex="0">' + karten.map(karte).join("") + "</div>"
+            + '<p class="karussell-stand" aria-live="polite">1 / ' + karten.length + "</p></div>"
+          : "";
         return '<section class="katalog-abschnitt" id="' + esc(id) + '" data-kategorie="' + esc(abschnitt.kategorie) + '">'
           + '<h2 class="katalog-abschnitt-titel">' + titel + "</h2>"
-          + '<div class="katalog-karussell">'
-          + '<div class="katalog-schiene" tabindex="0">' + abschnitt.produkte.map(karte).join("") + "</div>"
-          + '<p class="karussell-stand" aria-live="polite">1 / ' + abschnitt.produkte.length + "</p>"
-          + "</div></section>";
+          + highlights.map(highlightKarte).join("")
+          + karussell + "</section>";
       }).join("");
       raster.querySelectorAll(".katalog-schiene").forEach(function (schiene) {
         karussellStand(schiene);

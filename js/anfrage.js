@@ -174,10 +174,29 @@
       var feld = document.getElementById(id);
       if (feld) feld.required = !abholung && daten.length > 0;
     });
-    var summe = document.getElementById("anfrage-summe");
-    if (summe) summe.textContent = summeText(miete, kauf);
+    schreibeAuswahl(daten, miete, kauf);
     var weitere = document.getElementById("anfrage-weitere");
     if (weitere) weitere.href = miete.length === 0 && kauf.length > 0 ? "../kaufen/" : "../mieten/";
+  }
+  function auswahlZeile(item) {
+    var miete = weltVon(item) === "miete";
+    var badge = miete ? "badge badge--miete" : "badge badge--kauf";
+    var welt = miete ? "Mieten" : "Kaufen";
+    return '<li class="korb-auswahl-zeile"><span class="korb-auswahl-name">' + esc(item.qty + "× " + item.name) + '</span><span class="' + badge + '">' + esc(welt) + "</span></li>";
+  }
+  function schreibeAuswahl(daten, miete, kauf) {
+    var label = "Ihre Auswahl (" + summeText(miete, kauf) + ")";
+    var summe = document.getElementById("anfrage-summe");
+    if (summe) summe.textContent = label;
+    var seiteSumme = document.getElementById("anfrage-seite-summe");
+    if (seiteSumme) seiteSumme.textContent = label;
+    var html = daten.map(auswahlZeile).join("");
+    ["anfrage-auswahl-liste", "anfrage-seite-liste"].forEach(function (id) {
+      var liste = document.getElementById(id);
+      if (liste) liste.innerHTML = html;
+    });
+    var zahl = document.getElementById("anfrage-weiter-zahl");
+    if (zahl) zahl.textContent = daten.length + " Artikel";
   }
   function mehrSync() {
     var details = document.getElementById("anfrage-mehr");
@@ -309,6 +328,10 @@
   if (weiter) weiter.addEventListener("click", function () { zeigeSchritt(2, true); });
   var zurueck = document.getElementById("anfrage-zurueck");
   if (zurueck) zurueck.addEventListener("click", function () { zeigeSchritt(1, true); });
+  ["anfrage-aendern", "anfrage-seite-aendern"].forEach(function (id) {
+    var knopf = document.getElementById(id);
+    if (knopf) knopf.addEventListener("click", function () { zeigeSchritt(1, true); });
+  });
   var status = document.getElementById("anfrage-status");
   var wa = document.getElementById("anfrage-wa");
   if (wa && window.SITE && window.SITE.whatsappUrl) {
