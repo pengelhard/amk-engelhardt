@@ -16,9 +16,18 @@
   font-weight: 700;
 }
 
-.aktuell-filter button[aria-pressed="true"],
+.aktuell-filter button[aria-pressed="true"] {
+  background: var(--mode-2-bg);
+  color: var(--mode-2-fg);
+  border-color: var(--mode-2-bg);
+}
+.aktuell-filter button[data-art="miete"][aria-pressed="true"] {
+  background: var(--mode-1-bg);
+  color: var(--mode-1-fg);
+  border-color: var(--mode-1-bg);
+}
 .chip[aria-pressed="true"] {
-  background: var(--surface-inverse);
-  color: var(--on-inverse);
-  border-color: var(--surface-inverse);
+  background: var(--mode-2-bg);
+  color: var(--mode-2-fg);
+  border-color: var(--mode-2-bg);
 }

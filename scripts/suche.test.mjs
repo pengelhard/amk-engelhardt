@@ -42,7 +42,7 @@ test("Mieten und Kaufen erscheinen nur, wenn der Artikel das anbietet", () => {
 test("Bauzaun, Zeichen 123 und der Tippfehler Bauzuan treffen", () => {
   const index = baueIndex(ladeProdukte(root));
   const bauzaun = suchen(index, "Bauzaun", "alle").map((eintrag) => eintrag.slug);
-  assert.ok(bauzaun.includes("bauzaun-10075"), bauzaun.slice(0, 5).join(","));
+  assert.equal(bauzaun[0], "bauzaun-10075", bauzaun.slice(0, 5).join(","));
   const gitter = suchen(index, "Gitter", "alle").map((eintrag) => eintrag.slug);
   assert.ok(gitter.includes("bauzaun-10075"));
   const zeichen = suchen(index, "Zeichen 123", "alle").map((eintrag) => eintrag.slug);

@@ -216,16 +216,20 @@
       ziel.innerHTML = "";
       return;
     }
+    function menueText(abschnitt) {
+      var n = abschnitt.menge != null ? abschnitt.menge : abschnitt.produkte.length;
+      return esc(abschnitt.label) + " (" + n + ")";
+    }
     var wahl = '<label class="unter-wahl"><span class="unter-wahl-label">' + esc(t("unterkategorie") || "Unterkategorie") + '</span><select data-unter-wahl>'
       + abschnitte.map(function (abschnitt) {
         var wert = "abschnitt-" + abschnitt.id;
-        return '<option value="' + esc(wert) + '">' + esc(abschnitt.label) + " (" + abschnitt.produkte.length + ")</option>";
+        return '<option value="' + esc(wert) + '">' + menueText(abschnitt) + "</option>";
       }).join("")
       + "</select></label>";
     var knoepfe = '<div class="unter-spruenge" data-unter-spruenge>'
       + abschnitte.map(function (abschnitt) {
         var wert = "abschnitt-" + abschnitt.id;
-        return '<button type="button" class="chip" data-sprung="' + esc(wert) + '">' + esc(abschnitt.label) + " (" + abschnitt.produkte.length + ")</button>";
+        return '<button type="button" class="chip" data-sprung="' + esc(wert) + '">' + menueText(abschnitt) + "</button>";
       }).join("")
       + "</div>";
     ziel.innerHTML = wahl + knoepfe;
@@ -236,10 +240,231 @@
     });
   }
 
+  var SCHILDER_TOP = [
+    "schild-z123", "schild-z283", "schild-z286", "schild-z274-30", "schild-z274-50",
+    "schild-z120", "schild-z454", "schild-z239", "schild-z205", "schild-z206",
+    "schild-z220-10", "schild-z222"
+  ];
+  var schilderOffen = false;
+  var schilderQuery = "";
+
+  function sprungZiele(abschnitte) {
+    if (!zeichenSeite()) return abschnitte;
+    var extra = [];
+    ((gruppe && gruppe.kategorien) || []).forEach(function (kat) {
+      if (kat.layout !== "zeichen") return;
+      var menge = alleZeichen().filter(function (produkt) { return produkt.kategorie === kat.id; }).length;
+      if (!menge) return;
+      extra.push({
+        id: "verkehrsschilder",
+        label: kat.label,
+        menge: menge,
+        produkte: [],
+        kategorie: kat.id
+      });
+    });
+    if (!extra.length) return abschnitte;
+    return abschnitte.filter(function (abschnitt) { return !abschnitt.schilder; }).concat(extra);
+  }
+
+  function zeichenSeite() {
+    if (kategorie && kategorie.layout === "zeichen") return true;
+    if (!kategorie && gruppe && (gruppe.kategorien || []).some(function (kat) { return kat.layout === "zeichen"; })) return true;
+    return false;
+  }
+
+  function alleZeichen() {
+    return daten.produkte.filter(function (produkt) {
+      if (produkt.layout !== "zeichen") return false;
+      if (produkt.modi.indexOf(welt.id) < 0 && produkt.status !== "demnaechst") return false;
+      return true;
+    });
+  }
+
+  function falteSchild(wert) {
+    return String(wert || "")
+      .toLocaleLowerCase("de")
+      .replace(/ä/g, "ae")
+      .replace(/ö/g, "oe")
+      .replace(/ü/g, "ue")
+      .replace(/ß/g, "ss")
+      .replace(/halteverbot/g, "haltverbot");
+  }
+
+  function schilderSuche(liste, roh) {
+    var q = falteSchild(roh).replace(/zeichen/g, " ").replace(/[^a-z0-9]+/g, " ").replace(/\s+/g, " ").trim();
+    if (!q) return null;
+    var tokens = q.split(" ");
+    return liste.filter(function (produkt) {
+      var nr = falteSchild(produkt.nr || "");
+      var name = falteSchild(produkt.name || "");
+      var extra = name.indexOf("arbeitsstelle") >= 0 ? " baustelle" : "";
+      var hay = nr + " " + nr.replace(/ /g, "") + " " + name + extra;
+      return tokens.every(function (token) { return hay.indexOf(token) !== -1; });
+    });
+  }
+
+  function vzZahl(produkt) {
+    var treffer = String(produkt.nr || produkt.name || "").match(/(\d{3,4})/);
+    return treffer ? Number(treffer[1]) : 0;
+  }
+
+  function schilderFolge(liste, query, offen) {
+    var treffer = schilderSuche(liste, query);
+    if (treffer) return treffer;
+    var top = [];
+    var gesehen = {};
+    SCHILDER_TOP.forEach(function (slug) {
+      var fund = null;
+      for (var i = 0; i < liste.length; i += 1) {
+        if (liste[i].slug === slug) { fund = liste[i]; break; }
+      }
+      if (fund) {
+        top.push(fund);
+        gesehen[slug] = true;
+      }
+    });
+    if (!offen) return top;
+    var rest = liste.filter(function (produkt) { return !gesehen[produkt.slug]; });
+    rest.sort(function (a, b) { return vzZahl(a) - vzZahl(b) || a.name.localeCompare(b.name, "de"); });
+    return top.concat(rest);
+  }
+
+  function schildKarte(produkt) {
+    var href = prefix + "produkt/" + produkt.slug + "/";
+    var bild = produkt.bild
+      ? '<span class="pkarte-bild"><img src="' + esc(prefix + produkt.bild) + '" alt="' + esc(produkt.alt || produkt.name) + '" width="200" height="200" loading="lazy" decoding="async"></span>'
+      : '<span class="pkarte-bild"></span>';
+    var nr = produkt.nr ? '<p class="pkarte-nr">' + esc(produkt.nr) + "</p>" : "";
+    return '<article class="pkarte pkarte--zeichen"><a class="pkarte-link" href="' + esc(href) + '">' + bild
+      + '<div class="pkarte-text">' + nr + "<h3>" + esc(produkt.name) + "</h3></div></a></article>";
+  }
+
+  function schilderAbschnitt(id) {
+    return '<section class="katalog-abschnitt schilder-block" id="' + esc(id) + '" data-schilder>'
+      + '<h2 class="katalog-abschnitt-titel">Verkehrsschilder</h2>'
+      + '<form class="schilder-suche" role="search" data-schilder-form>'
+      + '<label class="schilder-suche-label" for="schilder-suche">Schilder suchen</label>'
+      + '<input id="schilder-suche" data-schilder-suche type="search" enterkeyhint="search" autocomplete="off" placeholder="Zeichen-Nr. oder Begriff (z. B. 283, Halteverbot, Baustelle)">'
+      + "</form>"
+      + '<div class="schilder-raster" data-schilder-raster></div>'
+      + '<p class="schilder-leer" data-schilder-leer hidden>Kein Schild zu diesem Begriff.</p>'
+      + '<p class="schilder-mehr"><button type="button" class="btn" data-schilder-alle aria-expanded="false"></button></p>'
+      + "</section>";
+  }
+
+  function zeichneSchilder() {
+    var raster = wurzel.querySelector("[data-schilder-raster]");
+    var knopf = wurzel.querySelector("[data-schilder-alle]");
+    var leer = wurzel.querySelector("[data-schilder-leer]");
+    if (!raster) return;
+    var alle = alleZeichen();
+    var sucht = schilderSuche(alle, schilderQuery) !== null;
+    var sichtbar = schilderFolge(alle, schilderQuery, schilderOffen);
+    raster.innerHTML = sichtbar.map(schildKarte).join("");
+    if (leer) leer.hidden = sichtbar.length > 0;
+    if (!knopf) return;
+    if (sucht || alle.length <= topGrenze(alle)) {
+      knopf.hidden = true;
+    } else {
+      knopf.hidden = false;
+      knopf.setAttribute("aria-expanded", schilderOffen ? "true" : "false");
+      knopf.textContent = schilderOffen ? "Weniger Schilder" : "Alle Schilder anzeigen (" + alle.length + ")";
+    }
+  }
+
+  function topGrenze(liste) {
+    var n = 0;
+    SCHILDER_TOP.forEach(function (slug) {
+      if (liste.some(function (produkt) { return produkt.slug === slug; })) n += 1;
+    });
+    return n || 12;
+  }
+
+  function bindeSchilder() {
+    var form = wurzel.querySelector("[data-schilder-form]");
+    var feld = wurzel.querySelector("[data-schilder-suche]");
+    var knopf = wurzel.querySelector("[data-schilder-alle]");
+    if (feld) feld.value = schilderQuery;
+    if (form) form.addEventListener("submit", function (event) { event.preventDefault(); });
+    if (feld) feld.addEventListener("input", function () {
+      schilderQuery = feld.value;
+      schilderOffen = false;
+      zeichneSchilder();
+    });
+    if (knopf) knopf.addEventListener("click", function () {
+      schilderOffen = !schilderOffen;
+      zeichneSchilder();
+    });
+    zeichneSchilder();
+  }
+
+  function oeffneKategorien(abschnitte) {
+    var knoten = document.querySelector("[data-kat-sheet]");
+    if (!knoten) {
+      knoten = document.createElement("div");
+      knoten.className = "sheet";
+      knoten.setAttribute("data-kat-sheet", "");
+      knoten.hidden = true;
+      knoten.innerHTML = '<button type="button" class="sheet-hinter" data-kat-zu aria-label="Schließen"></button>'
+        + '<div class="sheet-karte" role="dialog" aria-modal="true" aria-labelledby="kat-sheet-titel">'
+        + '<div class="sheet-kopf"><h2 id="kat-sheet-titel">Kategorien</h2>'
+        + '<button type="button" class="btn btn-line" data-kat-zu>Schließen</button></div>'
+        + '<div class="kat-sprung-liste" data-kat-sprung-liste></div></div>';
+      document.body.appendChild(knoten);
+      knoten.addEventListener("click", function (event) {
+        if (event.target.closest("[data-kat-zu]")) knoten.hidden = true;
+        var sprung = event.target.closest("[data-kat-sprung]");
+        if (!sprung) return;
+        knoten.hidden = true;
+        springe(sprung.getAttribute("data-kat-sprung"), false);
+      });
+      knoten.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") knoten.hidden = true;
+      });
+    }
+    var liste = knoten.querySelector("[data-kat-sprung-liste]");
+    liste.innerHTML = abschnitte.map(function (abschnitt) {
+      var wert = "abschnitt-" + abschnitt.id;
+      var n = abschnitt.menge != null ? abschnitt.menge : abschnitt.produkte.length;
+      return '<button type="button" data-kat-sprung="' + esc(wert) + '">' + esc(abschnitt.label) + " (" + n + ")</button>";
+    }).join("");
+    knoten.hidden = false;
+    var erster = liste.querySelector("button");
+    if (erster) erster.focus();
+  }
+
+  function orientierung(abschnitte) {
+    var box = document.querySelector("[data-katalog-orientierung]");
+    if (!box) {
+      box = document.createElement("div");
+      box.className = "katalog-orientierung";
+      box.setAttribute("data-katalog-orientierung", "");
+      box.innerHTML = '<button type="button" class="btn btn-line" data-nach-oben hidden>↑ Nach oben</button>'
+        + '<button type="button" class="btn" data-kategorien-auf>Kategorien</button>';
+      document.body.appendChild(box);
+      var oben = box.querySelector("[data-nach-oben]");
+      var sync = function () { oben.hidden = window.scrollY < 480; };
+      window.addEventListener("scroll", sync, { passive: true });
+      oben.addEventListener("click", function () {
+        var reduziert = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        window.scrollTo({ top: 0, behavior: reduziert ? "auto" : "smooth" });
+      });
+      sync();
+    }
+    box.querySelector("[data-kategorien-auf]").onclick = function () { oeffneKategorien(abschnitte); };
+  }
+
   function karussellStand(schiene) {
     var stand = schiene.parentElement && schiene.parentElement.querySelector(".karussell-stand");
     var karten = schiene.querySelectorAll(".pkarte");
-    if (!stand || !karten.length) return;
+    if (!stand) return;
+    if (karten.length < 2) {
+      stand.hidden = true;
+      stand.textContent = "";
+      return;
+    }
+    stand.hidden = false;
     var mitte = schiene.scrollLeft + schiene.clientWidth / 2;
     var index = 0;
     var best = Infinity;
@@ -263,8 +488,23 @@
       kontakt.textContent = "";
     }
     var liste = passende(daten.produkte);
-    var abschnitte = abschnitteVon(liste);
-    sprungNav(abschnitte);
+    var schilderAktiv = zeichenSeite() && alleZeichen().length > 0;
+    var normal = schilderAktiv ? liste.filter(function (produkt) { return produkt.layout !== "zeichen"; }) : liste;
+    var abschnitte = abschnitteVon(normal);
+    if (schilderAktiv) {
+      abschnitte.push({
+        id: "verkehrsschilder",
+        label: "Verkehrsschilder",
+        kategorie: kategorie && kategorie.layout === "zeichen" ? kategorie.id : "zeichen",
+        rang: 10000,
+        produkte: [],
+        menge: alleZeichen().length,
+        schilder: true
+      });
+      abschnitte.sort(function (a, b) { return a.rang - b.rang; });
+    }
+    var spruenge = sprungZiele(abschnitte);
+    sprungNav(spruenge);
     filterSichtbar();
     var ergebnis = wurzel.querySelector("[data-ergebnis]");
     var name = (gruppe && gruppe.label) || "";
@@ -273,12 +513,16 @@
     if (raster) {
       raster.innerHTML = abschnitte.map(function (abschnitt) {
         var id = "abschnitt-" + abschnitt.id;
+        if (abschnitt.schilder) return schilderAbschnitt(id);
         var titel = esc(abschnitt.label) + " · " + abschnitt.produkte.length + " " + esc(t("artikel"));
         var highlights = abschnitt.produkte.filter(istHighlight);
         var karten = abschnitt.produkte.filter(function (produkt) { return !istHighlight(produkt); });
+        var stand = karten.length > 1
+          ? '<p class="karussell-stand" aria-live="polite">1 / ' + karten.length + "</p>"
+          : "";
         var karussell = karten.length
           ? '<div class="katalog-karussell"><div class="katalog-schiene" tabindex="0">' + karten.map(karte).join("") + "</div>"
-            + '<p class="karussell-stand" aria-live="polite">1 / ' + karten.length + "</p></div>"
+            + stand + "</div>"
           : "";
         return '<section class="katalog-abschnitt" id="' + esc(id) + '" data-kategorie="' + esc(abschnitt.kategorie) + '">'
           + '<h2 class="katalog-abschnitt-titel">' + titel + "</h2>"
@@ -289,7 +533,9 @@
         karussellStand(schiene);
         schiene.addEventListener("scroll", function () { karussellStand(schiene); }, { passive: true });
       });
+      if (schilderAktiv) bindeSchilder();
     }
+    orientierung(spruenge);
     var mehr = wurzel.querySelector("[data-mehr]");
     if (mehr) mehr.hidden = true;
     var zielId = "";

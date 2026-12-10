@@ -96,8 +96,8 @@ test("Katalog, Panel und Footer folgen dem neuen UX", { skip, timeout: 180000 },
     });
     assert.equal(peek, true);
     assert.equal(await klein.page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), true);
-    const ziel = await klein.page.locator("[data-unter-wahl] option").nth(1).getAttribute("value");
-    await klein.page.selectOption("[data-unter-wahl]", ziel);
+    const ziel = await klein.page.locator("[data-unter-spruenge] button").nth(1).getAttribute("data-sprung");
+    await klein.page.locator(`[data-sprung="${ziel}"]`).click();
     await klein.page.waitForFunction((id) => {
       const el = document.getElementById(id);
       if (!el) return false;
@@ -835,6 +835,66 @@ test("Layout Runde 4: Hero, Kopf, Suche und Formular", { skip, timeout: 240000 }
     await sechs.close();
 
     assert.deepEqual(fehler, []);
+  } finally {
+    await browser.close();
+    server.kill();
+  }
+});
+
+test("Layout Runde 5: Schilder, Suche und Kanten", { skip, timeout: 180000 }, async () => {
+  const { chromium } = createRequire(playwrightPkg)("playwright-core");
+  const port = 8932;
+  const server = spawn("python3", ["-m", "http.server", String(port), "--bind", "127.0.0.1"], { cwd: path.join(root, "dist"), stdio: "ignore" });
+  const base = `http://127.0.0.1:${port}`;
+  const browser = await chromium.launch({ executablePath: chrome, headless: true, args: ["--no-sandbox"] });
+  try {
+    await new Promise((resolve, reject) => {
+      const timer = setTimeout(() => reject(new Error("Server startet nicht")), 8000);
+      const ask = () => {
+        const req = http.get(`${base}/kaufen/verkehr/gefahr/`, (res) => {
+          res.resume();
+          if (res.statusCode === 200) {
+            clearTimeout(timer);
+            resolve();
+          } else setTimeout(ask, 150);
+        });
+        req.on("error", () => setTimeout(ask, 150));
+      };
+      ask();
+    });
+    const seite = await browser.newPage({ viewport: { width: 390, height: 844, isMobile: true, hasTouch: true } });
+    await seite.goto(`${base}/kaufen/verkehr/gefahr/`, { waitUntil: "networkidle" });
+    await seite.waitForSelector(".schilder-raster .pkarte");
+    const anfang = await seite.locator(".schilder-raster .pkarte").count();
+    assert.ok(anfang >= 10 && anfang <= 12, String(anfang));
+    assert.doesNotMatch(await seite.locator("main").innerText(), /Schilder nach Plan/);
+    assert.equal(await seite.locator(".unter-spruenge").evaluate((el) => getComputedStyle(el).display), "flex");
+    await seite.locator("[data-schilder-suche]").fill("Baustelle");
+    await seite.waitForFunction(() => /123/.test(document.querySelector(".schilder-raster")?.innerText || ""));
+    await seite.locator("[data-schilder-suche]").fill("");
+    await seite.locator("[data-schilder-alle]").click();
+    await seite.waitForFunction(() => document.querySelectorAll(".schilder-raster .pkarte").length > 12);
+    assert.equal(await seite.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), true);
+    await seite.goto(`${base}/mieten/anhaenger/planenanhaenger/`, { waitUntil: "networkidle" });
+    await seite.waitForSelector(".pkarte, .katalog-abschnitt");
+    assert.equal(await seite.locator("text=/1\\s*\\/\\s*1/").count(), 0);
+    await seite.setViewportSize({ width: 1440, height: 900 });
+    await seite.goto(`${base}/suche/?q=Bauzaun`, { waitUntil: "networkidle" });
+    await seite.waitForSelector(".suche-karte .welt-badge");
+    assert.match(await seite.locator(".suche-karte").first().innerText(), /Bauzaun Profi 3,5 × 2,0 m/);
+    assert.equal(await seite.locator(".suche-karte").first().locator(".welt-badge").count(), 2);
+    assert.equal(await seite.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), true);
+    await seite.goto(`${base}/service/`, { waitUntil: "networkidle" });
+    assert.equal(await seite.locator(".eyebrow", { hasText: "Hainsfarth" }).count(), 0);
+    assert.equal(await seite.locator("h2", { hasText: "Straßensperrung & Verkehrssicherung" }).count(), 0);
+    await seite.goto(`${base}/kontakt/`, { waitUntil: "networkidle" });
+    const ueber = await seite.evaluate(() => {
+      const bild = document.querySelector(".map-fallback img")?.getBoundingClientRect();
+      const knopf = document.querySelector("[data-map-load]")?.getBoundingClientRect();
+      if (!bild || !knopf) return true;
+      return knopf.top >= bild.bottom - 1;
+    });
+    assert.equal(ueber, true);
   } finally {
     await browser.close();
     server.kill();

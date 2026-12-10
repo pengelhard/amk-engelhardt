@@ -180,10 +180,18 @@ export function suchen(index, roh, modus) {
       if (nrWorte.length && nrWorte.every((wort) => tokens.includes(wort)) && zahlen.every((zahl) => nrWorte.includes(zahl))) {
         score += 40;
       }
+      const name = falte(eintrag.name);
+      if (name === q) score += 240;
+      else if (name.startsWith(`${q} `)) score += 80;
+      if (eintrag.mieten && eintrag.kaufen && (name === q || name.startsWith(`${q} `))) score += 120;
+      const variante = /\b(ausgleich\w*|mittelrohr|engmaschig|handlauf|exklusiv|komplett set|round|press)\b/;
+      if (variante.test(name) && !variante.test(q)) score -= 30;
       treffer.push({ eintrag, score });
     }
   }
-  treffer.sort((a, b) => b.score - a.score || a.eintrag.name.localeCompare(b.eintrag.name, "de"));
+  treffer.sort((a, b) => b.score - a.score
+    || Number(b.eintrag.mieten && b.eintrag.kaufen) - Number(a.eintrag.mieten && a.eintrag.kaufen)
+    || a.eintrag.name.localeCompare(b.eintrag.name, "de"));
   return treffer.map((treffer) => treffer.eintrag);
 }
 

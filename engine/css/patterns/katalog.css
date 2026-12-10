@@ -41,8 +41,7 @@ html[data-welt="kauf"] {
   background: var(--welt-bg);
   color: var(--welt-fg);
   border-color: var(--welt-bg);
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
+  text-decoration: none;
 }
 
 .kat-sentinel { height: 1px; }
@@ -112,18 +111,20 @@ html[data-welt="kauf"] {
 .kat-leiste[data-kompakt="true"] .kat-kachel::after { content: none; }
 
 .kat-werkzeug {
-  display: grid;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
   gap: var(--s-3);
   margin: var(--s-3) 0;
+  min-width: 0;
+  max-width: 100%;
 }
 .chip-reihe {
   display: block;
   min-width: 0;
+  max-width: 100%;
 }
-.unter-wahl {
-  display: grid;
-  gap: var(--s-2);
-}
+.unter-wahl { display: none; }
 .unter-wahl-label {
   font-size: var(--fs-2);
   font-weight: 700;
@@ -141,9 +142,13 @@ html[data-welt="kauf"] {
   font-weight: 700;
 }
 .unter-spruenge {
-  display: none;
-  flex-wrap: wrap;
+  display: flex;
+  flex-wrap: nowrap;
   gap: var(--s-2);
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x proximity;
 }
 .chip { white-space: nowrap; }
 .chip, .pill {
@@ -161,15 +166,15 @@ html[data-welt="kauf"] {
   white-space: nowrap;
   text-decoration: none;
 }
+.chip[aria-current="true"],
 .chip[aria-current="page"],
 .pill[aria-pressed="true"] {
   background: var(--welt-bg);
   color: var(--welt-fg);
   border-color: var(--welt-bg);
-  text-decoration: underline;
-  text-underline-offset: 0.15em;
+  text-decoration: none;
 }
-.kat-werkzeug .btn { flex: none; min-height: var(--tap-lg); background: var(--surface-page); }
+.kat-werkzeug .btn { flex: none; width: 100%; min-height: var(--tap-lg); background: var(--surface-page); }
 
 .katalog-ergebnis { margin: 0 0 var(--s-3); }
 .katalog-abschnitt { scroll-margin-top: calc(var(--h-header) + var(--h-bar-compact) + var(--s-6)); }
@@ -277,6 +282,15 @@ html[data-welt="kauf"] {
   color: inherit;
   text-decoration: none;
 }
+.pkarte-link::after {
+  content: "Details ›";
+  align-self: flex-end;
+  margin: 0 var(--s-3) var(--s-3);
+  color: var(--muted);
+  font-size: var(--fs-2);
+  font-weight: 700;
+  line-height: 1;
+}
 .pkarte-bild {
   position: relative;
   display: block;
@@ -284,7 +298,7 @@ html[data-welt="kauf"] {
   aspect-ratio: 4 / 3;
   max-height: 220px;
   overflow: hidden;
-  background: var(--c-white);
+  background: var(--surface-card);
 }
 .pkarte-bild img {
   position: absolute;
@@ -301,7 +315,7 @@ html[data-welt="kauf"] {
   display: flex;
   flex-direction: column;
   gap: var(--s-1);
-  padding: var(--s-3) var(--s-3) 0;
+  padding: var(--s-3);
 }
 .pkarte-text h3 {
   margin: 0;
@@ -374,6 +388,72 @@ html[data-welt="kauf"] {
 .katalog-mehr { margin: var(--s-4) 0; }
 .katalog-mehr .btn { width: 100%; }
 
+.schilder-suche {
+  display: grid;
+  gap: var(--s-2);
+  margin: 0 0 var(--s-3);
+  min-width: 0;
+}
+.schilder-suche-label { font-weight: 700; }
+.schilder-suche input { width: 100%; min-width: 0; }
+.schilder-raster {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s-2);
+  min-width: 0;
+}
+.schilder-raster .pkarte {
+  flex: none;
+  width: auto;
+  max-width: none;
+  scroll-snap-align: unset;
+}
+.schilder-raster .pkarte-bild {
+  aspect-ratio: 1;
+  max-height: none;
+  background: var(--surface-card);
+}
+.schilder-raster .pkarte-text { padding: var(--s-2); }
+.schilder-raster .pkarte-text h3 {
+  min-height: 0;
+  font-size: var(--fs-1);
+  line-height: 1.2;
+}
+.schilder-raster .pkarte-nr { font-size: var(--fs-1); }
+.schilder-raster .pkarte-link::after {
+  content: "+";
+  margin: 0 var(--s-2) var(--s-2);
+  font-size: var(--fs-3);
+}
+.schilder-mehr { margin: var(--s-3) 0 0; }
+.schilder-mehr .btn { width: auto; max-width: 100%; }
+.schilder-leer { margin: var(--s-3) 0; }
+
+.katalog-orientierung {
+  position: fixed;
+  z-index: var(--z-sticky);
+  right: var(--s-3);
+  bottom: calc(var(--h-tabbar) + var(--s-3));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--s-2);
+  max-width: calc(100% - var(--s-6));
+}
+.katalog-orientierung .btn { width: auto; }
+.kat-sprung-liste { display: grid; gap: var(--s-2); margin-top: var(--s-3); }
+.kat-sprung-liste button {
+  min-height: var(--tap-lg);
+  padding: 0 var(--s-3);
+  border: 2px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--surface-page);
+  color: var(--on-card);
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+}
+
 .katalog-rechner {
   margin-top: var(--s-5);
   padding: var(--s-4);
@@ -406,9 +486,11 @@ html[data-welt="kauf"] {
 .sheet-fuss .btn, .sheet-kopf .btn { min-height: var(--tap-lg); }
 
 @media (min-width: 768px) {
-  .unter-wahl { display: none; }
-  .unter-spruenge { display: flex; }
+  .unter-spruenge { flex-wrap: wrap; overflow: visible; }
   .karussell-stand { display: none; }
+  .schilder-raster { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .kat-werkzeug { align-items: flex-start; max-width: 52rem; }
+  .kat-werkzeug .btn { width: auto; }
   .katalog-schiene {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -430,8 +512,12 @@ html[data-welt="kauf"] {
   .katalog-raster { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .sheet-karte { left: auto; top: 0; width: 24rem; max-height: none; border-radius: 0; }
 }
+@media (min-width: 980px) {
+  .katalog-orientierung { bottom: var(--s-4); }
+}
 @media (min-width: 1100px) {
   .katalog-schiene { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .schilder-raster { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 }
 @media (prefers-reduced-motion: reduce) {
   .kat-bild { transition: none; }

@@ -91,6 +91,11 @@
     height: 560px;
     min-height: 560px;
   }
+  .hero--start .hero-copy {
+    width: min(100% - 2 * var(--s-4), 72rem);
+    max-width: min(100% - 2 * var(--s-4), 72rem);
+    margin-inline: auto;
+  }
 }
 
 .seite-404 .hero-copy,

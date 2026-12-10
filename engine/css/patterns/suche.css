@@ -123,10 +123,36 @@ ul[role="listbox"] button {
   font-weight: 700;
 }
 .suche-schalter button[aria-pressed="true"] {
-  background: var(--surface-inverse);
-  color: var(--on-inverse);
-  border-color: var(--surface-inverse);
+  background: var(--mode-2-bg);
+  color: var(--mode-2-fg);
+  border-color: var(--mode-2-bg);
 }
+.suche-schalter button[data-suche-modus="miete"][aria-pressed="true"] {
+  background: var(--mode-1-bg);
+  color: var(--mode-1-fg);
+  border-color: var(--mode-1-bg);
+}
+.welt-badge {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  min-height: 1.25rem;
+  padding: 0 var(--s-2);
+  border-radius: var(--r-pill);
+  font-size: var(--fs-1);
+  font-weight: 700;
+  line-height: 1.2;
+}
+.welt-badge.ist-miete {
+  background: var(--mode-1-bg);
+  color: var(--mode-1-fg);
+}
+.welt-badge.ist-kauf {
+  background: var(--mode-2-bg);
+  color: var(--mode-2-fg);
+}
+.suche-badges { display: flex; flex-wrap: wrap; gap: var(--s-1); }
+.suche-opt-meta .welt-badge { margin-right: var(--s-1); }
 
 .suche-karten, .suche-ergebnis { display: grid; gap: var(--s-3); }
 .suche-karte {

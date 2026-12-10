@@ -68,7 +68,9 @@
   min-width: 0;
   font-weight: 700;
   line-height: 1.25;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
+  hyphens: auto;
+  -webkit-hyphens: auto;
   text-decoration: none;
 }
 .korb-kopf .badge { flex: none; margin-top: 2px; }
