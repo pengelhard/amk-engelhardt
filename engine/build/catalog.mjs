@@ -34,6 +34,121 @@ function zuordnung(taxonomie) {
   return map;
 }
 
+function normName(text) {
+  return String(text || "").toLocaleLowerCase("de");
+}
+
+export function vzNummer(text) {
+  const treffer = String(text || "").match(/(\d{3,4})/);
+  return treffer ? Number(treffer[1]) : 0;
+}
+
+export function feldLaengeVon(text) {
+  const quelle = String(text || "");
+  const mm = quelle.match(/(\d+(?:[.,]\d+)?)\s*[×xX*]\s*(\d+(?:[.,]\d+)?)\s*mm\b/i);
+  const meter = quelle.match(/(\d+(?:[.,]\d+)?)\s*[×xX*]\s*(\d+(?:[.,]\d+)?)\s*m(?!m)/i);
+  const nurMm = quelle.match(/(\d+(?:[.,]\d+)?)\s*mm\b/i);
+  const roh = mm ? zahlAus(mm[1]) : (meter ? zahlAus(meter[1]) : (nurMm ? zahlAus(nurMm[1]) : NaN));
+  if (!Number.isFinite(roh) || roh < 0.2 || roh > 40) return null;
+  return Math.round(roh * 10) / 10;
+}
+
+function felderVon(art) {
+  const treffer = String(art.hinweis || "").match(/(\d+)\s*Feld/i);
+  if (treffer) return Number(treffer[1]);
+  return 1;
+}
+
+function teilPasst(regel, produkt, mass) {
+  const woerter = Array.isArray(regel.woerter) ? regel.woerter : [];
+  if (woerter.length) {
+    const name = normName(produkt.name);
+    if (!woerter.some((wort) => name.includes(normName(wort)))) return false;
+  } else if (!regel.hoehe && !regel.laenge) {
+    return false;
+  }
+  if (regel.hoehe && (!mass || mass.hoehe !== regel.hoehe)) return false;
+  if (regel.laenge && (!mass || mass.laenge !== regel.laenge)) return false;
+  return true;
+}
+
+function staffelGruppen(items, label, groesse) {
+  const map = new Map();
+  const basen = [];
+  for (const item of items) {
+    const basis = item.vz || 0;
+    if (!map.has(basis)) {
+      map.set(basis, []);
+      basen.push(basis);
+    }
+    map.get(basis).push(item);
+  }
+  basen.sort((a, b) => a - b);
+  const gruppen = [];
+  let aktuell = [];
+  let zahl = 0;
+  function flush() {
+    if (!aktuell.length) return;
+    const von = aktuell[0];
+    const bis = aktuell[aktuell.length - 1];
+    const name = von === bis ? `${label} Vz ${von}` : `${label} Vz ${von}–${bis}`;
+    gruppen.push({ id: `vz-${von}-${bis}`, label: name, basen: aktuell.slice() });
+    aktuell = [];
+    zahl = 0;
+  }
+  for (const basis of basen) {
+    const menge = map.get(basis).length;
+    if (menge > groesse) {
+      flush();
+      gruppen.push({ id: `vz-${basis}-${basis}`, label: `${label} Vz ${basis}`, basen: [basis] });
+      continue;
+    }
+    if (zahl && zahl + menge > groesse) flush();
+    aktuell.push(basis);
+    zahl += menge;
+  }
+  flush();
+  const bloecke = gruppen.map((gruppe) => {
+    const von = gruppe.basen[0];
+    const bis = gruppe.basen[gruppe.basen.length - 1];
+    return {
+      von,
+      bis,
+      items: gruppe.basen.flatMap((basis) => map.get(basis)),
+    };
+  });
+  const min = 4;
+  const max = groesse + 3;
+  let weiter = true;
+  while (weiter) {
+    weiter = false;
+    for (let index = 0; index < bloecke.length; index += 1) {
+      if (bloecke[index].items.length >= min) continue;
+      const nachbarn = [bloecke[index - 1], bloecke[index + 1]].filter((nachbar) => (
+        nachbar && nachbar.items.length <= groesse && nachbar.items.length + bloecke[index].items.length <= max
+      ));
+      nachbarn.sort((a, b) => a.items.length - b.items.length);
+      const ziel = nachbarn[0];
+      if (!ziel) continue;
+      if (ziel === bloecke[index - 1]) {
+        ziel.items.push(...bloecke[index].items);
+        ziel.bis = bloecke[index].bis;
+      } else {
+        ziel.items.unshift(...bloecke[index].items);
+        ziel.von = bloecke[index].von;
+      }
+      bloecke.splice(index, 1);
+      weiter = true;
+      break;
+    }
+  }
+  return bloecke.map((block) => ({
+    id: `vz-${block.von}-${block.bis}`,
+    label: block.von === block.bis ? `${label} Vz ${block.von}` : `${label} Vz ${block.von}–${block.bis}`,
+    items: block.items,
+  }));
+}
+
 function sichtbar(produkt) {
   return produkt && (produkt.status === "verfuegbar" || produkt.status === "demnaechst");
 }
@@ -74,7 +189,18 @@ export function katalogDaten(produkte, taxonomie) {
         hinweis: art.hinweis || "",
       }))
       : [];
-    if (arten.length) eintrag.bestellarten = arten;
+    if (arten.length) {
+      eintrag.bestellarten = arten.map((art) => ({ ...art, felder: felderVon(art) }));
+    }
+    eintrag.lead = produkt.kurzbeschreibung || "";
+    eintrag.text = String(produkt.beschreibung || "");
+    eintrag.specs = (produkt.technische_daten || [])
+      .filter((zeile) => zeile && zeile.schluessel && zeile.wert)
+      .map((zeile) => [String(zeile.schluessel), String(zeile.wert)]);
+    if (ort.kategorie.laufmeter) {
+      const laenge = feldLaengeVon(produkt.kurzmass || "") || feldLaengeVon(produkt.name || "");
+      if (laenge) eintrag.feldLaenge = laenge;
+    }
     const bilder = (produkt.bilder || []).slice(0, 6).filter((bild) => bild && bild.pfad).map((bild) => ({
       src: bild.pfad,
       alt: bild.alt || produkt.name || "",
@@ -90,14 +216,69 @@ export function katalogDaten(produkte, taxonomie) {
         facetten[ort.kategorie.id] = facet;
       }
     }
-    liste.push(eintrag);
+    liste.push({ eintrag, ort, mass, vz: vzNummer(produkt.artikelnummer || produkt.name || "") });
   }
+  const nachKategorie = new Map();
+  for (const item of liste) {
+    const key = `${item.ort.gruppe.id}/${item.ort.kategorie.id}`;
+    if (!nachKategorie.has(key)) nachKategorie.set(key, []);
+    nachKategorie.get(key).push(item);
+  }
+  let rang = 0;
+  const navRang = new Map();
+  function naechsterRang(id) {
+    if (!navRang.has(id)) {
+      rang += 1;
+      navRang.set(id, rang);
+    }
+    return navRang.get(id);
+  }
+  for (const gruppe of taxonomie.gruppen || []) {
+    for (const kategorie of gruppe.kategorien || []) {
+      const items = nachKategorie.get(`${gruppe.id}/${kategorie.id}`) || [];
+      if (!items.length) continue;
+      const navId = kategorie.nav || kategorie.id;
+      const navLabel = kategorie.navLabel || kategorie.label;
+      if (kategorie.staffel) {
+        const gruppen = staffelGruppen(items, kategorie.label, Number(kategorie.staffel) || 12);
+        for (const block of gruppen) {
+          const blockRang = naechsterRang(`${navId}-${block.id}`);
+          for (const item of block.items) {
+            item.eintrag.abschnittId = `${navId}-${block.id}`;
+            item.eintrag.abschnittLabel = block.label;
+            item.eintrag.abschnittRang = blockRang;
+            item.eintrag.abschnittKategorie = kategorie.id;
+          }
+        }
+        continue;
+      }
+      const teile = Array.isArray(kategorie.teile) ? kategorie.teile : [];
+      for (const item of items) {
+        const teil = teile.find((regel) => teilPasst(regel, { name: item.eintrag.name }, item.mass));
+        if (teil) {
+          item.eintrag.abschnittId = `${kategorie.id}-${teil.id}`;
+          item.eintrag.abschnittLabel = teil.label;
+          item.eintrag.abschnittRang = naechsterRang(`${kategorie.id}-${teil.id}`);
+        } else if (teile.length) {
+          item.eintrag.abschnittId = `${kategorie.id}-rest`;
+          item.eintrag.abschnittLabel = kategorie.rest || navLabel;
+          item.eintrag.abschnittRang = naechsterRang(`${kategorie.id}-rest`);
+        } else {
+          item.eintrag.abschnittId = navId;
+          item.eintrag.abschnittLabel = navLabel;
+          item.eintrag.abschnittRang = naechsterRang(navId);
+        }
+        item.eintrag.abschnittKategorie = kategorie.id;
+      }
+    }
+  }
+  const produkteListe = liste.map((item) => item.eintrag);
   const sortMeter = (a, b) => zahlAus(a) - zahlAus(b);
   for (const facet of Object.values(facetten)) {
     facet.laenge.sort(sortMeter);
     facet.hoehe.sort(sortMeter);
   }
-  return { produkte: liste, facetten };
+  return { produkte: produkteListe, facetten };
 }
 
 function esc(wert) {

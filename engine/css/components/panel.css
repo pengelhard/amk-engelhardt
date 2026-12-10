@@ -84,13 +84,16 @@
 }
 
 .produkt-panel-daten div { display: flex; justify-content: space-between; gap: var(--s-3); }
-
-.produkt-panel-seite {
-  display: inline-flex;
-  align-items: center;
-  min-height: var(--tap);
-  font-weight: 700;
-}
+.produkt-panel-daten dt { font-weight: 700; }
+.produkt-panel-nr, .produkt-panel-mass, .produkt-panel-lead { margin: var(--s-2) 0 0; }
+.produkt-panel-mass, .produkt-panel-lead { color: var(--muted); }
+.produkt-panel-text { margin-top: var(--s-3); }
+.produkt-panel-text p, .produkt-panel-text li { margin: 0 0 var(--s-2); }
+.produkt-panel-text ul { margin: 0 0 var(--s-2); padding-left: var(--s-4); }
+.produkt-panel-technik { margin: var(--s-4) 0 var(--s-2); font-size: var(--fs-3); }
+.produkt-panel-preis { margin: var(--s-4) 0 0; font-weight: 700; }
+.produkt-panel-kontext { margin-top: var(--s-3); }
+.aktion-meter { margin: 0; color: var(--muted); font-size: var(--fs-2); }
 
 @media (min-width: 800px) {
   .produkt-panel-blatt {

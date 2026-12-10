@@ -3,7 +3,8 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { root } from "./lib.mjs";
-import { katalogDaten, massAus } from "../engine/build/catalog.mjs";
+import { katalogDaten, massAus, feldLaengeVon } from "../engine/build/catalog.mjs";
+import { meterText } from "../engine/js/modules/laufmeter.mjs";
 import { ladeProdukte } from "./produkte-lib.mjs";
 
 test("Maße bleiben in Metern und lassen Unsinn weg", () => {
@@ -23,4 +24,18 @@ test("der Katalog zeigt Demnächst und blendet Verstecktes aus", () => {
   assert.equal(text.includes("0,001"), false);
   assert.equal(text.includes("0.001"), false);
   assert.ok(daten.facetten.bauzaun.laenge.includes("3,5"));
+  assert.equal(daten.produkte.every((eintrag) => eintrag.abschnittId && eintrag.abschnittLabel), true);
+  const felder = daten.produkte.find((eintrag) => eintrag.slug === "bauzaun-10075");
+  assert.equal(felder.feldLaenge, 3.5);
+  assert.equal(felder.bestellarten.find((art) => art.id === "set").felder, 30);
+  assert.equal(meterText(felder, { einzelfeld: 10, set: 0 }), "= 35,0 m Gesamtlänge (10 × 3,5 m)");
+  assert.equal(meterText(felder, { einzelfeld: 1, set: 1 }), "1 × Einzelfeld + 1 × Komplett-Ständer (30 Felder) = 108,5 m");
+  assert.equal(meterText({ feldLaenge: null, bestellarten: [] }, { menge: 4 }), "");
+  const gruppen = new Map();
+  for (const eintrag of daten.produkte) {
+    gruppen.set(eintrag.abschnittId, (gruppen.get(eintrag.abschnittId) || 0) + 1);
+  }
+  assert.equal([...gruppen.values()].includes(0), false);
+  assert.equal(feldLaengeVon("2.500 × 1.100 mm"), 2.5);
+  assert.equal(daten.produkte.find((eintrag) => eintrag.slug === "absperrgitter-diagonal" || eintrag.name.includes("diagonal")).feldLaenge, undefined);
 });

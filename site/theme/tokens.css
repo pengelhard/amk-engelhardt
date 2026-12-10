@@ -40,6 +40,9 @@
   /* pair: --mode-2-bg --mode-2-fg text */
   --mode-2-bg: var(--c-anthracite);
   --mode-2-fg: var(--c-white);
+  /* pair: --footer-bg --footer-fg text */
+  --footer-bg: var(--c-anthracite);
+  --footer-fg: var(--c-white);
   --mode-1-accent: var(--c-anthracite);
   --mode-2-accent: var(--c-signal-yellow);
   --border: var(--c-line);

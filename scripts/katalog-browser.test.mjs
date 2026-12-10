@@ -58,8 +58,8 @@ test("Mieten und Kaufen haben dieselben Maße", { skip, timeout: 180000 }, async
     const kaufen = await browser.newPage({ viewport: handy });
     await mieten.goto(`${base}/mieten/bauzaun/`, { waitUntil: "networkidle" });
     await kaufen.goto(`${base}/kaufen/bauzaun/`, { waitUntil: "networkidle" });
-    await mieten.waitForSelector(".pkarte .btn");
-    await kaufen.waitForSelector(".pkarte .btn");
+    await mieten.waitForSelector(".pkarte-link");
+    await kaufen.waitForSelector(".pkarte-link");
     await mieten.screenshot({ path: path.join(bilder, "mieten-390.png"), fullPage: false });
     await kaufen.screenshot({ path: path.join(bilder, "kaufen-390.png"), fullPage: false });
     for (const selector of [".welt-schalter a", ".kat-leiste"]) {
@@ -70,10 +70,10 @@ test("Mieten und Kaufen haben dieselben Maße", { skip, timeout: 180000 }, async
       assert.ok(Math.abs(links.height - rechts.height) <= 1, `${selector} höhe`);
       assert.ok(Math.abs(links.y - rechts.y) <= 1, `${selector} y`);
     }
-    const knopfMiete = await box(mieten, ".pkarte .btn");
-    const knopfKauf = await box(kaufen, ".pkarte .btn");
-    assert.ok(Math.abs(knopfMiete.width - knopfKauf.width) <= 1);
-    assert.ok(Math.abs(knopfMiete.height - knopfKauf.height) <= 1);
+    const bildMiete = await box(mieten, ".pkarte-bild");
+    const bildKauf = await box(kaufen, ".pkarte-bild");
+    assert.ok(Math.abs(bildMiete.width - bildKauf.width) <= 1);
+    assert.ok(Math.abs(bildMiete.height - bildKauf.height) <= 1);
     const schalter = await box(mieten, ".welt-schalter");
     const kaufSchalter = await box(kaufen, ".welt-schalter");
     assert.ok(Math.abs(schalter.y - kaufSchalter.y) <= 1);
@@ -95,21 +95,8 @@ test("Mieten und Kaufen haben dieselben Maße", { skip, timeout: 180000 }, async
     await mieten.screenshot({ path: path.join(bilder, "filter.png"), fullPage: false });
     const klein = await browser.newPage({ viewport: { width: 360, height: 740, isMobile: true, hasTouch: true } });
     await klein.goto(`${base}/mieten/bauzaun/bauzaun/`, { waitUntil: "networkidle" });
-    const feld = await box(klein, "[data-rechner-meter]");
-    const inhalt = await klein.evaluate(() => document.documentElement.clientWidth);
-    assert.ok(feld.width >= inhalt - 80);
-    await klein.locator("[data-rechner-meter]").fill("3,5");
-    await klein.locator("[data-helfer]").locator("input").first().dispatchEvent("input");
-    await klein.waitForFunction(() => /1 Feld/.test(document.querySelector("[data-rechner-ergebnis]")?.textContent || ""));
-    await klein.locator("[data-rechner-meter]").fill("7");
-    await klein.locator("[data-helfer] input").first().dispatchEvent("input");
-    await klein.waitForFunction(() => /2 Felder/.test(document.querySelector("[data-rechner-ergebnis]")?.textContent || ""));
-    await klein.locator("[data-rechner-ergebnis]").evaluate((el) => {
-      document.documentElement.style.scrollBehavior = "auto";
-      const ziel = el.getBoundingClientRect().top + window.scrollY - 220;
-      window.scrollTo(0, Math.max(0, ziel));
-    });
-    await klein.screenshot({ path: path.join(bilder, "rechner-360.png"), fullPage: false });
+    assert.equal(await klein.locator("[data-helfer], .bauzaun-rechner").count(), 0);
+    assert.equal(await klein.locator("[data-unter-wahl]").count(), 1);
     const desktop = await browser.newPage({ viewport: { width: 1280, height: 800 } });
     await desktop.goto(`${base}/kaufen/verkehr/`, { waitUntil: "networkidle" });
     await desktop.screenshot({ path: path.join(bilder, "verkehr-1280.png"), fullPage: false });
@@ -140,8 +127,8 @@ test("Mieten und Kaufen haben dieselben Maße", { skip, timeout: 180000 }, async
     await mieten.goto(`${base}/anfrage/`, { waitUntil: "networkidle" });
     await mieten.screenshot({ path: path.join(bilder, "anfrage-leer-390.png"), fullPage: false });
     await mieten.goto(`${base}/kaufen/bauzaun/bauzaun/`, { waitUntil: "networkidle" });
-    await mieten.waitForSelector(".pkarte .btn");
-    await mieten.locator(".pkarte-bild, .pkarte h3 a").first().click();
+    await mieten.waitForSelector(".pkarte-link");
+    await mieten.locator(".pkarte-link").first().click();
     await mieten.waitForSelector(".produkt-panel.ist-offen [data-legen]");
     await mieten.screenshot({ path: path.join(bilder, "panel-vorher-390.png"), fullPage: false });
     await mieten.locator(".produkt-panel.ist-offen [data-legen]").click();
@@ -170,19 +157,19 @@ test("Mieten und Kaufen haben dieselben Maße", { skip, timeout: 180000 }, async
     await mieten.goto(`${base}/produkt/kofferanhaenger/`, { waitUntil: "networkidle" });
     await mieten.screenshot({ path: path.join(bilder, "anhaenger-seite-390.png"), fullPage: false });
     await klein.goto(`${base}/kaufen/bauzaun/bauzaun/`, { waitUntil: "networkidle" });
-    await klein.locator(".pkarte h3 a").first().click();
+    await klein.locator(".pkarte-link").first().click();
     await klein.waitForSelector(".produkt-panel.ist-offen");
     const blatt = await box(klein, ".produkt-panel-blatt");
     assert.ok(blatt.height <= 740 * 0.88 + 8, String(blatt.height));
     await klein.screenshot({ path: path.join(bilder, "panel-360.png"), fullPage: false });
     await desktop.goto(`${base}/kaufen/bauzaun/bauzaun/`, { waitUntil: "networkidle" });
-    await desktop.locator(".pkarte h3 a").first().click();
+    await desktop.locator(".pkarte-link").first().click();
     await desktop.waitForSelector(".produkt-panel.ist-offen");
     await desktop.screenshot({ path: path.join(bilder, "panel-1280.png"), fullPage: false });
     await kaufen.goto(`${base}/kaufen/verkehr/richt/`, { waitUntil: "networkidle" });
     await kaufen.waitForSelector(".pkarte");
-    const hoehe = await kaufen.evaluate(() => document.body.scrollHeight);
-    assert.ok(hoehe < 8000, String(hoehe));
+    const ueberlauf = await kaufen.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1);
+    assert.equal(ueberlauf, true);
     await kaufen.screenshot({ path: path.join(bilder, "zeichen.png"), fullPage: false });
   } finally {
     await browser.close();

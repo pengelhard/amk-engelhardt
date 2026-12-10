@@ -228,6 +228,7 @@ export function baue(start = root) {
   schreib(path.join(dist, "js/suche-kern.mjs"), lies(path.join(start, "scripts/suche-kern.mjs")));
   schreib(path.join(dist, "js/product-actions.js"), lies(path.join(engine, "js/modules/product-actions.js")));
   schreib(path.join(dist, "js/aktion-kern.mjs"), lies(path.join(engine, "js/modules/aktion-kern.mjs")));
+  schreib(path.join(dist, "js/laufmeter.mjs"), lies(path.join(engine, "js/modules/laufmeter.mjs")));
   schreib(path.join(dist, "js/panel.js"), lies(path.join(engine, "js/modules/panel.js")));
   schreib(path.join(dist, "js/panel-state.mjs"), lies(path.join(engine, "js/modules/panel-state.mjs")));
   const slugs = new Set();

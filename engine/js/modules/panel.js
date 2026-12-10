@@ -1,4 +1,4 @@
-import { aktionOeffnen, aktionPop, naechsterSlug, produktPfad, slugAusPfad } from "./panel-state.mjs";
+import { aktionOeffnen, aktionPop, naechsterSlug, slugAusPfad } from "./panel-state.mjs";
 
 (function () {
   function site() { return window.SITE || {}; }
@@ -64,6 +64,22 @@ import { aktionOeffnen, aktionPop, naechsterSlug, produktPfad, slugAusPfad } fro
     return slugs;
   }
 
+  function fett(text) {
+    return text.replace(/\*\*([^*\n]+)\*\*/g, "<strong>$1</strong>");
+  }
+
+  function beschreibung(text) {
+    return String(text || "").split(/\n\n+/).filter(Boolean).map(function (teil) {
+      var zeilen = teil.split("\n").map(function (zeile) { return zeile.trim(); }).filter(Boolean);
+      if (zeilen.length && zeilen.every(function (zeile) { return /^[-*] /.test(zeile); })) {
+        return "<ul>" + zeilen.map(function (zeile) {
+          return "<li>" + fett(esc(zeile.replace(/^[-*] /, ""))) + "</li>";
+        }).join("") + "</ul>";
+      }
+      return "<p>" + fett(esc(teil.trim())) + "</p>";
+    }).join("");
+  }
+
   function fuellen(produkt) {
     var box = geruest();
     var scroll = box.querySelector("[data-scroll]");
@@ -74,15 +90,37 @@ import { aktionOeffnen, aktionPop, naechsterSlug, produktPfad, slugAusPfad } fro
       var adresse = src ? new URL(src, wurzel()).href : "";
       return '<img src="' + esc(adresse) + '" alt="' + esc(bild.alt || produkt.name || "") + '" width="640" height="480" decoding="async">';
     }).join("");
-    var fakten = produkt.kurz ? '<div><dt>' + esc(texte("masse") || "") + "</dt><dd>" + esc(produkt.kurz) + "</dd></div>" : "";
+    var welt = document.documentElement.getAttribute("data-welt") === "miete" ? "miete" : "kauf";
+    var kontext = welt === "miete" ? texte("mieten") : texte("kaufen");
+    var nummer = produkt.nr
+      ? '<p class="produkt-panel-nr">' + esc((texte("artikelNr") || "Art. {nr}").replace("{nr}", produkt.nr)) + "</p>"
+      : "";
+    var mass = produkt.kurz ? '<p class="produkt-panel-mass">' + esc(produkt.kurz) + "</p>" : "";
+    var lead = produkt.lead ? '<p class="produkt-panel-lead">' + esc(produkt.lead) + "</p>" : "";
+    var specs = (produkt.specs || []).map(function (zeile) {
+      return "<div><dt>" + esc(zeile[0] || "") + "</dt><dd>" + esc(zeile[1] || "") + "</dd></div>";
+    }).join("");
+    var text = produkt.text ? '<div class="produkt-panel-text" data-panel-text>' + beschreibung(produkt.text) + "</div>" : "";
     scroll.innerHTML = '<div class="produkt-panel-galerie">' + galerie + "</div>"
+      + '<p class="badge produkt-panel-kontext" data-kontext>' + esc(kontext) + "</p>"
+      + nummer
       + '<h2 id="panel-titel">' + esc(produkt.name || "") + "</h2>"
-      + (fakten ? '<dl class="produkt-panel-daten">' + fakten + "</dl>" : "")
-      + '<p>' + esc(texte("preis")) + "</p>"
-      + '<a class="produkt-panel-seite" data-panel-voll href="' + esc(new URL(produktPfad(produkt.slug, prefixPfad()), location.origin).href) + '">' + esc(texte("volleSeite")) + "</a>";
+      + mass
+      + lead
+      + text
+      + (specs ? '<h3 class="produkt-panel-technik">' + esc(texte("technik") || "Technische Daten") + '</h3><dl class="produkt-panel-daten">' + specs + "</dl>" : "")
+      + '<p class="produkt-panel-preis">' + esc(texte("preis")) + "</p>";
     fuss.innerHTML = "";
-    var welt = document.documentElement.getAttribute("data-welt") || "";
-    if (window.AKTION) window.AKTION.zeichne(fuss, produkt, { kompakt: false, welt: welt, schliessen: function () { schliessen(false); } });
+    if (window.AKTION) {
+      window.AKTION.zeichne(fuss, produkt, {
+        kompakt: false,
+        welt: welt,
+        schalter: false,
+        kontakte: false,
+        badge: false,
+        schliessen: function () { schliessen(false); }
+      });
+    }
   }
 
   function oeffne(slug, ausloeser) {
