@@ -152,6 +152,61 @@
 .produkt-panel-kontext { margin-top: var(--s-3); }
 .aktion-meter { margin: 0; color: var(--muted); font-size: var(--fs-2); }
 
+.aktion--panel .aktion-haupt--paket { grid-template-columns: minmax(0, 1fr); }
+.aktion--panel .aktion-haupt--paket [data-legen] { grid-column: 1; width: 100%; }
+
+.paket-menge {
+  display: flex;
+  gap: var(--s-2);
+  align-items: center;
+  min-width: 0;
+}
+.paket-menge .stepper { flex: 1 1 auto; width: auto; min-width: 0; max-width: none; }
+.paket-plus30 {
+  flex: 0 1 auto;
+  min-height: var(--tap);
+  padding: 0 0.55rem;
+  white-space: nowrap;
+  font-size: var(--fs-2);
+}
+
+.paket-zubehoer { display: grid; gap: var(--s-1); min-width: 0; }
+.paket-zeile {
+  display: grid;
+  grid-template-columns: 4.6rem minmax(0, 1fr) auto;
+  gap: var(--s-1);
+  align-items: center;
+  min-width: 0;
+}
+.paket-zeile label { font-size: var(--fs-2); font-weight: 700; }
+.paket-zeile select {
+  width: 100%;
+  min-width: 0;
+  min-height: 2.25rem;
+  padding: 0 var(--s-1);
+  border: 2px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--surface-card);
+  color: var(--on-card);
+  font: inherit;
+  font-size: var(--fs-2);
+}
+.paket-zeile .stepper--klein {
+  width: auto;
+  grid-template-columns: 2.25rem 2.4rem 2.25rem;
+  gap: 2px;
+}
+.paket-zeile .stepper--klein button,
+.paket-zeile .stepper--klein input {
+  width: 2.25rem;
+  min-width: 0;
+  height: 2.25rem;
+  min-height: 2.25rem;
+  padding: 0;
+}
+.stepper button:disabled,
+.stepper input:disabled { opacity: 0.45; }
+
 @media (min-width: 800px) {
   .produkt-panel-blatt {
     left: auto;

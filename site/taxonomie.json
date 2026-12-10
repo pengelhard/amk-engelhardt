@@ -20,8 +20,10 @@
           "layout": "raster",
           "filter": "mass",
           "laufmeter": true,
+          "dreissig": true,
           "rest": "Weitere Bauzäune",
           "teile": [
+            { "id": "h20-35", "label": "Bauzäune 3,5 × 2,0 m", "woerter": ["komplett-set"] },
             { "id": "mobil", "label": "Mobilzäune", "woerter": ["mobilzaun"] },
             { "id": "h20-35", "label": "Bauzäune 3,5 × 2,0 m", "laenge": "3,5", "hoehe": "2" },
             { "id": "h20-22", "label": "Ausgleichselemente 2,2 × 2,0 m", "laenge": "2,2", "hoehe": "2" },

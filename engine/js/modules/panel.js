@@ -1,4 +1,5 @@
 import { aktionOeffnen, aktionPop, naechsterSlug, slugAusPfad } from "./panel-state.mjs";
+import { istPaket } from "./feld-paket.mjs";
 
 (function () {
   function site() { return window.SITE || {}; }
@@ -113,7 +114,7 @@ import { aktionOeffnen, aktionPop, naechsterSlug, slugAusPfad } from "./panel-st
       + lead
       + text
       + (specs ? '<h3 class="produkt-panel-technik">' + esc(texte("technik") || "Technische Daten") + '</h3><dl class="produkt-panel-daten">' + specs + "</dl>" : "")
-      + '<p class="produkt-panel-preis">' + esc(texte("preis")) + "</p>";
+      + (istPaket(produkt) ? "" : '<p class="produkt-panel-preis">' + esc(texte("preis")) + "</p>");
     fuss.innerHTML = "";
     if (window.AKTION) {
       window.AKTION.zeichne(fuss, produkt, {
@@ -123,6 +124,7 @@ import { aktionOeffnen, aktionPop, naechsterSlug, slugAusPfad } from "./panel-st
         schalter: false,
         kontakte: false,
         badge: false,
+        katalog: stand.karte,
         schliessen: function () { schliessen(false); }
       });
     }

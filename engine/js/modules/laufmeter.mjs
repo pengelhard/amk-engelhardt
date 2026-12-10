@@ -29,6 +29,9 @@ export function meterText(produkt, mengen, vorlagen) {
   const felderSumme = positiv.reduce((summe, teil) => summe + teil.menge * teil.felder, 0);
   const summe = dezimalMeter(felderSumme * feld);
   const nurEinfach = positiv.length === 1 && positiv[0].felder === 1;
+  if (nurEinfach && Math.abs(feld - 3.5) < 0.05 && positiv[0].menge >= 30) {
+    return staenderText(positiv[0].menge);
+  }
   if (nurEinfach) {
     return einfach
       .replace("{summe}", summe)
@@ -40,4 +43,20 @@ export function meterText(produkt, mengen, vorlagen) {
     return teil.felder > 1 ? `${kern} (${teil.felder} ${felderWort})` : kern;
   });
   return `${teile.join(" + ")} = ${summe} m`;
+}
+
+/** Ab 30 Feldern à 3,5 m: Ständer zu je 30 Feldern, Rest als Einzelfelder. */
+export function staenderText(felder) {
+  const n = Math.max(0, Math.round(Number(felder) || 0));
+  if (n < 30) return "";
+  const meter = Math.round(n * 3.5 * 10) / 10;
+  const summe = Math.abs(meter - Math.round(meter)) < 0.001
+    ? String(Math.round(meter))
+    : meter.toFixed(1).replace(".", ",");
+  const staender = Math.floor(n / 30);
+  const rest = n % 30;
+  let klammer = `(${staender} Ständer)`;
+  if (rest === 1) klammer = `(${staender} Ständer + 1 Feld)`;
+  else if (rest > 1) klammer = `(${staender} Ständer + ${rest} Felder)`;
+  return `= ${summe} m Gesamtlänge ${klammer}`;
 }

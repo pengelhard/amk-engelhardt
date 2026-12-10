@@ -201,6 +201,16 @@ export function katalogDaten(produkte, taxonomie) {
       const laenge = feldLaengeVon(produkt.kurzmass || "") || feldLaengeVon(produkt.name || "");
       if (laenge) eintrag.feldLaenge = laenge;
     }
+    if (produkt.paket && Number(produkt.paket.felder) > 0) {
+      eintrag.paket = {
+        felder: Math.round(Number(produkt.paket.felder)),
+        meter: Number(produkt.paket.meter) || 3.5,
+        fuss: Math.round(Number(produkt.paket.fuss) || 31),
+        schellen: Math.round(Number(produkt.paket.schellen) || 30),
+      };
+    } else if (ort.kategorie.dreissig && eintrag.feldLaenge && Math.abs(eintrag.feldLaenge - 3.5) < 0.05) {
+      eintrag.dreissig = true;
+    }
     const bilder = (produkt.bilder || []).slice(0, 6).filter((bild) => bild && bild.pfad).map((bild) => ({
       src: bild.pfad,
       alt: bild.alt || produkt.name || "",

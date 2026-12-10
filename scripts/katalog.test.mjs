@@ -4,7 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { root } from "./lib.mjs";
 import { katalogDaten, massAus, feldLaengeVon } from "../engine/build/catalog.mjs";
-import { meterText } from "../engine/js/modules/laufmeter.mjs";
+import { meterText, staenderText } from "../engine/js/modules/laufmeter.mjs";
 import { ladeProdukte } from "./produkte-lib.mjs";
 
 test("Maße bleiben in Metern und lassen Unsinn weg", () => {
@@ -30,6 +30,20 @@ test("der Katalog zeigt Demnächst und blendet Verstecktes aus", () => {
   assert.equal(felder.bestellarten.find((art) => art.id === "set").felder, 30);
   assert.equal(meterText(felder, { einzelfeld: 10, set: 0 }), "= 35,0 m Gesamtlänge (10 × 3,5 m)");
   assert.equal(meterText(felder, { einzelfeld: 1, set: 1 }), "1 × Einzelfeld + 1 × Komplett-Ständer (30 Felder) = 108,5 m");
+  assert.equal(staenderText(30), "= 105 m Gesamtlänge (1 Ständer)");
+  assert.equal(staenderText(42), "= 147 m Gesamtlänge (1 Ständer + 12 Felder)");
+  assert.equal(staenderText(60), "= 210 m Gesamtlänge (2 Ständer)");
+  assert.equal(meterText(felder, { einzelfeld: 31, set: 0 }), "= 108,5 m Gesamtlänge (1 Ständer + 1 Feld)");
+  const set = daten.produkte.find((eintrag) => eintrag.slug === "bauzaun-profi-set-30");
+  assert.ok(set, "Komplett-Set fehlt im Katalog");
+  assert.deepEqual(set.modi, ["kauf"]);
+  assert.equal(set.abschnittId, felder.abschnittId);
+  const reihe = daten.produkte.filter((eintrag) => eintrag.abschnittId === felder.abschnittId);
+  assert.equal(reihe[0].slug, "bauzaun-profi-set-30");
+  assert.equal(felder.dreissig, true);
+  assert.equal(set.dreissig, undefined);
+  assert.deepEqual(set.paket, { felder: 30, meter: 3.5, fuss: 31, schellen: 30 });
+  assert.equal(daten.produkte.filter((eintrag) => eintrag.feldLaenge && Math.abs(eintrag.feldLaenge - 2.2) < 0.05).every((eintrag) => !eintrag.dreissig), true);
   assert.equal(meterText({ feldLaenge: null, bestellarten: [] }, { menge: 4 }), "");
   const gruppen = new Map();
   for (const eintrag of daten.produkte) {
