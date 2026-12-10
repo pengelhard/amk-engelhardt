@@ -123,20 +123,22 @@ test("Mieten und Kaufen haben dieselben Maße", { skip, timeout: 180000 }, async
     assert.doesNotMatch(text, /im Verkauf/);
     assert.equal(await mieten.locator("main .pkarte").filter({ hasText: "Hochlader" }).count(), 0);
     await mieten.screenshot({ path: path.join(bilder, "anhaenger.png"), fullPage: false });
-    async function ueberlapp(seite) {
+    async function fussNachlegen(seite) {
       return seite.evaluate(() => {
         const status = document.querySelector(".produkt-panel [data-aktion-status]");
-        if (!status || status.hidden) return "Status fehlt";
-        const statusBox = status.getBoundingClientRect();
-        const knoepfe = [...document.querySelectorAll(".produkt-panel-fuss .btn, [data-produkt-aktion] .btn")];
-        for (const knopf of knoepfe) {
-          if (status.contains(knopf)) return "Status enthält einen Knopf";
-          const box = knopf.getBoundingClientRect();
-          if (box.width < 2 || box.height < 2) continue;
-          const frei = statusBox.bottom <= box.top + 1 || box.bottom <= statusBox.top + 1 || statusBox.right <= box.left + 1 || box.right <= statusBox.left + 1;
-          if (!frei) return "Überlappung";
-        }
-        return "";
+        if (status && !status.hidden && status.getBoundingClientRect().height > 2) return "Statusbox sichtbar";
+        const legen = document.querySelector(".produkt-panel [data-legen]");
+        const folge = document.querySelector(".produkt-panel [data-aktion-folge]");
+        if (!legen || !folge) return "Folge fehlt";
+        const knoepfe = [...folge.querySelectorAll("a, button")];
+        if (knoepfe.length < 2) return "Aktionszeile unvollständig";
+        const a = knoepfe[0].getBoundingClientRect();
+        const b = knoepfe[1].getBoundingClientRect();
+        if (Math.abs(a.top - b.top) > 4) return "Aktionszeile nicht nebeneinander";
+        const legenBox = legen.getBoundingClientRect();
+        const folgeBox = folge.getBoundingClientRect();
+        const frei = legenBox.bottom <= folgeBox.top + 1 || folgeBox.bottom <= legenBox.top + 1;
+        return frei ? "" : "Überlappung";
       });
     }
     await mieten.evaluate(() => localStorage.clear());
@@ -148,10 +150,11 @@ test("Mieten und Kaufen haben dieselben Maße", { skip, timeout: 180000 }, async
     await mieten.waitForSelector(".produkt-panel.ist-offen [data-legen]");
     await mieten.screenshot({ path: path.join(bilder, "panel-vorher-390.png"), fullPage: false });
     await mieten.locator(".produkt-panel.ist-offen [data-legen]").click();
-    await mieten.waitForSelector(".produkt-panel [data-aktion-status]:not([hidden])");
-    assert.equal(await ueberlapp(mieten), "");
+    await mieten.waitForFunction(() => /Im Anfragekorb/.test(document.querySelector(".produkt-panel [data-legen]")?.textContent || ""));
+    assert.equal(await fussNachlegen(mieten), "");
     const zaehler = await mieten.locator(".tabbar [data-wunsch-count]").innerText();
-    const mitZubehoer = await mieten.locator(".produkt-panel [data-fuss-art]").count();
+    const haken = mieten.locator(".produkt-panel [data-zubehoer-mit]");
+    const mitZubehoer = (await haken.count()) > 0 && await haken.isChecked();
     assert.equal(zaehler.trim(), mitZubehoer ? "3" : "1");
     await mieten.screenshot({ path: path.join(bilder, "panel-nachher-390.png"), fullPage: false });
     await mieten.goto(`${base}/anfrage/`, { waitUntil: "networkidle" });
@@ -240,12 +243,59 @@ test("Bauzaun-Set, +30-Chip und Füße/Schellen", { skip, timeout: 180000 }, asy
       has: seite.locator("h3", { hasText: /^Bauzaun Profi 3,5 × 2,0 m$/ }),
     }).locator(".pkarte-link").click();
     await seite.waitForSelector(".produkt-panel.ist-offen [data-plus30]");
+    assert.equal(await seite.locator(".produkt-panel [data-zubehoer-mit]").isChecked(), false);
+    assert.equal(await seite.locator(".produkt-panel [data-paket-zubehoer]").isHidden(), true);
     assert.equal(await seite.locator(".produkt-panel [data-paket-menge]").inputValue(), "1");
     assert.equal(await seite.locator('.produkt-panel [data-zubehoer="fuss"]').inputValue(), "2");
     assert.equal(await seite.locator('.produkt-panel [data-zubehoer="schelle"]').inputValue(), "1");
+    async function fussMasse() {
+      return seite.evaluate(() => {
+        const fuss = document.querySelector(".produkt-panel-fuss").getBoundingClientRect();
+        const scroll = document.querySelector(".produkt-panel-scroll");
+        return { fuss: Math.round(fuss.height), scroll: scroll.clientHeight };
+      });
+    }
+    const ruhe = await fussMasse();
+    assert.ok(ruhe.fuss < 180, "Fuß in Ruhe " + ruhe.fuss);
+    assert.ok(ruhe.scroll > 400, "Scroll in Ruhe " + ruhe.scroll);
     await seite.locator(".produkt-panel [data-plus30]").click();
     assert.equal(await seite.locator(".produkt-panel [data-paket-menge]").inputValue(), "31");
     assert.match(await seite.locator(".produkt-panel [data-meter]").innerText(), /= 108,5 m Gesamtlänge \(1 Ständer \+ 1 Feld\)/);
+    assert.doesNotMatch(await seite.locator(".produkt-panel-fuss").innerText(), /0 × Komplett-Ständer/);
+    assert.doesNotMatch(await seite.locator(".produkt-panel-fuss").innerText(), /Einzelfeld/);
+    assert.equal(await seite.locator(".produkt-panel [data-auswahl]").isHidden(), true);
+    const nach30 = await fussMasse();
+    assert.ok(nach30.fuss < 180, "Fuß nach +30 " + nach30.fuss);
+    assert.ok(nach30.scroll > 400, "Scroll nach +30 " + nach30.scroll);
+    await seite.evaluate(() => localStorage.clear());
+    await seite.locator(".produkt-panel [data-legen]").click();
+    await seite.waitForFunction(() => window.CART && window.CART.all().length === 1);
+    const nurFeld = await seite.evaluate(() => window.CART.all());
+    assert.equal(nurFeld.length, 1);
+    assert.equal(nurFeld[0].slug, "bauzaun-10075");
+    assert.equal(nurFeld[0].qty, 31);
+    assert.match(await seite.locator(".produkt-panel [data-legen]").innerText(), /Im Anfragekorb/);
+    assert.equal(await seite.locator(".produkt-panel [data-aktion-status]").isHidden(), true);
+    const folge = await seite.evaluate(() => {
+      const kasten = document.querySelector(".produkt-panel [data-aktion-folge]");
+      const knoepfe = [...(kasten ? kasten.querySelectorAll("a, button") : [])];
+      if (knoepfe.length < 2) return { text: "", nebeneinander: false, hoehe: 0 };
+      const a = knoepfe[0].getBoundingClientRect();
+      const b = knoepfe[1].getBoundingClientRect();
+      return {
+        text: kasten.innerText,
+        nebeneinander: Math.abs(a.top - b.top) < 4 && a.right <= b.left + 2,
+        hoehe: Math.round(kasten.getBoundingClientRect().height),
+      };
+    });
+    assert.match(folge.text, /Weiter stöbern/);
+    assert.match(folge.text, /Anfrage ansehen \(1\)/);
+    assert.equal(folge.nebeneinander, true);
+    assert.ok(folge.hoehe < 56, String(folge.hoehe));
+    const nachLegen = await fussMasse();
+    assert.ok(nachLegen.fuss < 230, "Fuß nach dem Legen " + nachLegen.fuss);
+    assert.ok(nachLegen.scroll > 360, "Scroll nach dem Legen " + nachLegen.scroll);
+    await seite.evaluate(() => localStorage.clear());
     await seite.locator(".produkt-panel [data-paket-menge]").fill("12");
     await seite.locator(".produkt-panel [data-paket-menge]").dispatchEvent("change");
     await seite.locator(".produkt-panel [data-plus30]").click();
@@ -256,6 +306,37 @@ test("Bauzaun-Set, +30-Chip und Füße/Schellen", { skip, timeout: 180000 }, asy
     assert.match(await seite.locator(".produkt-panel [data-meter]").innerText(), /= 210 m Gesamtlänge \(2 Ständer\)/);
     assert.equal(await seite.locator('.produkt-panel [data-zubehoer="fuss"]').inputValue(), "61");
     assert.equal(await seite.locator('.produkt-panel [data-zubehoer="schelle"]').inputValue(), "60");
+    await seite.locator(".produkt-panel [data-zubehoer-mit]").check();
+    await seite.waitForSelector(".produkt-panel [data-paket-zubehoer]:not([hidden])");
+    assert.match(await seite.locator(".produkt-panel [data-paket-inkl]").innerText(), /Inkl\. 61× Betonfuß, 60× Schelle/);
+    const touch = await seite.evaluate(() => {
+      function mass(el) {
+        const box = el.getBoundingClientRect();
+        return { h: box.height, f: parseFloat(getComputedStyle(el).fontSize), w: box.width };
+      }
+      const fuss = document.querySelector(".produkt-panel [data-fuss-art]");
+      const schelle = document.querySelector(".produkt-panel [data-schelle-art]");
+      const knopf = document.querySelector(".produkt-panel .paket-zeile .stepper button");
+      const eingabe = document.querySelector('.produkt-panel [data-zubehoer="fuss"]');
+      const menge = document.querySelector(".produkt-panel .paket-menge .stepper button");
+      return {
+        fuss: mass(fuss),
+        schelle: mass(schelle),
+        knopf: mass(knopf),
+        eingabe: mass(eingabe),
+        menge: mass(menge),
+        fussText: fuss.selectedOptions[0].textContent,
+        schelleText: schelle.selectedOptions[0].textContent,
+      };
+    });
+    for (const teil of [touch.fuss, touch.schelle, touch.knopf, touch.eingabe, touch.menge]) {
+      assert.ok(teil.h >= 44, JSON.stringify(teil));
+      assert.ok(teil.f >= 16, JSON.stringify(teil));
+    }
+    assert.equal(touch.fussText, "Betonfuß 31 kg");
+    assert.equal(touch.schelleText, "Verbindungsschelle 2,5 mm");
+    assert.ok(touch.fuss.w >= 280, String(touch.fuss.w));
+    assert.ok(touch.schelle.w >= 280, String(touch.schelle.w));
     await seite.locator('.produkt-panel [data-zubehoer="fuss"]').fill("7");
     await seite.locator('.produkt-panel [data-zubehoer="fuss"]').dispatchEvent("change");
     await seite.locator(".produkt-panel [data-paket-menge]").fill("4");
@@ -279,9 +360,9 @@ test("Bauzaun-Set, +30-Chip und Füße/Schellen", { skip, timeout: 180000 }, asy
     assert.equal(korb[1].qty, 7);
     assert.equal(korb[2].slug, "zubehoer-10002-1");
     assert.equal(korb[2].qty, 4);
-    assert.match(await seite.locator(".produkt-panel [data-aktion-status]").innerText(), /Bauzaun Profi 3,5 × 2,0 m/);
-    assert.match(await seite.locator(".produkt-panel [data-aktion-status]").innerText(), /Betonfuß 31 kg/);
-    assert.match(await seite.locator(".produkt-panel [data-aktion-status]").innerText(), /Verbindungsschelle 2,5 mm/);
+    assert.match(await seite.locator(".produkt-panel [data-legen]").innerText(), /Im Anfragekorb/);
+    assert.match(await seite.locator(".produkt-panel [data-paket-inkl]").innerText(), /Inkl\. 7× Betonfuß, 4× Schelle/);
+    assert.equal(await seite.locator(".produkt-panel [data-aktion-status]").isHidden(), true);
     await seite.evaluate(() => localStorage.clear());
     await seite.locator(".produkt-panel [data-fuss-art]").selectOption("");
     await seite.locator(".produkt-panel [data-schelle-art]").selectOption("");
@@ -298,7 +379,10 @@ test("Bauzaun-Set, +30-Chip und Füße/Schellen", { skip, timeout: 180000 }, asy
     await setKarte.first().click();
     await seite.waitForSelector(".produkt-panel.ist-offen [data-paket-menge]");
     assert.equal(await seite.locator(".produkt-panel [data-plus30]").count(), 0);
+    assert.equal(await seite.locator(".produkt-panel [data-zubehoer-mit]").isChecked(), true);
+    assert.equal(await seite.locator(".produkt-panel [data-paket-zubehoer]").isHidden(), false);
     assert.match(await seite.locator(".produkt-panel [data-meter]").innerText(), /1 Set = 30 Felder = 105 m/);
+    assert.match(await seite.locator(".produkt-panel [data-paket-inkl]").innerText(), /Inkl\. 31× Betonfuß, 30× Schelle/);
     assert.equal(await seite.locator(".produkt-panel .produkt-panel-preis").count(), 0);
     assert.equal(await seite.locator('.produkt-panel [data-zubehoer="fuss"]').inputValue(), "31");
     assert.equal(await seite.locator('.produkt-panel [data-zubehoer="schelle"]').inputValue(), "30");

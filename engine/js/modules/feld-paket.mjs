@@ -4,15 +4,15 @@ export const FELD_METER = 3.5;
 export const STAENDER_FELDER = 30;
 
 export const FUSS_ARTIKEL = [
-  { slug: "fuss-10005", name: "Betonfuß 31 kg" },
-  { slug: "fuss-10006", name: "Kunststofffuß schwer 23 kg" },
-  { slug: "fuss-10004", name: "Kunststofffuß leicht" },
+  { slug: "fuss-10005", name: "Betonfuß 31 kg", kurz: "Betonfuß" },
+  { slug: "fuss-10006", name: "Kunststofffuß schwer 23 kg", kurz: "Kunststofffuß" },
+  { slug: "fuss-10004", name: "Kunststofffuß leicht", kurz: "Kunststofffuß leicht" },
 ];
 
 export const SCHELLEN_ARTIKEL = [
-  { slug: "zubehoer-10002-1", name: "Verbindungsschelle 2,5 mm" },
-  { slug: "zubehoer-10002", name: "Verbindungsschelle 3 mm" },
-  { slug: "zubehoer-10003", name: "Sicherheitsschelle" },
+  { slug: "zubehoer-10002-1", name: "Verbindungsschelle 2,5 mm", kurz: "Schelle" },
+  { slug: "zubehoer-10002", name: "Verbindungsschelle 3 mm", kurz: "Schelle 3 mm" },
+  { slug: "zubehoer-10003", name: "Sicherheitsschelle", kurz: "Sicherheitsschelle" },
 ];
 
 export function istPaket(produkt) {
