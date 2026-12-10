@@ -4,7 +4,7 @@
   "slug": "absperrung-10047-1",
   "kategorie": "Bauzaun & Absperrgitter",
   "unterkategorie": "Bühnen",
-  "mieten": false,
+  "mieten": true,
   "kaufen": true,
   "status": "verfuegbar",
   "einzelstueck": false,
@@ -69,6 +69,7 @@
     ],
     "pdf": null,
     "modi": [
+      "miete",
       "kauf"
     ]
   }

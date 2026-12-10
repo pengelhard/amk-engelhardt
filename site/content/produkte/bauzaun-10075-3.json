@@ -4,7 +4,7 @@
   "slug": "bauzaun-10075-3",
   "kategorie": "Bauzaun & Absperrgitter",
   "unterkategorie": "Bauzaun",
-  "mieten": false,
+  "mieten": true,
   "kaufen": true,
   "status": "verfuegbar",
   "einzelstueck": false,
@@ -130,6 +130,7 @@
     ],
     "pdf": "https://kkservice.de/download/10075.3.pdf",
     "modi": [
+      "miete",
       "kauf"
     ]
   }

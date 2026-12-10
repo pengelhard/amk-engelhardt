@@ -4,7 +4,7 @@
   "slug": "schwelle-10005-3",
   "kategorie": "Bauzaun & Absperrgitter",
   "unterkategorie": "Bodenleitschwellen",
-  "mieten": false,
+  "mieten": true,
   "kaufen": true,
   "status": "verfuegbar",
   "einzelstueck": false,
@@ -100,6 +100,7 @@
     ],
     "pdf": "https://kkservice.de/download/10005.3.pdf",
     "modi": [
+      "miete",
       "kauf"
     ]
   }

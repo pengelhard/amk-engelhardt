@@ -4,7 +4,7 @@
   "slug": "fuss-10006",
   "kategorie": "Bauzaun & Absperrgitter",
   "unterkategorie": "Zaunzubehör",
-  "mieten": true,
+  "mieten": false,
   "kaufen": true,
   "status": "verfuegbar",
   "einzelstueck": false,
@@ -77,8 +77,7 @@
     ],
     "pdf": null,
     "modi": [
-      "kauf",
-      "miete"
+      "kauf"
     ]
   }
 }

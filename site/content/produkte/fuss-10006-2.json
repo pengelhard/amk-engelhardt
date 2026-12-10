@@ -2,9 +2,9 @@
   "artikelnummer": "10006.2",
   "name": "K1 Bakenfuß",
   "slug": "fuss-10006-2",
-  "kategorie": "Bauzaun & Absperrgitter",
-  "unterkategorie": "Zaunzubehör",
-  "mieten": false,
+  "kategorie": "Verkehrsabsicherung & Schilder",
+  "unterkategorie": "Schilder",
+  "mieten": true,
   "kaufen": true,
   "status": "verfuegbar",
   "einzelstueck": false,
@@ -38,7 +38,7 @@
   "varianten": [],
   "sortierung": 26,
   "quelle": "https://kkservice.de/betonfuse-und-betonleitschwellen/",
-  "abschnitt": "Füße",
+  "abschnitt": "Schilder",
   "liste": true,
   "seite": true,
   "layout": "standard",
@@ -46,8 +46,8 @@
   "katalog": {
     "slug": "fuss-10006-2",
     "name": "K1 Bakenfuß",
-    "kat": "bauzaun",
-    "gruppe": "Füße",
+    "kat": "verkehrssicherung",
+    "gruppe": "Schilder",
     "lead": "Fuß für die Zaunfelder.",
     "bild": "images/kk/fuss-10006-2.webp",
     "bildSmall": "images/kk/fuss-10006-2-640.webp",
@@ -67,15 +67,16 @@
     "rechte": "freigegeben (KK Service)",
     "preis": null,
     "bestand": null,
-    "shop": "zubehoer",
+    "shop": "verkehr",
     "attr": {
-      "art": "Füße"
+      "art": "Schilder"
     },
     "text": [
       "Das Modell 10006.2 ist ein einfacher K1-Kunststofffuß mit einem Gewicht von 28 kg. Aufgrund seiner Form eignet er sich sehr gut für unebenes Gebiet."
     ],
     "pdf": null,
     "modi": [
+      "miete",
       "kauf"
     ]
   }

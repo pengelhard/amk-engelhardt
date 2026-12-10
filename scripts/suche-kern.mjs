@@ -186,6 +186,7 @@ export function suchen(index, roh, modus) {
       if (eintrag.mieten && eintrag.kaufen && (name === q || name.startsWith(`${q} `))) score += 120;
       const variante = /\b(ausgleich\w*|mittelrohr|engmaschig|handlauf|exklusiv|komplett set|round|press)\b/;
       if (variante.test(name) && !variante.test(q)) score -= 30;
+      if (/\b1,2\b/.test(String(eintrag.name)) && !q.includes("1 2")) score -= 30;
       treffer.push({ eintrag, score });
     }
   }

@@ -136,7 +136,8 @@
     ],
     "pdf": "https://kkservice.de/download/10075.1.pdf",
     "modi": [
-      "kauf"
+      "kauf",
+      "miete"
     ],
     "bilder": [
       {
@@ -217,7 +218,8 @@
     ],
     "pdf": "https://kkservice.de/download/10075.3.pdf",
     "modi": [
-      "kauf"
+      "kauf",
+      "miete"
     ],
     "bilder": [
       {
@@ -294,7 +296,8 @@
     ],
     "pdf": null,
     "modi": [
-      "kauf"
+      "kauf",
+      "miete"
     ],
     "bilder": [
       {
@@ -378,7 +381,8 @@
     ],
     "pdf": null,
     "modi": [
-      "kauf"
+      "kauf",
+      "miete"
     ],
     "bilder": [
       {
@@ -459,7 +463,8 @@
     ],
     "pdf": "https://kkservice.de/download/10020.pdf",
     "modi": [
-      "kauf"
+      "kauf",
+      "miete"
     ],
     "bilder": [
       {
@@ -1401,7 +1406,8 @@
     ],
     "pdf": "https://kkservice.de/download/10037.2.pdf",
     "modi": [
-      "kauf"
+      "kauf",
+      "miete"
     ]
   },
   {
@@ -1471,8 +1477,7 @@
       }
     ],
     "modi": [
-      "kauf",
-      "miete"
+      "kauf"
     ]
   },
   {
@@ -1533,7 +1538,8 @@
     ],
     "pdf": null,
     "modi": [
-      "kauf"
+      "kauf",
+      "miete"
     ]
   },
   {
@@ -1594,7 +1600,8 @@
     ],
     "pdf": null,
     "modi": [
-      "kauf"
+      "kauf",
+      "miete"
     ],
     "bilder": [
       {
@@ -1644,7 +1651,8 @@
     ],
     "pdf": null,
     "modi": [
-      "kauf"
+      "kauf",
+      "miete"
     ],
     "bilder": [
       {
@@ -1694,7 +1702,8 @@
     ],
     "pdf": null,
     "modi": [
-      "kauf"
+      "kauf",
+      "miete"
     ]
   },
   {
@@ -1835,8 +1844,7 @@
     ],
     "pdf": null,
     "modi": [
-      "kauf",
-      "miete"
+      "kauf"
     ],
     "bilder": [
       {
@@ -1858,8 +1866,8 @@
   {
     "slug": "fuss-10006-2",
     "name": "K1 Bakenfuß",
-    "kat": "bauzaun",
-    "gruppe": "Füße",
+    "kat": "verkehrssicherung",
+    "gruppe": "Schilder",
     "lead": "Fuß für die Zaunfelder.",
     "bild": "images/kk/fuss-10006-2.webp",
     "bildSmall": "images/kk/fuss-10006-2-640.webp",
@@ -1879,16 +1887,17 @@
     "rechte": "freigegeben (KK Service)",
     "preis": null,
     "bestand": null,
-    "shop": "zubehoer",
+    "shop": "verkehr",
     "attr": {
-      "art": "Füße"
+      "art": "Schilder"
     },
     "text": [
       "Das Modell 10006.2 ist ein einfacher K1-Kunststofffuß mit einem Gewicht von 28 kg. Aufgrund seiner Form eignet er sich sehr gut für unebenes Gebiet."
     ],
     "pdf": null,
     "modi": [
-      "kauf"
+      "kauf",
+      "miete"
     ],
     "bilder": [
       {
@@ -1988,8 +1997,7 @@
     "text": [],
     "pdf": null,
     "modi": [
-      "kauf",
-      "miete"
+      "kauf"
     ],
     "bilder": [
       {
@@ -2621,7 +2629,8 @@
     "text": [],
     "pdf": null,
     "modi": [
-      "kauf"
+      "kauf",
+      "miete"
     ],
     "bilder": [
       {
@@ -2671,7 +2680,8 @@
     "text": [],
     "pdf": null,
     "modi": [
-      "kauf"
+      "kauf",
+      "miete"
     ],
     "bilder": [
       {
@@ -2721,7 +2731,8 @@
     "text": [],
     "pdf": null,
     "modi": [
-      "kauf"
+      "kauf",
+      "miete"
     ],
     "bilder": [
       {
@@ -2821,7 +2832,8 @@
     "text": [],
     "pdf": null,
     "modi": [
-      "kauf"
+      "kauf",
+      "miete"
     ],
     "bilder": [
       {
@@ -3061,7 +3073,8 @@
     ],
     "pdf": "https://kkservice.de/download/10074.0.pdf",
     "modi": [
-      "kauf"
+      "kauf",
+      "miete"
     ],
     "bilder": [
       {
@@ -3138,7 +3151,8 @@
     ],
     "pdf": "https://kkservice.de/download/10042.0.pdf",
     "modi": [
-      "kauf"
+      "kauf",
+      "miete"
     ],
     "bilder": [
       {
@@ -3215,7 +3229,8 @@
     ],
     "pdf": "https://kkservice.de/download/10038.0.pdf",
     "modi": [
-      "kauf"
+      "kauf",
+      "miete"
     ],
     "bilder": [
       {
@@ -3369,7 +3384,8 @@
     ],
     "pdf": null,
     "modi": [
-      "kauf"
+      "kauf",
+      "miete"
     ],
     "bilder": [
       {
@@ -3556,7 +3572,8 @@
     ],
     "pdf": null,
     "modi": [
-      "kauf"
+      "kauf",
+      "miete"
     ],
     "bilder": [
       {
@@ -3726,7 +3743,8 @@
     ],
     "pdf": "https://kkservice.de/download/10025.0.pdf",
     "modi": [
-      "kauf"
+      "kauf",
+      "miete"
     ],
     "bilder": [
       {
@@ -3806,7 +3824,8 @@
     ],
     "pdf": "https://kkservice.de/download/10041.pdf",
     "modi": [
-      "kauf"
+      "kauf",
+      "miete"
     ],
     "bilder": [
       {
@@ -3863,7 +3882,8 @@
     ],
     "pdf": null,
     "modi": [
-      "kauf"
+      "kauf",
+      "miete"
     ],
     "bilder": [
       {
@@ -3920,7 +3940,8 @@
     ],
     "pdf": "https://kkservice.de/download/10005.2.pdf",
     "modi": [
-      "kauf"
+      "kauf",
+      "miete"
     ],
     "bilder": [
       {
@@ -3984,7 +4005,8 @@
     ],
     "pdf": "https://kkservice.de/download/10005.3.pdf",
     "modi": [
-      "kauf"
+      "kauf",
+      "miete"
     ],
     "bilder": [
       {
@@ -4219,7 +4241,8 @@
     ],
     "pdf": "https://kkservice.de/download/10047.pdf",
     "modi": [
-      "kauf"
+      "kauf",
+      "miete"
     ],
     "bilder": [
       {
@@ -4292,7 +4315,8 @@
     ],
     "pdf": null,
     "modi": [
-      "kauf"
+      "kauf",
+      "miete"
     ]
   },
   {
@@ -4323,7 +4347,8 @@
     ],
     "pdf": null,
     "modi": [
-      "kauf"
+      "kauf",
+      "miete"
     ],
     "bilder": [
       {
@@ -4495,8 +4520,7 @@
     "text": [],
     "pdf": null,
     "modi": [
-      "kauf",
-      "miete"
+      "kauf"
     ]
   },
   {
@@ -4528,8 +4552,7 @@
     "text": [],
     "pdf": null,
     "modi": [
-      "kauf",
-      "miete"
+      "kauf"
     ]
   },
   {
@@ -4610,8 +4633,7 @@
     "text": [],
     "pdf": null,
     "modi": [
-      "kauf",
-      "miete"
+      "kauf"
     ]
   },
   {
@@ -4643,8 +4665,7 @@
     "text": [],
     "pdf": null,
     "modi": [
-      "kauf",
-      "miete"
+      "kauf"
     ]
   },
   {
@@ -4676,8 +4697,7 @@
     "text": [],
     "pdf": null,
     "modi": [
-      "kauf",
-      "miete"
+      "kauf"
     ]
   },
   {
@@ -4709,8 +4729,7 @@
     "text": [],
     "pdf": null,
     "modi": [
-      "kauf",
-      "miete"
+      "kauf"
     ],
     "bilder": [
       {
@@ -4764,8 +4783,7 @@
     ],
     "pdf": null,
     "modi": [
-      "kauf",
-      "miete"
+      "kauf"
     ]
   },
   {
@@ -4803,8 +4821,7 @@
     ],
     "pdf": null,
     "modi": [
-      "kauf",
-      "miete"
+      "kauf"
     ]
   },
   {
@@ -4836,8 +4853,7 @@
     "text": [],
     "pdf": null,
     "modi": [
-      "kauf",
-      "miete"
+      "kauf"
     ]
   },
   {
@@ -4869,8 +4885,7 @@
     "text": [],
     "pdf": null,
     "modi": [
-      "kauf",
-      "miete"
+      "kauf"
     ]
   },
   {
@@ -4902,8 +4917,7 @@
     "text": [],
     "pdf": null,
     "modi": [
-      "kauf",
-      "miete"
+      "kauf"
     ]
   },
   {
@@ -5039,8 +5053,7 @@
     "text": [],
     "pdf": null,
     "modi": [
-      "kauf",
-      "miete"
+      "kauf"
     ]
   },
   {
@@ -5072,8 +5085,7 @@
     "text": [],
     "pdf": null,
     "modi": [
-      "kauf",
-      "miete"
+      "kauf"
     ]
   },
   {
@@ -5178,8 +5190,7 @@
     "text": [],
     "pdf": null,
     "modi": [
-      "kauf",
-      "miete"
+      "kauf"
     ]
   },
   {
@@ -5252,8 +5263,7 @@
     ],
     "pdf": null,
     "modi": [
-      "kauf",
-      "miete"
+      "kauf"
     ]
   },
   {
@@ -5291,8 +5301,7 @@
     ],
     "pdf": null,
     "modi": [
-      "kauf",
-      "miete"
+      "kauf"
     ],
     "bilder": [
       {
@@ -5358,8 +5367,7 @@
     "text": [],
     "pdf": null,
     "modi": [
-      "kauf",
-      "miete"
+      "kauf"
     ],
     "bilder": [
       {
@@ -5427,8 +5435,7 @@
     ],
     "pdf": null,
     "modi": [
-      "kauf",
-      "miete"
+      "kauf"
     ]
   },
   {
@@ -5466,8 +5473,7 @@
     ],
     "pdf": null,
     "modi": [
-      "kauf",
-      "miete"
+      "kauf"
     ]
   },
   {
@@ -5501,8 +5507,7 @@
     ],
     "pdf": null,
     "modi": [
-      "kauf",
-      "miete"
+      "kauf"
     ]
   },
   {
@@ -5536,8 +5541,7 @@
     ],
     "pdf": null,
     "modi": [
-      "kauf",
-      "miete"
+      "kauf"
     ]
   },
   {
@@ -5632,8 +5636,7 @@
     "text": [],
     "pdf": null,
     "modi": [
-      "kauf",
-      "miete"
+      "kauf"
     ]
   },
   {
@@ -5689,8 +5692,7 @@
     "text": [],
     "pdf": null,
     "modi": [
-      "kauf",
-      "miete"
+      "kauf"
     ]
   },
   {
@@ -5724,8 +5726,7 @@
     ],
     "pdf": null,
     "modi": [
-      "kauf",
-      "miete"
+      "kauf"
     ],
     "bilder": [
       {
@@ -5775,8 +5776,7 @@
     ],
     "pdf": null,
     "modi": [
-      "kauf",
-      "miete"
+      "kauf"
     ]
   },
   {
@@ -5808,8 +5808,7 @@
     "text": [],
     "pdf": null,
     "modi": [
-      "kauf",
-      "miete"
+      "kauf"
     ],
     "bilder": [
       {
@@ -5864,8 +5863,7 @@
     "text": [],
     "pdf": null,
     "modi": [
-      "kauf",
-      "miete"
+      "kauf"
     ]
   },
   {
@@ -5921,8 +5919,7 @@
     "text": [],
     "pdf": null,
     "modi": [
-      "kauf",
-      "miete"
+      "kauf"
     ],
     "bilder": [
       {
@@ -5984,8 +5981,7 @@
     "text": [],
     "pdf": null,
     "modi": [
-      "kauf",
-      "miete"
+      "kauf"
     ],
     "bilder": [
       {

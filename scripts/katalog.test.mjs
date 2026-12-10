@@ -52,4 +52,38 @@ test("der Katalog zeigt Demnächst und blendet Verstecktes aus", () => {
   assert.equal([...gruppen.values()].includes(0), false);
   assert.equal(feldLaengeVon("2.500 × 1.100 mm"), 2.5);
   assert.equal(daten.produkte.find((eintrag) => eintrag.slug === "absperrgitter-diagonal" || eintrag.name.includes("diagonal")).feldLaenge, undefined);
+  const mieteZaun = [
+    "bauzaun-10075", "bauzaun-10075-1", "bauzaun-10075-3",
+    "bauzaun-10029", "bauzaun-10029-1", "bauzaun-10020",
+    "bauzaun-10042-0", "bauzaun-10074-0", "bauzaun-10038-0", "bauzaun-10031",
+    "sichtschutz-10037-2",
+    "tor-10028", "tor-10028-0", "tor-10028-1", "tor-10028-2", "tor-10028-3",
+    "absperrung-10026", "absperrung-10025-0", "absperrung-10041", "absperrung-10023", "absperrung-10064",
+    "absperrung-10025-4",
+    "absperrung-10047", "absperrung-10047-1", "absperrung-10048",
+    "schwelle-10005-4", "schwelle-10005-2", "schwelle-10005-3",
+    "zubehoer-10008", "zubehoer-10008-1", "zubehoer-10008-2", "zubehoer-10008-3",
+    "zubehoer-10011",
+  ];
+  const zaunMiete = daten.produkte.filter((eintrag) => eintrag.gruppe === "zaun" && eintrag.modi.includes("miete")).map((eintrag) => eintrag.slug).sort();
+  assert.deepEqual(zaunMiete, [...mieteZaun].sort());
+  const weg = [
+    "zubehoer-10015", "zubehoer-10015-1", "zubehoer-10024-6", "zubehoer-10024-7", "zubehoer-10057", "zubehoer-10058",
+    "zubehoer-10058-3", "zubehoer-10059-5", "zubehoer-10059-7", "zubehoer-10062", "zubehoer-10063", "zubehoer-10072",
+    "zubehoer-10072-1", "zubehoer-10072-2", "zubehoer-10072-3", "zubehoer-10077", "transportstaender-10059",
+    "zubehoer-10009", "zubehoer-10009-1", "zubehoer-10009-2", "zubehoer-10007-1", "zubehoer-10010-1",
+    "zubehoer-10022-3", "zubehoer-10022-5", "zubehoer-10034-2", "zubehoer-10066", "sichtschutz-10017",
+    "fuss-10006", "zubehoer-10005-1", "zubehoer-10002-1", "plane-10012", "bauzaun-10069-7", "bauzaun-10075-4",
+  ];
+  for (const slug of weg) {
+    const eintrag = daten.produkte.find((produkt) => produkt.slug === slug);
+    assert.ok(eintrag, slug);
+    assert.equal(eintrag.modi.includes("kauf"), true, slug);
+    assert.equal(eintrag.modi.includes("miete"), false, slug);
+  }
+  assert.equal(daten.produkte.some((eintrag) => eintrag.modi.includes("miete") && /Palette|Lagergestell|Stacheldraht/i.test(eintrag.name)), false);
+  const k1 = daten.produkte.find((eintrag) => eintrag.slug === "fuss-10006-2");
+  assert.equal(k1.gruppe, "verkehr");
+  assert.equal(k1.kategorie, "schilder");
+  assert.deepEqual(k1.modi, ["miete", "kauf"]);
 });

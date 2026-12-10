@@ -40,7 +40,6 @@ const SHELL_JS = [
   path.join(engine, "js/core/cart.js"),
   path.join(engine, "js/form-adapter.js"),
   path.join(engine, "js/modules/catalog-ui.js"),
-  path.join(engine, "js/modules/filters.js"),
   path.join(engine, "js/modules/helper-calc.js"),
   path.join(engine, "js/modules/catalog.js"),
   path.join(engine, "js/modules/measure.js"),

@@ -22,7 +22,7 @@ import { istPaket } from "./feld-paket.mjs";
     return pfad.endsWith("/") ? pfad : pfad + "/";
   }
 
-  var stand = { offen: false, slug: "", katalogUrl: "", fokus: null, karte: new Map() };
+  var stand = { offen: false, slug: "", katalogUrl: "", fokus: null, modus: "", karte: new Map() };
   var dialog = null;
   var reduziert = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -84,6 +84,25 @@ import { istPaket } from "./feld-paket.mjs";
     }).join("");
   }
 
+  function modiVon(produkt) {
+    var liste = (produkt && produkt.modi) || [];
+    var reihe = [];
+    if (liste.indexOf("miete") >= 0) reihe.push("miete");
+    if (liste.indexOf("kauf") >= 0) reihe.push("kauf");
+    return reihe.length ? reihe : ["kauf"];
+  }
+
+  function wunschWelt(produkt) {
+    var modi = modiVon(produkt);
+    var wunsch = stand.modus || new URLSearchParams(location.search).get("modus") || "";
+    if (wunsch !== "miete" && wunsch !== "kauf") {
+      var seite = document.documentElement.getAttribute("data-welt") || "";
+      wunsch = seite === "miete" || seite === "kauf" ? seite : "";
+    }
+    if (modi.indexOf(wunsch) < 0) wunsch = modi[0];
+    return wunsch;
+  }
+
   function fuellen(produkt) {
     var box = geruest();
     var scroll = box.querySelector("[data-scroll]");
@@ -96,8 +115,17 @@ import { istPaket } from "./feld-paket.mjs";
     }).join("");
     var titel = box.querySelector("#panel-titel");
     if (titel) titel.textContent = produkt.name || "";
-    var welt = document.documentElement.getAttribute("data-welt") === "miete" ? "miete" : "kauf";
-    var kontext = welt === "miete" ? texte("mieten") : texte("kaufen");
+    var modi = modiVon(produkt);
+    var welt = wunschWelt(produkt);
+    var beides = modi.indexOf("miete") >= 0 && modi.indexOf("kauf") >= 0;
+    var kontext = beides
+      ? '<div class="segment panel-modus" role="group" data-panel-modus-gruppe aria-label="' + esc((texte("mieten") || "Mieten") + " " + (texte("kaufen") || "Kaufen")) + '">'
+        + modi.map(function (modus) {
+          var name = modus === "miete" ? (texte("mieten") || "Mieten") : (texte("kaufen") || "Kaufen");
+          return '<button type="button" data-panel-modus="' + modus + '" aria-pressed="' + (modus === welt ? "true" : "false") + '">' + esc(name) + "</button>";
+        }).join("")
+        + "</div>"
+      : '<p class="badge produkt-panel-kontext" data-kontext>' + esc(welt === "miete" ? (texte("mieten") || "Mieten") : (texte("kaufen") || "Kaufen")) + "</p>";
     var nummer = produkt.nr
       ? '<p class="produkt-panel-nr">' + esc((texte("artikelNr") || "Art. {nr}").replace("{nr}", produkt.nr)) + "</p>"
       : "";
@@ -108,29 +136,43 @@ import { istPaket } from "./feld-paket.mjs";
     }).join("");
     var text = produkt.text ? '<div class="produkt-panel-text" data-panel-text>' + beschreibung(produkt.text) + "</div>" : "";
     scroll.innerHTML = '<div class="produkt-panel-galerie">' + galerie + "</div>"
-      + '<p class="badge produkt-panel-kontext" data-kontext>' + esc(kontext) + "</p>"
+      + kontext
       + nummer
       + mass
       + lead
       + text
       + (specs ? '<h3 class="produkt-panel-technik">' + esc(texte("technik") || "Technische Daten") + '</h3><dl class="produkt-panel-daten">' + specs + "</dl>" : "")
       + (istPaket(produkt) ? "" : '<p class="produkt-panel-preis">' + esc(texte("preis")) + "</p>");
-    fuss.innerHTML = "";
-    if (window.AKTION) {
-      window.AKTION.zeichne(fuss, produkt, {
-        kompakt: false,
-        panel: true,
-        welt: welt,
-        schalter: false,
-        kontakte: false,
-        badge: false,
-        katalog: stand.karte,
-        schliessen: function () { schliessen(false); }
+    function fussZeichnen() {
+      var gewaehlt = wunschWelt(produkt);
+      scroll.querySelectorAll("[data-panel-modus]").forEach(function (knopf) {
+        knopf.setAttribute("aria-pressed", knopf.getAttribute("data-panel-modus") === gewaehlt ? "true" : "false");
       });
+      fuss.innerHTML = "";
+      if (window.AKTION) {
+        window.AKTION.zeichne(fuss, produkt, {
+          kompakt: false,
+          panel: true,
+          welt: gewaehlt,
+          schalter: false,
+          kontakte: false,
+          badge: false,
+          katalog: stand.karte,
+          schliessen: function () { schliessen(false); }
+        });
+      }
     }
+    scroll.querySelectorAll("[data-panel-modus]").forEach(function (knopf) {
+      knopf.addEventListener("click", function () {
+        stand.modus = knopf.getAttribute("data-panel-modus") === "miete" ? "miete" : "kauf";
+        fussZeichnen();
+      });
+    });
+    fussZeichnen();
   }
 
-  function oeffne(slug, ausloeser) {
+  function oeffne(slug, ausloeser, modus) {
+    stand.modus = modus === "miete" || modus === "kauf" ? modus : "";
     return lade().then(function (karte) {
       if (!karte.has(slug)) {
         if (ausloeser && ausloeser.href) location.assign(ausloeser.href);
@@ -176,6 +218,7 @@ import { istPaket } from "./feld-paket.mjs";
     if (!stand.offen) return;
     var slug = naechsterSlug(liste(), stand.slug, richtung);
     if (slug === stand.slug) return;
+    stand.modus = "";
     oeffne(slug, stand.fokus);
   }
 
@@ -203,7 +246,8 @@ import { istPaket } from "./feld-paket.mjs";
     var slug = slugAusPfad(new URL(link.href, location.href).pathname);
     if (!slug) return;
     event.preventDefault();
-    oeffne(slug, link);
+    var modus = link.getAttribute("data-modus") || new URL(link.href, location.href).searchParams.get("modus") || "";
+    oeffne(slug, link, modus);
   });
 
   document.addEventListener("keydown", function (event) {

@@ -66,6 +66,34 @@
   text-decoration: none;
 }
 
+.start-neu .tile-aktionen {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s-2);
+  margin-top: var(--s-2);
+}
+.start-neu .tile-aktionen:has(.tile-modus:only-child) { grid-template-columns: 1fr; }
+.start-neu .tile-modus {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--tap);
+  border: 2px solid transparent;
+  border-radius: var(--r-pill);
+  font-weight: 700;
+  text-decoration: none;
+}
+.start-neu .tile-modus--miete {
+  background: var(--mode-1-bg);
+  color: var(--mode-1-fg);
+  border-color: var(--mode-1-bg);
+}
+.start-neu .tile-modus--kauf {
+  background: var(--mode-2-bg);
+  color: var(--mode-2-fg);
+  border-color: var(--mode-2-bg);
+}
+
 .start-neu .tile .frame { position: relative; }
 
 .start-neu .tile .tile-badges {

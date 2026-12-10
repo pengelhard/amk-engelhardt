@@ -4,7 +4,7 @@
   "slug": "zubehoer-10002-1",
   "kategorie": "Bauzaun & Absperrgitter",
   "unterkategorie": "Zaunzubehör",
-  "mieten": true,
+  "mieten": false,
   "kaufen": true,
   "status": "verfuegbar",
   "einzelstueck": false,
@@ -69,8 +69,7 @@
     "text": [],
     "pdf": null,
     "modi": [
-      "kauf",
-      "miete"
+      "kauf"
     ]
   }
 }

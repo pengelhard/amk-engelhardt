@@ -254,11 +254,27 @@ html.logo-klein .brand img {
 
 @media (min-width: 980px) {
   .site-header .header-bar { width: min(100% - 2 * var(--s-4), 90rem); }
-  .nav { display: block; flex: 0 0 auto; margin-left: var(--s-4); }
-  .nav ul { gap: var(--s-2); }
-  .nav a { font-size: var(--fs-2); }
+  .nav { display: block; flex: 0 0 auto; margin-left: var(--s-3); }
+  .nav ul { gap: 0.85rem; }
+  .nav a { font-size: 0.9375rem; }
   .nav-toggle, .tabbar, .suche-auf, .suche-zu { display: none; }
-  .header-bar .inquiry { display: inline-flex; flex: none; }
+  .header-bar .inquiry {
+    display: inline-flex;
+    flex: none;
+    gap: 6px;
+    min-height: 40px;
+    padding: 0 10px;
+    border: 2px solid var(--border);
+    border-radius: var(--r-pill);
+    background: var(--surface-card);
+    color: var(--on-card);
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .header-bar .inquiry svg { width: 20px; height: 20px; }
+  .header-bar .inquiry-count[data-empty="true"] { display: none; }
+  .header-bar .inquiry-count:not([data-empty="true"])::before { content: "\00a0("; }
+  .header-bar .inquiry-count:not([data-empty="true"])::after { content: ")"; }
   .kopf-suche { margin-left: auto; }
   .kopf-telefon, .kopf-wa { flex: none; }
   body { padding-bottom: 0; }
@@ -271,11 +287,25 @@ html.logo-klein .brand img {
   }
 }
 @media (min-width: 1280px) {
+  .nav ul { gap: 0.75rem; }
+  .kopf-suche { margin-left: var(--s-2); }
   .kopf-telefon, .kopf-wa {
     display: inline-flex;
     min-height: var(--tap);
     padding-inline: var(--s-2);
   }
+  .kopf-telefon {
+    margin-left: auto;
+    padding-left: var(--s-3);
+    border-left: 1px solid var(--border);
+  }
+}
+@media (min-width: 1440px) {
+  .nav a { font-size: 1rem; }
+  .nav ul { gap: 1.15rem; }
+}
+@media (min-width: 1600px) {
+  .nav ul { gap: 1.35rem; }
 }
 
 body.ist-produkt .tabbar { display: none; }

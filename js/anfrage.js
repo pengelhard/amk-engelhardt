@@ -1,3 +1,5 @@
+import { anfrageWaText } from "./anfrage-text.mjs";
+
 (function () {
   var form = document.getElementById("anfrage-form");
   var leer = document.getElementById("anfrage-leer");
@@ -59,6 +61,7 @@
     return n;
   }
   var laengen = {};
+  var dreissig = {};
   function zahlDe(text) {
     var n = Number(String(text || "").replace(",", "."));
     return n > 0 ? n : 0;
@@ -78,8 +81,10 @@
       return antwort.json();
     }).then(function (json) {
       ((json && json.produkte) || []).forEach(function (produkt) {
-        if (!produkt || (produkt.kategorie !== "bauzaun" && produkt.kategorie !== "gitter")) return;
-        var n = zahlDe(produkt.laenge);
+        if (!produkt) return;
+        if (produkt.dreissig) dreissig[produkt.slug] = true;
+        if (produkt.kategorie !== "bauzaun" && produkt.kategorie !== "gitter") return;
+        var n = zahlDe(produkt.feldLaenge || produkt.laenge);
         if (n) laengen[produkt.slug] = n;
       });
     }).catch(function () {});
@@ -258,32 +263,14 @@
   }
   function val(name) { return String((readMeta()[name] || "")).trim(); }
   function nachricht() {
-    var items = window.CART.all();
-    var lines = ["Anfrage", ""];
-    items.forEach(function (item) {
-      var art = weltVon(item) === "miete" ? texte("mieten") : texte("kaufen");
-      var meter = meterSatz(item);
-      lines.push(art + " — " + item.name + " — " + texte("menge") + " " + item.qty + (meter ? " — " + meter : ""));
+    var daten = readMeta();
+    daten.leistung = leistungWert();
+    return anfrageWaText({
+      items: window.CART.all(),
+      meta: daten,
+      laengen: laengen,
+      dreissig: dreissig,
     });
-    lines.push("");
-    var mieteDabei = istMiete(items);
-    var abholung = leistungWert() === "abholung";
-    var leistungText = abholung ? "Selbstabholung" : (leistungWert() === "nur" ? "Nur Lieferung" : (mieteDabei ? "Lieferung, Aufbau und Abbau" : "Lieferung"));
-    if (mieteDabei && (val("von") || val("bis"))) lines.push("Zeitraum: " + val("von") + " bis " + val("bis"));
-    lines.push((mieteDabei ? "Leistung: " : "Lieferung: ") + leistungText);
-    if (!abholung) {
-      if (val("ort")) lines.push("Einsatzort: " + val("ort"));
-      if (val("plz")) lines.push("PLZ: " + val("plz"));
-    }
-    if (items.some(istVerkehr) && val("genehmigung") === "ja") lines.push("Genehmigung/Verkehrsrechtliche Anordnung");
-    lines.push("");
-    lines.push("Name: " + val("name"));
-    if (val("firma")) lines.push("Firma: " + val("firma"));
-    lines.push("Telefon: " + val("telefon"));
-    lines.push("E-Mail: " + val("email"));
-    if (val("nachricht")) lines.push("", "Nachricht:", val("nachricht"));
-    lines.push("", texte("preis"));
-    return lines.join("\n");
   }
   function mailto() {
     var formular = (window.SITE && window.SITE.formular) || {};

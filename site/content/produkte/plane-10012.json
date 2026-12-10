@@ -4,7 +4,7 @@
   "slug": "plane-10012",
   "kategorie": "Bauzaun & Absperrgitter",
   "unterkategorie": "Sichtschutz & Planen",
-  "mieten": true,
+  "mieten": false,
   "kaufen": true,
   "status": "verfuegbar",
   "einzelstueck": false,
@@ -104,8 +104,7 @@
       }
     ],
     "modi": [
-      "kauf",
-      "miete"
+      "kauf"
     ]
   }
 }

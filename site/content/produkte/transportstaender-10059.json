@@ -68,8 +68,14 @@
     "alt": "Mobilzaun-Palette TP30 3,5 m",
     "kicker": "3500 mm · 95 kg",
     "specs": [
-      ["Länge", "3500 mm"],
-      ["Gewicht", "95 kg"]
+      [
+        "Länge",
+        "3500 mm"
+      ],
+      [
+        "Gewicht",
+        "95 kg"
+      ]
     ],
     "quelle": "",
     "seite": "",

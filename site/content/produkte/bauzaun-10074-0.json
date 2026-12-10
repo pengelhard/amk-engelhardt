@@ -4,7 +4,7 @@
   "slug": "bauzaun-10074-0",
   "kategorie": "Bauzaun & Absperrgitter",
   "unterkategorie": "Bauzaun",
-  "mieten": false,
+  "mieten": true,
   "kaufen": true,
   "status": "verfuegbar",
   "einzelstueck": false,
@@ -122,6 +122,7 @@
     ],
     "pdf": "https://kkservice.de/download/10074.0.pdf",
     "modi": [
+      "miete",
       "kauf"
     ]
   }

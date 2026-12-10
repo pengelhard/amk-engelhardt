@@ -116,7 +116,32 @@
     return html + "</p>";
   }
 
-  function card(entry, root, home) {
+  function modiVon(entry, katalog) {
+    var ausKatalog = katalog && katalog[entry.slug];
+    if (ausKatalog && ausKatalog.length) {
+      var reihe = [];
+      if (ausKatalog.indexOf("miete") >= 0) reihe.push("miete");
+      if (ausKatalog.indexOf("kauf") >= 0) reihe.push("kauf");
+      if (reihe.length) return reihe;
+    }
+    var art = artOf(entry);
+    if (art === "beides") return ["miete", "kauf"];
+    return [art === "miete" ? "miete" : "kauf"];
+  }
+
+  function aktionen(entry, root, katalog) {
+    var product = String(entry.slug || "").trim();
+    if (!/^[a-z0-9-]+$/.test(product)) return "";
+    var knoepfe = modiVon(entry, katalog).map(function (modus) {
+      var miete = modus === "miete";
+      var label = miete ? "Mieten" : "Kaufen";
+      var klasse = miete ? "btn tile-modus tile-modus--miete" : "btn tile-modus tile-modus--kauf";
+      return '<a class="' + klasse + '" href="' + esc(root + "produkt/" + product + "/?modus=" + modus) + '" data-modus="' + modus + '">' + label + "</a>";
+    }).join("");
+    return '<div class="tile-aktionen">' + knoepfe + "</div>";
+  }
+
+  function card(entry, root, home, katalog) {
     var img = localPath(entry.bild);
     var small = localPath(entry.bildKlein);
     var title = String(entry.titel);
@@ -145,7 +170,7 @@
       return (
         '<article class="tile" data-art="' + esc(art) + '"><a href="' + esc(ziel(entry, root)) + '">' +
         '<span class="frame">' + bild + badgeHtml + "</span>" +
-        "<h3>" + esc(title) + "</h3><p>" + esc(entry.text || "") + "</p>" + angebotPreis(entry) + "</a></article>"
+        "<h3>" + esc(title) + "</h3><p>" + esc(entry.text || "") + "</p>" + angebotPreis(entry) + "</a>" + aktionen(entry, root, katalog) + "</article>"
       );
     }
     var picture = bild ? '<span class="frame">' + bild + "</span>" : "";
@@ -157,7 +182,7 @@
     );
   }
 
-  function paint(node, entries) {
+  function paint(node, entries, katalog) {
     var root = node.getAttribute("data-root") || "";
     var limit = parseInt(node.getAttribute("data-limit") || "", 10);
     var home = node.getAttribute("data-home") === "ja";
@@ -171,19 +196,28 @@
     }
     if (block) block.hidden = false;
     node.innerHTML = shown.map(function (entry) {
-      return card(entry, root, home);
+      return card(entry, root, home, katalog);
     }).join("");
   }
 
   var root = nodes[0].getAttribute("data-root") || "";
-  fetch(root + "data/aktuelles.json")
-    .then(function (response) {
+  Promise.all([
+    fetch(root + "data/aktuelles.json").then(function (response) {
       if (!response.ok) throw new Error("status");
       return response.json();
-    })
-    .then(function (entries) {
+    }),
+    fetch(root + "data/catalog.json").then(function (response) {
+      return response.ok ? response.json() : { produkte: [] };
+    }).catch(function () { return { produkte: [] }; })
+  ])
+    .then(function (paar) {
+      var entries = paar[0];
       if (!Array.isArray(entries)) throw new Error("shape");
-      nodes.forEach(function (node) { paint(node, entries); });
+      var katalog = {};
+      ((paar[1] && paar[1].produkte) || []).forEach(function (produkt) {
+        if (produkt && produkt.slug) katalog[produkt.slug] = produkt.modi || [];
+      });
+      nodes.forEach(function (node) { paint(node, entries, katalog); });
       document.querySelectorAll("[data-aktuell-filter]").forEach(function (leiste) {
         var liste = document.querySelector(leiste.getAttribute("data-aktuell-filter"));
         if (!liste) return;
