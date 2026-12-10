@@ -178,9 +178,11 @@ export function pruefeBildBytes(bytes, rolle) {
   return "";
 }
 
-export function bildPfad(slug, rolle) {
+export function bildPfad(slug, rolle, ort = "produkte") {
   if (typeof slug !== "string" || !SLUG.test(slug)) return "";
-  return rolle === "klein" ? `images/produkte/${slug}-640.webp` : `images/produkte/${slug}.webp`;
+  if (ort !== "produkte" && ort !== "aktuelles") return "";
+  const ordner = ort === "aktuelles" ? "aktuelles" : "produkte";
+  return rolle === "klein" ? `images/${ordner}/${slug}-640.webp` : `images/${ordner}/${slug}.webp`;
 }
 
 function vinTreffer(text) {
@@ -728,7 +730,8 @@ export function pruefeBilderListe(bilder) {
   for (const bild of bilder) {
     const slug = bild?.slug;
     const rolle = bild?.rolle === "klein" ? "klein" : bild?.rolle === "gross" ? "gross" : "";
-    const pfad = bildPfad(slug, rolle);
+    const ort = bild?.ort === "aktuelles" ? "aktuelles" : bild?.ort == null || bild?.ort === "produkte" ? "produkte" : "";
+    const pfad = bildPfad(slug, rolle, ort);
     if (!pfad) return { ok: false, fehler: "Ein Bildpfad ist ungültig." };
     if (gesehen.has(pfad)) return { ok: false, fehler: "Dasselbe Bild liegt doppelt im Entwurf." };
     gesehen.add(pfad);

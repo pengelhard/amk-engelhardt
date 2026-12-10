@@ -1,0 +1,131 @@
+html.amk-admin-an { scroll-padding-top: 4.5rem; }
+
+.amk-admin-leiste {
+  position: fixed;
+  z-index: 70;
+  left: 0;
+  right: 0;
+  top: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  padding: calc(0.4rem + env(safe-area-inset-top)) 0.75rem 0.4rem;
+  background: var(--footer-bg);
+  color: var(--footer-fg);
+  font: 0.95rem/1.3 var(--font-sans, system-ui, sans-serif);
+}
+
+.amk-admin-leiste p { margin: 0; flex: 1 1 12rem; }
+
+.amk-admin-leiste a,
+.amk-admin-leiste button {
+  min-height: var(--tap);
+  border-radius: 999px;
+  border: 1px solid transparent;
+  padding: 0 0.9rem;
+  background: var(--c-white);
+  color: var(--c-ink);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.amk-admin-leiste .amk-admin-prim { background: var(--mode-1-bg); color: var(--mode-1-fg); }
+
+.amk-admin-leiste .amk-admin-ruhig { background: transparent; color: var(--footer-fg); border-color: var(--footer-fg); }
+
+.amk-admin-fehler { flex-basis: 100%; margin: 0; }
+
+.pkarte,
+article.tile,
+.kat-kachel,
+.katalog-abschnitt,
+.produkt-panel-kopf,
+.produkt-kopf { position: relative; }
+
+.amk-admin-edit {
+  position: absolute;
+  z-index: 4;
+  top: 0.35rem;
+  right: 0.35rem;
+  min-width: var(--tap);
+  min-height: var(--tap);
+  padding: 0 0.7rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--footer-bg);
+  color: var(--footer-fg);
+  font: inherit;
+  cursor: pointer;
+}
+
+.amk-admin-edit--inline {
+  position: static;
+  display: inline-flex;
+  align-items: center;
+  margin: 0.35rem 0 0.75rem;
+}
+
+.amk-admin-geaendert { outline: 3px solid var(--mode-1-bg); outline-offset: 2px; }
+
+.amk-admin-hinweis {
+  display: inline-block;
+  margin: 0.25rem 0;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  background: var(--mode-1-bg);
+  color: var(--mode-1-fg);
+  font-size: 0.85rem;
+}
+
+.amk-admin-schleier {
+  position: fixed;
+  inset: 0;
+  z-index: 75;
+  background: color-mix(in srgb, var(--c-anthracite) 45%, transparent);
+}
+
+.amk-admin-drawer {
+  position: fixed;
+  z-index: 76;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(24rem, 100%);
+  overflow: auto;
+  padding: calc(1rem + env(safe-area-inset-top)) 1rem calc(1rem + env(safe-area-inset-bottom));
+  background: var(--c-white);
+  color: var(--c-ink);
+  box-shadow: -8px 0 24px color-mix(in srgb, var(--c-anthracite) 25%, transparent);
+}
+
+.amk-admin-drawer h2 { margin: 0 0 0.75rem; font-size: 1.25rem; }
+
+.amk-admin-drawer label { display: grid; gap: 0.25rem; margin: 0 0 0.75rem; }
+
+.amk-admin-drawer input,
+.amk-admin-drawer select,
+.amk-admin-drawer textarea {
+  min-height: var(--tap);
+  width: 100%;
+  font: inherit;
+}
+
+.amk-admin-drawer .amk-admin-schalter { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem; }
+
+.amk-admin-drawer .amk-admin-schalter button[aria-pressed="true"] { background: var(--mode-1-bg); }
+
+.amk-admin-drawer .amk-admin-aktionen { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+.amk-admin-drawer a { color: var(--mode-2-accent, var(--c-anthracite)); }
+
+@media (max-width: 720px) {
+  .amk-admin-leiste {
+    top: auto;
+    bottom: 0;
+    padding-top: 0.4rem;
+    padding-bottom: calc(0.4rem + env(safe-area-inset-bottom));
+  }
+
+  html.amk-admin-an { padding-bottom: 5.5rem; }
+}

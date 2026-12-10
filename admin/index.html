@@ -63,6 +63,7 @@
         <div class="kopf-links" id="kopf-links">
           <a href="https://app.pagescms.org/github/pengelhard/amk-engelhardt/main">Pages CMS</a>
           <a href="cms/">Notausgang</a>
+          <a id="website-admin" href="../?admin=1" target="_blank" rel="noopener noreferrer">Website im Admin-Modus öffnen</a>
           <a href="../">Website</a>
           <button type="button" class="text-btn" id="abmelden">Abmelden</button>
         </div>
@@ -97,6 +98,17 @@
           </div>
         </details>
         <p class="zahl" id="zahl" aria-live="polite"></p>
+        <div class="sammel" id="sammel">
+          <p id="sammel-zahl">0 ausgewählt</p>
+          <button type="button" class="btn" id="sammel-alle">Alle gefilterten auswählen</button>
+          <button type="button" class="text-btn" id="sammel-keine">Auswahl aufheben</button>
+          <button type="button" class="btn" id="sammel-sichtbar" disabled>Sichtbar schalten</button>
+          <button type="button" class="btn" id="sammel-aus" disabled>Ausblenden</button>
+          <label>Kategorie <select id="sammel-kat" aria-label="Hauptkategorie für die Auswahl"></select></label>
+          <label>Unterkategorie <select id="sammel-unter" aria-label="Unterkategorie für die Auswahl"></select></label>
+          <button type="button" class="btn" id="sammel-kat-btn" disabled>Kategorie zuweisen</button>
+          <button type="button" class="btn" id="sammel-papier" disabled>In Papierkorb</button>
+        </div>
         <div id="liste" class="liste"></div>
         <p class="mehr"><button type="button" class="btn" id="mehr" hidden>Weitere anzeigen</button></p>
       </div>
@@ -192,6 +204,16 @@
       <button type="submit" class="btn btn-prim">In den Entwurf</button>
     </form>
   </dialog>
-  <script src="admin.js"></script>
+  <dialog id="aktuell-dialog" class="editor">
+    <h2>Foto für Aktuelles</h2>
+    <canvas id="aktuell-crop" width="400" height="300"></canvas>
+    <label>Zoom <input id="aktuell-zoom" type="range" min="1" max="3" step="0.01" value="1"></label>
+    <label>Links–rechts <input id="aktuell-x" type="range" min="0" max="1000" value="500"></label>
+    <label>Oben–unten <input id="aktuell-y" type="range" min="0" max="1000" value="500"></label>
+    <p class="fehler" id="aktuell-fehler" role="alert" hidden></p>
+    <button type="button" class="btn btn-prim" id="aktuell-uebernehmen">Zuschnitt übernehmen</button>
+    <button type="button" class="btn" id="aktuell-zu">Schließen</button>
+  </dialog>
+  <script type="module" src="admin.js"></script>
 </body>
 </html>

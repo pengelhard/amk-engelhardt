@@ -299,3 +299,46 @@
     if (open && button && getComputedStyle(button).display === "none") close();
   });
 })();
+
+(function adminModusTor() {
+  var suche = location.search || "";
+  var flag = "";
+  try { flag = sessionStorage.getItem("schaltzentrale") || ""; } catch (error) { flag = ""; }
+  var an = /(?:^|[?&])admin=1(?:&|$)/.test(suche) || flag === "1";
+  if (!an) return;
+  try { sessionStorage.setItem("schaltzentrale", "1"); } catch (error) { /* Der Modus bleibt für diesen Aufruf aus. */ }
+  if (/(?:^|[?&])admin=1(?:&|$)/.test(suche)) {
+    try {
+      var url = new URL(location.href);
+      url.searchParams.delete("admin");
+      history.replaceState(null, "", url.pathname + url.search + url.hash);
+    } catch (error) { /* Die Adresse bleibt mit admin=1. */ }
+  }
+  var tag = document.querySelector("script[src*='assets/shell.']");
+  if (!tag) return;
+  var basis = tag.src.replace(/assets\/shell\.[^/?#]+\.js(?:[?#].*)?$/, "");
+  fetch(basis + "api/admin/me", {
+    credentials: "same-origin",
+    cache: "no-store",
+    redirect: "manual",
+    headers: { accept: "application/json" },
+  }).then(function (res) {
+    if (res.type === "opaqueredirect" || res.status !== 200) return null;
+    return res.json();
+  }).then(function (daten) {
+    if (!daten || daten.authenticated !== true || !daten.user || !daten.user.name) {
+      try { sessionStorage.removeItem("schaltzentrale"); } catch (error) { /* nichts sichtbar */ }
+      return;
+    }
+    var stil = document.createElement("link");
+    stil.rel = "stylesheet";
+    stil.href = basis + "admin/overlay.css";
+    document.head.appendChild(stil);
+    var skript = document.createElement("script");
+    skript.type = "module";
+    skript.src = basis + "admin/overlay.js";
+    document.body.appendChild(skript);
+  }).catch(function () {
+    try { sessionStorage.removeItem("schaltzentrale"); } catch (error) { /* GitHub Pages ohne API */ }
+  });
+})();
