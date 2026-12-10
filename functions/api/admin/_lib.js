@@ -3,6 +3,23 @@
  * Nur Web Crypto und fetch, keine Node-Imports.
  */
 
+import {
+  MAX_UMBENENNEN,
+  bezuegeNachAenderung,
+  jsonText,
+  leereBezuege,
+  mischeAktuelles,
+  neuesProdukt,
+  pruefeBilderListe,
+  pruefeLoeschen,
+  pruefeProduktAuftrag,
+  pruefeProduktInhalt,
+  pruefeTexte,
+  trefferVerweise,
+  wendeProduktFelder,
+  wendeTaxonomie,
+} from "./stufe2.js";
+
 const COOKIE = "amk_admin_session";
 const MAX_AGE = 604800;
 const FELDER = ["status", "mieten", "kaufen", "kategorie", "unterkategorie"];
@@ -323,9 +340,9 @@ export function ursprungPasst(request) {
 
 async function leseJson(request) {
   const laenge = Number(request.headers.get("content-length") || 0);
-  if (Number.isFinite(laenge) && laenge > 1_000_000) return { fehler: "Die Anfrage ist zu groß." };
+  if (Number.isFinite(laenge) && laenge > 3_500_000) return { fehler: "Die Anfrage ist zu groß." };
   const text = await request.text();
-  if (text.length > 1_000_000) return { fehler: "Die Anfrage ist zu groß." };
+  if (text.length > 3_500_000) return { fehler: "Die Anfrage ist zu groß." };
   try {
     return { wert: text ? JSON.parse(text) : {} };
   } catch {
@@ -481,8 +498,8 @@ export function standardGithub(env) {
     async commits(pfad, perPage) {
       return api(`/repos/${repo}/commits?sha=${encodeURIComponent(branch)}&path=${encodeURIComponent(pfad)}&per_page=${perPage}`);
     },
-    async blob(content) {
-      const data = await api(`/repos/${repo}/git/blobs`, { method: "POST", body: { content, encoding: "utf-8" } });
+    async blob(content, encoding = "utf-8") {
+      const data = await api(`/repos/${repo}/git/blobs`, { method: "POST", body: { content, encoding } });
       return data.sha;
     },
     async baum(base, tree) {
@@ -507,7 +524,254 @@ function gitFehler(error) {
   return { ok: false, status: 502, fehler: "Der Speichervorgang ist fehlgeschlagen." };
 }
 
-export async function verarbeitePublish({ user, changes, message, github }) {
+async function liesOptional(github, pfad, ref) {
+  try {
+    return await github.liesText(pfad, ref);
+  } catch (error) {
+    if (error?.status === 404) return "";
+    throw error;
+  }
+}
+
+function stabilesJson(wert) {
+  if (Array.isArray(wert)) return `[${wert.map((eintrag) => stabilesJson(eintrag)).join(",")}]`;
+  if (wert && typeof wert === "object") {
+    return `{${Object.keys(wert).sort().map((key) => `${JSON.stringify(key)}:${stabilesJson(wert[key])}`).join(",")}}`;
+  }
+  return JSON.stringify(wert);
+}
+
+function parseJsonText(text, fehler) {
+  try {
+    return { wert: text ? JSON.parse(text) : null };
+  } catch {
+    return { fehler };
+  }
+}
+
+export function pruefeAuftrag(body) {
+  if (!body || typeof body !== "object" || Array.isArray(body)) return { ok: false, fehler: "Die Änderung ist ungültig." };
+  let changes = [];
+  let message = typeof body.message === "string" ? body.message : "";
+  if (Array.isArray(body.changes) && body.changes.length) {
+    const geprueft = pruefeChanges({ changes: body.changes, message });
+    if (!geprueft.ok) return geprueft;
+    changes = geprueft.changes;
+    message = geprueft.message;
+  } else if (body.changes != null && !Array.isArray(body.changes)) {
+    return { ok: false, fehler: "Es liegen keine Änderungen vor." };
+  }
+  const extra = {};
+  if (body.produkte != null) {
+    const geprueft = pruefeProduktAuftrag(body.produkte);
+    if (!geprueft.ok) return geprueft;
+    extra.produkte = geprueft.produkte;
+  }
+  if (body.bilder != null) {
+    const geprueft = pruefeBilderListe(body.bilder);
+    if (!geprueft.ok) return geprueft;
+    extra.bilder = geprueft.bilder;
+  }
+  if (body.taxonomie != null) {
+    if (!body.taxonomie || !Array.isArray(body.taxonomie.aktionen)) {
+      return { ok: false, fehler: "Die Kategorie-Änderung ist ungültig." };
+    }
+    extra.taxonomie = { aktionen: body.taxonomie.aktionen };
+  }
+  if (body.aktuelles != null) extra.aktuelles = body.aktuelles;
+  if (body.texte != null) extra.texte = body.texte;
+  const hatExtra = Boolean(extra.produkte || extra.bilder || extra.taxonomie || extra.aktuelles || extra.texte);
+  if (!changes.length && !hatExtra) return { ok: false, fehler: "Es liegen keine Änderungen vor." };
+  return { ok: true, changes, message, extra: hatExtra ? extra : null };
+}
+
+async function wendeStufe2({ github, ref, taxonomie, dateiMap, extra }) {
+  let tax = taxonomie;
+  let umbenennen = [];
+  if (extra.taxonomie) {
+    const gewendet = wendeTaxonomie(tax, extra.taxonomie.aktionen);
+    if (!gewendet.ok) return { ok: false, status: 400, fehler: gewendet.fehler };
+    tax = gewendet.taxonomie;
+    umbenennen = gewendet.umbenennen;
+  }
+  const karten = taxonomieKarten(tax);
+  const bezuegeRoh = await liesOptional(github, "data/admin-bezuege.json", ref);
+  const bezuegeParse = parseJsonText(bezuegeRoh, "Die Verknüpfungen auf main sind kein gültiges JSON.");
+  if (bezuegeParse.fehler) return { ok: false, status: 502, fehler: bezuegeParse.fehler };
+  let bezuege = bezuegeParse.wert && typeof bezuegeParse.wert === "object" ? bezuegeParse.wert : leereBezuege();
+  const aktuellesRoh = await liesOptional(github, "site/content/aktuelles.json", ref);
+  const aktuellesParse = parseJsonText(aktuellesRoh, "Aktuelles auf main ist kein gültiges JSON.");
+  if (aktuellesParse.fehler) return { ok: false, status: 502, fehler: aktuellesParse.fehler };
+  let aktuelles = Array.isArray(aktuellesParse.wert) ? aktuellesParse.wert : [];
+  let aktuellesSchmutzig = false;
+  const bilder = extra.bilder || [];
+  const neuePfade = new Set(bilder.map((bild) => bild.pfad));
+  const masse = new Map(bilder.map((bild) => [bild.pfad, bild.masse]));
+  const geladen = new Map();
+
+  async function rohtext(slug) {
+    const pfad = produktPfad(slug);
+    if (dateiMap.has(pfad)) return dateiMap.get(pfad);
+    return liesOptional(github, pfad, ref);
+  }
+
+  async function produktVon(slug, frisch = false) {
+    if (!frisch && geladen.has(slug)) return geladen.get(slug);
+    const text = await rohtext(slug);
+    if (!text) {
+      geladen.set(slug, null);
+      return null;
+    }
+    try {
+      const produkt = JSON.parse(text);
+      geladen.set(slug, produkt);
+      return produkt;
+    } catch {
+      return { __kaputt: true };
+    }
+  }
+
+  for (const [pfad, text] of dateiMap) {
+    if (!istProduktDatei(pfad)) continue;
+    let nachher;
+    try {
+      nachher = JSON.parse(text);
+    } catch {
+      return { ok: false, status: 400, fehler: "Eine Produktdatei im Entwurf ist kein gültiges JSON." };
+    }
+    const vorherText = await liesOptional(github, pfad, ref);
+    const vorher = vorherText ? JSON.parse(vorherText) : null;
+    bezuege = bezuegeNachAenderung(bezuege, vorher, nachher);
+    geladen.set(nachher.slug, nachher);
+  }
+
+  for (const paar of umbenennen) {
+    const slugs = (bezuege.unter?.[paar.von] || []).slice();
+    if (slugs.length > MAX_UMBENENNEN) {
+      return {
+        ok: false,
+        status: 400,
+        fehler: `„${paar.von}“ hängt an ${slugs.length} Produkten. Umbenennen und Umhängen gehen hier bis ${MAX_UMBENENNEN}, damit ein Commit reicht.`,
+      };
+    }
+    for (const slug of slugs) {
+      const produkt = await produktVon(slug);
+      if (!produkt || produkt.__kaputt) {
+        return { ok: false, status: 400, fehler: `${slug}: Die Produktdatei ist kein gültiges JSON.` };
+      }
+      const nachher = { ...geladen.get(slug), unterkategorie: paar.nach };
+      bezuege = bezuegeNachAenderung(bezuege, geladen.get(slug), nachher);
+      geladen.set(slug, nachher);
+      dateiMap.set(produktPfad(slug), schreibeProduktJson(nachher));
+    }
+  }
+
+  if (extra.taxonomie) {
+    for (const aktion of extra.taxonomie.aktionen) {
+      if (aktion?.typ !== "loeschen") continue;
+      const name = String(aktion.name || "").replace(/\u00AD/g, "").trim();
+      const fehler = pruefeLoeschen(bezuege, name, new Set());
+      if (fehler) return { ok: false, status: 400, fehler };
+    }
+    dateiMap.set("site/taxonomie.json", jsonText(tax));
+  }
+
+  if (extra.aktuelles) {
+    const gemischt = mischeAktuelles(aktuelles, extra.aktuelles);
+    if (!gemischt.ok) return { ok: false, status: 400, fehler: gemischt.fehler };
+    aktuelles = gemischt.aktuelles;
+    aktuellesSchmutzig = true;
+  }
+
+  const produkte = extra.produkte || [];
+  const nummern = new Map(Object.entries(bezuege.nummern || {}));
+  const slugs = new Set(produkte.map((eintrag) => eintrag.slug));
+  for (const liste of Object.values(bezuege.unter || {})) {
+    for (const slug of liste) slugs.add(slug);
+  }
+  for (const eintrag of produkte) {
+    const nummer = String(eintrag.felder.artikelnummer || "").trim();
+    if (!nummer) continue;
+    const belegt = nummern.get(nummer);
+    if (belegt && belegt !== eintrag.slug) {
+      return { ok: false, status: 400, fehler: `${eintrag.slug}: Artikelnummer ${nummer} gehört schon zu ${belegt}.` };
+    }
+    nummern.set(nummer, eintrag.slug);
+  }
+
+  for (const eintrag of produkte) {
+    const vorher = eintrag.neu ? null : await produktVon(eintrag.slug, true);
+    if (vorher?.__kaputt) return { ok: false, status: 400, fehler: `${eintrag.slug}: Die Produktdatei ist kein gültiges JSON.` };
+    if (!eintrag.neu && !vorher) return { ok: false, status: 400, fehler: `${eintrag.slug}: Das Produkt gibt es auf main nicht.` };
+    if (eintrag.neu && vorher) return { ok: false, status: 400, fehler: `${eintrag.slug}: Diese Seitenadresse gibt es schon.` };
+    const stand = eintrag.neu ? null : (geladen.get(eintrag.slug) || vorher);
+    const nachher = eintrag.neu ? neuesProdukt(eintrag.slug, eintrag.felder) : wendeProduktFelder(stand, eintrag.felder);
+    nachher.slug = eintrag.slug;
+    const bekanntePfade = new Set();
+    for (const bild of vorher?.bilder || []) {
+      if (bild?.pfad) bekanntePfade.add(bild.pfad);
+      if (bild?.klein) bekanntePfade.add(bild.klein);
+    }
+    const fehler = pruefeProduktInhalt(nachher, { taxonomie: karten, slugs, nummern, bekanntePfade, neuePfade, masse });
+    if (fehler) return { ok: false, status: 400, fehler: `${eintrag.slug}: ${fehler}` };
+    if (nachher.papierkorb === true && vorher?.papierkorb !== true) {
+      const treffer = trefferVerweise(
+        bezuege,
+        aktuelles,
+        nachher.slug,
+        String(vorher?.artikelnummer || nachher.artikelnummer || ""),
+      );
+      if (treffer.length && !eintrag.loesen) {
+        const text = treffer.slice(0, 6).map((trefferEintrag) => (
+          trefferEintrag.art === "aktuelles" ? `Aktuelles „${trefferEintrag.titel || trefferEintrag.slug}“` : trefferEintrag.slug
+        )).join(", ");
+        return {
+          ok: false,
+          status: 400,
+          fehler: `${eintrag.slug} ist noch verknüpft (${text}). Erst lösen, dann in den Papierkorb.`,
+          details: treffer,
+        };
+      }
+      if (treffer.length && eintrag.loesen) {
+        for (const trefferEintrag of treffer) {
+          if (trefferEintrag.art !== "zubehoer") continue;
+          const fremd = await produktVon(trefferEintrag.slug);
+          if (!fremd || fremd.__kaputt) continue;
+          const nummer = String(vorher?.artikelnummer || nachher.artikelnummer || "");
+          const ohne = (liste) => (liste || []).filter((wert) => wert !== nachher.slug && wert !== nummer);
+          const nachherFremd = { ...fremd, zubehoer: ohne(fremd.zubehoer), varianten: ohne(fremd.varianten) };
+          bezuege = bezuegeNachAenderung(bezuege, fremd, nachherFremd);
+          geladen.set(trefferEintrag.slug, nachherFremd);
+          dateiMap.set(produktPfad(trefferEintrag.slug), schreibeProduktJson(nachherFremd));
+        }
+        aktuelles = aktuelles.map((zeile) => (zeile && zeile.slug === nachher.slug ? { ...zeile, sichtbar: false } : zeile));
+        aktuellesSchmutzig = true;
+      }
+    }
+    bezuege = bezuegeNachAenderung(bezuege, stand, nachher);
+    geladen.set(eintrag.slug, nachher);
+    dateiMap.set(produktPfad(eintrag.slug), schreibeProduktJson(nachher));
+  }
+
+  if (aktuellesSchmutzig) dateiMap.set("site/content/aktuelles.json", jsonText(aktuelles));
+
+  if (extra.texte) {
+    const texteRoh = await liesOptional(github, "site/texte.json", ref);
+    const texteParse = parseJsonText(texteRoh, "Die Beschriftungen auf main sind kein gültiges JSON.");
+    if (texteParse.fehler || !texteParse.wert) return { ok: false, status: 502, fehler: texteParse.fehler || "Die Beschriftungen fehlen." };
+    const geprueft = pruefeTexte(texteParse.wert, extra.texte);
+    if (!geprueft.ok) return { ok: false, status: 400, fehler: geprueft.fehler };
+    dateiMap.set("site/texte.json", jsonText(geprueft.texte));
+  }
+
+  const vorherBezuege = bezuegeParse.wert || leereBezuege();
+  if (stabilesJson(vorherBezuege) !== stabilesJson(bezuege)) {
+    dateiMap.set("data/admin-bezuege.json", jsonText(bezuege));
+  }
+  return { ok: true, bilder };
+}
+
+export async function verarbeitePublish({ user, changes, message, github, extra = null }) {
   const ref = await github.liesRef();
   const kopf = await github.liesCommit(ref);
   let taxonomie;
@@ -541,13 +805,24 @@ export async function verarbeitePublish({ user, changes, message, github }) {
   if (details.length) {
     return { ok: false, status: 400, fehler: `${details[0].slug}: ${details[0].fehler}`, details };
   }
-  if (!dateien.length) return { ok: false, status: 400, fehler: "Nichts zu veröffentlichen." };
+  const dateiMap = new Map(dateien.map((datei) => [datei.pfad, datei.text]));
+  let bilder = [];
+  if (extra) {
+    const angewandt = await wendeStufe2({ github, ref, taxonomie, dateiMap, extra });
+    if (!angewandt.ok) return angewandt;
+    bilder = angewandt.bilder || [];
+  }
+  if (!dateiMap.size && !bilder.length) return { ok: false, status: 400, fehler: "Nichts zu veröffentlichen." };
   const eintraege = [];
-  for (const datei of dateien) {
-    eintraege.push({ path: datei.pfad, mode: "100644", type: "blob", sha: await github.blob(datei.text) });
+  for (const [pfad, text] of dateiMap) {
+    eintraege.push({ path: pfad, mode: "100644", type: "blob", sha: await github.blob(text) });
+  }
+  for (const bild of bilder) {
+    eintraege.push({ path: bild.pfad, mode: "100644", type: "blob", sha: await github.blob(bild.base64, "base64") });
   }
   const baum = await github.baum(kopf.tree.sha, eintraege);
-  const kurz = String(message || "").trim() || (dateien.length === 1 ? "1 Produkt aktualisiert" : `${dateien.length} Produkte aktualisiert`);
+  const anzahl = dateiMap.size + bilder.length;
+  const kurz = String(message || "").trim() || (anzahl === 1 ? "1 Datei aktualisiert" : `${anzahl} Dateien aktualisiert`);
   const sha = await github.commit({
     message: commitNachricht(user.name, kurz),
     tree: baum,
@@ -558,7 +833,7 @@ export async function verarbeitePublish({ user, changes, message, github }) {
     ok: true,
     commitSha: sha,
     commitUrl: `https://github.com/${github.repo}/commit/${sha}`,
-    filesChanged: dateien.length,
+    filesChanged: anzahl,
   };
 }
 
@@ -649,9 +924,15 @@ export function behandlePublish(request, env) {
   return mitGit(request, env, async (user, github) => {
     const gelesen = await leseJson(request);
     if (gelesen.fehler) return { ok: false, status: 400, fehler: gelesen.fehler };
-    const geprueft = pruefeChanges(gelesen.wert);
+    const geprueft = pruefeAuftrag(gelesen.wert);
     if (!geprueft.ok) return { ok: false, status: 400, fehler: geprueft.fehler };
-    return verarbeitePublish({ user, changes: geprueft.changes, message: geprueft.message, github });
+    return verarbeitePublish({
+      user,
+      changes: geprueft.changes,
+      message: geprueft.message,
+      github,
+      extra: geprueft.extra,
+    });
   });
 }
 
@@ -664,6 +945,23 @@ export async function behandleHistory(request, env) {
   } catch (error) {
     console.error("history", error?.status || "");
     return antwort({ ok: false, fehler: "Der Verlauf ist nicht erreichbar." }, 502);
+  }
+}
+
+export async function behandleProdukt(request, env) {
+  const user = await benutzerAusAnfrage(request, env);
+  if (!user) return antwort({ ok: false, fehler: "Bitte zuerst anmelden." }, 401);
+  if (!env?.GITHUB_TOKEN) return antwort({ ok: false, fehler: "Das Lesen ist serverseitig nicht eingerichtet." }, 500);
+  const slug = new URL(request.url).searchParams.get("slug") || "";
+  const pfad = produktPfad(slug);
+  if (!pfad) return antwort({ ok: false, fehler: "Die Seitenadresse ist ungültig." }, 400);
+  try {
+    const text = await standardGithub(env).liesText(pfad, branchName(env));
+    return antwort({ ok: true, produkt: JSON.parse(text) });
+  } catch (error) {
+    if (error?.status === 404) return antwort({ ok: false, fehler: "Das Produkt gibt es nicht." }, 404);
+    console.error("produkt", error?.status || "");
+    return antwort({ ok: false, fehler: "Das Produkt ist nicht erreichbar." }, 502);
   }
 }
 

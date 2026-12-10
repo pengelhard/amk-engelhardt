@@ -5,9 +5,9 @@ import { root as repoRoot } from "./lib.mjs";
 import {
   KATEGORIEN,
   STATUS,
-  UNTERKATEGORIE,
   ladeProdukte,
   verweisZiel,
+  zielFuerUnterkategorie,
 } from "./produkte-lib.mjs";
 
 /** Obergrenze für eine Bilddatei. Das größte bestehende Produktbild liegt darunter. */
@@ -247,7 +247,7 @@ export function pruefeAgentProdukt(produkt, { produkte, start, slugDateien, numm
   }
 
   if (!KATEGORIEN.includes(produkt.kategorie)) fehler.push(`${ort}: kategorie fehlt oder ist unbekannt`);
-  const unter = UNTERKATEGORIE[produkt.unterkategorie];
+  const unter = zielFuerUnterkategorie(produkt.unterkategorie, produkt.kategorie, start);
   if (!unter) fehler.push(`${ort}: unterkategorie fehlt oder ist unbekannt`);
   else if (produkt.kategorie && unter.kategorie !== produkt.kategorie) {
     fehler.push(`${ort}: unterkategorie „${produkt.unterkategorie}“ gehört zu „${unter.kategorie}“, nicht zu „${produkt.kategorie}“`);

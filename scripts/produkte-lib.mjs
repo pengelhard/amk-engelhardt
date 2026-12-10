@@ -197,8 +197,56 @@ function galleryEintrag(bild) {
   return eintrag;
 }
 
+const STANDARD_ZIEL = {
+  "Bauzaun & Absperrgitter": { kat: "bauzaun", shop: "zubehoer" },
+  "Verkehrsabsicherung & Schilder": { kat: "verkehrssicherung", shop: "verkehr" },
+  "Anhänger": { kat: "anhaenger", shop: "anhaenger" },
+};
+
+const taxonomieCache = new Map();
+
+/** Name → Hauptkategorie, gelesen aus site/taxonomie.json. */
+export function unterAusTaxonomie(start = repoRoot) {
+  const key = String(start);
+  if (taxonomieCache.has(key)) return taxonomieCache.get(key);
+  const map = new Map();
+  const datei = path.join(start, "site/taxonomie.json");
+  if (fs.existsSync(datei)) {
+    try {
+      const taxonomie = JSON.parse(fs.readFileSync(datei, "utf8"));
+      for (const gruppe of taxonomie.gruppen || []) {
+        const label = String(gruppe.label || "").replace(/\u00AD/g, "").trim();
+        for (const kategorie of gruppe.kategorien || []) {
+          for (const name of kategorie.unter || []) {
+            const wert = String(name || "").replace(/\u00AD/g, "").trim();
+            if (wert && !map.has(wert)) map.set(wert, label);
+          }
+        }
+      }
+    } catch {
+      /* Unlesbare Taxonomie zählt nicht als zusätzliche Unterkategorie. */
+    }
+  }
+  taxonomieCache.set(key, map);
+  return map;
+}
+
+/**
+ * Feste Zuordnung aus UNTERKATEGORIE, sonst ein Eintrag, der in der Taxonomie steht.
+ * Beliebige Freitexte bleiben unbekannt.
+ */
+export function zielFuerUnterkategorie(name, kategorie, start = repoRoot) {
+  const fest = UNTERKATEGORIE[name];
+  if (fest) return fest;
+  const label = unterAusTaxonomie(start).get(name);
+  if (!label || (kategorie && label !== kategorie)) return null;
+  const standard = STANDARD_ZIEL[label];
+  if (!standard) return null;
+  return { ...standard, kategorie: label, abschnitt: name };
+}
+
 function katalogAusUnterkategorie(produkt) {
-  const ziel = UNTERKATEGORIE[produkt.unterkategorie];
+  const ziel = zielFuerUnterkategorie(produkt.unterkategorie, produkt.kategorie, produkt._start || repoRoot);
   if (!ziel) return null;
   const bild = hauptbild(produkt);
   const eintrag = {
@@ -352,7 +400,9 @@ export function pruefeProdukt(produkt, index, gesehen) {
   if (produkt.slug) gesehen.slug.add(produkt.slug);
   if (!produkt.name) issues.push(`${ort}: name fehlt`);
   if (!KATEGORIEN.includes(produkt.kategorie)) issues.push(`${ort}: kategorie fehlt oder ist unbekannt`);
-  if (!UNTERKATEGORIE[produkt.unterkategorie]) issues.push(`${ort}: unterkategorie fehlt oder ist unbekannt`);
+  if (!zielFuerUnterkategorie(produkt.unterkategorie, produkt.kategorie)) {
+    issues.push(`${ort}: unterkategorie fehlt oder ist unbekannt`);
+  }
   if (!STATUS.includes(produkt.status)) issues.push(`${ort}: status muss verfuegbar, demnaechst, verkauft oder ausgeblendet sein`);
   if (typeof produkt.mieten !== "boolean" || typeof produkt.kaufen !== "boolean") {
     issues.push(`${ort}: mieten und kaufen müssen wahr oder falsch sein`);

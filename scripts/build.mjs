@@ -1,7 +1,7 @@
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
-import { schreibeAdminKatalog } from "./admin-index.mjs";
+import { schreibeAdminInhalte, schreibeAdminKatalog } from "./admin-index.mjs";
 import { root } from "./lib.mjs";
 
 const issues = [];
@@ -43,6 +43,7 @@ if (issues.length === 0) {
   fs.copyFileSync(path.join(root, "admin/admin.js"), path.join(distAdmin, "admin.js"));
   fs.copyFileSync(path.join(root, "_headers"), path.join(dist, "_headers"));
   schreibeAdminKatalog(root, dist);
+  schreibeAdminInhalte(root, dist);
 }
 
 if (issues.length > 0) {
