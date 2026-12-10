@@ -65,6 +65,21 @@ export function katalogDaten(produkte, taxonomie) {
       status: produkt.status,
       korb: ort.gruppe.korb || "",
     };
+    const arten = Array.isArray(produkt.bestellarten)
+      ? produkt.bestellarten.filter((art) => art && typeof art === "object" && art.id && art.name).map((art) => ({
+        id: String(art.id),
+        name: String(art.name),
+        standard: Number(art.standard) || 0,
+        einheit: art.einheit || "stk",
+        hinweis: art.hinweis || "",
+      }))
+      : [];
+    if (arten.length) eintrag.bestellarten = arten;
+    const bilder = (produkt.bilder || []).slice(0, 6).filter((bild) => bild && bild.pfad).map((bild) => ({
+      src: bild.pfad,
+      alt: bild.alt || produkt.name || "",
+    }));
+    if (bilder.length) eintrag.bilder = bilder;
     if (mass) {
       eintrag.laenge = mass.laenge;
       eintrag.hoehe = mass.hoehe;

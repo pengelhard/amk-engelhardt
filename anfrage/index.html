@@ -54,15 +54,15 @@
         <div id="anfrage-leer" class="cart-empty" hidden>
           <h2>Noch nichts ausgewählt</h2>
           <div class="actions actions--equal">
-            <a class="btn" href="../mieten/">Mieten</a>
-            <a class="btn btn-line" href="../kaufen/">Kaufen</a>
-            <a class="btn btn-line" href="beratung/">Individuelle Beratung anfragen</a>
+            <a class="btn btn-welt-miete" href="../mieten/">Mieten ansehen</a>
+            <a class="btn btn-welt-kauf" href="../kaufen/">Kaufen ansehen</a>
           </div>
+          <p><a href="beratung/">Individuelle Beratung anfragen</a></p>
         </div>
         <form id="anfrage-form" hidden novalidate>
           <div class="hp" aria-hidden="true"><label for="botcheck">Website</label><input id="botcheck" name="botcheck" type="text" tabindex="-1" autocomplete="off"></div>
           
-          <h2>Ihre Auswahl</h2>
+          <h2 id="anfrage-titel">Ihre Anfrage</h2>
           <p class="price-once">Preis auf Anfrage</p>
           <div id="anfrage-liste">
             <div class="auswahl-kasten" id="anfrage-miete-bereich" hidden>
@@ -150,12 +150,13 @@
             <textarea id="nachricht" name="nachricht"></textarea>
           </div>
           <label class="choice"><input type="checkbox" name="datenschutz" value="ja" required> <span>Ich habe die <a href="../datenschutz/">Datenschutzhinweise</a> gelesen. Die Angaben dürfen für diese Anfrage verwendet werden.</span></label>
-          <div class="actions">
+          <div class="actions korb-aktionen">
             <button class="btn" type="submit">Anfrage senden</button>
+            <button type="button" class="btn btn-line" id="anfrage-kopie">Text kopieren</button>
+            <a class="btn btn-line" id="anfrage-wa" href="https://wa.me/4915114803644">WhatsApp</a>
           </div>
           <p class="form-hinweis">Anfrage senden öffnet Ihr E-Mail-Programm.</p>
           <p id="anfrage-status" class="form-status" role="status"></p>
-          <p><button type="button" class="btn" id="anfrage-kopie">Text kopieren</button></p>
         </form>
       </div>
     </section>

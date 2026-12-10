@@ -1,0 +1,116 @@
+.produkt-panel { display: none; }
+.produkt-panel.ist-offen {
+  position: fixed;
+  z-index: var(--z-overlay);
+  display: block;
+  inset: 0 0 var(--h-tabbar) 0;
+}
+
+.produkt-panel-schleier {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  background: var(--surface-inverse);
+  opacity: 0.46;
+}
+
+.produkt-panel-blatt {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  max-height: 88dvh;
+  border-radius: var(--r-lg) var(--r-lg) 0 0;
+  background: var(--surface-card);
+  color: var(--on-card);
+  transform: translateY(100%);
+  transition: transform var(--dur) var(--ease);
+}
+
+.produkt-panel.ist-offen .produkt-panel-blatt { transform: translateY(0); }
+
+.produkt-panel-kopf,
+.produkt-panel-fuss {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2);
+  padding: var(--s-3) var(--s-4);
+}
+
+.produkt-panel-fuss {
+  position: sticky;
+  bottom: 0;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: stretch;
+  background: var(--surface-card);
+  border-top: 1px solid var(--border);
+}
+
+.produkt-panel-fuss .btn { width: 100%; }
+
+.produkt-panel-scroll {
+  flex: 1 1 auto;
+  min-height: 10rem;
+  overflow: auto;
+  padding: 0 var(--s-4) var(--s-4);
+}
+
+.produkt-panel-galerie {
+  display: flex;
+  gap: var(--s-2);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+}
+
+.produkt-panel-galerie img {
+  flex: 0 0 100%;
+  width: 100%;
+  min-height: 9rem;
+  max-height: 16rem;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  scroll-snap-align: start;
+  background: var(--surface-page);
+}
+
+.produkt-panel-daten {
+  display: grid;
+  gap: var(--s-2);
+  margin: var(--s-3) 0 0;
+}
+
+.produkt-panel-daten div { display: flex; justify-content: space-between; gap: var(--s-3); }
+
+.produkt-panel-seite {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  font-weight: 700;
+}
+
+@media (min-width: 800px) {
+  .produkt-panel-blatt {
+    left: auto;
+    top: 0;
+    bottom: 0;
+    width: max(480px, 40vw);
+    max-width: 100%;
+    max-height: none;
+    height: 100%;
+    border-radius: 0;
+    transform: translateX(100%);
+  }
+  .produkt-panel.ist-offen .produkt-panel-blatt { transform: translateX(0); }
+}
+
+@media (min-width: 980px) {
+  .produkt-panel.ist-offen { bottom: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .produkt-panel-blatt { transition: none; }
+}

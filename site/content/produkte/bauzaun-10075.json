@@ -56,6 +56,21 @@
   ],
   "zubehoer": [],
   "varianten": [],
+  "bestellarten": [
+    {
+      "id": "einzelfeld",
+      "name": "Einzelfeld",
+      "standard": 1,
+      "einheit": "felder"
+    },
+    {
+      "id": "set",
+      "name": "Komplett-Ständer",
+      "standard": 0,
+      "einheit": "stk",
+      "hinweis": "Set mit 30 Feldern, Palette, Füßen und Schellen. Bei 0 bleibt es draußen."
+    }
+  ],
   "sortierung": 0,
   "quelle": "https://kkservice.de/2m-zaune/",
   "abschnitt": "2,0 m",

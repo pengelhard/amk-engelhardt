@@ -6,7 +6,6 @@ import { root } from "./lib.mjs";
 import { baueIndex } from "./suche-kern.mjs";
 import {
   ABSCHNITTE,
-  STANDARD_SKRIPTE,
   UNTERKATEGORIE,
   anhaengerZeilen,
   beschreibungHtml,
@@ -27,22 +26,39 @@ function metaBeschreibung(produkt) {
   return produkt.name;
 }
 
-function skripteVon(produkt) {
-  const liste = produkt.skripte && produkt.skripte.length ? produkt.skripte : STANDARD_SKRIPTE;
-  const extra = galerieJson(produkt);
-  return extra ? [...liste, extra] : liste;
+function produktdaten(produkt) {
+  const bild = hauptbild(produkt);
+  const modi = [];
+  if (produkt.mieten === true) modi.push("miete");
+  if (produkt.kaufen !== false) modi.push("kauf");
+  const arten = Array.isArray(produkt.bestellarten)
+    ? produkt.bestellarten.filter((art) => art && typeof art === "object" && art.id && art.name)
+    : [];
+  return {
+    slug: produkt.slug,
+    name: produkt.name,
+    bild: bild.pfad || "",
+    alt: bild.alt || produkt.name || "",
+    bilder: (produkt.bilder || []).slice(0, 6).filter((eintrag) => eintrag && eintrag.pfad).map((eintrag) => ({
+      src: eintrag.pfad,
+      alt: eintrag.alt || produkt.name || "",
+    })),
+    kurz: produkt.kurzmass || "",
+    modi,
+    status: produkt.status,
+    kat: kategorieKat(produkt),
+    bestellarten: arten.map((art) => ({
+      id: String(art.id),
+      name: String(art.name),
+      standard: Number(art.standard) || 0,
+      einheit: art.einheit || "stk",
+      hinweis: art.hinweis || "",
+    })),
+  };
 }
 
-function galerieJson(produkt) {
-  if (produkt.status === "verfuegbar" || (produkt.bilder || []).length < 2) return "";
-  const daten = (produkt.bilder || []).map((bild) => ({
-    src: bild.pfad,
-    small: bild.klein || "",
-    w: bild.breite,
-    h: bild.hoehe,
-    alt: bild.alt || produkt.name || "",
-  }));
-  return `<script type="application/json" id="amk-galerie">${JSON.stringify(daten).replace(/</g, "\\u003c")}</script>`;
+function skripteVon(produkt) {
+  return [`<script type="application/json" id="produkt-daten">${JSON.stringify(produktdaten(produkt)).replace(/</g, "\\u003c")}</script>`];
 }
 
 function kategorieKat(produkt) {
@@ -77,10 +93,10 @@ function datenHtml(produkt) {
       ? `<table class="spec-table">\n          <tbody>\n${rows}\n          </tbody>\n        </table>`
       : "";
     const pdfHtml = pdf ? `\n        <p class="sheet-pdf"><a href="${esc(pdf)}">Datenblatt (PDF)</a></p>` : "";
-    html += `<details class="sheet">\n        <summary>Technische Daten</summary>\n        ${table}${pdfHtml}\n      </details>\n`;
+    html += `<details class="daten-block" open>\n        <summary>Technische Daten</summary>\n        ${table}${pdfHtml}\n      </details>\n`;
   }
   if (absatz) {
-    html += `<details class="sheet">\n        <summary>Beschreibung</summary>\n${absatz}\n      </details>\n`;
+    html += `<details class="daten-block" open>\n        <summary>Beschreibung</summary>\n${absatz}\n      </details>\n`;
   }
   return html;
 }
@@ -120,7 +136,8 @@ export function hauptteil(produkt, produkte = []) {
           ${crumbs(produkt)}
           <h1>${esc(produkt.name)}</h1>${leadHtml}
           <ul class="specs"><li><span>Preis</span><strong>${esc(preisText(produkt))}</strong></li></ul>
-          ${daten}${zubehoerBlock(produkt, produkte)}${formular(produkt)}
+          <div data-produkt-aktion></div>
+          ${daten}${zubehoerBlock(produkt, produkte)}
         </div>
       </div>
     </section>
@@ -267,7 +284,7 @@ ${restHtml && bloecke ? restHtml : ""}
     .replaceAll("{{TITEL}}", "Neue Produkte – AMK Engelhardt")
     .replaceAll("{{BESCHREIBUNG}}", "Vorschau der noch ausgeblendeten Produkte.")
     .replaceAll("{{MAIN}}", main)
-    .replaceAll("{{SKRIPTE}}", "  <script src=\"../../js/nav.js?v=an\"></script>\n  <script src=\"../../js/merkzettel.js\"></script>");
+    .replaceAll("{{SKRIPTE}}", "  <script type=\"application/json\" id=\"vorschau-meta\">{}</script>");
 }
 
 export function erzeuge(start, { pruefen = false, htmlWurzel = null } = {}) {
