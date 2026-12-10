@@ -80,7 +80,7 @@ function scriptFiles(start) {
     .filter((rel) => {
       if (rel.endsWith(".mjs")) return true;
       if (!rel.endsWith(".js")) return false;
-      return rel.startsWith("js/") || rel.startsWith("data/") || rel.startsWith("engine/") || rel === "assets/leaflet/leaflet.js";
+      return rel.startsWith("js/") || rel.startsWith("data/") || rel.startsWith("engine/") || rel.startsWith("functions/") || rel.startsWith("admin/") || rel === "assets/leaflet/leaflet.js";
     });
 }
 
@@ -366,7 +366,7 @@ export function collectInvariantIssues(start = root) {
     }
     issues.push(...cookieBannerIssues(html, rel));
 
-    if (isRedirect(html)) continue;
+    if (isRedirect(html) || rel === "admin/index.html") continue;
     const nav = navSignature(html, rel, start);
     if (nav.error) {
       issues.push(`${rel}: Navigation ${nav.error}`);

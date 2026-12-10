@@ -36,7 +36,7 @@ Darunter die vier Gruppen, jede mit Mieten und Kaufen. Neuheiten & Angebote lies
 
 ## Aktuelles und Angebote
 
-Michael Engelhardt pflegt Aktuelles und Produkte über [Pages CMS](https://pagescms.org). Der Einstieg der Testseite ist `/admin/`. Pages CMS schreibt Aktuelles nach `site/content/aktuelles.json` und Produkte nach `site/content/produkte/`. Die Action `.github/workflows/site.yml` veröffentlicht danach. Die Anleitung steht in `docs/editor-anleitung.md`.
+Michael Engelhardt pflegt Aktuelles und Produkte. Der Einstieg der Testseite ist `/admin/`: die Schaltzentrale schaltet Produkte und veröffentlicht sie in einem Commit. [Pages CMS](https://app.pagescms.org/github/pengelhard/amk-engelhardt/main) bleibt der Notausgang und schreibt Aktuelles nach `site/content/aktuelles.json` und Produkte nach `site/content/produkte/`. Die Action `.github/workflows/site.yml` veröffentlicht danach. Die Anleitung steht in `docs/editor-anleitung.md`, die Einrichtung in `docs/admin-setup.md`.
 
 Ein eigenes Login für AMK ist noch nicht eingerichtet. Niemand ist eingeladen. Später entweder ein GitHub-Konto mit Schreibrecht auf dieses Repository, Anmeldung unter https://app.pagescms.org/github/pengelhard/amk-engelhardt/main, oder eine Einladung per E-Mail in Pages CMS. Die Einladung verschickt Peter, wenn er es will. Bis dahin sieht ein Gast nichts.
 

@@ -1,6 +1,7 @@
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
+import { schreibeAdminKatalog } from "./admin-index.mjs";
 import { root } from "./lib.mjs";
 
 const issues = [];
@@ -30,6 +31,18 @@ for (const script of ["pruefe-produkte.mjs", "pruefe-produkt.mjs"]) {
   if (result.status !== 0) {
     issues.push((result.stderr || result.stdout || `${script} fehlgeschlagen`).trim());
   }
+}
+
+if (issues.length === 0) {
+  const dist = path.join(root, "dist");
+  const distAdmin = path.join(dist, "admin");
+  fs.mkdirSync(distAdmin, { recursive: true });
+  const tokens = fs.readFileSync(path.join(root, "site/theme/tokens.css"), "utf8");
+  const css = fs.readFileSync(path.join(root, "admin/admin.css"), "utf8");
+  fs.writeFileSync(path.join(distAdmin, "admin.css"), `${tokens}\n${css}`);
+  fs.copyFileSync(path.join(root, "admin/admin.js"), path.join(distAdmin, "admin.js"));
+  fs.copyFileSync(path.join(root, "_headers"), path.join(dist, "_headers"));
+  schreibeAdminKatalog(root, dist);
 }
 
 if (issues.length > 0) {
