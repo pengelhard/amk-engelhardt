@@ -116,7 +116,7 @@
     return html + "</p>";
   }
 
-  function card(entry, root) {
+  function card(entry, root, home) {
     var img = localPath(entry.bild);
     var small = localPath(entry.bildKlein);
     var title = String(entry.titel);
@@ -125,8 +125,8 @@
     var srcset = img
       ? (small ? esc(root + small) + " 640w, " + esc(root + img) + " " + width + "w" : esc(root + img) + " " + width + "w")
       : "";
-    var picture = img
-      ? '<span class="frame"><img loading="lazy" src="' + esc(root + img) + '" srcset="' + srcset + '" sizes="(min-width: 1100px) 22vw, (min-width: 720px) 45vw, 100vw" width="' + width + '" height="' + height + '" alt="' + esc(entry.alt || title) + '" decoding="async"></span>'
+    var bild = img
+      ? '<img loading="lazy" src="' + esc(root + img) + '" srcset="' + srcset + '" sizes="' + (home ? "80vw" : "(min-width: 1100px) 22vw, (min-width: 720px) 45vw, 100vw") + '" width="' + width + '" height="' + height + '" alt="' + esc(entry.alt || title) + '" decoding="async">'
       : "";
     var art = artOf(entry);
     var badges = [];
@@ -140,6 +140,15 @@
       var klasse = text === "Miete" || text === "Miete und Kauf" ? " badge--miete" : (text === "Kauf" ? " badge--kauf" : "");
       return '<span class="badge' + klasse + '">' + esc(text) + "</span> ";
     }).join("");
+    var badgeHtml = badge ? '<span class="tile-badges">' + badge + "</span>" : "";
+    if (home) {
+      return (
+        '<article class="tile" data-art="' + esc(art) + '"><a href="' + esc(ziel(entry, root)) + '">' +
+        '<span class="frame">' + bild + badgeHtml + "</span>" +
+        "<h3>" + esc(title) + "</h3><p>" + esc(entry.text || "") + "</p>" + angebotPreis(entry) + "</a></article>"
+      );
+    }
+    var picture = bild ? '<span class="frame">' + bild + "</span>" : "";
     return (
       '<article class="tile" data-art="' + esc(art) + '"><a href="' + esc(ziel(entry, root)) + '">' + picture +
       "<h3>" + esc(title) + "</h3></a>" +
@@ -162,7 +171,7 @@
     }
     if (block) block.hidden = false;
     node.innerHTML = shown.map(function (entry) {
-      return card(entry, root);
+      return card(entry, root, home);
     }).join("");
   }
 

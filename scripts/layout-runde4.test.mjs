@@ -220,30 +220,124 @@ test("Layout Runde 4: Hero, Kopf, Suche und Formular", { skip, timeout: 240000 }
       return page;
     }
 
+    function rgb(wert) {
+      const treffer = String(wert || "").match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
+      return treffer ? treffer.slice(1, 4).map(Number) : null;
+    }
+
+    function nahe(ist, soll) {
+      return !!ist && ist.every((kanal, index) => Math.abs(kanal - soll[index]) <= 8);
+    }
+
     async function hero(ansicht, breite, hoehe) {
       await ansicht.setViewportSize({ width: breite, height: hoehe });
       await ansicht.goto(`${base}/`, { waitUntil: "networkidle" });
-      const bericht = await ansicht.evaluate(() => {
+      await ansicht.waitForSelector(".start-neu .tile", { timeout: 8000 });
+      const bericht = await ansicht.evaluate((schmal) => {
         const fund = [];
-        const h1 = document.querySelector(".hero--start h1")?.getBoundingClientRect();
-        const bild = document.querySelector(".hero--start .hero-media img")?.getBoundingClientRect();
-        const knoepfe = [...document.querySelectorAll(".hero--start .welt-schalter a")].map((el) => el.getBoundingClientRect());
-        if (!h1 || !bild) fund.push("Hero fehlt");
+        const h1 = document.querySelector(".hero--start h1");
+        const bild = document.querySelector(".hero--start .hero-media img");
+        const buehne = document.querySelector(".hero--start .hero-buehne");
+        const schatten = document.querySelector(".hero--start .hero-schatten");
+        const knopfEls = [...document.querySelectorAll(".hero--start .welt-schalter a")];
+        const h1Box = h1?.getBoundingClientRect();
+        const bildBox = bild?.getBoundingClientRect();
+        const buehneBox = buehne?.getBoundingClientRect();
+        if (!h1Box || !bildBox || !buehneBox || !schatten) fund.push("Hero fehlt");
         else {
-          if (h1.top < -1 || h1.bottom > window.innerHeight + 1) fund.push("H1 nicht vollständig sichtbar");
-          const ueber = !(h1.bottom <= bild.top + 1 || bild.bottom <= h1.top + 1 || h1.right <= bild.left + 1 || bild.right <= h1.left + 1);
-          if (ueber) fund.push("H1 überlappt das Hero-Bild");
+          if (h1Box.top < -1 || h1Box.bottom > window.innerHeight + 1) fund.push("H1 nicht vollständig sichtbar");
+          const imBild = !(h1Box.bottom <= bildBox.top + 1 || bildBox.bottom <= h1Box.top + 1 || h1Box.right <= bildBox.left + 1 || bildBox.right <= h1Box.left + 1);
+          if (!imBild) fund.push("H1 steht nicht im Foto");
+          const farbe = getComputedStyle(h1).color;
+          if (farbe !== "rgb(255, 255, 255)") fund.push(`H1-Farbe ${farbe}`);
+          const anteil = buehneBox.height / window.innerHeight;
+          if (schmal) {
+            if (anteil < 0.58 || anteil > 0.66) fund.push(`Hero-Höhe ${anteil.toFixed(2)}`);
+          } else if (buehneBox.height < 520 || buehneBox.height > 600) {
+            fund.push(`Hero-Höhe ${Math.round(buehneBox.height)}`);
+          }
         }
-        if (knoepfe.length < 2) fund.push("Weltschalter fehlt");
-        else if (Math.abs(knoepfe[0].y - knoepfe[1].y) > 1 || Math.abs(knoepfe[0].height - knoepfe[1].height) > 1) {
-          fund.push("Mieten/Kaufen nicht auf einer Höhe");
+        if (knopfEls.length < 2) fund.push("Weltschalter fehlt");
+        else {
+          const knoepfe = knopfEls.map((el) => el.getBoundingClientRect());
+          if (Math.abs(knoepfe[0].y - knoepfe[1].y) > 1 || Math.abs(knoepfe[0].height - knoepfe[1].height) > 1) {
+            fund.push("Mieten/Kaufen nicht auf einer Höhe");
+          }
+          if (knoepfe[1].bottom > window.innerHeight + 1) fund.push("Knöpfe unter dem ersten Bildschirm");
+          knopfEls.forEach((el) => {
+            const stil = getComputedStyle(el);
+            fund.push(`farbe:${el.getAttribute("data-modus")}:${stil.backgroundColor}:${stil.color}`);
+          });
         }
-        document.querySelectorAll(".start-kat .kat-name").forEach((el) => {
-          if (el.scrollWidth > el.clientWidth + 1) fund.push(`Kachel abgeschnitten: ${el.textContent}`);
+        const kacheln = [...document.querySelectorAll(".start-kat .kat-kachel")];
+        if (kacheln.length < 3) fund.push("Foto-Kacheln fehlen");
+        kacheln.forEach((el, index) => {
+          const box = el.getBoundingClientRect();
+          const name = el.querySelector(".kat-name");
+          const unter = el.querySelector(".kat-unter");
+          if (!name || !unter || !unter.textContent.trim()) fund.push("Kachel ohne Untertitel");
+          if (name && (name.scrollWidth > name.clientWidth + 1 || name.scrollHeight > name.clientHeight + 1)) {
+            fund.push(`Kachel abgeschnitten: ${name.textContent}`);
+          }
+          if (name) {
+            const text = name.getBoundingClientRect();
+            if (text.bottom > box.bottom + 1 || text.right > box.right + 1 || text.left < box.left - 1) {
+              fund.push(`Kacheltext außerhalb: ${name.textContent}`);
+            }
+          }
+          if (schmal) {
+            if (box.width < window.innerWidth * 0.7) fund.push("Kachel zu schmal");
+            if (index > 0 && box.top < kacheln[index - 1].getBoundingClientRect().bottom - 1) fund.push("Kacheln stehen nebeneinander");
+          }
         });
+        if (!schmal && kacheln.length >= 3) {
+          const tops = kacheln.map((el) => el.getBoundingClientRect().top);
+          if (Math.max(...tops) - Math.min(...tops) > 2) fund.push("Desktop-Kacheln nicht nebeneinander");
+        }
+        const scroller = document.querySelector(".start-neu .tiles");
+        const karte = document.querySelector(".start-neu .tile");
+        if (!scroller || !karte) fund.push("Karussell fehlt");
+        else if (schmal) {
+          const ratio = karte.getBoundingClientRect().width / scroller.getBoundingClientRect().width;
+          if (ratio < 0.76 || ratio > 0.84) fund.push(`Peek ${ratio.toFixed(2)}`);
+          const snap = getComputedStyle(scroller).scrollSnapType;
+          if (!snap.includes("mandatory")) fund.push(`Snap ${snap}`);
+          if (scroller.scrollWidth <= scroller.clientWidth + 8) fund.push("Karussell ohne Peek");
+        } else {
+          const sichtbar = Math.round(scroller.clientWidth / karte.getBoundingClientRect().width);
+          if (sichtbar < 3) fund.push(`Desktop-Karten ${sichtbar}`);
+        }
+        const vertrauen = document.querySelector(".vertrauen");
+        if (!vertrauen || vertrauen.getBoundingClientRect().width < 20) fund.push("Vertrauensblock fehlt");
+        else if (!/Seit 2011/.test(vertrauen.textContent) || !/Alle Leistungen ansehen/.test(vertrauen.textContent)) {
+          fund.push("Vertrauensblock unvollständig");
+        }
+        if (document.querySelector(".start-schritte")) fund.push("Schritte-Textwand noch da");
+        if (document.documentElement.scrollWidth > document.documentElement.clientWidth + 1) fund.push("Overflow");
         return fund;
+      }, breite < 768);
+      bericht.forEach((text) => {
+        if (!text.startsWith("farbe:")) {
+          fehler.push(`${breite} Start: ${text}`);
+          return;
+        }
+        const [, modus, hintergrund, schrift] = text.split(":");
+        if (modus === "miete" && (!nahe(rgb(hintergrund), [245, 180, 0]) || !nahe(rgb(schrift), [26, 26, 24]))) {
+          fehler.push(`${breite} Start: Mieten-Knopf ${hintergrund} ${schrift}`);
+        }
+        if (modus === "kauf" && (!nahe(rgb(hintergrund), [46, 50, 54]) || !nahe(rgb(schrift), [255, 255, 255]))) {
+          fehler.push(`${breite} Start: Kaufen-Knopf ${hintergrund} ${schrift}`);
+        }
       });
-      bericht.forEach((text) => fehler.push(`${breite} Start: ${text}`));
+      if (breite === 390) {
+        await ansicht.locator(".start-neu .tile a").first().click();
+        try {
+          await ansicht.waitForSelector(".produkt-panel.ist-offen", { timeout: 8000 });
+        } catch {
+          fehler.push("390 Start: Produktkarte öffnet kein Panel");
+        }
+        await ansicht.keyboard.press("Escape");
+      }
     }
 
     async function kopf(ansicht, breite) {
@@ -360,22 +454,133 @@ test("Layout Runde 4: Hero, Kopf, Suche und Formular", { skip, timeout: 240000 }
       });
       await ansicht.goto(`${base}/anfrage/`, { waitUntil: "networkidle" });
       await ansicht.waitForSelector("#telefon");
-      const form = await ansicht.evaluate(() => {
+      await ansicht.waitForSelector(".korb-zeile");
+      await ansicht.waitForSelector(".korb-meter", { timeout: 8000 });
+      const form = await ansicht.evaluate((schmal) => {
         const fund = [];
+        const haupt = document.querySelector("main")?.innerText || "";
+        if (/Per WhatsApp schreiben/.test(haupt)) fund.push("WhatsApp-Knopf oben");
+        if (/Text kopieren/.test(haupt)) fund.push("Text kopieren noch da");
+        if (!/Anfrage senden/.test(haupt) || !/Per WhatsApp senden/.test(haupt)) fund.push("Senden-Knöpfe fehlen");
         document.querySelectorAll('input[type="radio"], input[type="checkbox"]').forEach((feld) => {
           const box = feld.getBoundingClientRect();
           if (box.width > 32 || box.height > 32) fund.push(`${feld.name} ${Math.round(box.width)}×${Math.round(box.height)}`);
         });
-        const tel = document.querySelector("#telefon")?.getBoundingClientRect();
-        const mail = document.querySelector("#email")?.getBoundingClientRect();
-        if (!tel || !mail) fund.push("Felder fehlen");
-        else {
-          if (Math.abs(tel.top - mail.top) > 1) fund.push(`Telefon/E-Mail Y ${Math.round(tel.top)}/${Math.round(mail.top)}`);
-          if (Math.abs(tel.height - mail.height) > 1) fund.push(`Telefon/E-Mail Höhe ${Math.round(tel.height)}/${Math.round(mail.height)}`);
+        document.querySelectorAll(".korb-zeile").forEach((zeile) => {
+          const box = zeile.getBoundingClientRect();
+          if (box.height > 150) fund.push(`Position ${Math.round(box.height)} px`);
+          const weg = zeile.querySelector(".korb-weg");
+          const wegBox = weg?.getBoundingClientRect();
+          if (!wegBox || wegBox.width < 44 || wegBox.height < 44) fund.push("Entfernen zu klein");
+          const badge = zeile.querySelector(".badge");
+          if (!badge) fund.push("Badge fehlt");
+          else fund.push(`badge:${getComputedStyle(badge).backgroundColor}:${getComputedStyle(badge).color}:${badge.textContent}`);
+        });
+        const felder = ["#name", "#firma", "#telefon", "#email"].map((sel) => document.querySelector(sel));
+        if (felder.some((feld) => !feld)) fund.push("Felder fehlen");
+        else if (schmal) {
+          const formBox = document.querySelector("#anfrage-form")?.getBoundingClientRect();
+          felder.forEach((feld, index) => {
+            const box = feld.getBoundingClientRect();
+            if (formBox && box.width < formBox.width * 0.9) fund.push(`${feld.id} schmal ${Math.round(box.width)}`);
+            if (index > 0 && box.top < felder[index - 1].getBoundingClientRect().bottom - 1) fund.push(`${feld.id} nicht untereinander`);
+            if (Math.abs(box.left - felder[0].getBoundingClientRect().left) > 1) fund.push(`${feld.id} verrutscht`);
+          });
+        } else {
+          const paare = [[felder[0], felder[1]], [felder[2], felder[3]]];
+          paare.forEach(([links, rechts]) => {
+            if (Math.abs(links.getBoundingClientRect().top - rechts.getBoundingClientRect().top) > 1) {
+              fund.push(`${links.id}/${rechts.id} nicht auf einer Oberkante`);
+            }
+          });
         }
+        if (document.documentElement.scrollWidth > document.documentElement.clientWidth + 1) fund.push("Overflow");
+        return fund;
+      }, breite < 768);
+      form.forEach((eintrag) => {
+        if (!eintrag.startsWith("badge:")) {
+          fehler.push(`${breite} Anfrage: ${eintrag}`);
+          return;
+        }
+        const [, hintergrund, schrift, name] = eintrag.split(":");
+        const miete = /Mieten/.test(name || "");
+        const hinter = miete ? [245, 180, 0] : [46, 50, 54];
+        const vorder = miete ? [26, 26, 24] : [255, 255, 255];
+        if (!nahe(rgb(hintergrund), hinter) || !nahe(rgb(schrift), vorder)) {
+          fehler.push(`${breite} Anfrage: Badge ${name} ${hintergrund} ${schrift}`);
+        }
+      });
+    }
+
+    async function katalogBildUndLeiste(ansicht, breite, hoehe) {
+      await ansicht.setViewportSize({ width: breite, height: hoehe });
+      await ansicht.goto(`${base}/kaufen/verkehr/baken/`, { waitUntil: "networkidle" });
+      await ansicht.waitForSelector(".pkarte");
+      const karten = await ansicht.evaluate(() => {
+        const fund = [];
+        const karten = [...document.querySelectorAll(".pkarte")];
+        if (!karten.length) fund.push("Karten fehlen");
+        let bake = false;
+        karten.forEach((karte) => {
+          const box = karte.getBoundingClientRect();
+          if (box.height > 460) fund.push(`Karte ${Math.round(box.height)} px: ${karte.querySelector("h3")?.textContent || ""}`);
+          const bild = karte.querySelector(".pkarte-bild");
+          const img = bild?.querySelector("img");
+          if (bild) {
+            const bildBox = bild.getBoundingClientRect();
+            if (bildBox.height > 221) fund.push(`Bild ${Math.round(bildBox.height)} px`);
+            if (img && getComputedStyle(img).objectFit !== "contain") fund.push("Bild nicht contain");
+          }
+          if (/bake|Bake|Leitbake/i.test(karte.textContent || "")) bake = true;
+        });
+        if (!bake) fund.push("Warnbake fehlt");
+        if (document.documentElement.scrollWidth > document.documentElement.clientWidth + 1) fund.push("Overflow");
         return fund;
       });
-      form.forEach((eintrag) => fehler.push(`${breite} Anfrage: ${eintrag}`));
+      karten.forEach((text) => fehler.push(`${breite} Baken: ${text}`));
+
+      await ansicht.goto(`${base}/mieten/bauzaun/`, { waitUntil: "networkidle" });
+      await ansicht.waitForSelector(".kat-leiste .kat-kachel");
+      await ansicht.evaluate(() => window.scrollTo(0, 900));
+      await ansicht.waitForFunction(() => document.querySelector("[data-kat-leiste]")?.getAttribute("data-kompakt") === "true");
+      await ansicht.waitForFunction(() => {
+        const bild = document.querySelector(".kat-leiste .kat-bild");
+        return !!bild && bild.getBoundingClientRect().height < 2;
+      });
+      const leiste = await ansicht.evaluate(() => {
+        const fund = [];
+        const kacheln = [...document.querySelectorAll(".kat-leiste .kat-kachel")];
+        if (kacheln.length !== 3) fund.push(`Kacheln ${kacheln.length}`);
+        const tops = kacheln.map((el) => Math.round(el.getBoundingClientRect().top));
+        if (Math.max(...tops) - Math.min(...tops) > 2) fund.push("nicht eine Zeile");
+        const breiten = kacheln.map((el) => el.getBoundingClientRect().width);
+        if (Math.max(...breiten) - Math.min(...breiten) > 2) fund.push("Spalten ungleich");
+        const texte = kacheln.map((el) => el.querySelector(".kat-lang")?.innerText || "");
+        if (!texte.some((text) => text.includes("Bauzaun")) || !texte.some((text) => text.includes("Verkehrs")) || !texte.some((text) => text.includes("Anhänger"))) {
+          fund.push(`Beschriftung ${texte.join(" | ")}`);
+        }
+        kacheln.forEach((el) => {
+          const kurz = el.querySelector(".kat-kurz");
+          if (kurz && getComputedStyle(kurz).display !== "none") fund.push("Kurz-Pille sichtbar");
+          const radius = getComputedStyle(el).borderRadius;
+          if (radius === "999px") fund.push("Pillenform");
+          const bild = el.querySelector(".kat-bild");
+          if (bild && bild.getBoundingClientRect().height > 2) fund.push("Bild noch sichtbar");
+        });
+        const aktiv = document.querySelector('.kat-leiste .kat-kachel[aria-current="page"]');
+        const rahmen = aktiv ? getComputedStyle(aktiv).borderTopColor : "";
+        if (!aktiv) fund.push("aktive Kachel fehlt");
+        else fund.push(`rahmen:${rahmen}`);
+        return fund;
+      });
+      leiste.forEach((text) => {
+        if (!text.startsWith("rahmen:")) {
+          fehler.push(`${breite} Sticky: ${text}`);
+          return;
+        }
+        const farbe = text.slice("rahmen:".length);
+        if (!nahe(rgb(farbe), [245, 180, 0])) fehler.push(`${breite} Sticky: Rahmen ${farbe}`);
+      });
     }
 
     const ansicht = await seite({ width: 390, height: 844 });
@@ -383,6 +588,7 @@ test("Layout Runde 4: Hero, Kopf, Suche und Formular", { skip, timeout: 240000 }
       await hero(ansicht, breite, hoehe);
       if (breite < 800) await werkzeug(ansicht, breite, hoehe);
       await sucheUndAnfrage(ansicht, breite, hoehe);
+      if (breite === 390 || breite === 1440) await katalogBildUndLeiste(ansicht, breite, hoehe);
     }
     await werkzeug(ansicht, 1440, 900);
     await werkzeug(ansicht, 1440, 900, "/kaufen/");

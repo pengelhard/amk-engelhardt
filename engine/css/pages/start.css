@@ -3,67 +3,172 @@
   color: var(--on-inverse);
 }
 
-.hero--start {
-  background: var(--surface-page);
-  color: var(--on-page);
+.hero--start .welt-schalter {
+  max-width: 22rem;
+  margin: 0;
 }
 
-[data-surface="inverse"] .badge,
-.sicherung .badge {
+.hero--start .welt-schalter a {
+  min-height: var(--tap-lg);
+  height: var(--tap-lg);
+  border-width: 2px;
+  background: var(--surface-card);
+  text-decoration: none;
+}
+
+.hero--start .welt-schalter a[data-modus="miete"] {
   background: var(--mode-1-bg);
   color: var(--mode-1-fg);
+  border-color: var(--mode-1-bg);
 }
 
-.start-schritte {
+.hero--start .welt-schalter a[data-modus="kauf"] {
+  background: var(--mode-2-bg);
+  color: var(--mode-2-fg);
+  border-color: var(--c-line);
+}
+
+.hero--start .welt-schalter a[data-modus="kauf"]:focus-visible {
+  outline-color: var(--c-white);
+}
+
+.start-kat .kat-kacheln {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-3);
+  min-width: 0;
+}
+
+.start-kat .kat-kachel {
+  position: relative;
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 13.5rem;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--r-lg);
+  background: var(--mode-2-bg);
+  color: var(--mode-2-fg);
+  text-decoration: none;
+}
+
+.start-kat .kat-bild {
+  position: absolute;
+  inset: 0;
+  height: auto;
+  opacity: 1;
+  overflow: hidden;
+  background: var(--mode-2-bg);
+}
+
+.start-kat .kat-bild img {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  object-fit: cover;
+  transform: scale(1);
+}
+
+.start-kat .kat-kachel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(to top, var(--mode-2-bg) 0%, var(--mode-2-bg) 18%, transparent 68%);
+  pointer-events: none;
+}
+
+.start-kat .kat-kachel::after {
+  content: "→";
+  position: absolute;
+  z-index: 2;
+  right: var(--s-4);
+  bottom: var(--s-4);
+  color: var(--mode-2-fg);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.start-kat .kat-name {
+  position: absolute;
+  z-index: 2;
+  right: 2.5rem;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  min-height: 0;
+  padding: var(--s-4);
+  color: var(--mode-2-fg);
+  font-size: var(--fs-4);
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.start-kat .kat-lang,
+.start-kat .kat-unter {
+  display: block;
+  color: var(--mode-2-fg);
+}
+
+.start-kat .kat-unter {
+  font-family: var(--font-text);
+  font-size: var(--fs-2);
+  font-weight: 400;
+  line-height: 1.35;
+}
+
+.vertrauen {
+  background: var(--mode-2-bg);
+  color: var(--mode-2-fg);
+}
+
+.vertrauen-liste {
   display: grid;
   gap: var(--s-3);
-  margin: var(--s-4) 0;
+  margin: 0;
   padding: 0;
   list-style: none;
-  counter-reset: schritt;
 }
-.start-schritte li {
+
+.vertrauen-liste li {
   display: grid;
-  gap: var(--s-2);
-  align-content: start;
-  margin: 0;
-  padding: var(--s-4);
-  border-radius: var(--r-lg);
-  background: var(--surface-card);
-  color: var(--on-card);
-  counter-increment: schritt;
-}
-.start-schritte li::before {
-  content: counter(schritt);
-  display: inline-flex;
+  grid-template-columns: var(--s-6) minmax(0, 1fr);
+  column-gap: var(--s-3);
   align-items: center;
-  justify-content: center;
+  margin: 0;
+}
+
+.vertrauen-liste svg {
+  grid-row: 1 / span 2;
   width: var(--s-6);
   height: var(--s-6);
-  border-radius: var(--r-pill);
-  background: var(--mode-1-bg);
-  color: var(--mode-1-fg);
-  font-weight: 700;
+  color: var(--mode-1-bg);
 }
-.start-schritte strong,
-.start-schritte span,
-.trust-points strong,
-.trust-points span { display: block; }
 
-.trust-points {
-  display: grid;
-  gap: var(--s-3);
+.vertrauen-liste strong,
+.vertrauen-liste span {
+  display: block;
+  color: var(--mode-2-fg);
 }
-.trust-points li {
-  display: grid;
-  gap: var(--s-1);
-  margin: 0;
-  padding: var(--s-4);
-  border: 1px solid var(--border);
-  border-radius: var(--r-lg);
-  background: var(--surface-card);
-  color: var(--on-card);
+
+.vertrauen-liste span {
+  font-size: var(--fs-2);
+  line-height: 1.4;
 }
+
+.vertrauen-mehr { margin: var(--s-5) 0 0; }
+
+.vertrauen .btn-line {
+  background: transparent;
+  color: var(--mode-2-fg);
+  border-color: var(--mode-2-fg);
+}
+
+.vertrauen :focus-visible { outline-color: var(--c-white); }
 
 .mengen-rechner {
   padding: var(--s-4);
@@ -79,10 +184,16 @@
 
 .tile-badges { display: flex; flex-wrap: wrap; gap: var(--s-2); margin: 0 0 var(--s-2); }
 
-@media (min-width: 800px) {
-  .start-schritte,
-  .trust-points { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (min-width: 768px) {
+  .start-kat .kat-kacheln { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .start-kat .kat-kachel { aspect-ratio: 3 / 2; min-height: 16rem; }
+  .vertrauen-liste { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .mengen-rechner form { grid-template-columns: 1fr 1fr; }
   .mengen-rechner .rechner-ergebnis,
   .mengen-rechner .btn { grid-column: 1 / -1; }
+}
+
+@media (min-width: 768px) and (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .start-kat .kat-bild img { transition: transform var(--dur) var(--ease); }
+  .start-kat .kat-kachel:hover .kat-bild img { transform: scale(1.06); }
 }

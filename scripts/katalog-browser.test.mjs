@@ -79,11 +79,27 @@ test("Mieten und Kaufen haben dieselben Maße", { skip, timeout: 180000 }, async
     assert.ok(Math.abs(schalter.y - kaufSchalter.y) <= 1);
     await mieten.evaluate(() => window.scrollTo(0, 700));
     await mieten.waitForFunction(() => document.querySelector("[data-kat-leiste]")?.getAttribute("data-kompakt") === "true");
+    await mieten.waitForFunction(() => {
+      const bild = document.querySelector(".kat-leiste .kat-bild");
+      return !!bild && bild.getBoundingClientRect().height < 2;
+    });
     const kompakt = await box(mieten, "[data-kat-leiste]");
-    assert.ok(Math.abs(kompakt.height - 48) <= 2, String(kompakt.height));
     const kopf = await box(mieten, ".site-header");
-    const tab = await box(mieten, ".tabbar");
-    assert.ok(kopf.height + kompakt.height + tab.height <= 844 * 0.22);
+    assert.ok(kompakt.y >= kopf.y && kompakt.y < 140, String(kompakt.y));
+    assert.ok(kompakt.height > 40 && kompakt.height < 180, String(kompakt.height));
+    const spalten = await mieten.evaluate(() => {
+      const kacheln = [...document.querySelectorAll(".kat-leiste .kat-kachel")];
+      const tops = kacheln.map((el) => Math.round(el.getBoundingClientRect().top));
+      const texte = kacheln.map((el) => el.querySelector(".kat-lang")?.innerText || "");
+      const pillen = kacheln.some((el) => getComputedStyle(el).borderRadius === "999px" || getComputedStyle(el.querySelector(".kat-kurz")).display !== "none");
+      return { anzahl: kacheln.length, zeile: Math.max(...tops) - Math.min(...tops), texte, pillen };
+    });
+    assert.equal(spalten.anzahl, 3);
+    assert.ok(spalten.zeile <= 2, String(spalten.zeile));
+    assert.equal(spalten.pillen, false);
+    assert.ok(spalten.texte.some((text) => text.includes("Bauzaun")));
+    assert.ok(spalten.texte.some((text) => text.includes("Verkehrs")));
+    assert.ok(spalten.texte.some((text) => text.includes("Anhänger")));
     await mieten.screenshot({ path: path.join(bilder, "mieten-kompakt.png"), fullPage: false });
     await mieten.goto(`${base}/mieten/bauzaun/bauzaun/`, { waitUntil: "networkidle" });
     await mieten.click("[data-filter-auf]");

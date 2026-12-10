@@ -46,44 +46,31 @@
   </div>
   <main id="inhalt">
     <section class="hero hero--start">
-      <div class="hero-media">
-        <picture>
-          <source type="image/webp" srcset="images/start/hero-nebel-768.webp 768w, images/start/hero-nebel.webp 1280w" sizes="100vw">
-          <img src="images/start/hero-nebel.webp" width="1280" height="720" alt="Bauzaun, Schilder und Anhänger im Morgennebel" fetchpriority="high" decoding="async">
-        </picture>
-      </div>
-      <div class="wrap hero-copy">
-        <h1>Bauzäune, Absperrungen und Anhänger.</h1>
-        <p class="lead">Zur Miete und zum Kauf. Lieferung und Aufbau.</p>
-        <div class="modus-schalter welt-schalter" role="group" aria-label="Mieten oder Kaufen">
-          <span class="welt-schieber" aria-hidden="true"></span>
-          <a href="mieten/" data-modus="miete">Mieten</a>
-          <a href="kaufen/" data-modus="kauf">Kaufen</a>
+      <div class="hero-buehne">
+        <div class="hero-media">
+          <picture>
+            <source type="image/webp" srcset="images/start/hero-nebel-768.webp 768w, images/start/hero-nebel.webp 1280w" sizes="100vw">
+            <img src="images/start/hero-nebel.webp" width="1280" height="720" alt="Bauzaun, Schilder und Anhänger im Morgennebel" fetchpriority="high" decoding="async">
+          </picture>
+        </div>
+        <div class="hero-schatten" aria-hidden="true"></div>
+        <div class="wrap hero-copy">
+          <h1>Bauzäune, Absperrungen und Anhänger.</h1>
+          <p class="lead">Zur Miete und zum Kauf. Lieferung und Aufbau.</p>
+          <div class="modus-schalter welt-schalter" role="group" aria-label="Mieten oder Kaufen">
+            <span class="welt-schieber" aria-hidden="true"></span>
+            <a href="mieten/" data-modus="miete">Mieten</a>
+            <a href="kaufen/" data-modus="kauf">Kaufen</a>
+          </div>
         </div>
       </div>
     </section>
     <section class="start-block start-kat" aria-label="Kategorien">
       <div class="wrap">
         <div class="kat-kacheln">
-          <a class="kat-kachel" href="kaufen/bauzaun/"><span class="kat-bild"><img src="images/start/kat-bauzaun.webp" alt="" width="1280" height="720"></span><span class="kat-name"><span class="kat-lang">Bauzaun &amp; Absperr&shy;gitter</span><span class="kat-kurz">Zaun</span></span></a>
-          <a class="kat-kachel" href="kaufen/verkehr/"><span class="kat-bild"><img src="images/hero/schranke2-kachel.webp" alt="" width="800" height="450"></span><span class="kat-name"><span class="kat-lang">Verkehrs&shy;absicherung &amp; Schilder</span><span class="kat-kurz">Verkehr</span></span></a>
-          <a class="kat-kachel" href="kaufen/anhaenger/"><span class="kat-bild"><img src="images/start/kat-anhaenger.webp" alt="" width="1280" height="720"></span><span class="kat-name"><span class="kat-lang">Anhänger</span><span class="kat-kurz">Anhänger</span></span></a>
-        </div>
-      </div>
-    </section>
-    <section class="start-block sicherung" data-surface="inverse" aria-labelledby="sicherung-titel">
-      <div class="wrap">
-        <h2 id="sicherung-titel">Verkehrssicherung aus einer Hand</h2>
-        <p class="start-beispiel">Straßensperrungen brauchen eine verkehrsrechtliche Anordnung der Straßenverkehrsbehörde.</p>
-        <p><span class="badge badge--mvas">Fachkundenachweis nach MVAS</span></p>
-        <ol class="start-schritte">
-          <li><strong>Antrag</strong><span>Abstimmung mit der Behörde. Verkehrsrechtliche Anordnung nach § 45 StVO.</span></li>
-          <li><strong>Plan</strong><span>Beschilderung nach RSA 21 planen.</span></li>
-          <li><strong>Sperrung</strong><span>Aufstellen und wieder abbauen.</span></li>
-        </ol>
-        <div class="actions">
-          <a class="btn btn-line" href="service/">Leistungen</a>
-          <a class="btn btn-ghost" href="anfrage/">Anfrage</a>
+          <a class="kat-kachel" href="kaufen/bauzaun/"><span class="kat-bild"><img src="images/start/kat-bauzaun.webp" alt="" width="1280" height="720"></span><span class="kat-name"><span class="kat-lang">Bauzaun &amp; Absperrgitter</span><span class="kat-unter">Bauzäune, Tore &amp; Sichtschutz</span></span></a>
+          <a class="kat-kachel" href="kaufen/verkehr/"><span class="kat-bild"><img src="images/hero/schranke2-kachel.webp" alt="" width="800" height="450"></span><span class="kat-name"><span class="kat-lang">Verkehrsabsicherung &amp; Schilder</span><span class="kat-unter">Schilder, Baken &amp; Absperrschranken</span></span></a>
+          <a class="kat-kachel" href="kaufen/anhaenger/"><span class="kat-bild"><img src="images/start/kat-anhaenger.webp" alt="" width="1280" height="720"></span><span class="kat-name"><span class="kat-lang">Anhänger</span><span class="kat-unter">Planen-, Koffer- &amp; Kühlanhänger</span></span></a>
         </div>
       </div>
     </section>
@@ -92,25 +79,39 @@
         <div class="angebot-kopf">
           <h2 id="neuheiten-titel">Neuheiten &amp; Angebote</h2>
           <div class="angebot-pfeile">
-            <button type="button" class="angebot-pfeil angebot-pfeil--zurueck" aria-label="Vorherige Angebote" hidden>←</button>
-            <button type="button" class="angebot-pfeil angebot-pfeil--vor" aria-label="Nächste Angebote" hidden>→</button>
+            <button type="button" class="angebot-pfeil angebot-pfeil--zurueck" aria-label="Vorherige Angebote" hidden>‹</button>
+            <button type="button" class="angebot-pfeil angebot-pfeil--vor" aria-label="Nächste Angebote" hidden>›</button>
           </div>
         </div>
-        <div class="kauf-board">
-          <div class="tiles" data-aktuelles data-home="ja" data-root=""></div>
-        </div>
+      </div>
+      <div class="kauf-board">
+        <div class="tiles" data-aktuelles data-home="ja" data-katalog data-root=""></div>
+      </div>
+      <div class="wrap">
         <p class="offer-more"><a href="aktuelles/">Alle ansehen</a></p>
       </div>
     </section>
-    <section class="trust" aria-labelledby="warum-titel">
+    <section class="start-block vertrauen" aria-labelledby="vertrauen-titel">
       <div class="wrap">
-        <h2 id="warum-titel">Warum AMK</h2>
-        <ul class="trust-points">
-          <li><strong>Deutschlandweit</strong><span>im Einsatz</span></li>
-          <li><strong>Rundum-Service</strong><span>Beratung und eigener Transport aus Hainsfarth</span></li>
-          <li><strong>Seit 2011</strong><span>gegründet von Michael Engelhardt</span></li>
+        <h2 id="vertrauen-titel" class="visually-hidden">Warum AMK</h2>
+        <ul class="vertrauen-liste">
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M5 6.5h14M7 4.5v2M17 4.5v2M5 9.5h14V19a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 19z"/><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M8.5 13h.5M12 13h.5M15.5 13h.5M8.5 16.5h.5M12 16.5h.5"/></svg>
+            <strong>Seit 2011</strong>
+            <span>im Raum Hainsfarth, Nördlingen &amp; Donau-Ries</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3.4 14.2 8.6l5.6.5-4.3 3.6 1.3 5.4L12 15.6 7.2 18.1 8.5 12.7 4.2 9.1l5.6-.5z"/></svg>
+            <strong>5,0 ★ bei Google</strong>
+            <span>aus 3 Bewertungen</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M4 10.5 12 4l8 6.5V20H4z"/><path fill="none" stroke="currentColor" stroke-width="1.6" d="M10 20v-6h4v6"/></svg>
+            <strong>Alles aus einer Hand</strong>
+            <span>Lieferung, Aufbau &amp; Verkehrsantrag</span>
+          </li>
         </ul>
-        <p class="trust-mehr"><a href="ueber-uns/#geschichte">Firmengeschichte</a></p>
+        <p class="vertrauen-mehr"><a class="btn btn-line" href="service/">Alle Leistungen ansehen</a></p>
       </div>
     </section>
   </main>
@@ -184,7 +185,7 @@
 </script>
 <script>
   (function () {
-    var scroller = document.querySelector(".entwurf-start .start-neu .tiles");
+    var scroller = document.querySelector(".start-neu .tiles");
     var back = document.querySelector(".angebot-pfeil--zurueck");
     var next = document.querySelector(".angebot-pfeil--vor");
     if (!scroller || !back || !next) return;
@@ -196,7 +197,7 @@
     }
     function paint() {
       var max = scroller.scrollWidth - scroller.clientWidth;
-      var desk = window.matchMedia("(min-width: 800px)").matches && max > 8;
+      var desk = window.matchMedia("(min-width: 768px)").matches && max > 8;
       back.hidden = !desk || scroller.scrollLeft < 8;
       next.hidden = !desk || scroller.scrollLeft > max - 8;
     }
