@@ -247,6 +247,11 @@ html.panel-offen .tabbar { right: var(--panel-sperre, 0px); }
 }
 .aktion-meter { margin: 0; color: var(--muted); font-size: var(--fs-2); line-height: 1.15; }
 
+.panel-aktion-scroll {
+  margin-top: var(--s-4);
+  min-width: 0;
+}
+
 .aktion--panel .aktion-haupt--paket { grid-template-columns: minmax(0, 1fr); }
 .aktion--panel .aktion-haupt--paket [data-legen] { grid-column: 1; width: 100%; }
 .aktion--panel.aktion--zaun > [data-legen] { grid-column: 1; width: 100%; }
@@ -334,6 +339,12 @@ html.panel-offen .tabbar { right: var(--panel-sperre, 0px); }
 .stepper input:disabled { opacity: 0.45; }
 
 @media (min-width: 800px) {
+  .produkt-panel-kopf-titel {
+    font-family: var(--font-display);
+    font-size: var(--fs-6);
+    font-weight: 700;
+    line-height: 1.05;
+  }
   .produkt-panel-fuss {
     padding: 18px 24px 24px;
     gap: 14px;

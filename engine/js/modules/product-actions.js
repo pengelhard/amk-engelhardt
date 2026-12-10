@@ -168,11 +168,22 @@ import {
         + wahlZeile("Sichtschutz", "sicht", SICHT_ARTIKEL) + "</div>"
       : "";
 
+    var zubehoerAusgelagert = Boolean(zaunPanel && option.zubehoerZiel);
+    if (zubehoerAusgelagert) {
+      option.zubehoerZiel.querySelectorAll("[data-panel-zubehoer]").forEach(function (alt) { alt.remove(); });
+      option.zubehoerZiel.insertAdjacentHTML("beforeend",
+        '<div class="aktion aktion--panel aktion--zaun panel-aktion-scroll" data-panel-zubehoer>'
+        + haupt
+        + '<p class="aktion-meter" data-meter hidden></p>'
+        + zubehoerHtml
+        + "</div>");
+    }
+
     host.innerHTML = '<div class="aktion' + (option.panel ? " aktion--panel" : "") + (zaunPanel ? " aktion--zaun" : "") + '">'
       + schalter
-      + haupt
-      + '<p class="aktion-meter" data-meter hidden></p>'
-      + zubehoerHtml
+      + (zubehoerAusgelagert ? "" : haupt)
+      + (zubehoerAusgelagert ? "" : '<p class="aktion-meter" data-meter hidden></p>')
+      + (zubehoerAusgelagert ? "" : zubehoerHtml)
       + (zaunPanel ? knopf : "")
       + '<p class="aktion-auswahl" data-auswahl hidden></p>'
       + '<p class="aktion-status" data-aktion-status role="status" hidden></p>'
@@ -180,17 +191,28 @@ import {
       + kontakte
       + "</div>";
 
+    function finde(sel) {
+      return (option.suchRoot || host).querySelector(sel);
+    }
+    function findeAlle(sel) {
+      return (option.suchRoot || host).querySelectorAll(sel);
+    }
+    function handMerken(feld) {
+      if (!feld.hasAttribute("data-zubehoer")) return;
+      feld.dataset.hand = feld.value !== (feld.dataset.auto || "") ? "1" : "";
+    }
+
     function aktuelleMengen() {
       if (demnaechst) return { menge: 1 };
       if (arten.length && voll) {
         var map = {};
         arten.forEach(function (art) {
-          var feld = host.querySelector('[data-art="' + art.id + '"]');
+          var feld = finde('[data-art="' + art.id + '"]');
           map[art.id] = feld ? clamp(feld.value, 0) : 0;
         });
         return map;
       }
-      var feldEinfach = host.querySelector("input");
+      var feldEinfach = finde("input");
       var menge = feldEinfach ? clamp(feldEinfach.value, 1) : 1;
       if (!einfach) {
         var id = host.getAttribute("data-variante");
@@ -204,7 +226,7 @@ import {
     function auswahlText() {
       if (demnaechst || !arten.length || !voll || zaunPanel) return "";
       var teile = arten.map(function (art) {
-        var feld = host.querySelector('[data-art="' + art.id + '"]');
+        var feld = finde('[data-art="' + art.id + '"]');
         var n = feld ? clamp(feld.value, 0) : 0;
         return n + " × " + art.name;
       });
@@ -212,7 +234,7 @@ import {
     }
 
     function basisMenge() {
-      var feld = host.querySelector("[data-paket-menge]");
+      var feld = finde("[data-paket-menge]");
       return feld ? clamp(feld.value, 1) : 1;
     }
 
@@ -224,24 +246,28 @@ import {
         ["schelle", autoSchelle(basis, zaunSet ? produkt.paket : false)],
         ["sicht", autoSicht(basis)],
       ].forEach(function (paar) {
-        var select = host.querySelector("[data-" + paar[0] + "-art]");
-        var input = host.querySelector('[data-zubehoer="' + paar[0] + '"]');
+        var select = finde("[data-" + paar[0] + "-art]");
+        var input = finde('[data-zubehoer="' + paar[0] + '"]');
         if (!select || !input) return;
         var kasten = input.closest(".stepper");
         var aus = !select.value;
         input.disabled = aus;
         if (kasten) kasten.querySelectorAll("button").forEach(function (knopf) { knopf.disabled = aus; });
         if (aus) {
-          input.value = "0";
+          input.dataset.hand = "";
+          input.dataset.auto = "0";
+          if (input.value !== "0") input.value = "0";
           return;
         }
         if (input.dataset.hand === "1") return;
-        input.value = String(Math.min(9999, paar[1]));
+        var naechster = String(Math.min(9999, paar[1]));
+        input.dataset.auto = naechster;
+        if (input.value !== naechster) input.value = naechster;
       });
     }
 
     function optionAn(art) {
-      var haken = host.querySelector("[data-" + art + "-mit]");
+      var haken = finde("[data-" + art + "-mit]");
       return !!(haken && haken.checked);
     }
 
@@ -254,8 +280,8 @@ import {
       var teile = [];
       [["fuss", FUSS_ARTIKEL], ["schelle", SCHELLEN_ARTIKEL], ["sicht", SICHT_ARTIKEL]].forEach(function (paar) {
         if (!optionAn(paar[0])) return;
-        var select = host.querySelector("[data-" + paar[0] + "-art]");
-        var input = host.querySelector('[data-zubehoer="' + paar[0] + '"]');
+        var select = finde("[data-" + paar[0] + "-art]");
+        var input = finde('[data-zubehoer="' + paar[0] + '"]');
         if (!select || !input || !select.value) return;
         var menge = clamp(input.value, 0);
         if (menge < 1) return;
@@ -266,7 +292,7 @@ import {
     }
 
     function malInkl() {
-      var ziel = host.querySelector("[data-paket-inkl]");
+      var ziel = finde("[data-paket-inkl]");
       if (!ziel) return;
       var text = inklText();
       ziel.hidden = !text;
@@ -274,17 +300,17 @@ import {
     }
 
     function bestaetigungWeg() {
-      var knopfEl = host.querySelector("[data-legen]");
+      var knopfEl = finde("[data-legen]");
       if (knopfEl && knopfEl.classList.contains("ist-im-korb")) {
         knopfEl.classList.remove("ist-im-korb");
         knopfEl.textContent = demnaechst ? (texte("anfragen") || label) : label;
       }
-      var folge = host.querySelector("[data-aktion-folge]");
+      var folge = finde("[data-aktion-folge]");
       if (folge) folge.remove();
     }
 
     function malenMeter() {
-      var ziel = host.querySelector("[data-meter]");
+      var ziel = finde("[data-meter]");
       if (!ziel) return;
       var text = zaunSet
         ? setZeile(basisMenge(), produkt.paket)
@@ -298,37 +324,49 @@ import {
       malInkl();
     }
 
+    var malt = false;
     function malenAuswahl() {
-      bestaetigungWeg();
-      var ziel = host.querySelector("[data-auswahl]");
-      if (!ziel) return;
-      var text = auswahlText();
-      ziel.hidden = !text;
-      ziel.textContent = text;
-      malenMeter();
+      if (malt) return;
+      malt = true;
+      try {
+        bestaetigungWeg();
+        var ziel = finde("[data-auswahl]");
+        if (!ziel) return;
+        var text = auswahlText();
+        ziel.hidden = !text;
+        ziel.textContent = text;
+        malenMeter();
+      } finally {
+        malt = false;
+      }
     }
 
-    host.querySelectorAll(".stepper").forEach(function (kasten) {
+    findeAlle(".stepper").forEach(function (kasten) {
       var feld = kasten.querySelector("input");
       var min = parseInt(feld.getAttribute("data-min"), 10);
       if (isNaN(min)) min = 0;
       kasten.querySelectorAll("button").forEach(function (knopf) {
         knopf.addEventListener("click", function () {
           feld.value = String(clamp((parseInt(feld.value, 10) || 0) + (parseInt(knopf.getAttribute("data-step"), 10) || 0), min));
-          if (feld.hasAttribute("data-zubehoer")) feld.dataset.hand = "1";
+          handMerken(feld);
           malenAuswahl();
         });
       });
+      feld.addEventListener("input", function () {
+        if (malt) return;
+        if (feld.hasAttribute("data-zubehoer")) handMerken(feld);
+        if (feld.hasAttribute("data-zubehoer") || feld.hasAttribute("data-paket-menge")) malenAuswahl();
+      });
       feld.addEventListener("change", function () {
         feld.value = String(clamp(feld.value, min));
-        if (feld.hasAttribute("data-zubehoer")) feld.dataset.hand = "1";
+        handMerken(feld);
         malenAuswahl();
       });
     });
 
-    var plus30 = host.querySelector("[data-plus30]");
+    var plus30 = finde("[data-plus30]");
     if (plus30) plus30.addEventListener("click", function () {
-      var feld = host.querySelector("[data-paket-menge]");
+      var feld = finde("[data-paket-menge]");
       if (!feld) return;
       var min = parseInt(feld.getAttribute("data-min"), 10);
       if (isNaN(min)) min = 1;
@@ -336,37 +374,37 @@ import {
       malenAuswahl();
     });
     ["fuss", "schelle", "sicht"].forEach(function (art) {
-      var haken = host.querySelector("[data-" + art + "-mit]");
+      var haken = finde("[data-" + art + "-mit]");
       if (!haken) return;
       haken.addEventListener("change", function () {
-        var box = host.querySelector("[data-" + art + "-wahl]");
+        var box = finde("[data-" + art + "-wahl]");
         if (box) box.hidden = !haken.checked;
         malenAuswahl();
       });
     });
-    host.querySelectorAll("[data-fuss-art], [data-schelle-art], [data-sicht-art]").forEach(function (select) {
+    findeAlle("[data-fuss-art], [data-schelle-art], [data-sicht-art]").forEach(function (select) {
       select.addEventListener("change", function () {
         var art = select.hasAttribute("data-fuss-art") ? "fuss" : (select.hasAttribute("data-schelle-art") ? "schelle" : "sicht");
-        var input = host.querySelector('[data-zubehoer="' + art + '"]');
+        var input = finde('[data-zubehoer="' + art + '"]');
         if (input && !select.value) input.dataset.hand = "";
         malenAuswahl();
       });
     });
 
-    host.querySelectorAll("[data-modus]").forEach(function (knopf) {
+    findeAlle("[data-modus]").forEach(function (knopf) {
       knopf.addEventListener("click", function () {
         welt = knopf.getAttribute("data-modus") === "miete" ? "miete" : "kauf";
-        host.querySelectorAll("[data-modus]").forEach(function (el) {
+        findeAlle("[data-modus]").forEach(function (el) {
           el.setAttribute("aria-pressed", el === knopf ? "true" : "false");
         });
-        var wa = host.querySelector("[data-wa]");
+        var wa = finde("[data-wa]");
         if (wa) wa.href = whatsapp(produkt.name);
       });
     });
 
     malenAuswahl();
 
-    var legen = host.querySelector("[data-legen]");
+    var legen = finde("[data-legen]");
     if (legen) legen.addEventListener("click", function () {
       if (!window.CART || typeof window.CART.putMany !== "function") return;
       function nachbar(slug) {
@@ -378,8 +416,8 @@ import {
         var liste = [];
         [["fuss", FUSS_ARTIKEL], ["schelle", SCHELLEN_ARTIKEL], ["sicht", SICHT_ARTIKEL]].forEach(function (paar) {
           if (!optionAn(paar[0])) return;
-          var select = host.querySelector("[data-" + paar[0] + "-art]");
-          var input = host.querySelector('[data-zubehoer="' + paar[0] + '"]');
+          var select = finde("[data-" + paar[0] + "-art]");
+          var input = finde('[data-zubehoer="' + paar[0] + '"]');
           if (!select || !input || !select.value) return;
           var art = paar[1].filter(function (eintrag) { return eintrag.slug === select.value; })[0];
           liste.push.apply(liste, zubehoerZeile(nachbar, welt, select.value, art && art.name, clamp(input.value, 0), produkt.korb));
@@ -391,16 +429,16 @@ import {
         : standardZeilen(produkt, welt, aktuelleMengen());
       if (zaunPanel && !demnaechst) zeilen = zeilen.concat(extraZeilen());
       if (!zeilen.length) {
-        var leer = host.querySelector("[data-aktion-status]");
+        var leer = finde("[data-aktion-status]");
         leer.hidden = false;
         leer.textContent = texte("mengeWaehlen") || "";
         return;
       }
       window.CART.putMany(zeilen);
       var summe = zeilen.reduce(function (acc, zeile) { return acc + zeile.qty; }, 0);
-      var status = host.querySelector("[data-aktion-status]");
+      var status = finde("[data-aktion-status]");
       var vorlage = texte("hinzugefuegt") || "";
-      var alt = host.querySelector("[data-aktion-folge]");
+      var alt = finde("[data-aktion-folge]");
       if (alt) alt.remove();
       if (option.panel) {
         status.hidden = true;
