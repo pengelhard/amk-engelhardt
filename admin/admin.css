@@ -247,6 +247,30 @@ select {
 
 .zeile.ist-entwurf { border-color: var(--c-anthracite); box-shadow: inset 4px 0 0 var(--mode-1-bg); }
 
+.zeile-werk {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  align-items: center;
+}
+
+.zeile-werk .wahl { width: var(--tap); height: var(--tap); }
+
+.zieh { min-height: var(--tap); cursor: grab; }
+
+.sammel {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  align-items: end;
+  margin: 0 0 var(--s-4);
+}
+
+.sammel p { margin: 0; flex: 1 1 8rem; }
+
+.zeile.ist-ziel { outline: 2px solid var(--c-anthracite); }
+
 .vorschau {
   width: 5.5rem;
   aspect-ratio: 4 / 3;

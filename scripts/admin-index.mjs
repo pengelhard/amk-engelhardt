@@ -63,6 +63,8 @@ export function adminEintrag(produkt, zeichen) {
     istVerkehrszeichen: zeichenIst,
     istKatalogkarte: !zeichenIst,
     kurzmass: produkt.kurzmass || "",
+    kurzbeschreibung: produkt.kurzbeschreibung || "",
+    sortierung: Number.isFinite(produkt.sortierung) ? produkt.sortierung : 1000,
     herkunft: produkt.herkunft || "",
     papierkorb: produkt.papierkorb === true,
     zubehoer: (produkt.zubehoer || []).map((wert) => String(wert)),

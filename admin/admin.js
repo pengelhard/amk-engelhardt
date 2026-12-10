@@ -1,3 +1,11 @@
+import {
+  aktuellBildId,
+  entwurfBody as baueEntwurf,
+  imEntwurf as kernImEntwurf,
+  sammelAktion,
+  sortierungNachReihe,
+} from "./entwurf-kern.mjs";
+
 (function () {
   var ENTWURF = "amk-admin-entwurf";
   var LIVE = "amk-admin-optimistisch";
@@ -43,6 +51,10 @@
   var zubehoerWahl = [];
   var cropBild = null;
   var cropUrl = "";
+  var auswahl = new Set();
+  var ziehSlug = "";
+  var aktuellDaten = null;
+  var aktuellIndex = -1;
   var BEREICHE = ["sortiment", "freigabe", "kategorien", "papier", "inhalte", "verlauf"];
 
   var login = document.getElementById("login");
@@ -244,21 +256,38 @@
     var nadel = falten(suchtext).trim();
     return katalog.produkte.filter(function (produkt) {
       if (bereich === "karten" && !produkt.istKatalogkarte) return false;
-      if (haupt && produkt.kategorie !== haupt) return false;
-      if (unter && produkt.unterkategorie !== unter) return false;
       if (istPapierkorb(produkt.slug)) return false;
       var ist = standVon(produkt.slug).ist;
+      if (haupt && ist.kategorie !== haupt) return false;
+      if (unter && ist.unterkategorie !== unter) return false;
       if (pill === "sichtbar" && ist.status !== "verfuegbar") return false;
       if (pill === "ausgeblendet" && ist.status !== "ausgeblendet") return false;
       if (pill === "verkauft" && ist.status !== "verkauft") return false;
       if (pill === "demnaechst" && ist.status !== "demnaechst") return false;
       if (pill === "kauf" && !(ist.kaufen && !ist.mieten)) return false;
       if (pill === "foto" && produkt.hatFoto) return false;
-      if (pill === "entwurf" && !entwurf[produkt.slug]) return false;
+      if (pill === "entwurf" && !imEntwurf(produkt.slug)) return false;
       if (!nadel) return true;
       var heu = falten(produkt.name + " " + produkt.artikelnummer + " " + produkt.slug);
       return heu.includes(nadel);
+    }).sort(function (a, b) {
+      var delta = sortWert(a.slug) - sortWert(b.slug);
+      if (delta) return delta;
+      return String(a.name || a.slug).localeCompare(String(b.name || b.slug), "de");
     });
+  }
+
+  function imEntwurf(slug) {
+    return kernImEntwurf(entwurf, stufe, slug);
+  }
+
+  function sortWert(slug) {
+    var neu = stufe.neu[slug] && stufe.neu[slug].felder;
+    if (neu && Number.isFinite(neu.sortierung)) return neu.sortierung;
+    var extra = stufe.felder[slug];
+    if (extra && Number.isFinite(extra.sortierung)) return extra.sortierung;
+    var produkt = nachSlug.get(slug);
+    return produkt && Number.isFinite(produkt.sortierung) ? produkt.sortierung : 1000;
   }
 
   function zeichneZahl() {
@@ -294,8 +323,37 @@
     var alt = liste.querySelector('[data-slug="' + slug + '"]');
     var stand = standVon(slug);
     var ist = stand.ist;
-    var karte = el("article", "zeile" + (entwurf[slug] ? " ist-entwurf" : ""));
+    var karte = el("article", "zeile" + (imEntwurf(slug) ? " ist-entwurf" : ""));
     karte.dataset.slug = slug;
+    var werk = el("div", "zeile-werk");
+    var wahl = document.createElement("input");
+    wahl.type = "checkbox";
+    wahl.className = "wahl";
+    wahl.checked = auswahl.has(slug);
+    wahl.setAttribute("aria-label", "Auswählen: " + (produkt.name || slug));
+    wahl.addEventListener("change", function () {
+      if (wahl.checked) auswahl.add(slug);
+      else auswahl.delete(slug);
+      zeichneSammel();
+    });
+    var zieh = el("button", "zieh", "Ziehen");
+    zieh.type = "button";
+    zieh.draggable = true;
+    zieh.setAttribute("aria-label", "Reihenfolge von " + (produkt.name || slug) + " ziehen");
+    zieh.addEventListener("dragstart", function (event) {
+      ziehSlug = slug;
+      event.dataTransfer.setData("text/plain", slug);
+      event.dataTransfer.effectAllowed = "move";
+    });
+    zieh.addEventListener("dragend", function () { ziehSlug = ""; });
+    var hoch = el("button", "text-btn", "Hoch");
+    hoch.type = "button";
+    hoch.addEventListener("click", function () { schritt(slug, -1); });
+    var runter = el("button", "text-btn", "Runter");
+    runter.type = "button";
+    runter.addEventListener("click", function () { schritt(slug, 1); });
+    werk.append(wahl, zieh, hoch, runter);
+    karte.appendChild(werk);
     var vorschau = el("div", "vorschau");
     var url = bildUrl(produkt.bild);
     if (produkt.hatFoto && url) {
@@ -325,7 +383,7 @@
     if (produkt.kategorie) meta.appendChild(el("span", "badge", produkt.kategorie));
     if (produkt.unterkategorie) meta.appendChild(el("span", "badge", produkt.unterkategorie));
     meta.appendChild(el("span", "badge", statusName(ist.status)));
-    if (entwurf[slug]) meta.appendChild(el("span", "badge badge-entwurf", "Im Entwurf"));
+    if (imEntwurf(slug)) meta.appendChild(el("span", "badge badge-entwurf", "Im Entwurf"));
     text.appendChild(titel);
     text.appendChild(bearbeiten);
     text.appendChild(meta);
@@ -416,6 +474,95 @@
     mehr.hidden = treffer.length <= seite;
     mehr.textContent = "Weitere anzeigen (" + Math.max(treffer.length - seite, 0) + ")";
     zeichneZahl();
+    zeichneSammel();
+  }
+
+  function zeichneSammel() {
+    var box = document.getElementById("sammel");
+    if (!box) return;
+    var zahlWahl = document.getElementById("sammel-zahl");
+    zahlWahl.textContent = auswahl.size + (auswahl.size === 1 ? " ausgewählt" : " ausgewählt");
+    ["sammel-sichtbar", "sammel-aus", "sammel-kat-btn", "sammel-papier"].forEach(function (id) {
+      var knopf = document.getElementById(id);
+      if (knopf) knopf.disabled = auswahl.size === 0;
+    });
+    aktualisiereWebsiteLink();
+  }
+
+  function wendeReihe(slugs) {
+    var werte = {};
+    slugs.forEach(function (slug) { werte[slug] = sortWert(slug); });
+    var neu = sortierungNachReihe(werte, slugs);
+    Object.keys(neu).forEach(function (slug) {
+      if (stufe.neu[slug]) {
+        stufe.neu[slug].felder.sortierung = neu[slug];
+        return;
+      }
+      if (!stufe.felder[slug]) stufe.felder[slug] = {};
+      var produkt = nachSlug.get(slug);
+      if (produkt && produkt.sortierung === neu[slug]) delete stufe.felder[slug].sortierung;
+      else stufe.felder[slug].sortierung = neu[slug];
+      if (!Object.keys(stufe.felder[slug]).length) delete stufe.felder[slug];
+    });
+    speichereStufe();
+    zeichneListe();
+    zeichneLeiste();
+  }
+
+  function schritt(slug, delta) {
+    var slugs = gefiltert().map(function (produkt) { return produkt.slug; });
+    var von = slugs.indexOf(slug);
+    var nach = von + delta;
+    if (von < 0 || nach < 0 || nach >= slugs.length) return;
+    var tmp = slugs[von];
+    slugs[von] = slugs[nach];
+    slugs[nach] = tmp;
+    wendeReihe(slugs);
+  }
+
+  function verschiebe(slug, zielSlug) {
+    if (!slug || slug === zielSlug) return;
+    var slugs = gefiltert().map(function (produkt) { return produkt.slug; });
+    var von = slugs.indexOf(slug);
+    var nach = slugs.indexOf(zielSlug);
+    if (von < 0 || nach < 0) return;
+    slugs.splice(von, 1);
+    slugs.splice(slugs.indexOf(zielSlug), 0, slug);
+    wendeReihe(slugs);
+  }
+
+  function sammelAnwenden(typ) {
+    var slugs = Array.from(auswahl);
+    if (!slugs.length) return;
+    var aktion = { typ: typ };
+    if (typ === "kategorie") {
+      aktion.kategorie = document.getElementById("sammel-kat").value;
+      aktion.unterkategorie = document.getElementById("sammel-unter").value;
+      if (!aktion.kategorie || !aktion.unterkategorie) return;
+    }
+    if (typ === "papier") {
+      var mit = slugs.filter(function (slug) { return verweiseAuf(slug).length; });
+      aktion.loesen = {};
+      if (mit.length) {
+        var text = mit.map(function (slug) {
+          var produkt = nachSlug.get(slug);
+          return ((produkt && produkt.name) || slug) + ": " + verweiseAuf(slug).join(", ");
+        }).join("\n");
+        if (!window.confirm(text + "\n\nDiese Verknüpfungen lösen und die Auswahl in den Papierkorb legen?")) return;
+        mit.forEach(function (slug) { aktion.loesen[slug] = true; });
+      }
+    }
+    var ergebnis = sammelAktion(entwurf, stufe, slugs, aktion, {
+      basis: function (slug) { return standVon(slug).basis; },
+      verweise: verweiseAuf,
+    });
+    entwurf = ergebnis.entwurf;
+    stufe.felder = ergebnis.stufe.felder;
+    stufe.neu = ergebnis.stufe.neu;
+    schreibe(ENTWURF, entwurf);
+    speichereStufe();
+    zeichneListe();
+    zeichneLeiste();
   }
 
   function aenderungen() {
@@ -550,9 +697,12 @@
       fuelleFilter();
       stufeNachKatalog();
       document.getElementById("filter-rest").open = !window.matchMedia("(max-width: 768px)").matches;
+      fuelleSammelKategorien();
     }
     zeichneListe();
     zeichneLeiste();
+    var fund = /^#produkt-([a-z0-9]+(?:-[a-z0-9]+)*)$/.exec(location.hash || "");
+    if (fund && nachSlug.has(fund[1])) oeffneEditor(fund[1], false);
   }
 
   function zeigeLogin(text) {
@@ -803,37 +953,7 @@
   });
 
   function entwurfBody() {
-    var changes = [];
-    var produkte = [];
-    var bilder = [];
-    Object.keys(entwurf).forEach(function (slug) {
-      if (stufe.neu[slug] || stufe.felder[slug]) return;
-      changes.push({ slug: slug, patch: entwurf[slug] });
-    });
-    function uebernehme(slug, neu, felder, loesen) {
-      var gemischt = Object.assign({}, felder, entwurf[slug] || {});
-      delete gemischt.loesen;
-      produkte.push({ slug: slug, neu: neu, felder: gemischt, loesen: loesen === true });
-    }
-    Object.keys(stufe.neu).forEach(function (slug) {
-      uebernehme(slug, true, stufe.neu[slug].felder, stufe.neu[slug].loesen);
-    });
-    Object.keys(stufe.felder).forEach(function (slug) {
-      uebernehme(slug, false, stufe.felder[slug], stufe.felder[slug].loesen);
-    });
-    Object.keys(stufe.bilder || {}).forEach(function (pfad) {
-      var treffer = /^images\/produkte\/([a-z0-9]+(?:-[a-z0-9]+)*)(-640)?\.webp$/.exec(pfad);
-      if (!treffer) return;
-      bilder.push({ slug: treffer[1], rolle: treffer[2] ? "klein" : "gross", base64: stufe.bilder[pfad] });
-    });
-    var body = { message: "Schaltzentrale" };
-    if (changes.length) body.changes = changes;
-    if (produkte.length) body.produkte = produkte;
-    if (bilder.length) body.bilder = bilder;
-    if (stufe.taxonomie && stufe.taxonomie.aktionen && stufe.taxonomie.aktionen.length) body.taxonomie = stufe.taxonomie;
-    if (stufe.aktuelles) body.aktuelles = stufe.aktuelles;
-    if (stufe.texte && Object.keys(stufe.texte).length) body.texte = stufe.texte;
-    return body;
+    return baueEntwurf(entwurf, stufe, "Schaltzentrale");
   }
 
   function stufeNachKatalog() {
@@ -861,6 +981,8 @@
       papierkorb: felder.papierkorb === true,
       zubehoer: felder.zubehoer || [],
       neu: true,
+      sortierung: Number.isFinite(felder.sortierung) ? felder.sortierung : 1000,
+      kurzbeschreibung: felder.kurzbeschreibung || "",
     };
     nachSlug.set(felder.slug, eintrag);
     katalog.produkte.unshift(eintrag);
@@ -942,8 +1064,42 @@
     knopf.setAttribute("aria-pressed", an ? "true" : "false");
   }
 
+  function aktualisiereWebsiteLink() {
+    var link = document.getElementById("website-admin");
+    if (!link) return;
+    var slug = "";
+    if (editorSlug && nachSlug.has(editorSlug)) slug = editorSlug;
+    else if (auswahl.size === 1) slug = Array.from(auswahl)[0];
+    link.href = slug ? "../produkt/" + slug + "/?admin=1" : "../?admin=1";
+  }
+
+  function fuelleSammelKategorien() {
+    var kat = document.getElementById("sammel-kat");
+    var unter = document.getElementById("sammel-unter");
+    if (!kat || !unter) return;
+    kat.replaceChildren();
+    (katalog.taxonomie.gruppen || []).forEach(function (gruppe) {
+      var option = el("option", "", gruppe.label);
+      option.value = gruppe.label;
+      kat.appendChild(option);
+    });
+    function sync() {
+      var wert = unter.value;
+      unter.replaceChildren();
+      unterListe(kat.value, "").forEach(function (name) {
+        var option = el("option", "", name);
+        option.value = name;
+        unter.appendChild(option);
+      });
+      if ([].some.call(unter.options, function (option) { return option.value === wert; })) unter.value = wert;
+    }
+    kat.onchange = sync;
+    sync();
+  }
+
   async function oeffneEditor(slug, neu) {
     editorSlug = slug;
+    aktualisiereWebsiteLink();
     editorNeu = neu;
     editorBasis = null;
     cropUrl = "";
@@ -1324,6 +1480,20 @@
       var label = el("label", "check", "Sichtbar");
       label.prepend(sichtbar);
       karte.appendChild(label);
+      var foto = document.createElement("input");
+      foto.type = "file";
+      foto.accept = "image/jpeg,image/png,image/webp";
+      foto.setAttribute("aria-label", "Foto für " + (eintrag.titel || "Aktuelles"));
+      foto.addEventListener("change", function () {
+        var datei = foto.files && foto.files[0];
+        if (!datei) return;
+        aktuellDaten = daten;
+        aktuellIndex = index;
+        ladeAktuellCrop(datei);
+      });
+      var fotoLabel = el("label", "", "Foto zuschneiden");
+      fotoLabel.appendChild(foto);
+      karte.appendChild(fotoLabel);
       box.appendChild(karte);
     });
     box.appendChild(schalter("Angebot hinzufügen", false, "", function () {
@@ -1427,6 +1597,30 @@
   document.getElementById("neu-produkt").addEventListener("click", function () { oeffneEditor("", true); });
   document.getElementById("zur-freigabe").addEventListener("click", function () { zeigeBereich("freigabe"); });
   document.getElementById("editor-zu").addEventListener("click", function () { document.getElementById("editor").close(); });
+  document.getElementById("sammel-alle").addEventListener("click", function () {
+    gefiltert().forEach(function (produkt) { auswahl.add(produkt.slug); });
+    zeichneListe();
+  });
+  document.getElementById("sammel-keine").addEventListener("click", function () {
+    auswahl.clear();
+    zeichneListe();
+  });
+  document.getElementById("sammel-sichtbar").addEventListener("click", function () { sammelAnwenden("sichtbar"); });
+  document.getElementById("sammel-aus").addEventListener("click", function () { sammelAnwenden("ausblenden"); });
+  document.getElementById("sammel-kat-btn").addEventListener("click", function () { sammelAnwenden("kategorie"); });
+  document.getElementById("sammel-papier").addEventListener("click", function () { sammelAnwenden("papier"); });
+  liste.addEventListener("dragover", function (event) {
+    var karte = event.target.closest && event.target.closest(".zeile");
+    if (!karte || !ziehSlug) return;
+    event.preventDefault();
+  });
+  liste.addEventListener("drop", function (event) {
+    var karte = event.target.closest && event.target.closest(".zeile");
+    if (!karte || !ziehSlug) return;
+    event.preventDefault();
+    verschiebe(ziehSlug, karte.dataset.slug);
+    ziehSlug = "";
+  });
   document.getElementById("ed-mieten").addEventListener("click", function () {
     setzeSchalter("ed-mieten", document.getElementById("ed-mieten").getAttribute("aria-pressed") !== "true");
   });
@@ -1541,6 +1735,91 @@
     zeichneListe();
     zeichneLeiste();
     document.getElementById("hinweis-live").textContent = "Im Entwurf: " + gelesen.felder.name;
+  });
+
+  function ausschnitt(bild, zoom, px, py) {
+    var sichtW = bild.width / zoom;
+    var sichtH = sichtW / (4 / 3);
+    if (sichtH > bild.height) {
+      sichtH = bild.height / zoom;
+      sichtW = sichtH * (4 / 3);
+    }
+    var maxX = Math.max(bild.width - sichtW, 0);
+    var maxY = Math.max(bild.height - sichtH, 0);
+    return { sx: maxX * px, sy: maxY * py, sw: sichtW, sh: sichtH };
+  }
+
+  function aktuellCropZeichnen() {
+    if (!cropBild) return;
+    var canvas = document.getElementById("aktuell-crop");
+    var box = ausschnitt(
+      cropBild,
+      Number(document.getElementById("aktuell-zoom").value),
+      Number(document.getElementById("aktuell-x").value) / 1000,
+      Number(document.getElementById("aktuell-y").value) / 1000,
+    );
+    canvas.getContext("2d").drawImage(cropBild, box.sx, box.sy, box.sw, box.sh, 0, 0, canvas.width, canvas.height);
+    cropBild._sx = box.sx;
+    cropBild._sy = box.sy;
+    cropBild._sw = box.sw;
+    cropBild._sh = box.sh;
+  }
+
+  function ladeAktuellCrop(datei) {
+    var fehler = document.getElementById("aktuell-fehler");
+    fehler.hidden = true;
+    if (!/^image\/(jpeg|png|webp)$/.test(datei.type) || datei.size > 8 * 1024 * 1024) {
+      fehler.hidden = false;
+      fehler.textContent = "Nur JPEG, PNG oder WebP bis 8 MB.";
+      return;
+    }
+    var bild = new Image();
+    bild.onload = function () {
+      cropBild = bild;
+      document.getElementById("aktuell-dialog").showModal();
+      aktuellCropZeichnen();
+    };
+    bild.onerror = function () {
+      fehler.hidden = false;
+      fehler.textContent = "Das Bild lässt sich nicht lesen.";
+      document.getElementById("aktuell-dialog").showModal();
+    };
+    bild.src = URL.createObjectURL(datei);
+  }
+
+  ["aktuell-zoom", "aktuell-x", "aktuell-y"].forEach(function (id) {
+    document.getElementById(id).addEventListener("input", aktuellCropZeichnen);
+  });
+  document.getElementById("aktuell-zu").addEventListener("click", function () {
+    document.getElementById("aktuell-dialog").close();
+  });
+  document.getElementById("aktuell-uebernehmen").addEventListener("click", async function () {
+    var fehler = document.getElementById("aktuell-fehler");
+    var eintrag = aktuellDaten && aktuellDaten[aktuellIndex];
+    if (!eintrag || !cropBild) return;
+    var id = aktuellBildId(eintrag.slug, aktuellIndex);
+    var vorschau = document.createElement("canvas");
+    vorschau.width = 1200;
+    vorschau.height = 900;
+    vorschau.getContext("2d").drawImage(cropBild, cropBild._sx, cropBild._sy, cropBild._sw, cropBild._sh, 0, 0, 1200, 900);
+    var gross = await alsWebp(vorschau, 1200, 900);
+    var klein = await alsWebp(vorschau, 640, 480);
+    if (gross.fehler || klein.fehler) {
+      fehler.hidden = false;
+      fehler.textContent = gross.fehler || klein.fehler;
+      return;
+    }
+    stufe.bilder["images/aktuelles/" + id + ".webp"] = gross.base64;
+    stufe.bilder["images/aktuelles/" + id + "-640.webp"] = klein.base64;
+    eintrag.bild = "images/aktuelles/" + id + ".webp";
+    eintrag.bildKlein = "images/aktuelles/" + id + "-640.webp";
+    eintrag.breite = 1200;
+    eintrag.hoehe = 900;
+    stufe.aktuelles = aktuellDaten;
+    speichereStufe();
+    document.getElementById("aktuell-dialog").close();
+    zeichneInhalte();
+    zeichneLeiste();
   });
 
   api("me").then(function (antwort) {
