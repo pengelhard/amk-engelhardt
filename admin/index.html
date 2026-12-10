@@ -21,19 +21,18 @@
       <form class="karte" id="login-form">
         <img class="login-logo" src="../assets/logo.png" width="401" height="120" alt="AMK Engelhardt – Absperrungen Mieten Kaufen">
         <h1>Admin-Schaltzentrale</h1>
-        <p class="lead">Produkte anlegen, freigeben und Aktuelles pflegen. Pages CMS bleibt der Notausgang.</p>
-        <label for="nutzer">Nutzer</label>
-        <select id="nutzer" name="userId">
-          <option value="michael">Michael Engelhardt</option>
-          <option value="peter">Peter Engelhard</option>
-          <option value="">Anderer Benutzername</option>
-        </select>
-        <div id="nutzer-frei" hidden>
-          <label for="nutzer-name">Benutzername</label>
-          <input id="nutzer-name" name="username" type="text" autocomplete="username" maxlength="80">
-        </div>
+        <p class="lead">Produkte anlegen, freigeben und Aktuelles pflegen.</p>
+        <label for="nutzer-name">Benutzername</label>
+        <input id="nutzer-name" name="username" type="text" autocomplete="username" list="nutzer-liste" maxlength="80" required>
+        <datalist id="nutzer-liste">
+          <option value="Michael Engelhardt"></option>
+          <option value="Peter Engelhard"></option>
+        </datalist>
         <label for="passwort">Passwort</label>
-        <input id="passwort" name="password" type="password" autocomplete="current-password" required>
+        <div class="passwort-zeile">
+          <input id="passwort" name="password" type="password" autocomplete="current-password" required>
+          <button type="button" class="text-btn" id="passwort-zeigen" aria-pressed="false">Passwort anzeigen</button>
+        </div>
         <p class="fehler" id="login-fehler" role="alert" hidden></p>
         <button class="btn btn-prim" type="submit">Anmelden</button>
       </form>
@@ -52,17 +51,19 @@
           <p class="wer" id="wer"></p>
           <button type="button" class="kopf-mehr" id="kopf-mehr" aria-expanded="false" aria-controls="kopf-links">Menü</button>
         </div>
+        <div class="tabs-rahmen">
         <div class="tabs" role="tablist" aria-label="Bereiche">
-          <button type="button" class="tab" id="tab-sortiment" role="tab" aria-selected="true" aria-controls="sortiment">Sortiment</button>
-          <button type="button" class="tab" id="tab-freigabe" role="tab" aria-selected="false" aria-controls="freigabe">Freigabe <span id="tab-freigabe-zahl">0</span></button>
-          <button type="button" class="tab" id="tab-kategorien" role="tab" aria-selected="false" aria-controls="kategorien">Kategorien</button>
-          <button type="button" class="tab" id="tab-papier" role="tab" aria-selected="false" aria-controls="papier">Papierkorb</button>
-          <button type="button" class="tab" id="tab-inhalte" role="tab" aria-selected="false" aria-controls="inhalte">Inhalte</button>
-          <button type="button" class="tab" id="tab-verlauf" role="tab" aria-selected="false" aria-controls="verlauf">Verlauf</button>
+          <button type="button" class="tab" id="tab-sortiment" role="tab" aria-selected="true" aria-controls="sortiment" tabindex="0">Sortiment</button>
+          <button type="button" class="tab" id="tab-freigabe" role="tab" aria-selected="false" aria-controls="freigabe" tabindex="-1">Freigabe <span id="tab-freigabe-zahl">0</span></button>
+          <button type="button" class="tab" id="tab-kategorien" role="tab" aria-selected="false" aria-controls="kategorien" tabindex="-1">Kategorien</button>
+          <button type="button" class="tab" id="tab-papier" role="tab" aria-selected="false" aria-controls="papier" tabindex="-1">Papierkorb</button>
+          <button type="button" class="tab" id="tab-inhalte" role="tab" aria-selected="false" aria-controls="inhalte" tabindex="-1">Inhalte</button>
+          <button type="button" class="tab" id="tab-verlauf" role="tab" aria-selected="false" aria-controls="verlauf" tabindex="-1">Verlauf</button>
+        </div>
         </div>
         <div class="kopf-links" id="kopf-links">
-          <a href="https://app.pagescms.org/github/pengelhard/amk-engelhardt/main">Pages CMS</a>
-          <a href="cms/">Notausgang</a>
+          <a href="https://app.pagescms.org/github/pengelhard/amk-engelhardt/main">Weiterer Editor</a>
+          <a href="cms/">Editor auf dieser Seite</a>
           <a id="website-admin" href="../?admin=1" target="_blank" rel="noopener noreferrer">Website im Admin-Modus öffnen</a>
           <a href="../">Website</a>
           <button type="button" class="text-btn" id="abmelden">Abmelden</button>
@@ -72,11 +73,11 @@
       <div id="sortiment" role="tabpanel" aria-labelledby="tab-sortiment">
         <div class="schnell">
           <label class="suche">
-            <span>Suche</span>
-            <input id="suche" type="search" placeholder="Name, Artikelnummer oder Adresse" autocomplete="off">
+            <span>Produkt suchen</span>
+            <input id="suche" type="search" placeholder="Produkt suchen" autocomplete="off">
           </label>
-          <button type="button" class="btn btn-prim" id="neu-produkt">+ Neues Produkt</button>
-          <button type="button" class="btn" id="zur-freigabe">Freigabe-Inbox (<span id="freigabe-zahl">0</span>)</button>
+          <button type="button" class="btn btn-prim" id="neu-produkt" aria-label="Neues Produkt">+ Neu</button>
+          <button type="button" class="btn" id="zur-freigabe">Zur Freigabe (<span id="freigabe-zahl">0</span>)</button>
         </div>
         <p class="hinweis-live" id="hinweis-live" role="status"></p>
         <details class="filter-rest" id="filter-rest">
@@ -97,10 +98,13 @@
             <div class="pills" role="group" aria-label="Status" id="pills"></div>
           </div>
         </details>
-        <p class="zahl" id="zahl" aria-live="polite"></p>
-        <div class="sammel" id="sammel">
+        <div class="listen-kopf">
+          <p class="zahl" id="zahl" aria-live="polite"></p>
+          <button type="button" class="text-btn" id="sammel-alle">Alle gefilterten auswählen</button>
+          <button type="button" class="text-btn" id="reihenfolge" aria-pressed="false">Reihenfolge ändern</button>
+        </div>
+        <div class="sammel" id="sammel" hidden>
           <p id="sammel-zahl">0 ausgewählt</p>
-          <button type="button" class="btn" id="sammel-alle">Alle gefilterten auswählen</button>
           <button type="button" class="text-btn" id="sammel-keine">Auswahl aufheben</button>
           <button type="button" class="btn" id="sammel-sichtbar" disabled>Sichtbar schalten</button>
           <button type="button" class="btn" id="sammel-aus" disabled>Ausblenden</button>
@@ -114,7 +118,7 @@
       </div>
 
       <div id="freigabe" role="tabpanel" aria-labelledby="tab-freigabe" hidden>
-        <p class="lead">Ausgeblendete Produkte, auch aus dem KK-Import. Freigeben, bearbeiten oder in den Papierkorb – alles im selben Entwurf.</p>
+        <p class="lead">Ausgeblendete Produkte. Freigeben, bearbeiten oder in den Papierkorb – alles im selben Entwurf.</p>
         <div id="freigabe-liste" class="liste"></div>
       </div>
       <div id="kategorien" role="tabpanel" aria-labelledby="tab-kategorien" hidden>
@@ -122,11 +126,11 @@
         <div id="kategorien-liste" class="liste"></div>
       </div>
       <div id="papier" role="tabpanel" aria-labelledby="tab-papier" hidden>
-        <p class="lead">Archivierte Produkte bleiben im Repo und lassen sich wiederherstellen. Verknüpfungen werden vor dem Archivieren geprüft.</p>
+        <p class="lead">Archivierte Produkte bleiben gespeichert und lassen sich wiederherstellen. Verknüpfungen werden vor dem Archivieren geprüft.</p>
         <div id="papier-liste" class="liste"></div>
       </div>
       <div id="inhalte" role="tabpanel" aria-labelledby="tab-inhalte" hidden>
-        <p class="lead">Aktuelles, Angebote und die Beschriftungen aus der Website. Pages CMS bleibt der Notausgang.</p>
+        <p class="lead">Aktuelles, Angebote und die Beschriftungen der Website.</p>
         <div id="inhalte-liste" class="liste"></div>
       </div>
       <div id="verlauf" role="tabpanel" aria-labelledby="tab-verlauf" hidden>
@@ -138,7 +142,7 @@
   <div class="entwurf" id="entwurf" hidden>
     <div class="entwurf-zeile">
       <p id="entwurf-text" aria-live="polite"></p>
-      <button type="button" class="text-btn" id="entwurf-liste">Änderungen</button>
+      <button type="button" class="text-btn" id="entwurf-liste" aria-expanded="false" aria-controls="entwurf-diff">Änderungen ansehen</button>
       <button type="button" class="text-btn" id="entwurf-weg">Alle verwerfen</button>
       <button type="button" class="btn btn-prim" id="veroeffentlichen">Jetzt veröffentlichen</button>
     </div>
@@ -148,25 +152,37 @@
   </div>
   <dialog id="editor" class="editor">
     <form id="editor-form">
+      <div class="editor-scroll">
       <div class="editor-kopf">
         <h2 id="editor-titel">Produkt</h2>
         <button type="button" class="btn" id="editor-zu">Schließen</button>
       </div>
       <div class="editor-layout">
         <div class="editor-felder">
+          <fieldset>
+          <legend>Grunddaten</legend>
           <label>Name <input id="ed-name" required maxlength="160"></label>
           <label>Artikelnummer <input id="ed-nummer" maxlength="40"></label>
-          <label>Seitenadresse <input id="ed-slug" maxlength="80" pattern="[a-z0-9]+(-[a-z0-9]+)*" autocomplete="off"></label>
+          <label>Seitenadresse <input id="ed-slug" maxlength="80" pattern="[a-z0-9]+(-[a-z0-9]+)*" autocomplete="off" aria-describedby="slug-fehler slug-hinweis"></label>
+          <p class="fehler" id="slug-fehler" hidden></p>
+          <p class="lead" id="slug-hinweis" hidden>Die Seitenadresse bestehender Produkte bleibt unverändert.</p>
           <label>Kurztext <textarea id="ed-kurz" rows="2" maxlength="400"></textarea></label>
           <label>Maßzeile auf der Karte <input id="ed-mass" maxlength="120"></label>
           <label>Beschreibung <textarea id="ed-text" rows="5" maxlength="8000"></textarea></label>
+          </fieldset>
+          <fieldset>
+          <legend>Einordnung und Status</legend>
           <label>Hauptkategorie <select id="ed-kat"></select></label>
           <label>Unterkategorie <select id="ed-unter"></select></label>
           <label>Status <select id="ed-status"></select></label>
-          <div class="schalter">
+          <div class="schalter welt-gruppe" role="group" aria-labelledby="ed-welt-label">
+            <span id="ed-welt-label">Verfügbar für</span>
             <button type="button" class="schalt" id="ed-mieten" aria-pressed="false">Mieten</button>
             <button type="button" class="schalt ist-kauf" id="ed-kaufen" aria-pressed="false">Kaufen</button>
           </div>
+          </fieldset>
+          <fieldset>
+          <legend>Technik</legend>
           <label>Technische Daten, eine Zeile „Name: Wert“ <textarea id="ed-technik" rows="4"></textarea></label>
           <label>Zubehör suchen <input id="ed-zubehoer-suche" type="search" placeholder="Name oder Nummer" autocomplete="off"></label>
           <div id="ed-zubehoer" class="zubehoer"></div>
@@ -185,8 +201,19 @@
             </label>
             <label class="check"><input id="ed-einzel" type="checkbox"> Einzelstück</label>
           </div>
-          <label>Foto <input id="foto" type="file" accept="image/jpeg,image/png,image/webp"></label>
+          </fieldset>
+          <fieldset>
+          <legend>Foto</legend>
+          <div class="datei">
+            <p>Foto <span class="pflicht" id="foto-pflicht" hidden>erforderlich</span></p>
+            <label class="datei-wahl">
+              <input id="foto" class="datei-input" type="file" accept="image/jpeg,image/png,image/webp">
+              <span class="btn">Foto auswählen</span>
+            </label>
+            <p class="lead" id="foto-name">Keine Datei ausgewählt</p>
+          </div>
           <div id="zuschnitt" hidden>
+            <p class="lead">Ausschnitt 4:3 (WebP)</p>
             <canvas id="crop" width="400" height="300"></canvas>
             <label>Zoom <input id="crop-zoom" type="range" min="1" max="3" step="0.01" value="1"></label>
             <label>Links–rechts <input id="crop-x" type="range" min="0" max="1000" value="500"></label>
@@ -194,6 +221,7 @@
             <button type="button" class="btn" id="crop-uebernehmen">Zuschnitt übernehmen</button>
           </div>
           <p class="lead" id="foto-stand"></p>
+          </fieldset>
         </div>
         <div>
           <p class="lead">So wirkt die Karte</p>
@@ -201,19 +229,47 @@
         </div>
       </div>
       <p class="fehler" id="editor-fehler" role="alert" hidden></p>
-      <button type="submit" class="btn btn-prim">In den Entwurf</button>
+      </div>
+      <div class="editor-fuss">
+        <button type="submit" class="btn btn-prim">In den Entwurf</button>
+        <button type="button" class="btn" id="editor-abbrechen">Abbrechen</button>
+      </div>
     </form>
   </dialog>
   <dialog id="aktuell-dialog" class="editor">
-    <h2>Foto für Aktuelles</h2>
-    <canvas id="aktuell-crop" width="400" height="300"></canvas>
-    <label>Zoom <input id="aktuell-zoom" type="range" min="1" max="3" step="0.01" value="1"></label>
-    <label>Links–rechts <input id="aktuell-x" type="range" min="0" max="1000" value="500"></label>
-    <label>Oben–unten <input id="aktuell-y" type="range" min="0" max="1000" value="500"></label>
-    <p class="fehler" id="aktuell-fehler" role="alert" hidden></p>
-    <button type="button" class="btn btn-prim" id="aktuell-uebernehmen">Zuschnitt übernehmen</button>
-    <button type="button" class="btn" id="aktuell-zu">Schließen</button>
+    <form>
+      <div class="editor-scroll">
+        <div class="editor-kopf">
+          <h2>Foto für Aktuelles</h2>
+          <button type="button" class="btn" id="aktuell-zu">Schließen</button>
+        </div>
+        <p class="lead">Ausschnitt 4:3 (WebP)</p>
+        <canvas id="aktuell-crop" width="400" height="300"></canvas>
+        <label>Zoom <input id="aktuell-zoom" type="range" min="1" max="3" step="0.01" value="1"></label>
+        <label>Links–rechts <input id="aktuell-x" type="range" min="0" max="1000" value="500"></label>
+        <label>Oben–unten <input id="aktuell-y" type="range" min="0" max="1000" value="500"></label>
+        <p class="fehler" id="aktuell-fehler" role="alert" hidden></p>
+      </div>
+      <div class="editor-fuss">
+        <button type="button" class="btn btn-prim" id="aktuell-uebernehmen">Zuschnitt übernehmen</button>
+        <button type="button" class="btn" id="aktuell-abbrechen">Abbrechen</button>
+      </div>
+    </form>
   </dialog>
+  <dialog id="dialog" class="dialog">
+    <form>
+      <h2 id="dialog-titel"></h2>
+      <p id="dialog-text"></p>
+      <ul id="dialog-liste"></ul>
+      <div id="dialog-extra"></div>
+      <p class="fehler" id="dialog-fehler" role="alert" hidden></p>
+      <div class="dialog-aktionen">
+        <button type="button" class="btn" id="dialog-abbruch">Abbrechen</button>
+        <button type="button" class="btn btn-prim" id="dialog-ok">Bestätigen</button>
+      </div>
+    </form>
+  </dialog>
+  <p id="toast" class="toast" role="status" hidden></p>
   <script type="module" src="admin.js"></script>
 </body>
 </html>

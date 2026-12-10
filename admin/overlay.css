@@ -1,4 +1,14 @@
-html.amk-admin-an { scroll-padding-top: 4.5rem; }
+html.amk-admin-an { scroll-padding-top: calc(var(--amk-admin-h, 3rem) + var(--h-header, 72px)); }
+
+html.amk-admin-an body { padding-top: var(--amk-admin-h, 3rem); }
+
+.site-header { top: var(--amk-admin-h, 0px); }
+
+html.amk-admin-an .top { top: var(--amk-admin-h, 0px); }
+
+html.amk-admin-an .kat-leiste { top: calc(var(--amk-admin-h, 0px) + var(--h-header, 72px) + 1px); }
+
+html.amk-admin-offen { overflow: hidden; }
 
 .amk-admin-leiste {
   position: fixed;
@@ -11,121 +21,304 @@ html.amk-admin-an { scroll-padding-top: 4.5rem; }
   gap: 0.5rem;
   align-items: center;
   padding: calc(0.4rem + env(safe-area-inset-top)) 0.75rem 0.4rem;
-  background: var(--footer-bg);
-  color: var(--footer-fg);
-  font: 0.95rem/1.3 var(--font-sans, system-ui, sans-serif);
+  background: var(--footer-bg, #2e3236);
+  color: var(--footer-fg, #fff);
+  font: inherit;
 }
 
 .amk-admin-leiste p { margin: 0; flex: 1 1 12rem; }
 
 .amk-admin-leiste a,
 .amk-admin-leiste button {
-  min-height: var(--tap);
+  font: inherit;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--tap, 44px);
   border-radius: 999px;
   border: 1px solid transparent;
   padding: 0 0.9rem;
-  background: var(--c-white);
-  color: var(--c-ink);
+  background: var(--c-white, #fff);
+  color: var(--c-ink, #1a1a18);
   text-decoration: none;
   cursor: pointer;
 }
 
-.amk-admin-leiste .amk-admin-prim { background: var(--mode-1-bg); color: var(--mode-1-fg); }
+.amk-admin-leiste .amk-admin-prim { background: var(--mode-1-bg, #f5b400); color: var(--mode-1-fg, #1a1a18); }
 
-.amk-admin-leiste .amk-admin-ruhig { background: transparent; color: var(--footer-fg); border-color: var(--footer-fg); }
+.amk-admin-leiste .amk-admin-ruhig { background: transparent; color: var(--footer-fg, #fff); border-color: var(--footer-fg, #fff); }
 
-.amk-admin-fehler { flex-basis: 100%; margin: 0; }
+.amk-admin-leiste :focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+.amk-admin-punkt {
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  background: #76b729;
+  flex: none;
+}
+
+.amk-admin-kurz { font-weight: 700; white-space: nowrap; }
+
+.amk-admin-menu {
+  position: absolute;
+  right: 0.5rem;
+  top: calc(100% + 0.25rem);
+  display: grid;
+  min-width: 14rem;
+  padding: 0.35rem;
+  background: var(--footer-bg, #2e3236);
+  border-radius: 12px;
+  z-index: 71;
+}
+
+.amk-admin-menu a,
+.amk-admin-menu button { width: 100%; justify-content: flex-start; min-height: 44px; }
+
+.amk-admin-fehler {
+  flex-basis: 100%;
+  margin: 0;
+  padding: 0.45rem 0.7rem;
+  border-radius: 8px;
+  background: #fff1f1;
+  border: 1px solid #e5a5a5;
+  color: #8e1b1b;
+  font-weight: 600;
+}
+
+.amk-admin-toast {
+  position: fixed;
+  z-index: 80;
+  left: 50%;
+  bottom: calc(var(--h-tabbar, 49px) + var(--amk-admin-h, 3rem) + 0.5rem);
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 0.7rem 1rem;
+  border-radius: 8px;
+  background: #1a1a18;
+  color: #fff;
+  font-weight: 600;
+}
 
 .pkarte,
 article.tile,
-.kat-kachel,
 .katalog-abschnitt,
 .produkt-panel-kopf,
 .produkt-kopf { position: relative; }
 
 .amk-admin-edit {
-  position: absolute;
+  position: static;
   z-index: 4;
-  top: 0.35rem;
-  right: 0.35rem;
-  min-width: var(--tap);
-  min-height: var(--tap);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  margin: 0.35rem 0.5rem 0.5rem;
   padding: 0 0.7rem;
-  border: 0;
+  border: 1px solid #8a8578;
   border-radius: 999px;
-  background: var(--footer-bg);
-  color: var(--footer-fg);
+  background: #fff;
+  color: #1a1a18;
   font: inherit;
   cursor: pointer;
 }
 
-.amk-admin-edit--inline {
-  position: static;
-  display: inline-flex;
+.amk-admin-edit--inline { margin: 0.35rem 0 0.75rem; }
+
+.amk-admin-titelzeile {
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  margin: 0.35rem 0 0.75rem;
+  justify-content: space-between;
+  gap: 0.5rem;
 }
 
-.amk-admin-geaendert { outline: 3px solid var(--mode-1-bg); outline-offset: 2px; }
+.amk-admin-titelzeile .amk-admin-edit { margin: 0; }
+
+.amk-admin-geaendert { outline: 3px solid var(--mode-1-bg, #f5b400); outline-offset: 2px; }
 
 .amk-admin-hinweis {
   display: inline-block;
-  margin: 0.25rem 0;
+  margin: 0.25rem 0.5rem;
   padding: 0.15rem 0.5rem;
   border-radius: 999px;
-  background: var(--mode-1-bg);
-  color: var(--mode-1-fg);
+  background: var(--mode-1-bg, #f5b400);
+  color: var(--mode-1-fg, #1a1a18);
   font-size: 0.85rem;
 }
 
-.amk-admin-schleier {
-  position: fixed;
-  inset: 0;
-  z-index: 75;
-  background: color-mix(in srgb, var(--c-anthracite) 45%, transparent);
-}
-
-.amk-admin-drawer {
+dialog.amk-admin-drawer {
   position: fixed;
   z-index: 76;
   top: 0;
   right: 0;
   bottom: 0;
+  left: auto;
   width: min(24rem, 100%);
+  max-width: none;
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  background: var(--c-white, #fff);
+  color: var(--c-ink, #1a1a18);
+  box-shadow: -8px 0 24px color-mix(in srgb, var(--c-anthracite, #2e3236) 25%, transparent);
+}
+
+dialog.amk-admin-drawer::backdrop { background: rgba(26, 26, 24, .55); }
+
+.amk-admin-innen {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.amk-admin-scroll {
   overflow: auto;
-  padding: calc(1rem + env(safe-area-inset-top)) 1rem calc(1rem + env(safe-area-inset-bottom));
-  background: var(--c-white);
-  color: var(--c-ink);
-  box-shadow: -8px 0 24px color-mix(in srgb, var(--c-anthracite) 25%, transparent);
+  padding: calc(1rem + env(safe-area-inset-top)) 1rem 1rem;
 }
 
 .amk-admin-drawer h2 { margin: 0 0 0.75rem; font-size: 1.25rem; }
 
-.amk-admin-drawer label { display: grid; gap: 0.25rem; margin: 0 0 0.75rem; }
+.amk-admin-drawer label { display: grid; gap: 0.25rem; margin: 0 0 0.75rem; font-weight: 600; }
 
 .amk-admin-drawer input,
 .amk-admin-drawer select,
 .amk-admin-drawer textarea {
-  min-height: var(--tap);
+  min-height: 44px;
   width: 100%;
   font: inherit;
+  font-weight: 400;
+  border: 1px solid #8a8578;
+  border-radius: 8px;
+  padding: 0 0.6rem;
 }
 
 .amk-admin-drawer .amk-admin-schalter { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem; }
 
-.amk-admin-drawer .amk-admin-schalter button[aria-pressed="true"] { background: var(--mode-1-bg); }
+.amk-admin-drawer .amk-admin-schalter button {
+  font: inherit;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 0.9rem;
+  border-radius: 999px;
+  border: 1px solid #8a8578;
+  background: #fff;
+  color: #1a1a18;
+  cursor: pointer;
+}
 
-.amk-admin-drawer .amk-admin-aktionen { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.amk-admin-drawer .amk-admin-schalter button[aria-pressed="true"] {
+  background: var(--mode-1-bg, #f5b400);
+  border-color: transparent;
+}
 
-.amk-admin-drawer a { color: var(--mode-2-accent, var(--c-anthracite)); }
+.amk-admin-aktionen {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem calc(0.75rem + env(safe-area-inset-bottom));
+  background: #fff;
+  border-top: 1px solid #8a8578;
+}
+
+.amk-admin-drawer .amk-admin-prim,
+.amk-admin-aktionen button {
+  font: inherit;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 1rem;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.amk-admin-drawer .amk-admin-prim {
+  background: var(--action-primary-bg, #76b729);
+  color: var(--c-ink, #1a1a18);
+  border: 0;
+}
+
+.amk-admin-aktionen button:not(.amk-admin-prim) {
+  background: transparent;
+  color: var(--c-ink, #1a1a18);
+  border: 1px solid #8a8578;
+}
+
+.amk-admin-drawer a,
+.amk-admin-voll {
+  color: var(--c-ink, #1a1a18);
+  text-decoration: underline;
+}
+
+dialog.amk-admin-dialog {
+  width: min(32rem, calc(100vw - 1.5rem));
+  border: 0;
+  border-radius: 16px;
+  padding: 1rem;
+  color: #1a1a18;
+}
+
+dialog.amk-admin-dialog::backdrop { background: rgba(26, 26, 24, .55); }
+
+.amk-admin-dialog h2 { margin: 0 0 0.5rem; }
+
+.amk-admin-dialog ul { margin: 0.5rem 0; padding-left: 1.1rem; max-height: 40vh; overflow: auto; }
+
+.amk-admin-dialog-aktionen { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: flex-end; }
+
+.amk-admin-dialog button {
+  font: inherit;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 1rem;
+  border-radius: 999px;
+  cursor: pointer;
+}
 
 @media (max-width: 720px) {
-  .amk-admin-leiste {
-    top: auto;
-    bottom: 0;
-    padding-top: 0.4rem;
-    padding-bottom: calc(0.4rem + env(safe-area-inset-bottom));
+  html.amk-admin-an body {
+    padding-top: 0;
+    padding-bottom: calc(var(--h-tabbar, 49px) + var(--amk-admin-h, 48px) + 12px);
   }
 
-  html.amk-admin-an { padding-bottom: 5.5rem; }
+  html.amk-admin-an .site-header,
+  html.amk-admin-an .top,
+  .site-header { top: 0; }
+
+  .amk-admin-leiste {
+    top: auto;
+    bottom: var(--h-tabbar, 49px);
+    flex-wrap: nowrap;
+    padding-top: 0.35rem;
+    padding-bottom: 0.35rem;
+  }
+
+  .amk-admin-leiste .amk-admin-lang,
+  .amk-admin-leiste .amk-admin-desktop { display: none; }
+
+  dialog.amk-admin-drawer {
+    top: auto;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: auto;
+    max-height: 90dvh;
+    border-radius: 16px 16px 0 0;
+  }
+}
+
+@media (min-width: 721px) {
+  .amk-admin-mehr,
+  .amk-admin-kurz { display: none; }
 }

@@ -274,7 +274,7 @@ test("Bezogene Verweise und die Schaltzentrale bleiben noindex", async () => {
   assert.match(seite, /noindex,\s*nofollow/);
   assert.match(seite, /id="filter-rest"/);
   assert.match(seite, /Neues Produkt/);
-  assert.match(seite, /Freigabe-Inbox/);
+  assert.match(seite, /Zur Freigabe/);
   assert.match(seite, /Papierkorb/);
   assert.match(seite, /id="inhalte"/);
   assert.match(seite, /app\.pagescms\.org\/github\/pengelhard\/amk-engelhardt\/main/);
