@@ -248,6 +248,13 @@ export function baue(start = root) {
       if (slugs.has(slug)) continue;
     }
     const html = lies(path.join(start, rel));
+    if (rel === "admin/index.html") {
+      if (!/noindex\s*,\s*nofollow/i.test(html)) {
+        throw new Error("admin/index.html: noindex, nofollow fehlt");
+      }
+      schreib(path.join(dist, rel), html);
+      continue;
+    }
     schreib(path.join(dist, rel), tausche(html, rel, site, cssHref));
   }
   for (const rel of walkHtml(dist, "produkt")) {
@@ -261,7 +268,7 @@ export function baue(start = root) {
   schreib(path.join(dist, ".nojekyll"), "");
   if (site.indexieren === true) {
     const pfade = walkHtml(dist)
-      .filter((rel) => !isRedirect(lies(path.join(dist, rel))))
+      .filter((rel) => !rel.startsWith("admin/") && !isRedirect(lies(path.join(dist, rel))))
       .map((rel) => (rel === "index.html" ? "" : rel.replace(/index\.html$/, "")));
     schreib(path.join(dist, "sitemap.xml"), sitemapXml(site.basisUrl, pfade));
   }

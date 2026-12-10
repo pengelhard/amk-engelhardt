@@ -21,6 +21,12 @@ function runTests() {
     .filter((name) => name.endsWith(".test.mjs"))
     .sort()
     .map((name) => path.join(here, name));
+  const testDir = path.join(root, "test");
+  if (fs.existsSync(testDir)) {
+    for (const name of fs.readdirSync(testDir).filter((eintrag) => eintrag.endsWith(".test.mjs")).sort()) {
+      files.push(path.join(testDir, name));
+    }
+  }
   const result = spawnSync(process.execPath, ["--test", ...files], {
     cwd: root,
     stdio: "inherit",

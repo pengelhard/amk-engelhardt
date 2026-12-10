@@ -1,0 +1,10 @@
+/admin
+  X-Robots-Tag: noindex, nofollow
+
+/admin/*
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store
+
+/api/admin/*
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store

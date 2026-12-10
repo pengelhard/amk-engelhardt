@@ -1,6 +1,6 @@
 # Redaktion
 
-Die Anmeldung liegt unter `/admin/` und öffnet [Pages CMS](https://app.pagescms.org/github/pengelhard/amk-engelhardt/main) für den Branch `main`. In der Seitenleiste stehen **Produkte** und **Aktuelles**. Speichern macht einen Commit. Die Action `.github/workflows/site.yml` prüft den Stand und veröffentlicht die Testseite. Ein zweiter Build direkt aus dem Branch ist nicht vorgesehen.
+Die Schaltzentrale liegt unter `/admin/`. Dort schaltet man Produkte sichtbar, auf Mieten oder Kaufen, und veröffentlicht alle Änderungen in einem Commit. [Pages CMS](https://app.pagescms.org/github/pengelhard/amk-engelhardt/main) bleibt der Notausgang für den Branch `main`, auch unter `/admin/cms/`. In der Seitenleiste stehen **Produkte** und **Aktuelles**. Speichern macht einen Commit. Die Action `.github/workflows/site.yml` prüft den Stand und veröffentlicht die Testseite. Ein zweiter Build direkt aus dem Branch ist nicht vorgesehen. Die Einrichtung der Schaltzentrale steht in `docs/admin-setup.md`.
 
 Keine Einkaufspreise und keine Fahrgestellnummer. Beides hat kein Feld. Das Repository ist öffentlich.
 
