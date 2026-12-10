@@ -36,7 +36,9 @@ test("das Panel bleibt ein Dialog und lässt Links ohne Skript in Ruhe", () => {
   assert.match(quelle, /pushState/);
   assert.match(quelle, /replaceState/);
   assert.match(quelle, /Escape/);
-  assert.match(quelle, /data-panel-voll/);
+  assert.doesNotMatch(quelle, /data-panel-voll/);
+  assert.match(quelle, /data-panel-text/);
+  assert.doesNotMatch(quelle, /data-wa|data-tel/);
   assert.match(quelle, /prefers-reduced-motion/);
   assert.match(stil, /translateX\(100%\)/);
   assert.match(stil, /max-height:\s*88dvh/);

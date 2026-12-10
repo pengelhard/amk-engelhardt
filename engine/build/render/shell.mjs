@@ -55,7 +55,7 @@ export function shellHtml({ prefix = "", site, aktiv = "", cssHref = "" }) {
   const wa = site.whatsappUrl
     ? `<a class="kopf-wa" href="${esc(site.whatsappUrl)}" target="_blank" rel="noopener noreferrer">${ICON_WA}<span>${esc(texte.whatsapp)}</span></a>`
     : "";
-  const fussLinks = [
+  const seitenLinks = [
     modul.mieten !== false ? link(prefix, "mieten/", texte.mieten, "mieten", aktiv) : "",
     modul.kaufen !== false ? link(prefix, "kaufen/", texte.kaufen, "kaufen", aktiv) : "",
     modul.aktuelles !== false ? link(prefix, "aktuelles/", texte.aktuellesKurz || texte.aktuelles, "aktuelles", aktiv) : "",
@@ -63,9 +63,11 @@ export function shellHtml({ prefix = "", site, aktiv = "", cssHref = "" }) {
     korb ? link(prefix, "anfrage/", texte.anfrage, "anfrage", aktiv) : "",
     link(prefix, "service/", texte.leistungen, "service", aktiv),
     link(prefix, "ueber-uns/", texte.ueber, "ueber", aktiv),
+  ].filter(Boolean).join("\n");
+  const rechtLinks = [
     link(prefix, "impressum/", texte.impressum, "impressum", aktiv),
     link(prefix, "datenschutz/", texte.datenschutz, "datenschutz", aktiv),
-  ].filter(Boolean).join("\n");
+  ].join("\n");
   const kopf = `<div class="top">
     <header class="site-header">
       <div class="wrap header-bar">
@@ -90,18 +92,23 @@ export function shellHtml({ prefix = "", site, aktiv = "", cssHref = "" }) {
   const fuss = `<footer class="site-footer">
     <div class="wrap">
       <div class="footer-firma">
-        <h2>${esc(texte.firma)}</h2>
         <p class="footer-name">${esc(site.name || "")}</p>
         <p>${esc(anschrift.strasse || "")}<br>${esc(anschrift.plz || "")} ${esc(anschrift.ort || "")}</p>
         <p>${esc(site.oeffnungszeit || "")}</p>
-        <p>${telefon.tel ? `<a href="${esc(`tel:${telefon.tel}`)}">${esc(telefon.anzeige || "")}</a><br>` : ""}${site.email ? `<a href="${esc(`mailto:${site.email}`)}">${esc(site.email)}</a>` : ""}</p>
+        <p class="footer-kontakt">${telefon.tel ? `<a href="${esc(`tel:${telefon.tel}`)}">${esc(telefon.anzeige || "")}</a><br>` : ""}${site.email ? `<a href="${esc(`mailto:${site.email}`)}">${esc(site.email)}</a>` : ""}</p>
       </div>
-      <div class="footer-nav">
+      <nav class="footer-seiten" aria-label="${esc(texte.angebot || "Angebot")}">
         <h2>${esc(texte.angebot)}</h2>
         <ul class="footer-links">
-          ${fussLinks}
+          ${seitenLinks}
         </ul>
-      </div>
+      </nav>
+      <nav class="footer-recht" aria-label="${esc(texte.recht || "Recht")}">
+        <h2>${esc(texte.recht || "Recht")}</h2>
+        <ul class="footer-recht-links">
+          ${rechtLinks}
+        </ul>
+      </nav>
     </div>
   </footer>
   <nav class="tabbar" aria-label="Schnellnavigation">
@@ -123,7 +130,7 @@ export function shellHtml({ prefix = "", site, aktiv = "", cssHref = "" }) {
       </ul></nav>
       <div class="menu-actions">
         ${telefon.tel ? `<a class="btn btn-line" href="${esc(`tel:${telefon.tel}`)}">${esc(texte.anrufen)}</a>` : ""}
-        ${korb ? `<a class="btn" href="${esc(prefix)}anfrage/">${esc(texte.anfrageStart)}</a>` : ""}
+        ${korb ? `<a class="btn menu-korb" href="${esc(prefix)}anfrage/">${esc(texte.anfrageStart)}<span class="inquiry-count menu-korb-zahl" data-wunsch-count data-empty="true">0</span></a>` : ""}
       </div>
     </div>
   </div>`;

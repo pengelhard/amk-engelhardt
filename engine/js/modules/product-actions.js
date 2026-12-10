@@ -1,4 +1,5 @@
 import { artenVon, standardZeilen, startMengen } from "./aktion-kern.mjs";
+import { meterText } from "./laufmeter.mjs";
 
 (function () {
   function site() { return window.SITE || {}; }
@@ -66,7 +67,14 @@ import { artenVon, standardZeilen, startMengen } from "./aktion-kern.mjs";
     }
 
     var schalter = "";
-    if (beides && voll && !demnaechst) {
+    var mitSchalter = option.schalter !== false;
+    var mitKontakte = option.kontakte !== false;
+    if (option.badge === false) {
+      schalter = "";
+    } else if (!mitSchalter && voll) {
+      var nurFest = welt === "miete" ? texte("mieten") : texte("kaufen");
+      schalter = '<p class="badge" data-kontext>' + esc(nurFest) + "</p>";
+    } else if (beides && voll && !demnaechst) {
       schalter = '<div class="segment" role="group" aria-label="' + esc((texte("mieten") || "") + " " + (texte("kaufen") || "")) + '">'
         + modi.map(function (modus) {
           var name = modus === "miete" ? texte("mieten") : texte("kaufen");
@@ -101,7 +109,7 @@ import { artenVon, standardZeilen, startMengen } from "./aktion-kern.mjs";
       }
     }
 
-    var kontakte = voll
+    var kontakte = voll && mitKontakte
       ? '<div class="aktion-kontakte"><a class="btn btn-line" data-wa href="' + esc(whatsapp(produkt.name)) + '">' + esc(texte("whatsapp")) + '</a><a class="btn btn-line" data-tel href="' + esc(telefon()) + '">' + esc(texte("anrufen")) + "</a></div>"
       : "";
     var knopf = '<button type="button" class="btn" data-legen>' + esc(demnaechst ? (texte("anfragen") || label) : label) + "</button>";
@@ -110,6 +118,7 @@ import { artenVon, standardZeilen, startMengen } from "./aktion-kern.mjs";
     host.innerHTML = '<div class="aktion' + (option.panel ? " aktion--panel" : "") + '">'
       + schalter
       + haupt
+      + '<p class="aktion-meter" data-meter hidden></p>'
       + '<p class="aktion-auswahl" data-auswahl hidden></p>'
       + '<p class="aktion-status" data-aktion-status role="status" hidden></p>'
       + (option.panel ? "" : knopf)
@@ -147,12 +156,24 @@ import { artenVon, standardZeilen, startMengen } from "./aktion-kern.mjs";
       return (texte("ihreAuswahl") || "") + (texte("ihreAuswahl") ? ": " : "") + teile.join(", ");
     }
 
+    function malenMeter() {
+      var ziel = host.querySelector("[data-meter]");
+      if (!ziel) return;
+      var text = meterText(produkt, aktuelleMengen(), {
+        einfach: texte("meterEinfach"),
+        felder: texte("felder"),
+      });
+      ziel.hidden = !text;
+      ziel.textContent = text;
+    }
+
     function malenAuswahl() {
       var ziel = host.querySelector("[data-auswahl]");
       if (!ziel) return;
       var text = auswahlText();
       ziel.hidden = !text;
       ziel.textContent = text;
+      malenMeter();
     }
 
     host.querySelectorAll(".stepper").forEach(function (kasten) {

@@ -1,4 +1,4 @@
-import { aktionOeffnen, aktionPop, naechsterSlug, produktPfad, slugAusPfad } from "./panel-state.mjs";
+import { aktionOeffnen, aktionPop, naechsterSlug, slugAusPfad } from "./panel-state.mjs";
 
 (function () {
   function site() { return window.SITE || {}; }
@@ -16,11 +16,6 @@ import { aktionOeffnen, aktionPop, naechsterSlug, produktPfad, slugAusPfad } fro
   }
   var seitenwurzel = wurzelJetzt();
   function wurzel() { return seitenwurzel; }
-  function hatMass(text) {
-    var wert = String(text || "").trim();
-    if (!wert || /^\d+(?:[.,]\d+)?\s*kg$/i.test(wert)) return false;
-    return /\d\s*[×x]\s*\d/.test(wert) || /\d+(?:[.,]\d+)?\s*(?:mm|cm|m)\b/i.test(wert);
-  }
   function prefixPfad() {
     var pfad = wurzel().pathname;
     return pfad.endsWith("/") ? pfad : pfad + "/";
@@ -72,6 +67,22 @@ import { aktionOeffnen, aktionPop, naechsterSlug, produktPfad, slugAusPfad } fro
     return slugs;
   }
 
+  function fett(text) {
+    return text.replace(/\*\*([^*\n]+)\*\*/g, "<strong>$1</strong>");
+  }
+
+  function beschreibung(text) {
+    return String(text || "").split(/\n\n+/).filter(Boolean).map(function (teil) {
+      var zeilen = teil.split("\n").map(function (zeile) { return zeile.trim(); }).filter(Boolean);
+      if (zeilen.length && zeilen.every(function (zeile) { return /^[-*] /.test(zeile); })) {
+        return "<ul>" + zeilen.map(function (zeile) {
+          return "<li>" + fett(esc(zeile.replace(/^[-*] /, ""))) + "</li>";
+        }).join("") + "</ul>";
+      }
+      return "<p>" + fett(esc(teil.trim())) + "</p>";
+    }).join("");
+  }
+
   function fuellen(produkt) {
     var box = geruest();
     var scroll = box.querySelector("[data-scroll]");
@@ -84,19 +95,37 @@ import { aktionOeffnen, aktionPop, naechsterSlug, produktPfad, slugAusPfad } fro
     }).join("");
     var titel = box.querySelector("#panel-titel");
     if (titel) titel.textContent = produkt.name || "";
-    var fakten = "";
-    if (produkt.kurz && hatMass(produkt.kurz)) {
-      fakten = '<div><dt>' + esc(texte("masse") || "") + "</dt><dd>" + esc(produkt.kurz) + "</dd></div>";
-    } else if (produkt.kurz) {
-      fakten = "<div><dd>" + esc(produkt.kurz) + "</dd></div>";
-    }
+    var welt = document.documentElement.getAttribute("data-welt") === "miete" ? "miete" : "kauf";
+    var kontext = welt === "miete" ? texte("mieten") : texte("kaufen");
+    var nummer = produkt.nr
+      ? '<p class="produkt-panel-nr">' + esc((texte("artikelNr") || "Art. {nr}").replace("{nr}", produkt.nr)) + "</p>"
+      : "";
+    var mass = produkt.kurz ? '<p class="produkt-panel-mass">' + esc(produkt.kurz) + "</p>" : "";
+    var lead = produkt.lead ? '<p class="produkt-panel-lead">' + esc(produkt.lead) + "</p>" : "";
+    var specs = (produkt.specs || []).map(function (zeile) {
+      return "<div><dt>" + esc(zeile[0] || "") + "</dt><dd>" + esc(zeile[1] || "") + "</dd></div>";
+    }).join("");
+    var text = produkt.text ? '<div class="produkt-panel-text" data-panel-text>' + beschreibung(produkt.text) + "</div>" : "";
     scroll.innerHTML = '<div class="produkt-panel-galerie">' + galerie + "</div>"
-      + (fakten ? '<dl class="produkt-panel-daten">' + fakten + "</dl>" : "")
-      + '<p>' + esc(texte("preis")) + "</p>"
-      + '<a class="produkt-panel-seite" data-panel-voll href="' + esc(new URL(produktPfad(produkt.slug, prefixPfad()), location.origin).href) + '">' + esc(texte("volleSeite")) + "</a>";
+      + '<p class="badge produkt-panel-kontext" data-kontext>' + esc(kontext) + "</p>"
+      + nummer
+      + mass
+      + lead
+      + text
+      + (specs ? '<h3 class="produkt-panel-technik">' + esc(texte("technik") || "Technische Daten") + '</h3><dl class="produkt-panel-daten">' + specs + "</dl>" : "")
+      + '<p class="produkt-panel-preis">' + esc(texte("preis")) + "</p>";
     fuss.innerHTML = "";
-    var welt = document.documentElement.getAttribute("data-welt") || "";
-    if (window.AKTION) window.AKTION.zeichne(fuss, produkt, { kompakt: false, panel: true, welt: welt, schliessen: function () { schliessen(false); } });
+    if (window.AKTION) {
+      window.AKTION.zeichne(fuss, produkt, {
+        kompakt: false,
+        panel: true,
+        welt: welt,
+        schalter: false,
+        kontakte: false,
+        badge: false,
+        schliessen: function () { schliessen(false); }
+      });
+    }
   }
 
   function oeffne(slug, ausloeser) {
