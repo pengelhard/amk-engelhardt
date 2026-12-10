@@ -27,6 +27,7 @@
   }
 
   var welt = weltVon(wurzel.getAttribute("data-welt"));
+  if (!welt) return;
   var ebene = wurzel.getAttribute("data-ebene") || "welt";
   var gruppe = gruppeVon(wurzel.getAttribute("data-gruppe"));
   if (!gruppe && ebene === "welt") gruppe = (tax.gruppen || [])[0] || null;
