@@ -15,7 +15,7 @@ import { meterText } from "./laufmeter.mjs";
     if (!produkt || produkt.kaufen !== false) next.push("kauf");
     return next;
   }
-  function wurzel() {
+  function wurzelJetzt() {
     var knoten = document.querySelector("[data-root]");
     if (knoten) return new URL(knoten.getAttribute("data-root") || "./", location.href);
     var pfad = location.pathname || "/";
@@ -23,6 +23,8 @@ import { meterText } from "./laufmeter.mjs";
     if (at >= 0) return new URL(pfad.slice(0, at + 1), location.origin);
     return new URL("./", location.href);
   }
+  var seitenwurzel = wurzelJetzt();
+  function wurzel() { return seitenwurzel; }
   function telefon() {
     var nummer = site().telefon && site().telefon.tel;
     return nummer ? "tel:" + nummer : "";
@@ -103,22 +105,23 @@ import { meterText } from "./laufmeter.mjs";
         startMenge = mengen[gewaehlt.id] || 1;
         varianteHtml = '<p class="aktion-hinweis">' + esc(gewaehlt.name) + "</p>" + stepper(gewaehlt.id, startMenge, 1, gewaehlt.name);
       } else {
-        varianteHtml = stepper("menge", 1, 1, texte("menge") || produkt.name || "");
+        varianteHtml = '<p class="aktion-hinweis"></p>' + stepper("menge", 1, 1, texte("menge") || produkt.name || "");
       }
     }
 
     var kontakte = voll && mitKontakte
       ? '<div class="aktion-kontakte"><a class="btn btn-line" data-wa href="' + esc(whatsapp(produkt.name)) + '">' + esc(texte("whatsapp")) + '</a><a class="btn btn-line" data-tel href="' + esc(telefon()) + '">' + esc(texte("anrufen")) + "</a></div>"
       : "";
+    var knopf = '<button type="button" class="btn" data-legen>' + esc(demnaechst ? (texte("anfragen") || label) : label) + "</button>";
+    var haupt = option.panel ? '<div class="aktion-haupt">' + varianteHtml + knopf + "</div>" : varianteHtml;
 
-    host.innerHTML = '<div class="aktion">'
+    host.innerHTML = '<div class="aktion' + (option.panel ? " aktion--panel" : "") + '">'
       + schalter
-      + varianteHtml
+      + haupt
       + '<p class="aktion-meter" data-meter hidden></p>'
       + '<p class="aktion-auswahl" data-auswahl hidden></p>'
       + '<p class="aktion-status" data-aktion-status role="status" hidden></p>'
-      + (demnaechst ? "" : "")
-      + '<button type="button" class="btn" data-legen>' + esc(demnaechst ? (texte("anfragen") || label) : label) + "</button>"
+      + (option.panel ? "" : knopf)
       + kontakte
       + "</div>";
 

@@ -31,26 +31,83 @@
 
 .produkt-panel.ist-offen .produkt-panel-blatt { transform: translateY(0); }
 
-.produkt-panel-kopf,
-.produkt-panel-fuss {
-  display: flex;
-  flex-wrap: wrap;
+.produkt-panel-kopf {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) var(--tap);
   align-items: center;
   gap: var(--s-2);
-  padding: var(--s-3) var(--s-4);
+  padding: var(--s-2) var(--s-3);
+}
+
+.produkt-panel-pfeile { display: flex; gap: var(--s-2); }
+
+.produkt-panel-kopf .btn {
+  width: var(--tap);
+  min-width: var(--tap);
+  height: var(--tap);
+  min-height: var(--tap);
+  padding: 0;
+}
+
+.produkt-panel-kopf-titel {
+  margin: 0;
+  min-width: 0;
+  overflow: hidden;
+  font-family: var(--font-text);
+  font-size: var(--fs-3);
+  line-height: 1.2;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
 }
 
 .produkt-panel-fuss {
+  display: flex;
   position: sticky;
   bottom: 0;
   flex: 0 0 auto;
   flex-direction: column;
   align-items: stretch;
+  gap: var(--s-2);
+  padding: var(--s-2) var(--s-3);
   background: var(--surface-card);
   border-top: 1px solid var(--border);
 }
 
-.produkt-panel-fuss .btn { width: 100%; }
+.aktion--panel { display: grid; gap: var(--s-2); }
+
+.aktion--panel .segment button { min-height: calc(var(--tap) - var(--s-1)); }
+
+.aktion--panel .aktion-haupt {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(7.5rem, auto);
+  gap: var(--s-2);
+  align-items: center;
+}
+
+.aktion--panel .aktion-variante { display: grid; grid-column: 1 / -1; gap: var(--s-1); }
+.aktion--panel .aktion-variante:last-of-type { grid-column: 1; }
+.aktion--panel .aktion-haupt > .stepper { grid-column: 1; width: 100%; max-width: none; }
+.aktion--panel .aktion-variante:last-of-type .stepper { width: 100%; max-width: none; }
+.aktion--panel .aktion-hinweis {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+
+.aktion--panel [data-legen] {
+  grid-column: 2;
+  width: auto;
+  min-height: var(--tap);
+}
+
+.aktion--panel .aktion-kontakte .btn { min-height: calc(var(--tap) - var(--s-1)); }
+
+.produkt-panel-fuss .aktion-kontakte .btn,
+.produkt-panel-fuss .aktion-folge .btn { width: 100%; }
 
 .produkt-panel-scroll {
   flex: 1 1 auto;
@@ -74,7 +131,7 @@
   aspect-ratio: 4 / 3;
   object-fit: contain;
   scroll-snap-align: start;
-  background: var(--surface-page);
+  background: var(--c-white);
 }
 
 .produkt-panel-daten {

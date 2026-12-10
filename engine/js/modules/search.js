@@ -111,7 +111,7 @@ function karte(eintrag) {
   var nummer = meta ? '<span class="suche-karte-meta">' + meta + "</span>" : "";
   return '<article class="suche-karte">'
     + '<a class="suche-karte-haupt" href="' + esc(adresse(titelZiel)) + '">' + bild
-    + "<strong>" + esc(eintrag.name) + "</strong>" + nummer + "</a>"
+    + '<span class="suche-karte-text"><strong>' + esc(eintrag.name) + "</strong>" + nummer + "</span></a>"
     + '<p class="suche-karte-aktion">' + knoepfe + "</p></article>";
 }
 

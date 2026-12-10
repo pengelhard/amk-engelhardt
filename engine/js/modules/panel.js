@@ -6,7 +6,7 @@ import { aktionOeffnen, aktionPop, naechsterSlug, slugAusPfad } from "./panel-st
   function esc(wert) {
     return String(wert ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
-  function wurzel() {
+  function wurzelJetzt() {
     var knoten = document.querySelector("[data-root]");
     if (knoten) return new URL(knoten.getAttribute("data-root") || "./", location.href);
     var pfad = location.pathname || "/";
@@ -14,6 +14,8 @@ import { aktionOeffnen, aktionPop, naechsterSlug, slugAusPfad } from "./panel-st
     if (at >= 0) return new URL(pfad.slice(0, at + 1), location.origin);
     return new URL("./", location.href);
   }
+  var seitenwurzel = wurzelJetzt();
+  function wurzel() { return seitenwurzel; }
   function prefixPfad() {
     var pfad = wurzel().pathname;
     return pfad.endsWith("/") ? pfad : pfad + "/";
@@ -39,8 +41,9 @@ import { aktionOeffnen, aktionPop, naechsterSlug, slugAusPfad } from "./panel-st
     huelle.className = "produkt-panel";
     huelle.innerHTML = '<button type="button" class="produkt-panel-schleier" aria-label="' + esc(texte("schliessen") || "") + '"></button>'
       + '<div class="produkt-panel-blatt" role="dialog" aria-modal="true" aria-labelledby="panel-titel" tabindex="-1">'
-      + '<div class="produkt-panel-kopf"><button type="button" class="btn btn-line" data-zurueck aria-label="' + esc(texte("vorheriges") || "") + '">‹</button>'
-      + '<button type="button" class="btn btn-line" data-vor aria-label="' + esc(texte("naechstes") || "") + '">›</button>'
+      + '<div class="produkt-panel-kopf"><div class="produkt-panel-pfeile"><button type="button" class="btn btn-line" data-zurueck aria-label="' + esc(texte("vorheriges") || "") + '">‹</button>'
+      + '<button type="button" class="btn btn-line" data-vor aria-label="' + esc(texte("naechstes") || "") + '">›</button></div>'
+      + '<h2 id="panel-titel" class="produkt-panel-kopf-titel"></h2>'
       + '<button type="button" class="btn btn-line" data-zu aria-label="' + esc(texte("schliessen") || "") + '">×</button></div>'
       + '<div class="produkt-panel-scroll" data-scroll></div>'
       + '<div class="produkt-panel-fuss" data-fuss></div></div>';
@@ -90,6 +93,8 @@ import { aktionOeffnen, aktionPop, naechsterSlug, slugAusPfad } from "./panel-st
       var adresse = src ? new URL(src, wurzel()).href : "";
       return '<img src="' + esc(adresse) + '" alt="' + esc(bild.alt || produkt.name || "") + '" width="640" height="480" decoding="async">';
     }).join("");
+    var titel = box.querySelector("#panel-titel");
+    if (titel) titel.textContent = produkt.name || "";
     var welt = document.documentElement.getAttribute("data-welt") === "miete" ? "miete" : "kauf";
     var kontext = welt === "miete" ? texte("mieten") : texte("kaufen");
     var nummer = produkt.nr
@@ -104,7 +109,6 @@ import { aktionOeffnen, aktionPop, naechsterSlug, slugAusPfad } from "./panel-st
     scroll.innerHTML = '<div class="produkt-panel-galerie">' + galerie + "</div>"
       + '<p class="badge produkt-panel-kontext" data-kontext>' + esc(kontext) + "</p>"
       + nummer
-      + '<h2 id="panel-titel">' + esc(produkt.name || "") + "</h2>"
       + mass
       + lead
       + text
@@ -114,6 +118,7 @@ import { aktionOeffnen, aktionPop, naechsterSlug, slugAusPfad } from "./panel-st
     if (window.AKTION) {
       window.AKTION.zeichne(fuss, produkt, {
         kompakt: false,
+        panel: true,
         welt: welt,
         schalter: false,
         kontakte: false,

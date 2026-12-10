@@ -90,7 +90,11 @@
   function kopf() {
     var h1 = wurzel.querySelector("h1");
     var lead = wurzel.querySelector(".katalog-lead");
-    if (h1) h1.textContent = t(welt.labelKey);
+    if (h1) {
+      if (ebene === "kategorie" && kategorie) h1.textContent = kategorie.label;
+      else if (ebene === "gruppe" && gruppe) h1.textContent = gruppe.label;
+      else h1.textContent = t(welt.labelKey);
+    }
     if (lead) lead.textContent = t("preis");
     var schalter = wurzel.querySelector(".welt-schalter");
     if (!schalter) return;
@@ -151,7 +155,7 @@
       ? '<span class="pkarte-bild"><img src="' + esc(prefix + produkt.bild) + '" alt="' + esc(produkt.alt) + '" width="640" height="480" loading="lazy" decoding="async"></span>'
       : '<span class="pkarte-bild"></span>';
     var badge = produkt.status === "demnaechst" ? '<span class="badge">' + esc(t("demnaechst")) + "</span>" : "";
-    var mass = produkt.kurz ? '<p class="pkarte-mass">' + esc(produkt.kurz) + "</p>" : "";
+    var mass = '<p class="pkarte-mass">' + esc(produkt.kurz || "") + "</p>";
     var teaser = produkt.lead ? '<p class="pkarte-teaser">' + esc(produkt.lead) + "</p>" : "";
     var klasse = produkt.layout === "zeichen" ? " pkarte--zeichen" : "";
     var nr = produkt.layout === "zeichen" && produkt.nr && String(produkt.name || "").indexOf(produkt.nr) !== 0 ? '<p class="pkarte-nr">' + esc(produkt.nr) + "</p>" : "";

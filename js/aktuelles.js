@@ -142,7 +142,9 @@
     }).join("");
     return (
       '<article class="tile" data-art="' + esc(art) + '"><a href="' + esc(ziel(entry, root)) + '">' + picture +
-      "<h3>" + esc(title) + "</h3></a><p>" + badge + esc(entry.text || "") + "</p>" + angebotPreis(entry) + "</article>"
+      "<h3>" + esc(title) + "</h3></a>" +
+      (badge ? '<p class="tile-badges">' + badge + "</p>" : "") +
+      "<p>" + esc(entry.text || "") + "</p>" + angebotPreis(entry) + "</article>"
     );
   }
 
