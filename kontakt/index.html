@@ -48,58 +48,40 @@
       </div>
     </section>
     <section class="contact-board" aria-label="Kontaktdaten">
-      <div class="wrap">
-        <div class="contact-grid">
-          <article class="contact-card">
-            <span>Telefon</span>
-            <a class="contact-main" href="tel:+499082921777">09082 921777</a>
-            <p class="contact-sub"><a href="tel:+4990823296">09082 3296</a><a href="tel:+499082921102">Fax 09082 921102</a></p>
-          </article>
-          <article class="contact-card">
-            <span>Mobil &amp; WhatsApp</span>
-            <a class="contact-main" href="tel:+4915114803644">0151 14803644</a>
-            <p class="contact-sub"><a class="btn" href="https://wa.me/4915114803644?text=Guten%20Tag%2C%20ich%20habe%20eine%20Frage%20an%20AMK%20Engelhardt.">WhatsApp</a></p>
-          </article>
-          <a class="contact-card" href="mailto:info@bauzaun-mieten.net">
-            <span>E-Mail</span>
-            <strong class="contact-main">info@bauzaun-mieten.net</strong>
-            <p class="contact-sub">Für Miete und Kauf</p>
-          </a>
-          <a class="contact-card contact-card--wide" href="#anfahrt">
-            <span>Adresse</span>
-            <strong class="contact-main">Oberer Kesselweg 1</strong>
-            <p class="contact-sub">86744 Hainsfarth</p>
-          </a>
-          <article class="contact-card contact-card--wide">
-            <span>Öffnungszeiten</span>
-            <strong class="contact-main">Mo–Fr, 8–17 Uhr</strong>
-            <p class="contact-sub">Besuch nach Vereinbarung</p>
-          </article>
-        </div>
-        <div class="actions actions--equal contact-actions">
-          <a class="btn" href="../anfrage/">Anfrage stellen</a>
-          <a class="btn btn-ghost" href="tel:+499082921777">Anrufen 09082 921777</a>
-        </div>
-      </div>
-    </section>
-    <section class="map-stage" id="anfahrt" aria-label="Anfahrt">
-      <div class="wrap">
-        <div class="map-frame">
-          <div id="karte" class="map-live" hidden></div>
-          <div class="map-fallback" data-map-fallback>
-            <img src="../images/anfahrt-hainsfarth.webp" width="1600" height="900" alt="Karte: Oberer Kesselweg, 86744 Hainsfarth">
-            <button type="button" class="btn map-load" data-map-load>Karte laden</button>
-            <div class="map-card">
-              <span>AMK Engelhardt</span>
-              <strong>Oberer Kesselweg 1</strong>
-              <p>86744 Hainsfarth</p>
-              <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Oberer+Kesselweg+2,+86744+Hainsfarth" target="_blank" rel="noopener noreferrer">Route in Google Maps öffnen</a>
-            </div>
+      <div class="wrap contact-layout">
+        <div class="contact-daten">
+          <dl class="contact-dl">
+            <div><dt>Telefon</dt><dd><a href="tel:+499082921777">09082 921777</a></dd></div>
+            <div><dt>Telefon II</dt><dd><a href="tel:+4990823296">09082 3296</a></dd></div>
+            <div><dt>Fax</dt><dd><a href="tel:+499082921102">09082 921102</a></dd></div>
+            <div><dt>Mobil</dt><dd><a href="tel:+4915114803644">0151 14803644</a> · <a href="https://wa.me/4915114803644?text=Guten%20Tag%2C%20ich%20habe%20eine%20Frage%20an%20AMK%20Engelhardt.">WhatsApp</a></dd></div>
+            <div><dt>E-Mail</dt><dd><a href="mailto:info@bauzaun-mieten.net">info@bauzaun-mieten.net</a><br>Für Miete und Kauf</dd></div>
+            <div><dt>Adresse</dt><dd>Oberer Kesselweg 1<br>86744 Hainsfarth</dd></div>
+            <div><dt>Öffnungszeiten</dt><dd>Mo–Fr, 8–17 Uhr<br>Besuch nach Vereinbarung</dd></div>
+          </dl>
+          <div class="contact-actions">
+            <a class="btn" href="../anfrage/">Anfrage stellen</a>
+            <a class="btn btn-line" href="tel:+499082921777">Anrufen</a>
           </div>
         </div>
-        <p class="map-legal" data-map-legal>Mit „Karte laden“ verbindet sich der Browser mit OpenStreetMap. <a href="../datenschutz/">Datenschutz</a></p>
-        <p class="map-close-row"><button type="button" class="text-btn" data-map-close hidden>Karte schließen</button></p>
-        <p class="map-attrib" data-map-attrib>Kartenbild © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>-Mitwirkende</p>
+        <div class="contact-karte" id="anfahrt">
+          <div class="map-frame">
+            <div id="karte" class="map-live" hidden></div>
+            <div class="map-fallback" data-map-fallback>
+              <img src="../images/anfahrt-hainsfarth.webp" width="1600" height="900" alt="Karte: Oberer Kesselweg, 86744 Hainsfarth">
+              <button type="button" class="btn map-load" data-map-load>Karte laden</button>
+              <div class="map-card">
+                <span>AMK Engelhardt</span>
+                <strong>Oberer Kesselweg 1</strong>
+                <p>86744 Hainsfarth</p>
+                <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Oberer+Kesselweg+2,+86744+Hainsfarth" target="_blank" rel="noopener noreferrer">Route in Google Maps öffnen</a>
+              </div>
+            </div>
+          </div>
+          <p class="map-legal" data-map-legal>Mit „Karte laden“ verbindet sich der Browser mit OpenStreetMap. <a href="../datenschutz/">Datenschutz</a></p>
+          <p class="map-close-row"><button type="button" class="text-btn" data-map-close hidden>Karte schließen</button></p>
+          <p class="map-attrib" data-map-attrib>Kartenbild © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>-Mitwirkende</p>
+        </div>
       </div>
     </section>
   </main>

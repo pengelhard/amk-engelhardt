@@ -1,6 +1,7 @@
 .detail { align-items: start; }
 .scene { margin: 0; }
-.scene img { border-radius: var(--r-lg); }
+.scene img { border-radius: var(--r-lg); background: var(--c-white); }
+.detail-spalte { display: grid; align-content: start; gap: var(--s-4); min-width: 0; }
 
 .daten-block {
   margin: 0;
@@ -26,5 +27,9 @@
 .detail-links a { display: flex; align-items: center; min-height: var(--tap); }
 
 @media (min-width: 800px) {
-  .detail { grid-template-columns: minmax(0, 1.1fr) minmax(16rem, 0.9fr); gap: var(--s-5); }
+  .detail { grid-template-columns: minmax(0, 1fr) minmax(16rem, 1fr); gap: var(--s-5); }
+  .detail-spalte .scene {
+    position: sticky;
+    top: calc(var(--h-header) + var(--s-4));
+  }
 }

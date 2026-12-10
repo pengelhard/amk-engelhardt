@@ -1,4 +1,8 @@
+.hero--start .hero-media { position: relative; z-index: 0; }
+
 .hero--start .hero-copy {
+  position: relative;
+  z-index: 1;
   max-width: 36rem;
   margin-top: var(--s-5);
   padding: var(--s-5);

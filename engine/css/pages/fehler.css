@@ -14,3 +14,7 @@
 .seite-404 .hero--band h1 {
   font-size: var(--fs-display);
 }
+
+.seite-404 main { min-height: calc(100vh - var(--h-header) - 14rem); }
+.seite-404 .hero-copy { padding-top: var(--s-6); }
+.seite-404 .site-footer { margin-top: var(--s-6); }

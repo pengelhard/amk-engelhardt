@@ -7,3 +7,82 @@
   background: var(--surface-page);
   color: var(--on-page);
 }
+
+[data-surface="inverse"] .badge,
+.sicherung .badge {
+  background: var(--mode-1-bg);
+  color: var(--mode-1-fg);
+}
+
+.start-schritte {
+  display: grid;
+  gap: var(--s-3);
+  margin: var(--s-4) 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: schritt;
+}
+.start-schritte li {
+  display: grid;
+  gap: var(--s-2);
+  align-content: start;
+  margin: 0;
+  padding: var(--s-4);
+  border-radius: var(--r-lg);
+  background: var(--surface-card);
+  color: var(--on-card);
+  counter-increment: schritt;
+}
+.start-schritte li::before {
+  content: counter(schritt);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--s-6);
+  height: var(--s-6);
+  border-radius: var(--r-pill);
+  background: var(--mode-1-bg);
+  color: var(--mode-1-fg);
+  font-weight: 700;
+}
+.start-schritte strong,
+.start-schritte span,
+.trust-points strong,
+.trust-points span { display: block; }
+
+.trust-points {
+  display: grid;
+  gap: var(--s-3);
+}
+.trust-points li {
+  display: grid;
+  gap: var(--s-1);
+  margin: 0;
+  padding: var(--s-4);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  background: var(--surface-card);
+  color: var(--on-card);
+}
+
+.mengen-rechner {
+  padding: var(--s-4);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  background: var(--surface-card);
+  color: var(--on-card);
+}
+.mengen-rechner h2 { margin-bottom: var(--s-4); }
+.mengen-rechner form { display: grid; gap: var(--s-3); }
+.mengen-rechner label { display: grid; gap: var(--s-1); font-weight: 700; }
+.mengen-rechner .btn { justify-self: start; min-width: 12rem; }
+
+.tile-badges { display: flex; flex-wrap: wrap; gap: var(--s-2); margin: 0 0 var(--s-2); }
+
+@media (min-width: 800px) {
+  .start-schritte,
+  .trust-points { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .mengen-rechner form { grid-template-columns: 1fr 1fr; }
+  .mengen-rechner .rechner-ergebnis,
+  .mengen-rechner .btn { grid-column: 1 / -1; }
+}
