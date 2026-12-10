@@ -56,19 +56,47 @@ function zeile(name) {
   return String(name || "").trim();
 }
 
+export const ANFRAGE_THEMEN = {
+  vde: {
+    label: "VDE-zertifizierte Bauzäune",
+    betreff: "Anfrage: VDE-zertifizierte Bauzäune",
+    platzhalter: "Gewünschte Menge, Mietzeitraum oder Fragen zu VDE-zertifizierten Bauzäunen …",
+  },
+};
+
+export function themaVon(wert) {
+  const id = String(wert || "").trim().toLowerCase();
+  const eintrag = ANFRAGE_THEMEN[id];
+  if (!eintrag) return null;
+  return { id, label: eintrag.label, betreff: eintrag.betreff, platzhalter: eintrag.platzhalter };
+}
+
+export function anfrageBetreff(basis, thema) {
+  const gewaehlt = themaVon(thema) || (thema && thema.betreff ? thema : null);
+  if (gewaehlt && gewaehlt.betreff) return gewaehlt.betreff;
+  const text = String(basis || "").trim();
+  return text || "Anfrage";
+}
+
 /** Kurze WhatsApp-Anfrage. Nur Zeilen mit Inhalt. */
-export function anfrageWaText({ items, meta, laengen, dreissig } = {}) {
+export function anfrageWaText({ items, meta, laengen, dreissig, thema } = {}) {
   const liste = Array.isArray(items) ? items : [];
   const daten = meta || {};
   const hatMiete = liste.some((item) => weltVon(item) === "miete");
   const hatKauf = liste.some((item) => weltVon(item) !== "miete");
-  const titel = hatMiete && hatKauf ? "Mieten & Kaufen" : (hatMiete ? "Mieten" : "Kaufen");
-  const zeilen = [`*Anfrage AMK – ${titel}*`, ""];
+  const themaText = String((themaVon(thema) || {}).label || thema || "").trim();
+  const titel = !liste.length
+    ? "Freitext"
+    : (hatMiete && hatKauf ? "Mieten & Kaufen" : (hatMiete ? "Mieten" : "Kaufen"));
+  const zeilen = [`*Anfrage AMK – ${titel}*`];
+  if (themaText) zeilen.push("", `Thema: ${themaText}`);
+  if (liste.length) zeilen.push("");
   liste.forEach((item) => {
     const extra = klammer(item, laengen, dreissig);
     zeilen.push(`• ${item.qty}× ${item.name || slugVon(item)}${extra ? ` (${extra})` : ""}`);
   });
   if (liste.length) zeilen.push("");
+  else if (zeilen[zeilen.length - 1] !== "") zeilen.push("");
   if (hatMiete) {
     const zeit = zeitraumKurz(daten.von, daten.bis);
     if (zeit) zeilen.push(`Zeitraum: ${zeit}`);

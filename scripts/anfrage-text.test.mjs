@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { anfrageWaText } from "../js/anfrage-text.mjs";
+import { anfrageBetreff, anfrageWaText, themaVon } from "../js/anfrage-text.mjs";
 
 test("WhatsApp-Anfrage bleibt knapp und lässt leere Zeilen weg", () => {
   const text = anfrageWaText({
@@ -57,4 +57,48 @@ test("gemischter Korb und Selbstabholung ohne leere Kontaktfelder", () => {
   assert.match(text, /Kontakt: a@b.de/);
   assert.match(text, /Genehmigung: ja/);
   assert.doesNotMatch(text, /Zeitraum:|Notiz:|PLZ|Einsatzort/);
+});
+
+test("Freitext ohne Artikel nennt Kontakt und Nachricht, keine leere Liste", () => {
+  const text = anfrageWaText({
+    items: [],
+    meta: { name: "Ada", telefon: "09082", email: "", nachricht: "Zwanzig Felder ab Montag.", leistung: "lieferung", ort: "Hainsfarth", plz: "86744" },
+  });
+  assert.equal(text, [
+    "*Anfrage AMK – Freitext*",
+    "",
+    "Kontakt: Ada · 09082",
+    "Notiz: Zwanzig Felder ab Montag.",
+  ].join("\n"));
+  assert.doesNotMatch(text, /Kaufen|•|Übergabe|Zeitraum/);
+});
+
+test("Thema VDE steht in Betreff und Text, mit und ohne Artikel", () => {
+  const thema = themaVon("VDE");
+  assert.equal(thema.id, "vde");
+  assert.equal(thema.label, "VDE-zertifizierte Bauzäune");
+  assert.equal(anfrageBetreff("Anfrage", thema), "Anfrage: VDE-zertifizierte Bauzäune");
+  assert.equal(anfrageBetreff("Anfrage", null), "Anfrage");
+  assert.equal(themaVon("sonst"), null);
+
+  const frei = anfrageWaText({
+    items: [],
+    thema: "vde",
+    meta: { name: "Ada", email: "ada@example.com", nachricht: "" },
+  });
+  assert.match(frei, /^\*Anfrage AMK – Freitext\*/);
+  assert.match(frei, /Thema: VDE-zertifizierte Bauzäune/);
+  assert.match(frei, /Kontakt: Ada · ada@example.com/);
+  assert.doesNotMatch(frei, /Notiz:|•|Übergabe|Kaufen/);
+
+  const mitKorb = anfrageWaText({
+    items: [{ id: "kauf:fuss", slug: "fuss", name: "Betonfuß", qty: 2, welt: "kauf" }],
+    thema: thema.label,
+    meta: { leistung: "abholung", name: "Ada", telefon: "1" },
+  });
+  assert.match(mitKorb, /^\*Anfrage AMK – Kaufen\*/);
+  assert.match(mitKorb, /Thema: VDE-zertifizierte Bauzäune/);
+  assert.match(mitKorb, /• 2× Betonfuß/);
+  assert.match(mitKorb, /Übergabe: Selbstabholung/);
+  assert.equal(mitKorb.split("Thema:").length, 2);
 });

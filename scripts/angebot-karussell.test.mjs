@@ -72,7 +72,7 @@ test("Karussell-Rad und Angebotsseite", { skip, timeout: 120000 }, async () => {
     assert.match(vde, /Neu/);
     assert.match(vde, /VDE-zertifizierte Bauzäune/);
     assert.match(vde, /Auf Anfrage erhältlich/);
-    assert.equal(await seite.locator(".vde-hinweis a").getAttribute("href"), "anfrage/");
+    assert.equal(await seite.locator(".vde-hinweis a").getAttribute("href"), "anfrage/?thema=vde");
     assert.doesNotMatch(vde, /€|Werktag/);
     await seite.evaluate(() => {
       document.querySelector(".start-neu .tiles").scrollLeft = 0;

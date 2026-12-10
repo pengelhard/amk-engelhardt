@@ -506,3 +506,59 @@ fieldset.choices .choice {
   from { opacity: 0; transform: translateX(-50%) translateY(calc(var(--s-2) * -1)); }
   to { opacity: 1; transform: translateX(-50%); }
 }
+
+.anfrage-thema {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  margin: 0;
+  padding: var(--s-3) var(--s-4);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--mode-1-bg);
+  border-radius: var(--r-lg);
+  background: var(--surface-card);
+  color: var(--on-card);
+}
+.anfrage-thema-text {
+  margin: 0;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.anfrage-thema-weg {
+  flex: none;
+  width: var(--tap);
+  height: var(--tap);
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: transparent;
+  color: var(--on-card);
+  font: inherit;
+  font-size: var(--fs-5);
+  line-height: 1;
+}
+.anfrage-thema-weg:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+.cart-empty--hinweis {
+  padding: var(--s-3) var(--s-4);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  background: var(--surface-card);
+  color: var(--on-card);
+}
+.cart-empty--hinweis p {
+  margin: 0;
+  line-height: 1.45;
+}
+.anfrage-form--text .korb-angaben {
+  grid-template-columns: minmax(0, 42.5rem);
+}
+.anfrage-form--text .korb-zurueck,
+.anfrage-form--text .korb-auswahl,
+.anfrage-form--text .korb-seite-karte,
+.anfrage-form--text .korb-nur-posten {
+  display: none;
+}
