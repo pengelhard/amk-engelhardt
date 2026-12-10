@@ -29,32 +29,76 @@
   border-color: var(--mode-2-bg);
 }
 
-.korb-liste { display: grid; gap: var(--s-4); margin: 0; padding: 0; list-style: none; }
+.korb-liste { display: grid; gap: var(--s-2); margin: 0; padding: 0; list-style: none; }
 .korb-zeile {
   display: grid;
-  grid-template-columns: 6rem minmax(0, 1fr);
+  grid-template-columns: 56px minmax(0, 1fr);
   gap: var(--s-3);
-  padding: var(--s-3);
+  align-items: center;
+  padding: var(--s-2);
   border: 1px solid var(--border);
   border-radius: var(--r-lg);
   background: var(--surface-card);
   color: var(--on-card);
 }
-.korb-zeile img {
-  width: 6rem;
-  aspect-ratio: 4 / 3;
-  object-fit: contain;
+.korb-bild {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  overflow: hidden;
   border-radius: var(--r-sm);
   background: var(--c-white);
 }
-.korb-haupt { display: grid; gap: var(--s-2); align-content: start; min-width: 0; }
+.korb-zeile img {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+  background: var(--c-white);
+}
+.korb-haupt { display: grid; gap: var(--s-1); align-content: center; min-width: 0; }
+.korb-kopf {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-2);
+  min-width: 0;
+}
+.korb-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-weight: 700;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+.korb-kopf .badge { flex: none; margin-top: 2px; }
+.korb-weg {
+  flex: none;
+  width: var(--tap);
+  height: var(--tap);
+  margin: calc(var(--s-1) * -1) calc(var(--s-1) * -1) 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: transparent;
+  color: var(--on-card);
+  font: inherit;
+  font-size: var(--fs-5);
+  line-height: 1;
+}
 .korb-werkzeug { display: flex; flex-wrap: wrap; gap: var(--s-2); align-items: center; }
 .korb-werkzeug .stepper {
   width: auto;
   max-width: none;
-  grid-template-columns: var(--tap) 4.5rem var(--tap);
+  gap: var(--s-1);
+  grid-template-columns: var(--tap) 3.25rem var(--tap);
 }
-.korb-werkzeug .btn { min-height: var(--tap); height: var(--tap); }
+.korb-meter {
+  color: var(--on-card);
+  font-size: var(--fs-2);
+  font-weight: 700;
+  white-space: nowrap;
+}
 
 .field { display: grid; gap: var(--s-1); margin: 0 0 var(--s-3); align-content: start; }
 .field p, .field-hinweis { margin: 0; color: var(--muted); font-size: var(--fs-2); }
@@ -62,17 +106,19 @@
 .field-error { margin: 0; color: var(--danger); font-size: var(--fs-2); }
 .form-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr;
   gap: var(--s-3);
   align-items: start;
 }
-.form-grid .field { margin: 0; }
+.form-grid .field { margin: 0; min-width: 0; }
+.form-grid input,
+.form-grid textarea { min-width: 0; }
 .korb-aktionen {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  grid-template-columns: 1fr;
   gap: var(--s-2);
 }
-.korb-aktionen .btn { min-height: var(--tap-lg); width: 100%; }
+.korb-aktionen .btn { min-height: var(--tap-lg); width: 100%; height: 100%; }
 .form-status { min-height: 1.5em; }
 .choice {
   display: flex;
@@ -96,7 +142,19 @@ fieldset.choices .choice {
   background: var(--surface-card);
 }
 
+@media (min-width: 480px) {
+  .korb-aktionen { grid-template-columns: 1fr 1fr; }
+}
+
+@media (min-width: 768px) {
+  .form-grid { grid-template-columns: 1fr 1fr; align-items: start; }
+  .form-grid label {
+    display: flex;
+    align-items: flex-end;
+    min-height: 2.5em;
+  }
+}
+
 @media (min-width: 800px) {
   fieldset.choices { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .korb-liste { grid-template-columns: 1fr 1fr; }
 }

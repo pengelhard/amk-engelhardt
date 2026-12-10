@@ -58,12 +58,42 @@
     if (n > 9999) n = 9999;
     return n;
   }
+  var laengen = {};
+  function zahlDe(text) {
+    var n = Number(String(text || "").replace(",", "."));
+    return n > 0 ? n : 0;
+  }
+  function meterSatz(item) {
+    var feld = laengen[slugVon(item)];
+    if (!feld || String(item.variante || "") === "set") return "";
+    var summe = Math.round(feld * item.qty * 10) / 10;
+    if (!summe) return "";
+    var text = Math.abs(summe - Math.round(summe)) < 0.001 ? String(Math.round(summe)) : summe.toFixed(1).replace(".", ",");
+    return text + " m";
+  }
+  function holeLaengen() {
+    var ziel = new URL("../data/catalog.json", document.baseURI);
+    return fetch(ziel.href).then(function (antwort) {
+      if (!antwort.ok) return;
+      return antwort.json();
+    }).then(function (json) {
+      ((json && json.produkte) || []).forEach(function (produkt) {
+        if (!produkt || (produkt.kategorie !== "bauzaun" && produkt.kategorie !== "gitter")) return;
+        var n = zahlDe(produkt.laenge);
+        if (n) laengen[produkt.slug] = n;
+      });
+    }).catch(function () {});
+  }
   function zeile(item) {
     var bild = bildVon(item);
     var href = "../produkt/" + encodeURIComponent(slugVon(item)) + "/";
-    var bildHtml = bild ? '<a href="' + esc(href) + '"><img src="' + esc(bild) + '" alt="" width="72" height="54"></a>' : "";
-    var welt = weltVon(item) === "miete" ? texte("mieten") : texte("kaufen");
-    return '<li class="korb-zeile"><div>' + bildHtml + '</div><div class="korb-haupt"><strong><a href="' + esc(href) + '">' + esc(item.name) + '</a></strong><span class="badge">' + esc(welt) + '</span><div class="korb-werkzeug"><div class="stepper"><button type="button" data-step="-1" data-id="' + esc(item.id) + '" aria-label="' + esc(texte("weniger")) + '">−</button><input data-menge="' + esc(item.id) + '" inputmode="numeric" value="' + esc(item.qty) + '" aria-label="' + esc(texte("menge") + " " + item.name) + '"><button type="button" data-step="1" data-id="' + esc(item.id) + '" aria-label="' + esc(texte("mehrMenge")) + '">+</button></div><button type="button" class="btn btn-line" data-weg="' + esc(item.id) + '">' + esc(texte("entfernen")) + "</button></div></div></li>";
+    var bildHtml = bild ? '<img src="' + esc(bild) + '" alt="" width="56" height="56">' : "";
+    var miete = weltVon(item) === "miete";
+    var welt = miete ? texte("mieten") : texte("kaufen");
+    var badge = miete ? "badge badge--miete" : "badge badge--kauf";
+    var meter = meterSatz(item);
+    var meterHtml = meter ? '<span class="korb-meter">' + esc(meter) + "</span>" : "";
+    return '<li class="korb-zeile"><a class="korb-bild" href="' + esc(href) + '">' + bildHtml + '</a><div class="korb-haupt"><div class="korb-kopf"><a class="korb-name" href="' + esc(href) + '">' + esc(item.name) + '</a><span class="' + badge + '">' + esc(welt) + '</span><button type="button" class="korb-weg" data-weg="' + esc(item.id) + '" aria-label="' + esc(texte("entfernen") + " " + item.name) + '">×</button></div><div class="korb-werkzeug"><div class="stepper"><button type="button" data-step="-1" data-id="' + esc(item.id) + '" aria-label="' + esc(texte("weniger")) + '">−</button><input data-menge="' + esc(item.id) + '" inputmode="numeric" value="' + esc(item.qty) + '" aria-label="' + esc(texte("menge") + " " + item.name) + '"><button type="button" data-step="1" data-id="' + esc(item.id) + '" aria-label="' + esc(texte("mehrMenge")) + '">+</button></div>' + meterHtml + "</div></div></li>";
   }
   function render(items) {
     var daten = items || window.CART.all();
@@ -126,7 +156,8 @@
     var lines = ["Anfrage", ""];
     items.forEach(function (item) {
       var art = weltVon(item) === "miete" ? texte("mieten") : texte("kaufen");
-      lines.push(art + " — " + item.name + " — " + texte("menge") + " " + item.qty);
+      var meter = meterSatz(item);
+      lines.push(art + " — " + item.name + " — " + texte("menge") + " " + item.qty + (meter ? " — " + meter : ""));
     });
     lines.push("");
     if (istMiete(items)) {
@@ -173,14 +204,7 @@
   });
 
   form.addEventListener("input", function () { saveMeta(readMeta()); });
-  var kopie = document.getElementById("anfrage-kopie");
   var status = document.getElementById("anfrage-status");
-  if (kopie) kopie.addEventListener("click", function () {
-    var text = nachricht();
-    var fertig = function () { if (status) status.textContent = texte("kopiert"); };
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(fertig, fertig);
-    else fertig();
-  });
   var wa = document.getElementById("anfrage-wa");
   if (wa && window.SITE && window.SITE.whatsappUrl) {
     wa.href = window.SITE.whatsappUrl;
@@ -239,4 +263,5 @@
   fill(loadMeta());
   if (window.CART.subscribe) window.CART.subscribe(render);
   render(window.CART.all());
+  holeLaengen().then(function () { render(window.CART.all()); });
 })();

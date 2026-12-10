@@ -1,25 +1,96 @@
-.hero--start .hero-media { position: relative; z-index: 0; }
+.hero--start {
+  background: var(--mode-2-bg);
+  color: var(--mode-2-fg);
+}
+
+.hero--start .hero-buehne {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 62svh;
+  overflow: hidden;
+  background: var(--mode-2-bg);
+  color: var(--mode-2-fg);
+}
+
+.hero--start .hero-media,
+.hero--start .hero-schatten {
+  position: absolute;
+  inset: 0;
+}
+
+.hero--start .hero-media picture,
+.hero--start .hero-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-fit: cover;
+}
+
+.hero--start .hero-schatten {
+  background: linear-gradient(to top, var(--mode-2-bg) 0%, var(--mode-2-bg) 34%, transparent 78%);
+  pointer-events: none;
+}
 
 .hero--start .hero-copy {
   position: relative;
   z-index: 1;
-  max-width: 36rem;
-  margin-top: var(--s-5);
-  padding: var(--s-5);
-  background: var(--surface-card);
-  color: var(--on-card);
-  border-radius: var(--r-lg);
+  max-width: 40rem;
+  padding: var(--s-5) 0 var(--s-5);
+  background: transparent;
+  color: var(--mode-2-fg);
 }
 
 .hero--start .hero-copy h1,
 .hero--start .hero-copy p,
 .hero--start .hero-copy .lead {
-  color: var(--on-card);
+  color: var(--mode-2-fg);
 }
 
 .hero--start .hero-copy h1 {
   font-size: var(--fs-display);
-  line-height: 0.95;
+  line-height: 1.05;
+}
+
+.hero--start .hero-copy .lead {
+  max-width: 28rem;
+  margin: var(--s-3) 0 var(--s-4);
+}
+
+.hero--start .welt-schalter {
+  max-width: 22rem;
+  margin: 0;
+}
+
+.hero--start .welt-schalter a {
+  min-height: var(--tap-lg);
+  height: var(--tap-lg);
+  border-width: 2px;
+  text-decoration: none;
+}
+
+.hero--start .welt-schalter a[data-modus="miete"] {
+  background: var(--mode-1-bg);
+  color: var(--mode-1-fg);
+  border-color: var(--mode-1-bg);
+}
+
+.hero--start .welt-schalter a[data-modus="kauf"] {
+  background: var(--mode-2-bg);
+  color: var(--mode-2-fg);
+  border-color: var(--c-line);
+}
+
+.hero--start .welt-schalter a[data-modus="kauf"]:focus-visible {
+  outline-color: var(--c-white);
+}
+
+@media (min-width: 768px) {
+  .hero--start .hero-buehne {
+    height: 560px;
+    min-height: 560px;
+  }
 }
 
 .seite-404 .hero-copy,
