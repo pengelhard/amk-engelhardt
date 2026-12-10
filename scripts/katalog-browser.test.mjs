@@ -217,6 +217,16 @@ test("Mieten und Kaufen haben dieselben Maße", { skip, timeout: 180000 }, async
     await desktop.locator(".pkarte-link").first().click();
     await desktop.waitForSelector(".produkt-panel.ist-offen");
     await desktop.screenshot({ path: path.join(bilder, "panel-1280.png"), fullPage: false });
+    const titelSchrift = await Promise.all([
+      klein.evaluate(() => parseFloat(getComputedStyle(document.querySelector("#panel-titel")).fontSize)),
+      desktop.evaluate(() => parseFloat(getComputedStyle(document.querySelector("#panel-titel")).fontSize)),
+    ]);
+    assert.ok(titelSchrift[0] <= 18, "Mobil " + titelSchrift[0]);
+    assert.ok(titelSchrift[1] >= 30, "Desktop " + titelSchrift[1]);
+    assert.ok(titelSchrift[1] >= titelSchrift[0] + 12, titelSchrift.join(" < "));
+    await desktop.goto(`${base}/produkt/bauzaun-10075/`, { waitUntil: "networkidle" });
+    const seitenTitel = await desktop.evaluate(() => parseFloat(getComputedStyle(document.querySelector("main h1")).fontSize));
+    assert.ok(seitenTitel >= 32, "Produktseite " + seitenTitel);
     await kaufen.goto(`${base}/kaufen/verkehr/richt/`, { waitUntil: "networkidle" });
     await kaufen.waitForSelector(".pkarte");
     const ueberlauf = await kaufen.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1);
@@ -436,6 +446,99 @@ test("Bauzaun-Set, +30-Chip und Füße/Schellen", { skip, timeout: 180000 }, asy
     const nurZaun = await seite.evaluate(() => window.CART.all());
     assert.equal(nurZaun.length, 1);
     assert.equal(nurZaun[0].slug, "bauzaun-10075");
+    await seite.setViewportSize({ width: 360, height: 740 });
+    await seite.goto(`${base}/mieten/bauzaun/`, { waitUntil: "networkidle" });
+    await seite.locator(".pkarte").filter({
+      has: seite.locator("h3", { hasText: /^Bauzaun Profi 3,5 × 2,0 m$/ }),
+    }).locator(".pkarte-link").click();
+    await seite.waitForSelector(".produkt-panel.ist-offen [data-plus30]");
+    await seite.locator(".produkt-panel [data-fuss-mit]").check();
+    await seite.locator(".produkt-panel [data-schelle-mit]").check();
+    await seite.locator(".produkt-panel [data-sicht-mit]").check();
+    await seite.waitForSelector(".produkt-panel [data-sicht-wahl]:not([hidden])");
+    assert.equal(await seite.locator('.produkt-panel [data-zubehoer="fuss"]').inputValue(), "2");
+    assert.equal(await seite.locator('.produkt-panel [data-zubehoer="schelle"]').inputValue(), "1");
+    assert.equal(await seite.locator('.produkt-panel [data-zubehoer="sicht"]').inputValue(), "1");
+    await seite.locator(".produkt-panel .paket-menge [data-step='1']").click();
+    assert.equal(await seite.locator(".produkt-panel [data-paket-menge]").inputValue(), "2");
+    assert.equal(await seite.locator('.produkt-panel [data-zubehoer="fuss"]').inputValue(), "3");
+    assert.equal(await seite.locator('.produkt-panel [data-zubehoer="schelle"]').inputValue(), "2");
+    assert.equal(await seite.locator('.produkt-panel [data-zubehoer="sicht"]').inputValue(), "2");
+    assert.match(await seite.locator(".produkt-panel [data-paket-inkl]").innerText(), /Inkl\. 3× Betonfuß, 2× Schelle, 2× Netz/);
+    await seite.locator(".produkt-panel [data-plus30]").click();
+    assert.equal(await seite.locator(".produkt-panel [data-paket-menge]").inputValue(), "32");
+    assert.equal(await seite.locator('.produkt-panel [data-zubehoer="fuss"]').inputValue(), "33");
+    assert.equal(await seite.locator('.produkt-panel [data-zubehoer="schelle"]').inputValue(), "32");
+    assert.equal(await seite.locator('.produkt-panel [data-zubehoer="sicht"]').inputValue(), "32");
+    await seite.locator(".produkt-panel .paket-menge [data-step='-1']").click();
+    assert.equal(await seite.locator(".produkt-panel [data-paket-menge]").inputValue(), "31");
+    assert.equal(await seite.locator('.produkt-panel [data-zubehoer="fuss"]').inputValue(), "32");
+    assert.equal(await seite.locator('.produkt-panel [data-zubehoer="schelle"]').inputValue(), "31");
+    assert.equal(await seite.locator('.produkt-panel [data-zubehoer="sicht"]').inputValue(), "31");
+    const mengenFeld = seite.locator(".produkt-panel [data-paket-menge]");
+    await mengenFeld.fill("10");
+    await mengenFeld.dispatchEvent("input");
+    assert.equal(await seite.locator('.produkt-panel [data-zubehoer="fuss"]').inputValue(), "11");
+    assert.equal(await seite.locator('.produkt-panel [data-zubehoer="schelle"]').inputValue(), "10");
+    assert.equal(await seite.locator('.produkt-panel [data-zubehoer="sicht"]').inputValue(), "10");
+    await mengenFeld.dispatchEvent("change");
+    assert.match(await seite.locator(".produkt-panel [data-paket-inkl]").innerText(), /Inkl\. 11× Betonfuß, 10× Schelle, 10× Netz/);
+    await seite.locator('.produkt-panel [data-zubehoer="schelle"]').fill("5");
+    await seite.locator('.produkt-panel [data-zubehoer="schelle"]').dispatchEvent("change");
+    await mengenFeld.fill("8");
+    await mengenFeld.dispatchEvent("change");
+    assert.equal(await seite.locator('.produkt-panel [data-zubehoer="fuss"]').inputValue(), "9");
+    assert.equal(await seite.locator('.produkt-panel [data-zubehoer="schelle"]').inputValue(), "5");
+    assert.equal(await seite.locator('.produkt-panel [data-zubehoer="sicht"]').inputValue(), "8");
+    assert.match(await seite.locator(".produkt-panel [data-paket-inkl]").innerText(), /Inkl\. 9× Betonfuß, 5× Schelle, 8× Netz/);
+    for (const breite of [360, 400, 430]) {
+      await seite.setViewportSize({ width: breite, height: 740 });
+      const lage = await seite.evaluate(() => {
+        const scroll = document.querySelector(".produkt-panel-scroll");
+        const fuss = document.querySelector(".produkt-panel-fuss");
+        const blatt = document.querySelector(".produkt-panel-blatt");
+        const galerie = document.querySelector(".produkt-panel-galerie");
+        const block = document.querySelector("[data-panel-zubehoer]");
+        const sicht = document.querySelector("[data-sicht-wahl]");
+        const knopf = document.querySelector(".produkt-panel-fuss [data-legen]");
+        const scrollBox = scroll.getBoundingClientRect();
+        function imScroll(el) {
+          const box = el.getBoundingClientRect();
+          return box.height > 20 && box.top >= scrollBox.top - 2 && box.bottom <= scrollBox.bottom + 2;
+        }
+        scroll.scrollTop = 0;
+        const oben = imScroll(galerie);
+        scroll.scrollTop = scroll.scrollHeight;
+        const unten = imScroll(sicht);
+        const fussBox = fuss.getBoundingClientRect();
+        const knopfBox = knopf.getBoundingClientRect();
+        return {
+          zubehoerImScroll: !!(block && scroll.contains(block) && !fuss.contains(block)),
+          mengeImScroll: scroll.contains(document.querySelector("[data-paket-menge]")),
+          knopfImFuss: fuss.contains(knopf),
+          fussHoehe: Math.round(fussBox.height),
+          scrollClient: scroll.clientHeight,
+          kannScrollen: scroll.scrollHeight > scroll.clientHeight + 40,
+          oben,
+          unten,
+          knopfSichtbar: knopfBox.height >= 44 && knopfBox.top >= scrollBox.bottom - 2 && knopfBox.bottom <= window.innerHeight + 1,
+          blattClip: blatt.scrollHeight <= blatt.clientHeight + 2,
+          fussUnterScroll: fussBox.top >= scrollBox.bottom - 2,
+        };
+      });
+      assert.equal(lage.zubehoerImScroll, true, String(breite));
+      assert.equal(lage.mengeImScroll, true, String(breite));
+      assert.equal(lage.knopfImFuss, true, String(breite));
+      assert.ok(lage.fussHoehe < 160, breite + " Fuß " + lage.fussHoehe);
+      assert.ok(lage.scrollClient > 200, breite + " Scroll " + lage.scrollClient);
+      assert.equal(lage.kannScrollen, true, String(breite));
+      assert.equal(lage.oben, true, String(breite));
+      assert.equal(lage.unten, true, String(breite));
+      assert.equal(lage.knopfSichtbar, true, JSON.stringify(lage));
+      assert.equal(lage.blattClip, true, String(breite));
+      assert.equal(lage.fussUnterScroll, true, String(breite));
+    }
+    await seite.setViewportSize({ width: 390, height: 844 });
     await seite.goto(`${base}/kaufen/bauzaun/`, { waitUntil: "networkidle" });
     assert.equal(await seite.locator(".katalog-highlight").count(), 0);
     assert.equal(await seite.locator(".pkarte h3, .katalog-highlight h3", { hasText: "Komplett-Set" }).count(), 0);

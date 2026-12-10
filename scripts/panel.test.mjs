@@ -62,5 +62,10 @@ test("das Panel bleibt ein Dialog und lässt Links ohne Skript in Ruhe", () => {
   assert.match(stil, /max-height:\s*88dvh/);
   assert.match(stil, /translateY\(0\)/);
   assert.match(stil, /max\(480px, 40vw\)/);
+  assert.match(stil, /\.produkt-panel-kopf-titel\s*\{[^}]*font-size:\s*var\(--fs-3\)/);
+  assert.match(stil, /min-width:\s*800px\)\s*\{[^}]*\.produkt-panel-kopf-titel\s*\{[^}]*font-size:\s*var\(--fs-6\)/);
+  assert.match(aktion, /zubehoerZiel/);
+  assert.match(aktion, /dataset\.auto/);
+  assert.match(quelle, /zubehoerZiel:\s*scroll/);
   assert.doesNotMatch(quelle, /preventDefault\(\)[\s\S]{0,80}href\s*=/);
 });

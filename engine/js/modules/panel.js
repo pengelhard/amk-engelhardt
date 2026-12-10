@@ -201,7 +201,9 @@ import { istPaket } from "./feld-paket.mjs";
         kontakte: false,
         badge: false,
         katalog: stand.karte,
-        schliessen: function () { schliessen(false); }
+        schliessen: function () { schliessen(false); },
+        suchRoot: box,
+        zubehoerZiel: scroll
       });
     }
     galerieBind(scroll);
