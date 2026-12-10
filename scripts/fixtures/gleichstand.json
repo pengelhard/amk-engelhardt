@@ -51456,11 +51456,11 @@
         "Kunststoff Schrankenzaun mit Folie RA1"
       ],
       "img": {
-        "src": "../../images/schranke-folie-ra1.webp",
-        "srcset": "../../images/schranke-folie-ra1-640.webp 640w, ../../images/schranke-folie-ra1.webp 610w",
+        "src": "../../images/produkte/schranke-10024-1.webp",
+        "srcset": "../../images/produkte/schranke-10024-1-640.webp 640w, ../../images/produkte/schranke-10024-1.webp 1200w",
         "sizes": "(min-width: 800px) 46vw, 100vw",
-        "width": "610",
-        "height": "420",
+        "width": "1200",
+        "height": "900",
         "alt": "Kunststoff Schrankenzaun mit Folie RA1"
       },
       "specs": [
@@ -51486,7 +51486,7 @@
         "typ": "order",
         "slug": "schranke-10024-1",
         "name": "Kunststoff Schrankenzaun mit Folie RA1",
-        "bild": "images/schranke-folie-ra1.webp",
+        "bild": "images/produkte/schranke-10024-1.webp",
         "kat": "verkehrssicherung"
       },
       "skripte": [
@@ -51514,11 +51514,11 @@
         "Kunststoff Schrankenzaun mit Folie RA2"
       ],
       "img": {
-        "src": "../../images/schranke-rotweiss.webp",
-        "srcset": "../../images/schranke-rotweiss-640.webp 640w, ../../images/schranke-rotweiss.webp 500w",
+        "src": "../../images/produkte/schranke-10024-3.webp",
+        "srcset": "../../images/produkte/schranke-10024-3-640.webp 640w, ../../images/produkte/schranke-10024-3.webp 1200w",
         "sizes": "(min-width: 800px) 46vw, 100vw",
-        "width": "500",
-        "height": "255",
+        "width": "1200",
+        "height": "900",
         "alt": "Kunststoff Schrankenzaun mit Folie RA2"
       },
       "specs": [
@@ -51543,7 +51543,7 @@
         "typ": "order",
         "slug": "schranke-10024-3",
         "name": "Kunststoff Schrankenzaun mit Folie RA2",
-        "bild": "images/schranke-rotweiss.webp",
+        "bild": "images/produkte/schranke-10024-3.webp",
         "kat": "verkehrssicherung"
       },
       "skripte": [
@@ -51571,11 +51571,11 @@
         "Leitbake hell RA1"
       ],
       "img": {
-        "src": "../../images/leitbake-hell.webp",
-        "srcset": "../../images/leitbake-hell-640.webp 640w, ../../images/leitbake-hell.webp 429w",
+        "src": "../../images/produkte/schranke-10024-4.webp",
+        "srcset": "../../images/produkte/schranke-10024-4-640.webp 640w, ../../images/produkte/schranke-10024-4.webp 1200w",
         "sizes": "(min-width: 800px) 46vw, 100vw",
-        "width": "429",
-        "height": "1024",
+        "width": "1200",
+        "height": "900",
         "alt": "Leitbake hell RA1"
       },
       "specs": [
@@ -51601,7 +51601,7 @@
         "typ": "order",
         "slug": "schranke-10024-4",
         "name": "Leitbake hell RA1",
-        "bild": "images/leitbake-hell.webp",
+        "bild": "images/produkte/schranke-10024-4.webp",
         "kat": "verkehrssicherung"
       },
       "skripte": [

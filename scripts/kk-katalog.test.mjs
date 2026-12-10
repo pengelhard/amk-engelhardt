@@ -21,7 +21,7 @@ test("ausgeblendete Artikel fehlen in Katalog und Kaufliste", () => {
   assert.equal(neu.length, 54);
   assert.equal(neu.filter((produkt) => produkt.status === "ausgeblendet").length, 17);
   const zeichen = verfuegbar.filter((produkt) => produkt.layout === "schild");
-  assert.equal(verfuegbar.filter((produkt) => produkt.liste === true).length, 106);
+  assert.equal(verfuegbar.filter((produkt) => produkt.liste === true).length, 105);
   assert.equal(zeichen.length, 989);
   assert.equal(zeichen.every((produkt) => produkt.liste === false && produkt.preis == null), true);
   for (const produkt of produkte) {

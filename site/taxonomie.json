@@ -31,7 +31,7 @@
             { "id": "h12", "label": "Bauzäune 1,2 m Höhe", "hoehe": "1,2" }
           ]
         },
-        { "id": "gitter", "slug": "absperrgitter", "label": "Absperrgitter", "unter": ["Absperrgitter"], "layout": "raster", "filter": "mass", "laufmeter": true },
+        { "id": "gitter", "slug": "absperrgitter", "label": "Absperrgitter", "unter": ["Absperrgitter"], "layout": "raster", "filter": "mass", "laufmeter": true, "dreissig": true },
         { "id": "schwellen", "slug": "schwellen", "label": "Bodenleitschwellen", "unter": ["Bodenleitschwellen"], "layout": "raster" },
         { "id": "schleusen", "slug": "schleusen", "label": "Schleusen", "unter": ["Schleusen"], "layout": "raster" },
         { "id": "buehnen", "slug": "buehnen", "label": "Bühnen", "unter": ["Bühnen"], "layout": "raster" },

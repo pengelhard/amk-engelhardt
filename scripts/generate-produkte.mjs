@@ -138,7 +138,7 @@ export function hauptteil(produkt, produkte = []) {
         <div class="detail-kauf">
           ${crumbs(produkt)}
           <h1>${esc(produkt.name)}</h1>${leadHtml}
-          ${produkt.slug === "bauzaun-profi-set-30" ? "" : `<ul class="specs"><li><span>Preis</span><strong>${esc(preisText(produkt))}</strong></li></ul>`}
+          <ul class="specs"><li><span>Preis</span><strong>${esc(preisText(produkt))}</strong></li></ul>
           <div data-produkt-aktion></div>
           ${zubehoerBlock(produkt, produkte)}
         </div>

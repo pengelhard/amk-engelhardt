@@ -429,18 +429,7 @@ html[data-welt="kauf"] {
 .schilder-mehr .btn { width: auto; max-width: 100%; }
 .schilder-leer { margin: var(--s-3) 0; }
 
-.katalog-orientierung {
-  position: fixed;
-  z-index: var(--z-sticky);
-  right: var(--s-3);
-  bottom: calc(var(--h-tabbar) + var(--s-3));
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: var(--s-2);
-  max-width: calc(100% - var(--s-6));
-}
-.katalog-orientierung .btn { width: auto; }
+.katalog-orientierung { display: none; }
 .kat-sprung-liste { display: grid; gap: var(--s-2); margin-top: var(--s-3); }
 .kat-sprung-liste button {
   min-height: var(--tap-lg);
@@ -512,8 +501,34 @@ html[data-welt="kauf"] {
   .katalog-raster { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .sheet-karte { left: auto; top: 0; width: 24rem; max-height: none; border-radius: 0; }
 }
-@media (min-width: 980px) {
-  .katalog-orientierung { bottom: var(--s-4); }
+@media (max-width: 767px) {
+  .katalog-abschnitt { scroll-margin-top: calc(var(--h-header) + var(--h-bar-compact) + 4.5rem); }
+  .kat-werkzeug {
+    position: sticky;
+    top: calc(var(--h-header) + var(--h-bar-compact));
+    z-index: 19;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    gap: var(--s-2);
+    margin: 0;
+    padding-block: var(--s-2);
+    background: var(--surface-page);
+  }
+  .kat-werkzeug:has([data-filter-auf]:not([hidden])) {
+    grid-template-columns: minmax(0, 1.86fr) minmax(7.5rem, 1fr);
+  }
+  .unter-wahl { display: block; min-width: 0; }
+  .unter-wahl-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+  }
+  .unter-spruenge { display: none; }
+  .kat-werkzeug .btn { width: 100%; }
 }
 @media (min-width: 1100px) {
   .katalog-schiene { grid-template-columns: repeat(4, minmax(0, 1fr)); }
