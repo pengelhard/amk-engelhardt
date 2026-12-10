@@ -4750,7 +4750,7 @@
   },
   {
     "slug": "zubehoer-10015",
-    "name": "Mobilzaun- Palette TP26",
+    "name": "Mobilzaun-Palette TP26",
     "kat": "bauzaun",
     "gruppe": "Zubehör",
     "lead": "Die Transportpalette für Zäune mit einer Länge von 3500 mm und einem Gewicht von 88 kg.",
@@ -4758,7 +4758,7 @@
     "bildSmall": "images/produkte/zubehoer-10015-640.webp",
     "width": 1200,
     "height": 900,
-    "alt": "Mobilzaun- Palette TP26",
+    "alt": "Mobilzaun-Palette TP26",
     "kicker": "3500mm · 88 kg",
     "specs": [
       [
@@ -4788,7 +4788,7 @@
   },
   {
     "slug": "zubehoer-10015-1",
-    "name": "Mobilzaun- Palette TP26 Vollprofil",
+    "name": "Mobilzaun-Palette TP26 Vollprofil",
     "kat": "bauzaun",
     "gruppe": "Zubehör",
     "lead": "Transportpalette TP26 – Modell 10015.1 aus Vollprofil – von allen 4 Seiten befahrbar , ideal für die Lagerung und den Transport von 26 Zaunfeldern mit der Länge 3,5m.",
@@ -4796,7 +4796,7 @@
     "bildSmall": "images/produkte/zubehoer-10015-1-640.webp",
     "width": 1200,
     "height": 900,
-    "alt": "Mobilzaun- Palette TP26 Vollprofil",
+    "alt": "Mobilzaun-Palette TP26 Vollprofil",
     "kicker": "3500mm · 111 kg",
     "specs": [
       [
@@ -5027,8 +5027,8 @@
   {
     "slug": "zubehoer-10024-6",
     "name": "Lagergestell für Kunststoff-Schrankenzäune",
-    "kat": "bauzaun",
-    "gruppe": "Zubehör",
+    "kat": "verkehrssicherung",
+    "gruppe": "Schilder",
     "lead": "",
     "bild": "images/produkte/zubehoer-10024-6.webp",
     "bildSmall": "images/produkte/zubehoer-10024-6-640.webp",
@@ -5048,8 +5048,10 @@
     "rechte": "",
     "preis": null,
     "bestand": null,
-    "shop": "zubehoer",
-    "attr": {},
+    "shop": "verkehr",
+    "attr": {
+      "art": "Schilder"
+    },
     "text": [],
     "pdf": null,
     "modi": [
@@ -5059,8 +5061,8 @@
   {
     "slug": "zubehoer-10024-7",
     "name": "Lagergestell für Leitbaken",
-    "kat": "bauzaun",
-    "gruppe": "Zubehör",
+    "kat": "verkehrssicherung",
+    "gruppe": "Schilder",
     "lead": "",
     "bild": "images/produkte/zubehoer-10024-7.webp",
     "bildSmall": "images/produkte/zubehoer-10024-7-640.webp",
@@ -5080,8 +5082,10 @@
     "rechte": "",
     "preis": null,
     "bestand": null,
-    "shop": "zubehoer",
-    "attr": {},
+    "shop": "verkehr",
+    "attr": {
+      "art": "Schilder"
+    },
     "text": [],
     "pdf": null,
     "modi": [
@@ -5122,7 +5126,7 @@
   },
   {
     "slug": "tor-10028-1",
-    "name": "Lauftor 1,2 x 2,0 m vollfeuerverzinkt, Masche 50 x 300",
+    "name": "Lauftor 1,2 × 2,0 m vollfeuerverzinkt, Masche 50 × 300",
     "kat": "bauzaun",
     "gruppe": "Tore",
     "lead": "",
@@ -5130,7 +5134,7 @@
     "bildSmall": "images/produkte/tor-10028-1-640.webp",
     "width": 1200,
     "height": 900,
-    "alt": "Lauftor 1,2 x 2,0 m vollfeuerverzinkt, Masche 50 x 300",
+    "alt": "Lauftor 1,2 × 2,0 m vollfeuerverzinkt, Masche 50 × 300",
     "kicker": "7,5 kg",
     "specs": [
       [
@@ -5268,7 +5272,7 @@
   },
   {
     "slug": "zubehoer-10058",
-    "name": "Mobilzaun- Palette TP20",
+    "name": "Mobilzaun-Palette TP20",
     "kat": "bauzaun",
     "gruppe": "Zubehör",
     "lead": "Transportpalette TP20 Modell 10058, vorbereitet für für die Lagerung und den Transport von 20 Zäunen mit einer Länge von 2200m.",
@@ -5276,7 +5280,7 @@
     "bildSmall": "images/produkte/zubehoer-10058-640.webp",
     "width": 1200,
     "height": 900,
-    "alt": "Mobilzaun- Palette TP20",
+    "alt": "Mobilzaun-Palette TP20",
     "kicker": "2200 mm · 76 kg",
     "specs": [
       [
@@ -5309,28 +5313,28 @@
         "small": "images/produkte/zubehoer-10058-640.webp",
         "w": 1200,
         "h": 900,
-        "alt": "Mobilzaun- Palette TP20"
+        "alt": "Mobilzaun-Palette TP20"
       },
       {
         "src": "images/produkte/zubehoer-10058-2.webp",
         "small": "images/produkte/zubehoer-10058-2-640.webp",
         "w": 1200,
         "h": 900,
-        "alt": "Mobilzaun- Palette TP20"
+        "alt": "Mobilzaun-Palette TP20"
       },
       {
         "src": "images/produkte/zubehoer-10058-3.webp",
         "small": "images/produkte/zubehoer-10058-3-640.webp",
         "w": 1200,
         "h": 900,
-        "alt": "Mobilzaun- Palette TP20"
+        "alt": "Mobilzaun-Palette TP20"
       },
       {
         "src": "images/produkte/zubehoer-10058-4.webp",
         "small": "images/produkte/zubehoer-10058-4-640.webp",
         "w": 1200,
         "h": 900,
-        "alt": "Mobilzaun- Palette TP20"
+        "alt": "Mobilzaun-Palette TP20"
       }
     ]
   },
@@ -5402,7 +5406,7 @@
   },
   {
     "slug": "zubehoer-10059-5",
-    "name": "Mobilzaun- Palette TP30 3.5m Vollprofil",
+    "name": "Mobilzaun-Palette TP30 3.5m Vollprofil",
     "kat": "bauzaun",
     "gruppe": "Zubehör",
     "lead": "Transportpalette TP30 – Volles Profil – von allen 4 Seiten befahrbar .",
@@ -5410,7 +5414,7 @@
     "bildSmall": "images/produkte/zubehoer-10059-5-640.webp",
     "width": 1200,
     "height": 900,
-    "alt": "Mobilzaun- Palette TP30 3.5m Vollprofil",
+    "alt": "Mobilzaun-Palette TP30 3.5m Vollprofil",
     "kicker": "3500 mm · 121 kg",
     "specs": [
       [
@@ -5478,7 +5482,7 @@
   },
   {
     "slug": "zubehoer-10062",
-    "name": "Mobilzaun- Palette für Absperrgitter",
+    "name": "Mobilzaun-Palette für Absperrgitter",
     "kat": "bauzaun",
     "gruppe": "Zubehör",
     "lead": "Das Modell 10062 ist Transportgestell für die Lagerung und den Transport von 80-100 Absperrgittern.",
@@ -5486,7 +5490,7 @@
     "bildSmall": "images/produkte/zubehoer-10062-640.webp",
     "width": 1200,
     "height": 900,
-    "alt": "Mobilzaun- Palette für Absperrgitter",
+    "alt": "Mobilzaun-Palette für Absperrgitter",
     "kicker": "69 kg",
     "specs": [
       [
@@ -5512,7 +5516,7 @@
   },
   {
     "slug": "zubehoer-10063",
-    "name": "Mobilzaun- Palette TP30",
+    "name": "Mobilzaun-Palette TP30",
     "kat": "bauzaun",
     "gruppe": "Zubehör",
     "lead": "Transportpalette TP30, Modell 10063 für die Lagerung und den Transport von 30 Mobilzäunen mit einer Länge von 2,2m, Gewicht 76 kg.",
@@ -5520,7 +5524,7 @@
     "bildSmall": "images/produkte/zubehoer-10063-640.webp",
     "width": 1200,
     "height": 900,
-    "alt": "Mobilzaun- Palette TP30",
+    "alt": "Mobilzaun-Palette TP30",
     "kicker": "76 kg",
     "specs": [
       [
@@ -5609,7 +5613,7 @@
   },
   {
     "slug": "zubehoer-10066",
-    "name": "Bodenplatte 25x50",
+    "name": "Bodenplatte 25 × 50",
     "kat": "bauzaun",
     "gruppe": "Zubehör",
     "lead": "",
@@ -5617,7 +5621,7 @@
     "bildSmall": "images/produkte/zubehoer-10066-640.webp",
     "width": 1200,
     "height": 900,
-    "alt": "Bodenplatte 25x50",
+    "alt": "Bodenplatte 25 × 50",
     "kicker": "11 kg",
     "specs": [
       [
@@ -5641,7 +5645,7 @@
   },
   {
     "slug": "bauzaun-10069-7",
-    "name": "Mobilzaun Profi Economy 3,5 x 1,2 m verzinkt",
+    "name": "Mobilzaun Profi Economy 3,5 × 1,2 m verzinkt",
     "kat": "bauzaun",
     "gruppe": "2,0 m",
     "lead": "",
@@ -5649,7 +5653,7 @@
     "bildSmall": "images/produkte/bauzaun-10069-7-640.webp",
     "width": 1200,
     "height": 900,
-    "alt": "Mobilzaun Profi Economy 3,5 x 1,2 m verzinkt",
+    "alt": "Mobilzaun Profi Economy 3,5 × 1,2 m verzinkt",
     "kicker": "10,5 kg",
     "specs": [
       [
@@ -5697,7 +5701,7 @@
   },
   {
     "slug": "zubehoer-10072",
-    "name": "Mobilzaun- Palette für Bühnengitter",
+    "name": "Mobilzaun-Palette für Bühnengitter",
     "kat": "bauzaun",
     "gruppe": "Zubehör",
     "lead": "Modell 10072 ist ein Transportgestell, die für die Lagerung und den Transport von Bühnenabsperrungen bestimmt ist.",
@@ -5705,7 +5709,7 @@
     "bildSmall": "images/produkte/zubehoer-10072-640.webp",
     "width": 1200,
     "height": 900,
-    "alt": "Mobilzaun- Palette für Bühnengitter",
+    "alt": "Mobilzaun-Palette für Bühnengitter",
     "kicker": "40 kg",
     "specs": [
       [
@@ -5734,20 +5738,20 @@
         "small": "images/produkte/zubehoer-10072-640.webp",
         "w": 1200,
         "h": 900,
-        "alt": "Mobilzaun- Palette für Bühnengitter"
+        "alt": "Mobilzaun-Palette für Bühnengitter"
       },
       {
         "src": "images/produkte/zubehoer-10072-2.webp",
         "small": "images/produkte/zubehoer-10072-2-640.webp",
         "w": 1200,
         "h": 900,
-        "alt": "Mobilzaun- Palette für Bühnengitter"
+        "alt": "Mobilzaun-Palette für Bühnengitter"
       }
     ]
   },
   {
     "slug": "zubehoer-10072-1",
-    "name": "Mobilzaun- Palette für einen Polizeizaun",
+    "name": "Mobilzaun-Palette für einen Polizeizaun",
     "kat": "bauzaun",
     "gruppe": "Zubehör",
     "lead": "Das Modell 10072.1 ist ein Transportgestell, das für die Lagerung und den Transport klappbarer Polizeigitter bestimmt ist.",
@@ -5755,7 +5759,7 @@
     "bildSmall": "images/produkte/zubehoer-10072-1-640.webp",
     "width": 1200,
     "height": 900,
-    "alt": "Mobilzaun- Palette für einen Polizeizaun",
+    "alt": "Mobilzaun-Palette für einen Polizeizaun",
     "kicker": "40 kg",
     "specs": [
       [
@@ -5868,7 +5872,7 @@
   },
   {
     "slug": "bauzaun-10075-4",
-    "name": "Mobilzaun Profi SUPER Business II 3,5 x 2,0 m vollfeuerverzinkt",
+    "name": "Mobilzaun Profi SUPER Business II 3,5 × 2,0 m vollfeuerverzinkt",
     "kat": "bauzaun",
     "gruppe": "2,0 m",
     "lead": "",
@@ -5876,7 +5880,7 @@
     "bildSmall": "images/produkte/bauzaun-10075-4-640.webp",
     "width": 1200,
     "height": 900,
-    "alt": "Mobilzaun Profi SUPER Business II 3,5 x 2,0 m vollfeuerverzinkt",
+    "alt": "Mobilzaun Profi SUPER Business II 3,5 × 2,0 m vollfeuerverzinkt",
     "kicker": "14,5 kg",
     "specs": [
       [
@@ -5927,28 +5931,28 @@
         "small": "images/produkte/bauzaun-10075-4-640.webp",
         "w": 1200,
         "h": 900,
-        "alt": "Mobilzaun Profi SUPER Business II 3,5 x 2,0 m vollfeuerverzinkt"
+        "alt": "Mobilzaun Profi SUPER Business II 3,5 × 2,0 m vollfeuerverzinkt"
       },
       {
         "src": "images/produkte/bauzaun-10075-4-2.webp",
         "small": "images/produkte/bauzaun-10075-4-2-640.webp",
         "w": 1200,
         "h": 900,
-        "alt": "Mobilzaun Profi SUPER Business II 3,5 x 2,0 m vollfeuerverzinkt"
+        "alt": "Mobilzaun Profi SUPER Business II 3,5 × 2,0 m vollfeuerverzinkt"
       },
       {
         "src": "images/produkte/bauzaun-10075-4-3.webp",
         "small": "images/produkte/bauzaun-10075-4-3-640.webp",
         "w": 1200,
         "h": 900,
-        "alt": "Mobilzaun Profi SUPER Business II 3,5 x 2,0 m vollfeuerverzinkt"
+        "alt": "Mobilzaun Profi SUPER Business II 3,5 × 2,0 m vollfeuerverzinkt"
       },
       {
         "src": "images/produkte/bauzaun-10075-4-4.webp",
         "small": "images/produkte/bauzaun-10075-4-4-640.webp",
         "w": 1200,
         "h": 900,
-        "alt": "Mobilzaun Profi SUPER Business II 3,5 x 2,0 m vollfeuerverzinkt"
+        "alt": "Mobilzaun Profi SUPER Business II 3,5 × 2,0 m vollfeuerverzinkt"
       }
     ]
   },

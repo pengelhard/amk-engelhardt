@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { root } from "./lib.mjs";
-import { ladeProdukte, pruefeProdukte } from "./produkte-lib.mjs";
+import { ladeProdukte, pruefeProdukte, seiteImBau } from "./produkte-lib.mjs";
 import { bildProbleme } from "./bilder.mjs";
 import { pruefeRedaktion } from "./redaktion.mjs";
 
@@ -13,7 +13,7 @@ export function listenAbweichung(start, produkte) {
   const slugs = new Set((katalog.produkte || []).map((eintrag) => eintrag.slug));
   for (const produkt of produkte) {
     const seitenWurzel = fs.existsSync(path.join(start, "dist/index.html")) ? path.join(start, "dist") : start;
-    if (produkt.seite !== false && !fs.existsSync(path.join(seitenWurzel, "produkt", produkt.slug, "index.html"))) {
+    if (seiteImBau(produkt) && !fs.existsSync(path.join(seitenWurzel, "produkt", produkt.slug, "index.html"))) {
       issues.push(`${produkt.slug}: Produktseite fehlt`);
     }
     const zeigen = produkt.status === "verfuegbar" || produkt.status === "demnaechst";

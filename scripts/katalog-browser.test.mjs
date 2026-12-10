@@ -841,7 +841,7 @@ test("Schilder-Raster, Relevanz und Orientierung", { skip, timeout: 180000 }, as
     assert.equal(unter.some((text) => /Sichtschutz/i.test(text)), false);
     const paneelAbschnitt = seite.locator("section", { has: seite.locator("h3", { hasText: "Geschlossenes Paneel 2,8 × 2,0 m" }) });
     assert.equal(await paneelAbschnitt.count(), 1);
-    assert.match(await paneelAbschnitt.locator("h2").innerText(), /Bauzäune 2,0 m/);
+    assert.match(await paneelAbschnitt.locator("h2").innerText(), /Bauzäune 2,0 m Höhe/);
     await seite.setViewportSize({ width: 390, height: 844 });
     await seite.locator(".pkarte-link[href$='sichtschutz-10037-2/']").evaluate((el) => el.click());
     await seite.waitForSelector(".produkt-panel.ist-offen");

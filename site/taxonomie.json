@@ -23,13 +23,9 @@
           "dreissig": true,
           "rest": "Weitere Bauzäune",
           "teile": [
-            { "id": "h20-35", "label": "Bauzäune 3,5 × 2,0 m", "woerter": ["komplett-set"] },
-            { "id": "mobil", "label": "Mobilzäune", "woerter": ["mobilzaun"] },
-            { "id": "h20-35", "label": "Bauzäune 3,5 × 2,0 m", "laenge": "3,5", "hoehe": "2" },
-            { "id": "h20-22", "label": "Ausgleichselemente 2,2 × 2,0 m", "laenge": "2,2", "hoehe": "2" },
-            { "id": "h25", "label": "Bauzäune 2,5 m Höhe", "hoehe": "2,5" },
+            { "id": "h20", "label": "Bauzäune 2,0 m Höhe", "hoehe": "2" },
             { "id": "h12", "label": "Bauzäune 1,2 m Höhe", "hoehe": "1,2" },
-            { "id": "h20", "label": "Bauzäune 2,0 m", "hoehe": "2" }
+            { "id": "h25", "label": "Bauzäune 2,5 m Höhe", "hoehe": "2,5" }
           ]
         },
         { "id": "gitter", "slug": "absperrgitter", "label": "Absperrgitter", "unter": ["Absperrgitter"], "layout": "raster", "filter": "mass", "laufmeter": true, "dreissig": true },
@@ -49,7 +45,8 @@
             { "id": "erdung", "label": "Erdspieße & Erdnägel", "woerter": ["erdspieß", "erdnagel", "erdhülse"] },
             { "id": "streben", "label": "Streben & Sicherung", "woerter": ["strebe", "aushebesicherung"] },
             { "id": "paletten", "label": "Paletten & Lagergestelle", "woerter": ["palette", "lagergestell"] },
-            { "id": "raeder", "label": "Räder, Kupplungen & Halter", "woerter": ["laufrad", "kupplung", "stacheldraht", "drehgelenk", "drehtor", "adapter", "ständer"] }
+            { "id": "laufrad", "label": "Laufräder & Kupplungen", "woerter": ["laufrad", "kupplung", "adapter"] },
+            { "id": "beschlag", "label": "Tor-Beschläge & Halter", "woerter": ["drehtor", "drehgelenk", "torscharnier", "stacheldraht", "ständer"] }
           ]
         },
         { "id": "tore", "slug": "tore", "label": "Türen & Tore", "unter": ["Türen & Tore"], "layout": "raster" },

@@ -15,6 +15,7 @@ import {
   katalogListe,
   ladeProdukte,
   preisText,
+  seiteImBau,
   schreibeJson,
   srcsetWert,
   zubehoerZiele,
@@ -301,7 +302,7 @@ export function erzeuge(start, { pruefen = false, htmlWurzel = null } = {}) {
   ziel(path.join(start, "vorschau/neue-produkte/index.html"), vorschauHtml(produkte, vorlage), pruefen, abweichungen);
   const seitenWurzel = htmlWurzel || start;
   for (const produkt of produkte) {
-    if (produkt.seite === false) continue;
+    if (!seiteImBau(produkt)) continue;
     const datei = path.join(seitenWurzel, "produkt", produkt.slug, "index.html");
     ziel(datei, seitenHtml(produkt, vorlage, produkte), pruefen, abweichungen);
   }

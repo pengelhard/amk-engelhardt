@@ -89,7 +89,80 @@ test("der Katalog zeigt Demnächst und blendet Verstecktes aus", () => {
   assert.equal(k1.lead, "Fußplatte (K1) für Baken und Verkehrsschilder.");
   const paneel = daten.produkte.find((eintrag) => eintrag.slug === "sichtschutz-10037-2");
   assert.equal(paneel.kategorie, "bauzaun");
-  assert.equal(paneel.abschnittLabel, "Bauzäune 2,0 m");
+  assert.equal(paneel.abschnittLabel, "Bauzäune 2,0 m Höhe");
   assert.equal(paneel.modi.includes("miete"), true);
   assert.equal(daten.produkte.some((eintrag) => eintrag.kategorie === "sichtschutz" && eintrag.modi.includes("miete")), false);
+});
+
+function abschnittReihe(produkte, kategorie) {
+  const gesehen = new Set();
+  const reihe = [];
+  const sortiert = produkte
+    .filter((eintrag) => eintrag.kategorie === kategorie)
+    .slice()
+    .sort((a, b) => a.abschnittRang - b.abschnittRang || a.slug.localeCompare(b.slug, "de"));
+  for (const eintrag of sortiert) {
+    if (gesehen.has(eintrag.abschnittId)) continue;
+    gesehen.add(eintrag.abschnittId);
+    reihe.push(eintrag.abschnittLabel);
+  }
+  return reihe;
+}
+
+test("Bauzaun- und Zubehörabschnitte folgen der Taxonomie", () => {
+  const taxonomie = JSON.parse(fs.readFileSync(path.join(root, "site/taxonomie.json"), "utf8"));
+  const vorwaerts = katalogDaten(ladeProdukte(root), taxonomie);
+  const rueckwaerts = katalogDaten(ladeProdukte(root).slice().reverse(), taxonomie);
+  assert.deepEqual(abschnittReihe(vorwaerts.produkte, "bauzaun"), [
+    "Bauzäune 2,0 m Höhe",
+    "Bauzäune 1,2 m Höhe",
+    "Bauzäune 2,5 m Höhe",
+  ]);
+  assert.deepEqual(abschnittReihe(rueckwaerts.produkte, "bauzaun"), abschnittReihe(vorwaerts.produkte, "bauzaun"));
+  const label = (daten, slug) => daten.produkte.find((eintrag) => eintrag.slug === slug).abschnittLabel;
+  for (const slug of ["bauzaun-10075", "bauzaun-10029", "bauzaun-10020", "sichtschutz-10037-2", "bauzaun-10075-4"]) {
+    assert.equal(label(vorwaerts, slug), "Bauzäune 2,0 m Höhe", slug);
+  }
+  for (const slug of ["bauzaun-10042-0", "bauzaun-10031", "bauzaun-10074-0", "bauzaun-10069-7"]) {
+    assert.equal(label(vorwaerts, slug), "Bauzäune 1,2 m Höhe", slug);
+  }
+  assert.equal(label(vorwaerts, "bauzaun-10044-2"), "Bauzäune 2,5 m Höhe");
+  assert.equal(vorwaerts.produkte.some((eintrag) => eintrag.abschnittLabel === "Mobilzäune"), false);
+  assert.equal(vorwaerts.produkte.some((eintrag) => /3,5 × 2,0 m$/.test(eintrag.abschnittLabel)), false);
+  assert.deepEqual(abschnittReihe(vorwaerts.produkte, "zubehoer"), [
+    "Füße & Bodenplatten",
+    "Schellen",
+    "Erdspieße & Erdnägel",
+    "Streben & Sicherung",
+    "Paletten & Lagergestelle",
+    "Laufräder & Kupplungen",
+    "Tor-Beschläge & Halter",
+  ]);
+  assert.deepEqual(abschnittReihe(rueckwaerts.produkte, "zubehoer"), abschnittReihe(vorwaerts.produkte, "zubehoer"));
+  const laufrad = vorwaerts.produkte.filter((eintrag) => eintrag.abschnittLabel === "Laufräder & Kupplungen").map((eintrag) => eintrag.name).sort();
+  const halter = vorwaerts.produkte.filter((eintrag) => eintrag.abschnittLabel === "Tor-Beschläge & Halter").map((eintrag) => eintrag.name).sort();
+  assert.deepEqual(laufrad, [
+    "Adapter",
+    "Kupplung für 3 m Zaun",
+    "Kupplung spezial Profi PRESS",
+    "Laufrad",
+    "Laufrad (Gummirad)",
+  ]);
+  assert.deepEqual(halter, [
+    "Drehgelenk SPEZIAL (Torscharnier)",
+    "Drehtorlaufring",
+    "Stacheldrahthalter",
+    "Stacheldrahthalter 45°",
+    "Stacheldrahthalter V",
+    "Ständer Holzbauzaun",
+  ]);
+  const paletten = vorwaerts.produkte.filter((eintrag) => eintrag.abschnittLabel === "Paletten & Lagergestelle").map((eintrag) => eintrag.name);
+  assert.equal(paletten.some((name) => /Schrankenzaun|Leitbake/i.test(name)), false);
+  for (const slug of ["zubehoer-10024-6", "zubehoer-10024-7"]) {
+    const eintrag = vorwaerts.produkte.find((produkt) => produkt.slug === slug);
+    assert.equal(eintrag.gruppe, "verkehr", slug);
+    assert.equal(eintrag.kategorie, "schilder", slug);
+    assert.equal(eintrag.abschnittLabel, "Schilder-Zubehör", slug);
+  }
+  assert.equal(vorwaerts.produkte.some((eintrag) => eintrag.gruppe === "zaun" && /Lagergestell für (Kunststoff-Schrankenzäune|Leitbaken)/.test(eintrag.name)), false);
 });

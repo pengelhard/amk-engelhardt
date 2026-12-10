@@ -10,6 +10,7 @@ import {
   preisText,
   produktAusImport,
   pruefeProdukte,
+  seiteImBau,
 } from "./produkte-lib.mjs";
 
 function neu(felder) {
@@ -22,6 +23,16 @@ function neu(felder) {
     ...felder,
   }, 0);
 }
+
+test("ausgeblendete Platzhalter bekommen keine öffentliche Seite", () => {
+  assert.equal(seiteImBau({ slug: "hochlader", seite: true, status: "ausgeblendet" }), false);
+  assert.equal(seiteImBau({ slug: "alt", seite: true, status: "verkauft" }), false);
+  assert.equal(seiteImBau({ slug: "kk", seite: true, status: "ausgeblendet", herkunft: "kk-katalog" }), true);
+  assert.equal(seiteImBau({ slug: "verkehrsschilder", seite: true, status: "ausgeblendet", layout: "sammel" }), true);
+  assert.equal(seiteImBau({ slug: "zaun", seite: true, status: "verfuegbar" }), true);
+  assert.equal(seiteImBau({ slug: "haenger", seite: true, status: "demnaechst" }), true);
+  assert.equal(seiteImBau({ slug: "ohne", seite: false, status: "verfuegbar" }), false);
+});
 
 test("verkauft und ausgeblendet fehlen in Liste und Katalog", () => {
   for (const status of ["verkauft", "ausgeblendet"]) {
