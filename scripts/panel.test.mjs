@@ -3,6 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import test from "node:test";
 import { root } from "./lib.mjs";
+import { plus30Menge } from "../engine/js/modules/feld-paket.mjs";
 import { aktionOeffnen, aktionPop, naechsterSlug, slugAusPfad } from "../engine/js/modules/panel-state.mjs";
 
 test("Öffnen stellt die Produktadresse, Zurück die Katalogadresse und den Fokus", () => {
@@ -24,6 +25,16 @@ test("Öffnen stellt die Produktadresse, Zurück die Katalogadresse und den Foku
   assert.equal(naechsterSlug(["bauzaun-10075"], "bauzaun-10075", 1), "bauzaun-10075");
   assert.equal(slugAusPfad("/amk-engelhardt/produkt/bauzaun-10075/"), "bauzaun-10075");
   assert.equal(slugAusPfad("/amk-engelhardt/kaufen/"), "");
+});
+
+test("der Ständer-Knopf springt von der Startmenge 1 auf 30 und zählt danach in 30er-Schritten", () => {
+  assert.equal(plus30Menge(1), 30);
+  assert.equal(plus30Menge("1"), 30);
+  assert.equal(plus30Menge(30), 60);
+  assert.equal(plus30Menge(60), 90);
+  assert.equal(plus30Menge(5), 35);
+  const aktion = fs.readFileSync(path.join(root, "engine/js/modules/product-actions.js"), "utf8");
+  assert.match(aktion, /plus30Menge\(feld\.value\)/);
 });
 
 test("das Panel bleibt ein Dialog und lässt Links ohne Skript in Ruhe", () => {

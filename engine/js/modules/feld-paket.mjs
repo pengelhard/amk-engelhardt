@@ -53,6 +53,14 @@ export function autoSicht(menge) {
   return Math.max(0, Math.round(Number(menge) || 0));
 }
 
+/** Startmenge 1 wird ein voller Ständer. Jede andere Menge zählt 30 dazu. */
+export function plus30Menge(aktuell) {
+  const n = parseInt(aktuell, 10);
+  const wert = Number.isFinite(n) ? n : 0;
+  if (wert === 1) return 30;
+  return wert + 30;
+}
+
 export function zubehoerZeile(nachbar, welt, slug, name, qty, korb) {
   const menge = Math.round(Number(qty) || 0);
   if (!slug || menge < 1) return [];

@@ -277,8 +277,9 @@ test("Bauzaun-Set, +30-Chip und Füße/Schellen", { skip, timeout: 180000 }, asy
     assert.ok(ruhe.fuss < 180, "Fuß in Ruhe " + ruhe.fuss);
     assert.ok(ruhe.scroll > 400, "Scroll in Ruhe " + ruhe.scroll);
     await seite.locator(".produkt-panel [data-plus30]").click();
-    assert.equal(await seite.locator(".produkt-panel [data-paket-menge]").inputValue(), "31");
-    assert.match(await seite.locator(".produkt-panel [data-meter]").innerText(), /= 108,5 m Gesamtlänge · 1 × Ständer inklusive \+ 1 Feld/);
+    assert.equal(await seite.locator(".produkt-panel [data-paket-menge]").inputValue(), "30");
+    assert.match(await seite.locator(".produkt-panel [data-meter]").innerText(), /= 105 m Gesamtlänge · 1 × Ständer inklusive/);
+    assert.doesNotMatch(await seite.locator(".produkt-panel [data-meter]").innerText(), /\+ 1 Feld/);
     assert.doesNotMatch(await seite.locator(".produkt-panel-fuss").innerText(), /0 × Ständer/);
     assert.doesNotMatch(await seite.locator(".produkt-panel-fuss").innerText(), /Einzelfeld/);
     assert.equal(await seite.locator(".produkt-panel [data-auswahl]").isHidden(), true);
@@ -291,7 +292,7 @@ test("Bauzaun-Set, +30-Chip und Füße/Schellen", { skip, timeout: 180000 }, asy
     const nurFeld = await seite.evaluate(() => window.CART.all());
     assert.equal(nurFeld.length, 1);
     assert.equal(nurFeld[0].slug, "bauzaun-10075");
-    assert.equal(nurFeld[0].qty, 31);
+    assert.equal(nurFeld[0].qty, 30);
     assert.match(await seite.locator(".produkt-panel [data-legen]").innerText(), /Im Anfragekorb/);
     assert.equal(await seite.locator(".produkt-panel [data-aktion-status]").isHidden(), true);
     const folge = await seite.evaluate(() => {
@@ -463,7 +464,7 @@ test("Bauzaun-Set, +30-Chip und Füße/Schellen", { skip, timeout: 180000 }, asy
     assert.equal((await seite.locator(".produkt-panel [data-plus30]").innerText()).trim(), "+30 (1 Ständer)");
     assert.doesNotMatch(await seite.locator(".produkt-panel [data-meter]").innerText(), /Ständer/);
     await seite.locator(".produkt-panel [data-plus30]").click();
-    assert.match(await seite.locator(".produkt-panel [data-meter]").innerText(), /= 68,2 m Gesamtlänge · 1 × Ständer inklusive \+ 1 Feld/);
+    assert.match(await seite.locator(".produkt-panel [data-meter]").innerText(), /= 66 m Gesamtlänge · 1 × Ständer inklusive/);
     await seite.locator(".produkt-panel [data-fuss-mit]").check();
     assert.equal(await seite.locator(".produkt-panel [data-schelle-wahl]").isHidden(), true);
     await seite.evaluate(() => localStorage.clear());
@@ -471,7 +472,7 @@ test("Bauzaun-Set, +30-Chip und Füße/Schellen", { skip, timeout: 180000 }, asy
     await seite.waitForFunction(() => window.CART && window.CART.all().length === 2);
     const nurFuesse = await seite.evaluate(() => window.CART.all());
     assert.equal(nurFuesse[0].welt, "kauf");
-    assert.equal(nurFuesse[0].qty, 31);
+    assert.equal(nurFuesse[0].qty, 30);
     assert.equal(nurFuesse[1].slug, "fuss-10005");
     assert.equal(nurFuesse.some((zeile) => /schelle|sicht/i.test(zeile.slug)), false);
     await seite.goto(`${base}/mieten/bauzaun/absperrgitter/`, { waitUntil: "networkidle" });
