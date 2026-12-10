@@ -47,6 +47,8 @@ import {
   var bereichName = "sortiment";
   var editorSlug = "";
   var editorNeu = false;
+  var editorSnapshot = "";
+  var editorZuErlaubt = false;
   var editorBasis = null;
   var zubehoerWahl = [];
   var cropBild = null;
@@ -120,6 +122,155 @@ import {
     return knoten;
   }
 
+  function menschlich(text) {
+    return String(text || "")
+      .replace(/Cloudflare Pages/gi, "den Server")
+      .replace(/damit ein Commit reicht/gi, "auf einmal")
+      .replace(/\bCommit\b/g, "Veröffentlichung")
+      .replace(/\bRepo\b/g, "Bestand")
+      .replace(/inhalte\.json/gi, "die Inhalte")
+      .replace(/KK-Import/g, "Katalog")
+      .replace(/Pages CMS/g, "den weiteren Editor");
+  }
+
+  function toast(text) {
+    var knoten = document.getElementById("toast");
+    if (!knoten) return;
+    knoten.hidden = !text;
+    knoten.textContent = text || "";
+    if (!text) return;
+    window.clearTimeout(toast._timer);
+    toast._timer = window.setTimeout(function () {
+      knoten.hidden = true;
+      knoten.textContent = "";
+    }, 5000);
+  }
+
+  function userIdVon(roh) {
+    var text = falten(roh).replace(/\s+/g, " ").trim();
+    if (text === "michael" || text === "michael engelhardt") return "michael";
+    if (text === "peter" || text === "peter engelhard") return "peter";
+    return String(roh || "").trim();
+  }
+
+  function frage(opts) {
+    return new Promise(function (resolve) {
+      var dialog = document.getElementById("dialog");
+      var ok = document.getElementById("dialog-ok");
+      var abbruch = document.getElementById("dialog-abbruch");
+      var fehler = document.getElementById("dialog-fehler");
+      var erledigt = false;
+      document.getElementById("dialog-titel").textContent = opts.titel || "";
+      document.getElementById("dialog-text").textContent = opts.text || "";
+      var liste = document.getElementById("dialog-liste");
+      liste.replaceChildren();
+      (opts.liste || []).forEach(function (zeile) { liste.appendChild(el("li", "", zeile)); });
+      var extra = document.getElementById("dialog-extra");
+      extra.replaceChildren();
+      if (opts.extra) extra.appendChild(opts.extra);
+      fehler.hidden = true;
+      fehler.textContent = "";
+      ok.textContent = opts.ok || "Bestätigen";
+      abbruch.hidden = opts.nurHinweis === true;
+      abbruch.textContent = opts.abbruch || "Abbrechen";
+      ok.disabled = false;
+      function fertig(wert) {
+        if (erledigt) return;
+        erledigt = true;
+        ok.removeEventListener("click", beiOk);
+        abbruch.removeEventListener("click", beiAb);
+        dialog.removeEventListener("close", beiClose);
+        resolve(wert);
+      }
+      function beiAb() { dialog.close(); }
+      function beiClose() { fertig(false); }
+      async function beiOk() {
+        if (opts.beiOk) {
+          ok.disabled = true;
+          ok.textContent = opts.warte || "Bitte warten …";
+          var wert = await opts.beiOk(fehler);
+          ok.disabled = false;
+          ok.textContent = opts.ok || "Bestätigen";
+          if (wert === false) return;
+          dialog.removeEventListener("close", beiClose);
+          dialog.close();
+          fertig(wert);
+          return;
+        }
+        var aus = opts.wert ? opts.wert() : true;
+        dialog.removeEventListener("close", beiClose);
+        dialog.close();
+        fertig(aus);
+      }
+      ok.addEventListener("click", beiOk);
+      abbruch.addEventListener("click", beiAb);
+      dialog.addEventListener("close", beiClose);
+      dialog.showModal();
+      (opts.fokus || abbruch).focus();
+    });
+  }
+
+  function rasterZeichnen(ctx, breite, hoehe) {
+    ctx.save();
+    ctx.strokeStyle = "rgba(255,255,255,.72)";
+    ctx.lineWidth = 1;
+    var i;
+    for (i = 1; i <= 2; i += 1) {
+      ctx.beginPath();
+      ctx.moveTo((breite * i) / 3, 0);
+      ctx.lineTo((breite * i) / 3, hoehe);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(0, (hoehe * i) / 3);
+      ctx.lineTo(breite, (hoehe * i) / 3);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function cropZiehen(canvasId, xId, yId, zeichnen) {
+    var canvas = document.getElementById(canvasId);
+    if (!canvas) return;
+    var drag = null;
+    canvas.addEventListener("pointerdown", function (event) {
+      canvas.setPointerCapture(event.pointerId);
+      drag = {
+        x: event.clientX,
+        y: event.clientY,
+        px: Number(document.getElementById(xId).value),
+        py: Number(document.getElementById(yId).value),
+      };
+    });
+    canvas.addEventListener("pointermove", function (event) {
+      if (!drag) return;
+      var rect = canvas.getBoundingClientRect();
+      var x = drag.px - ((event.clientX - drag.x) / Math.max(rect.width, 1)) * 1000;
+      var y = drag.py - ((event.clientY - drag.y) / Math.max(rect.height, 1)) * 1000;
+      document.getElementById(xId).value = String(Math.max(0, Math.min(1000, x)));
+      document.getElementById(yId).value = String(Math.max(0, Math.min(1000, y)));
+      zeichnen();
+    });
+    function los(event) {
+      drag = null;
+      if (canvas.hasPointerCapture(event.pointerId)) canvas.releasePointerCapture(event.pointerId);
+    }
+    canvas.addEventListener("pointerup", los);
+    canvas.addEventListener("pointercancel", los);
+  }
+
+  var TEXT_LABEL = {
+    mieten: "Mieten", kaufen: "Kaufen", aktuelles: "Aktuelles und Angebote", aktuellesKurz: "Aktuelles, kurz",
+    leistungen: "Leistungen", kontakt: "Kontakt", anfrage: "Anfrage", anfrageStart: "Anfragekorb",
+    start: "Startseite", ueber: "Über uns", impressum: "Impressum", datenschutz: "Datenschutz",
+    anrufen: "Anrufen", whatsapp: "WhatsApp", waText: "WhatsApp-Text", menu: "Menü",
+    menuOeffnen: "Menü öffnen", menuSchliessen: "Menü schließen", suche: "Suche",
+    sucheSchliessen: "Suche schließen", artikelSuchen: "Artikel suchen", platzhalterSuche: "Suchfeld",
+    alle: "Alle", alleTreffer: "Alle Treffer", alleAnzeigen: "Alle anzeigen", keineTreffer: "Keine Treffer",
+    preis: "Preis-Hinweis", firma: "Firma", angebot: "Angebot", recht: "Recht",
+    mailOeffnet: "Hinweis E-Mail", versandFehler: "Hinweis Versand", wirdGesendet: "Hinweis Senden",
+    angebotAnfordern: "Angebot anfordern", korbEins: "In den Anfragekorb", korbZwei: "Anfrage stellen",
+  };
+
   function bildUrl(pfad) {
     if (!pfad || /^(?:[a-z]+:|\/\/)/i.test(pfad) || pfad.includes("..") || pfad.startsWith("/") || pfad.startsWith("\\")) return "";
     return "../" + pfad;
@@ -134,13 +285,13 @@ import {
         headers: { accept: "application/json" },
       }, optionen || {}));
     } catch {
-      return { ok: false, daten: { fehler: "Die Anmeldung ist hier nicht erreichbar. Die Schaltzentrale braucht Cloudflare Pages." } };
+      return { ok: false, netz: true, daten: { fehler: "Keine Verbindung. Bitte später erneut versuchen." } };
     }
     var daten = null;
     try {
       daten = await res.json();
     } catch {
-      daten = { fehler: "Die Anmeldung ist hier nicht erreichbar. Die Schaltzentrale braucht Cloudflare Pages." };
+      daten = { fehler: "Die Antwort war nicht lesbar. Bitte später erneut versuchen." };
     }
     return { ok: res.ok, status: res.status, daten: daten || {} };
   }
@@ -346,10 +497,10 @@ import {
       event.dataTransfer.effectAllowed = "move";
     });
     zieh.addEventListener("dragend", function () { ziehSlug = ""; });
-    var hoch = el("button", "text-btn", "Hoch");
+    var hoch = el("button", "text-btn hoch", "Hoch");
     hoch.type = "button";
     hoch.addEventListener("click", function () { schritt(slug, -1); });
-    var runter = el("button", "text-btn", "Runter");
+    var runter = el("button", "text-btn runter", "Runter");
     runter.type = "button";
     runter.addEventListener("click", function () { schritt(slug, 1); });
     werk.append(wahl, zieh, hoch, runter);
@@ -379,10 +530,9 @@ import {
     bearbeiten.type = "button";
     bearbeiten.addEventListener("click", function () { oeffneEditor(slug, false); });
     var meta = el("div", "meta");
-    if (produkt.artikelnummer) meta.appendChild(el("span", "badge", produkt.artikelnummer));
+    if (produkt.artikelnummer) meta.appendChild(el("span", "badge badge-nr", produkt.artikelnummer));
     if (produkt.kategorie) meta.appendChild(el("span", "badge", produkt.kategorie));
     if (produkt.unterkategorie) meta.appendChild(el("span", "badge", produkt.unterkategorie));
-    meta.appendChild(el("span", "badge", statusName(ist.status)));
     if (imEntwurf(slug)) meta.appendChild(el("span", "badge badge-entwurf", "Im Entwurf"));
     text.appendChild(titel);
     text.appendChild(bearbeiten);
@@ -443,9 +593,6 @@ import {
       text.appendChild(weg);
     }
     var schalterBox = el("div", "schalter");
-    schalterBox.appendChild(schalter("Sichtbar", ist.status === "verfuegbar", "", function () {
-      setze(slug, "status", ist.status === "verfuegbar" ? "ausgeblendet" : "verfuegbar");
-    }));
     var statusWahl = document.createElement("select");
     statusWahl.setAttribute("aria-label", "Status für " + (produkt.name || slug));
     STATUS.forEach(function (paar) {
@@ -468,6 +615,15 @@ import {
   function zeichneListe() {
     var treffer = gefiltert();
     liste.replaceChildren();
+    if (!treffer.length) {
+      var leer = el("div", "leer");
+      leer.appendChild(el("p", "", "Keine Produkte gefunden"));
+      var reset = el("button", "btn", "Filter zurücksetzen");
+      reset.type = "button";
+      reset.addEventListener("click", filterZurueck);
+      leer.appendChild(reset);
+      liste.appendChild(leer);
+    }
     treffer.slice(0, seite).forEach(function (produkt) {
       liste.appendChild(zeichneKarte(produkt.slug));
     });
@@ -481,7 +637,12 @@ import {
     var box = document.getElementById("sammel");
     if (!box) return;
     var zahlWahl = document.getElementById("sammel-zahl");
-    zahlWahl.textContent = auswahl.size + (auswahl.size === 1 ? " ausgewählt" : " ausgewählt");
+    var n = auswahl.size;
+    box.hidden = n < 1;
+    var text;
+    if (n === 1) text = "1 Produkt ausgewählt";
+    else text = n + " Produkte ausgewählt";
+    zahlWahl.textContent = text;
     ["sammel-sichtbar", "sammel-aus", "sammel-kat-btn", "sammel-papier"].forEach(function (id) {
       var knopf = document.getElementById(id);
       if (knopf) knopf.disabled = auswahl.size === 0;
@@ -518,20 +679,49 @@ import {
     slugs[von] = slugs[nach];
     slugs[nach] = tmp;
     wendeReihe(slugs);
+    window.requestAnimationFrame(function () {
+      var karte = liste.querySelector('[data-slug="' + slug + '"]');
+      if (karte) karte.scrollIntoView({ block: "nearest" });
+    });
   }
 
-  function verschiebe(slug, zielSlug) {
+  function verschiebe(slug, zielSlug, hinter) {
     if (!slug || slug === zielSlug) return;
     var slugs = gefiltert().map(function (produkt) { return produkt.slug; });
     var von = slugs.indexOf(slug);
     var nach = slugs.indexOf(zielSlug);
     if (von < 0 || nach < 0) return;
     slugs.splice(von, 1);
-    slugs.splice(slugs.indexOf(zielSlug), 0, slug);
+    var ziel = slugs.indexOf(zielSlug);
+    slugs.splice(hinter ? ziel + 1 : ziel, 0, slug);
     wendeReihe(slugs);
+    window.requestAnimationFrame(function () {
+      var karte = liste.querySelector('[data-slug="' + slug + '"]');
+      if (karte) karte.scrollIntoView({ block: "nearest" });
+    });
   }
 
-  function sammelAnwenden(typ) {
+  function filterZurueck() {
+    suchtext = "";
+    document.getElementById("suche").value = "";
+    document.getElementById("haupt").value = "";
+    document.getElementById("unter").value = "";
+    pill = "alle";
+    bereich = "karten";
+    document.querySelectorAll("#pills .pill").forEach(function (knopf, index) {
+      var an = index === 0;
+      knopf.classList.toggle("ist-an", an);
+      knopf.setAttribute("aria-pressed", an ? "true" : "false");
+    });
+    document.getElementById("bereich-karten").classList.add("ist-an");
+    document.getElementById("bereich-karten").setAttribute("aria-pressed", "true");
+    document.getElementById("bereich-alle").classList.remove("ist-an");
+    document.getElementById("bereich-alle").setAttribute("aria-pressed", "false");
+    seite = 60;
+    zeichneListe();
+  }
+
+  async function sammelAnwenden(typ) {
     var slugs = Array.from(auswahl);
     if (!slugs.length) return;
     var aktion = { typ: typ };
@@ -548,7 +738,12 @@ import {
           var produkt = nachSlug.get(slug);
           return ((produkt && produkt.name) || slug) + ": " + verweiseAuf(slug).join(", ");
         }).join("\n");
-        if (!window.confirm(text + "\n\nDiese Verknüpfungen lösen und die Auswahl in den Papierkorb legen?")) return;
+        var ja = await frage({
+          titel: "In den Papierkorb legen?",
+          text: text + "\n\nDiese Verknüpfungen lösen und die Auswahl in den Papierkorb legen?",
+          ok: "In Papierkorb",
+        });
+        if (!ja) return;
         mit.forEach(function (slug) { aktion.loesen[slug] = true; });
       }
     }
@@ -583,25 +778,58 @@ import {
     return zeilen;
   }
 
+  function feldEtikett(key) {
+    var map = {
+      name: "Name", kurzbeschreibung: "Kurztext", kurzmass: "Maßzeile", beschreibung: "Beschreibung",
+      status: "Status", mieten: "Mieten", kaufen: "Kaufen", kategorie: "Kategorie", unterkategorie: "Unterkategorie",
+      sortierung: "Reihenfolge", papierkorb: "Papierkorb", technische_daten: "Technik", zubehoer: "Zubehör",
+      bilder: "Foto", artikelnummer: "Artikelnummer", einzelstueck: "Einzelstück",
+    };
+    return map[key] || key;
+  }
+
+  function aktionText(aktion) {
+    if (aktion.typ === "umbenennen") return "„" + (aktion.von || "") + "“ heißt jetzt „" + (aktion.nach || "") + "“";
+    if (aktion.typ === "anlegen") return "„" + (aktion.name || "") + "“ angelegt";
+    if (aktion.typ === "loeschen") return "„" + (aktion.name || "") + "“ gelöscht";
+    if (aktion.typ === "umhaengen") return "Produkte von „" + (aktion.von || "") + "“ nach „" + (aktion.nach || "") + "“";
+    if (aktion.typ === "sortieren") return "Reihenfolge geändert";
+    return aktion.typ || "geändert";
+  }
+
   function stufeZeilen() {
     var zeilen = [];
     Object.keys(stufe.neu).forEach(function (slug) {
-      zeilen.push({ slug: slug, name: stufe.neu[slug].felder.name || slug, text: "neu anlegen" });
+      zeilen.push({ slug: slug, name: stufe.neu[slug].felder.name || slug, text: "neu angelegt" });
     });
     Object.keys(stufe.felder).forEach(function (slug) {
       var produkt = nachSlug.get(slug);
-      zeilen.push({ slug: slug, name: (produkt && produkt.name) || slug, text: "Felder bearbeitet" });
+      var namen = Object.keys(stufe.felder[slug]).filter(function (key) { return key !== "loesen"; }).map(feldEtikett);
+      var name = (stufe.felder[slug] && stufe.felder[slug].name) || (produkt && produkt.name) || slug;
+      zeilen.push({ slug: slug, name: name, text: (namen.join(", ") || "Angaben") + " geändert" });
     });
     if (stufe.taxonomie && stufe.taxonomie.aktionen) {
       stufe.taxonomie.aktionen.forEach(function (aktion) {
-        zeilen.push({ slug: "taxonomie", name: aktion.gruppe || "Kategorie", text: aktion.typ + " " + (aktion.name || aktion.von || "") });
+        zeilen.push({ slug: "taxonomie", name: aktion.gruppe || "Kategorie", text: aktionText(aktion) });
       });
     }
-    if (stufe.aktuelles) zeilen.push({ slug: "aktuelles", name: "Aktuelles", text: stufe.aktuelles.length + " Einträge" });
+    if (stufe.aktuelles) zeilen.push({ slug: "aktuelles", name: "Aktuelles", text: stufe.aktuelles.length + " Einträge geändert" });
     if (stufe.texte && Object.keys(stufe.texte).length) {
-      zeilen.push({ slug: "texte", name: "Beschriftungen", text: Object.keys(stufe.texte).length + " Texte" });
+      zeilen.push({ slug: "texte", name: "Beschriftungen", text: Object.keys(stufe.texte).length + " Texte geändert" });
     }
     return zeilen;
+  }
+
+  function diffGruppen(zeilen) {
+    var map = new Map();
+    zeilen.forEach(function (zeile) {
+      var key = zeile.slug + "\0" + zeile.name;
+      if (!map.has(key)) map.set(key, { name: zeile.name, teile: [] });
+      map.get(key).teile.push(zeile.text);
+    });
+    return Array.from(map.values()).map(function (eintrag) {
+      return eintrag.name + ": " + eintrag.teile.join("; ");
+    });
   }
 
   function zeichneLeiste() {
@@ -609,19 +837,25 @@ import {
     var zeilen = aenderungen().concat(stufeZeilen());
     var slugs = new Set(zeilen.map(function (zeile) { return zeile.slug; }));
     var verletzt = Object.keys(entwurf).some(function (slug) { return regel(standVon(slug).ist); });
-    box.hidden = app.hidden;
+    var hat = zeilen.length > 0 && !app.hidden;
+    box.hidden = !hat;
+    document.documentElement.classList.toggle("hat-entwurf", hat);
     var produkte = slugs.size;
-    document.getElementById("entwurf-text").textContent = zeilen.length
-      ? zeilen.length + (zeilen.length === 1 ? " Änderung im Entwurf" : " Änderungen im Entwurf")
-        + " · " + produkte + (produkte === 1 ? " betroffen" : " betroffen")
-      : "Angemeldet. Änderungen sammeln sich hier, ein Klick veröffentlicht alles.";
+    var menge;
+    if (zeilen.length === 1) menge = "1 Änderung";
+    else menge = zeilen.length + " Änderungen";
+    document.getElementById("entwurf-text").textContent = hat
+      ? menge + " · " + produkte + (produkte === 1 ? " betroffen" : " betroffen")
+      : "";
     var live = document.getElementById("hinweis-live");
-    if (live && !app.hidden) live.textContent = document.getElementById("entwurf-text").textContent;
+    if (live && !app.hidden) live.textContent = hat ? document.getElementById("entwurf-text").textContent : "";
     var diff = document.getElementById("entwurf-diff");
     diff.replaceChildren();
-    zeilen.forEach(function (zeile) {
-      diff.appendChild(el("li", "", zeile.name + " · " + zeile.text));
+    diffGruppen(zeilen).forEach(function (zeile) {
+      diff.appendChild(el("li", "", zeile));
     });
+    if (hat) document.documentElement.style.setProperty("--entwurf-h", box.offsetHeight + "px");
+    else document.documentElement.style.setProperty("--entwurf-h", "0px");
     var knopf = document.getElementById("veroeffentlichen");
     var fehler = document.getElementById("pub-fehler");
     knopf.disabled = !zeilen.length || verletzt;
@@ -703,6 +937,11 @@ import {
     zeichneLeiste();
     var fund = /^#produkt-([a-z0-9]+(?:-[a-z0-9]+)*)$/.exec(location.hash || "");
     if (fund && nachSlug.has(fund[1])) oeffneEditor(fund[1], false);
+    else {
+      var tab = document.getElementById("tab-" + bereichName);
+      if (tab) tab.focus();
+    }
+    if (location.hash === "#kategorien") zeigeBereich("kategorien");
   }
 
   function zeigeLogin(text) {
@@ -782,32 +1021,30 @@ import {
       return;
     }
     await verlaufLaden();
-    var link = document.createElement("a");
-    link.href = antwort.daten.commitUrl;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    link.textContent = "Commit ansehen";
-    var meldung = el("p", "erfolg", "Rückgängig ist veröffentlicht. Die Live-Seite aktualisiert sich in etwa 30–60 Sekunden. ");
-    meldung.appendChild(link);
-    document.getElementById("verlauf-liste").prepend(meldung);
+    document.getElementById("verlauf-liste").prepend(el("p", "erfolg", "Rückgängig ist veröffentlicht. Die Seite aktualisiert sich in etwa einer Minute."));
+    toast("Rückgängig – live in ca. 1 Minute");
   }
 
-  document.getElementById("nutzer").addEventListener("change", function (event) {
-    document.getElementById("nutzer-frei").hidden = event.target.value !== "";
+  document.getElementById("passwort-zeigen").addEventListener("click", function () {
+    var feld = document.getElementById("passwort");
+    var an = feld.type === "password";
+    feld.type = an ? "text" : "password";
+    this.setAttribute("aria-pressed", an ? "true" : "false");
+    this.textContent = an ? "Passwort verbergen" : "Passwort anzeigen";
   });
 
   document.getElementById("login-form").addEventListener("submit", async function (event) {
     event.preventDefault();
-    var wahl = document.getElementById("nutzer").value;
-    var userId = wahl || document.getElementById("nutzer-name").value.trim();
+    var userId = userIdVon(document.getElementById("nutzer-name").value);
     var password = document.getElementById("passwort").value;
     var fehler = document.getElementById("login-fehler");
     if (!userId || !password) {
       fehler.hidden = false;
-      fehler.textContent = "Bitte Nutzer und Passwort eintragen.";
+      fehler.textContent = "Bitte Benutzername und Passwort eintragen.";
+      document.getElementById(userId ? "passwort" : "nutzer-name").focus();
       return;
     }
-    var knopf = event.target.querySelector("button");
+    var knopf = event.target.querySelector("button.btn");
     knopf.disabled = true;
     var antwort = await api("login", {
       method: "POST",
@@ -817,12 +1054,14 @@ import {
     knopf.disabled = false;
     if (!antwort.ok) {
       fehler.hidden = false;
-      fehler.textContent = antwort.daten.fehler || "Anmeldung fehlgeschlagen.";
+      if (antwort.netz) fehler.textContent = "Keine Verbindung. Bitte später erneut versuchen.";
+      else if (antwort.status === 401) fehler.textContent = "Das Passwort ist falsch.";
+      else fehler.textContent = menschlich(antwort.daten.fehler) || "Anmeldung fehlgeschlagen.";
+      document.getElementById("passwort").focus();
       return;
     }
     document.getElementById("passwort").value = "";
     zeigeApp(antwort.daten.user);
-    document.getElementById("hinweis-live").textContent = "Angemeldet als " + antwort.daten.user.name + ". Produkte stehen unten, Änderungen landen im Entwurf.";
   });
 
   document.getElementById("abmelden").addEventListener("click", async function () {
@@ -836,7 +1075,10 @@ import {
     BEREICHE.forEach(function (id) {
       document.getElementById(id).hidden = id !== name;
       var tab = document.getElementById("tab-" + id);
-      if (tab) tab.setAttribute("aria-selected", id === name ? "true" : "false");
+      if (!tab) return;
+      var an = id === name;
+      tab.setAttribute("aria-selected", an ? "true" : "false");
+      tab.tabIndex = an ? 0 : -1;
     });
     if (name === "verlauf") verlaufLaden();
     if (name === "freigabe") zeichneFreigabe();
@@ -883,9 +1125,19 @@ import {
   document.getElementById("entwurf-liste").addEventListener("click", function () {
     var diff = document.getElementById("entwurf-diff");
     diff.hidden = !diff.hidden;
+    this.setAttribute("aria-expanded", diff.hidden ? "false" : "true");
   });
 
-  document.getElementById("entwurf-weg").addEventListener("click", function () {
+  document.getElementById("entwurf-weg").addEventListener("click", async function () {
+    var zeilen = aenderungen().concat(stufeZeilen());
+    if (!zeilen.length) return;
+    var menge = zeilen.length === 1 ? "1 Änderung" : zeilen.length + " Änderungen";
+    var ja = await frage({
+      titel: menge + " wirklich verwerfen?",
+      text: "Die gesammelten Änderungen gehen verloren.",
+      ok: "Änderungen verwerfen",
+    });
+    if (!ja) return;
     entwurf = {};
     stufe = { felder: {}, neu: {}, bilder: {}, taxonomie: null, aktuelles: null, texte: null };
     schreibe(ENTWURF, entwurf);
@@ -895,6 +1147,7 @@ import {
     document.getElementById("erfolg").textContent = "";
     zeichneListe();
     zeichneLeiste();
+    toast("Änderungen verworfen");
   });
 
   document.getElementById("veroeffentlichen").addEventListener("click", async function () {
@@ -902,25 +1155,32 @@ import {
     var zeilen = aenderungen().concat(stufeZeilen());
     if (!zeilen.length) return;
     if (Object.keys(entwurf).some(function (slug) { return regel(standVon(slug).ist); })) return;
-    var body = entwurfBody();
-    knopf.disabled = true;
-    knopf.dataset.wartet = "1";
-    knopf.textContent = "Veröffentlicht …";
-    var antwort = await api("publish", {
-      method: "POST",
-      headers: { "content-type": "application/json", accept: "application/json" },
-      body: JSON.stringify(body),
+    var antwort = await frage({
+      titel: "Veröffentlichen?",
+      text: "Diese Änderungen gehen live.",
+      liste: diffGruppen(zeilen),
+      ok: "Jetzt veröffentlichen",
+      warte: "Wird veröffentlicht …",
+      beiOk: async function (fehlerFeld) {
+        var body = entwurfBody();
+        knopf.disabled = true;
+        var ergebnis = await api("publish", {
+          method: "POST",
+          headers: { "content-type": "application/json", accept: "application/json" },
+          body: JSON.stringify(body),
+        });
+        knopf.disabled = false;
+        if (!ergebnis.ok) {
+          fehlerFeld.hidden = false;
+          fehlerFeld.textContent = menschlich(ergebnis.daten.fehler) || "Veröffentlichen ist fehlgeschlagen.";
+          return false;
+        }
+        return ergebnis;
+      },
     });
-    delete knopf.dataset.wartet;
-    knopf.textContent = "Jetzt veröffentlichen";
+    if (!antwort) return;
     var fehler = document.getElementById("pub-fehler");
     var erfolg = document.getElementById("erfolg");
-    if (!antwort.ok) {
-      fehler.hidden = false;
-      fehler.textContent = antwort.daten.fehler || "Veröffentlichen ist fehlgeschlagen.";
-      zeichneLeiste();
-      return;
-    }
     Object.keys(stufe.felder).forEach(function (slug) {
       var ziel = nachSlug.get(slug);
       if (ziel) Object.assign(ziel, stufe.felder[slug]);
@@ -938,16 +1198,11 @@ import {
     schreibe(LIVE, optimistisch);
     speichereStufe();
     sessionStorage.removeItem(STUFE + "-bilder");
-    erfolg.hidden = false;
-    erfolg.textContent = "Veröffentlicht. Die Live-Seite aktualisiert sich in etwa 30–60 Sekunden. ";
-    var link = document.createElement("a");
-    link.href = antwort.daten.commitUrl;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    link.textContent = "Commit ansehen";
-    erfolg.appendChild(link);
+    erfolg.hidden = true;
+    erfolg.textContent = "";
     fehler.hidden = true;
     fehler.textContent = "";
+    toast("Veröffentlicht – live in ca. 1 Minute");
     zeichneListe();
     zeichneLeiste();
   });
@@ -1134,6 +1389,10 @@ import {
     document.getElementById("ed-nummer").value = daten.artikelnummer || "";
     document.getElementById("ed-slug").value = neu ? "" : slug;
     document.getElementById("ed-slug").readOnly = !neu;
+    document.getElementById("slug-hinweis").hidden = neu;
+    document.getElementById("slug-fehler").hidden = true;
+    document.getElementById("foto-pflicht").hidden = !neu;
+    document.getElementById("foto-name").textContent = "Keine Datei ausgewählt";
     document.getElementById("ed-kurz").value = daten.kurzbeschreibung || "";
     document.getElementById("ed-mass").value = daten.kurzmass || "";
     document.getElementById("ed-text").value = daten.beschreibung || "";
@@ -1162,6 +1421,26 @@ import {
     document.getElementById("ed-einzel").checked = daten.einzelstueck === true;
     document.getElementById("editor").showModal();
     zeichneLive();
+    editorSnapshot = JSON.stringify(editorFelder());
+    editorZuErlaubt = false;
+    document.getElementById("ed-name").focus();
+  }
+
+  function editorSchmutzig() {
+    try { return JSON.stringify(editorFelder()) !== editorSnapshot; } catch { return false; }
+  }
+
+  async function schliesseEditor() {
+    if (!editorZuErlaubt && editorSchmutzig()) {
+      var ja = await frage({
+        titel: "Änderungen verwerfen?",
+        text: "Es gibt ungespeicherte Änderungen in diesem Produkt.",
+        ok: "Änderungen verwerfen",
+      });
+      if (!ja) return;
+    }
+    editorZuErlaubt = true;
+    document.getElementById("editor").close();
   }
 
   function zeichneZubehoer() {
@@ -1257,7 +1536,7 @@ import {
     liste.slice(0, 80).forEach(function (produkt) {
       var karte = el("article", "inhalt-karte");
       karte.appendChild(el("h2", "", produkt.name || produkt.slug));
-      var herkunft = produkt.herkunft === "kk-katalog" ? "KK-Import" : "Ausgeblendet";
+      var herkunft = produkt.herkunft === "kk-katalog" ? "Aus dem Katalog" : "Ausgeblendet";
       karte.appendChild(el("p", "lead", herkunft + (produkt.artikelnummer ? " · " + produkt.artikelnummer : "")));
       var zeile = el("div", "schalter");
       zeile.appendChild(schalter("Freigeben", false, "", function () {
@@ -1288,11 +1567,15 @@ import {
     return fund;
   }
 
-  function inPapierkorb(slug) {
+  async function inPapierkorb(slug) {
     var fund = verweiseAuf(slug);
     var loesen = false;
     if (fund.length) {
-      loesen = window.confirm(fund.slice(0, 8).join("\n") + "\n\nDiese Verknüpfungen lösen und das Produkt in den Papierkorb legen?");
+      loesen = await frage({
+        titel: "In den Papierkorb legen?",
+        text: fund.slice(0, 8).join("\n") + "\n\nDiese Verknüpfungen lösen und das Produkt in den Papierkorb legen?",
+        ok: "In Papierkorb",
+      });
       if (!loesen) return;
     }
     if (!stufe.felder[slug]) stufe.felder[slug] = {};
@@ -1374,58 +1657,100 @@ import {
       block.appendChild(el("h2", "", label));
       var namen = namenDerGruppe(label);
       namen.forEach(function (name, index) {
-        var zeile = el("div", "schalter");
+        var zeile = el("div", "kat-zeile");
         zeile.appendChild(el("strong", "", name + " (" + produkteMitUnter(name).length + ")"));
-        if (index > 0) {
-          zeile.appendChild(schalter("Hoch", false, "", function () {
-            var reihe = namen.slice();
-            var tmp = reihe[index - 1];
-            reihe[index - 1] = reihe[index];
-            reihe[index] = tmp;
-            merkeAktion({ typ: "sortieren", gruppe: label, namen: reihe });
-          }));
-        }
+        var aktionenZeile = el("div", "kat-aktionen");
+        var hoch = schalter("Hoch", false, "", function () {
+          var reihe = namen.slice();
+          var tmp = reihe[index - 1];
+          reihe[index - 1] = reihe[index];
+          reihe[index] = tmp;
+          merkeAktion({ typ: "sortieren", gruppe: label, namen: reihe });
+        });
+        hoch.disabled = index === 0;
+        var runter = schalter("Runter", false, "", function () {
+          var reihe = namen.slice();
+          var tmp = reihe[index + 1];
+          reihe[index + 1] = reihe[index];
+          reihe[index] = tmp;
+          merkeAktion({ typ: "sortieren", gruppe: label, namen: reihe });
+        });
+        runter.disabled = index === namen.length - 1;
         var umbenennen = document.createElement("input");
         umbenennen.value = name;
         umbenennen.setAttribute("aria-label", "Neuer Name für " + name);
-        var knopf = schalter("Umbenennen", false, "", function () {
+        var knopf = schalter("Umbenennen", false, "", async function () {
           var nach = umbenennen.value.trim();
+          if (!nach || nach === name) return;
+          if (namen.indexOf(nach) >= 0) {
+            await frage({ titel: "Name schon vorhanden", text: "„" + nach + "“ gibt es in dieser Gruppe schon.", ok: "Verstanden", nurHinweis: true });
+            return;
+          }
           var betroffen = produkteMitUnter(name);
           if (betroffen.length > 40) {
-            window.alert("„" + name + "“ hängt an " + betroffen.length + " Produkten. Umbenennen geht hier bis 40, damit ein Commit reicht.");
+            await frage({
+              titel: "Zu viele Produkte",
+              text: "„" + name + "“ hängt an " + betroffen.length + " Produkten. Umbenennen geht hier bis 40 auf einmal.",
+              ok: "Verstanden",
+              nurHinweis: true,
+            });
             return;
           }
           merkeAktion({ typ: "umbenennen", gruppe: label, von: name, nach: nach });
         });
-        var loeschen = schalter("Löschen", false, "", function () {
+        var loeschen = schalter("Löschen", false, "", async function () {
           var betroffen = produkteMitUnter(name);
           if (!betroffen.length) {
-            merkeAktion({ typ: "loeschen", gruppe: label, name: name });
+            var leerOk = await frage({
+              titel: "Unterkategorie löschen?",
+              text: "„" + name + "“ wirklich löschen?",
+              ok: "Löschen",
+            });
+            if (leerOk) merkeAktion({ typ: "loeschen", gruppe: label, name: name });
             return;
           }
           if (betroffen.length > 40) {
-            window.alert("„" + name + "“ hängt an " + betroffen.length + " Produkten (" + betroffen.slice(0, 6).map(function (produkt) { return produkt.name; }).join(", ") + "). Erst umhängen, höchstens 40 auf einmal.");
+            await frage({
+              titel: "Zu viele Produkte",
+              text: "„" + name + "“ hängt an " + betroffen.length + " Produkten (" + betroffen.slice(0, 6).map(function (produkt) { return produkt.name; }).join(", ") + "). Erst umhängen, höchstens 40 auf einmal.",
+              ok: "Verstanden",
+              nurHinweis: true,
+            });
             return;
           }
-          var ziel = window.prompt("Diese Produkte hängen noch daran:\n" + betroffen.slice(0, 8).map(function (produkt) { return produkt.name; }).join("\n") + "\n\nName der Unterkategorie, auf die sie umgehängt werden:", namen.filter(function (eintrag) { return eintrag !== name; })[0] || "");
+          var select = document.createElement("select");
+          select.setAttribute("aria-label", "Zielkategorie");
+          namen.filter(function (eintrag) { return eintrag !== name; }).forEach(function (eintrag) {
+            var option = el("option", "", eintrag);
+            option.value = eintrag;
+            select.appendChild(option);
+          });
+          var ziel = await frage({
+            titel: "Unterkategorie löschen?",
+            text: "Diese Produkte hängen noch daran:\n" + betroffen.slice(0, 8).map(function (produkt) { return produkt.name; }).join("\n"),
+            extra: select,
+            ok: "Umhängen und löschen",
+            wert: function () { return select.value.trim(); },
+          });
           if (!ziel) return;
           betroffen.forEach(function (produkt) {
             if (!stufe.felder[produkt.slug]) stufe.felder[produkt.slug] = {};
-            stufe.felder[produkt.slug].unterkategorie = ziel.trim();
+            stufe.felder[produkt.slug].unterkategorie = ziel;
             stufe.felder[produkt.slug].kategorie = label;
           });
-          merkeAktion({ typ: "umhaengen", gruppe: label, von: name, nach: ziel.trim() });
+          merkeAktion({ typ: "umhaengen", gruppe: label, von: name, nach: ziel });
         });
-        zeile.appendChild(umbenennen);
-        zeile.appendChild(knopf);
-        zeile.appendChild(loeschen);
+        aktionenZeile.append(hoch, runter, umbenennen, knopf, loeschen);
+        zeile.appendChild(aktionenZeile);
         block.appendChild(zeile);
       });
       var neuName = document.createElement("input");
       neuName.placeholder = "Neue Unterkategorie";
       neuName.setAttribute("aria-label", "Neue Unterkategorie in " + label);
       var anlegen = schalter("Anlegen", false, "", function () {
-        merkeAktion({ typ: "anlegen", gruppe: label, name: neuName.value.trim() });
+        var name = neuName.value.trim();
+        if (!name || namen.indexOf(name) >= 0) return;
+        merkeAktion({ typ: "anlegen", gruppe: label, name: name });
       });
       var fuss = el("div", "schalter");
       fuss.appendChild(neuName);
@@ -1448,25 +1773,38 @@ import {
     try {
       await ladeInhalte();
     } catch {
-      box.replaceChildren(el("p", "fehler", "inhalte.json fehlt im gebauten Stand."));
+      box.replaceChildren(el("p", "fehler", "Die Inhalte konnten nicht geladen werden."));
       return;
     }
     var daten = stufe.aktuelles ? stufe.aktuelles.map(function (eintrag) { return Object.assign({}, eintrag); }) : inhalte.aktuelles.map(function (eintrag) { return Object.assign({}, eintrag); });
     box.replaceChildren();
     daten.forEach(function (eintrag, index) {
       var karte = el("article", "inhalt-karte");
-      karte.appendChild(el("h2", "", eintrag.typ === "Angebot" ? "Angebot" : "Aktuelles"));
-      ["titel", "text", "angebotspreis", "streichpreis", "von", "bis"].forEach(function (feld) {
-        var input = document.createElement(feld === "text" ? "textarea" : "input");
-        input.value = eintrag[feld] || "";
-        input.setAttribute("aria-label", feld);
+      var ueberschrift = el("h2", "", eintrag.titel || "Ohne Titel");
+      karte.appendChild(ueberschrift);
+      var felderAktuell = [
+        ["titel", "Titel", "text"],
+        ["text", "Text", "area"],
+        ["angebotspreis", "Angebotspreis (€)", "text"],
+        ["streichpreis", "Streichpreis (€)", "text"],
+        ["von", "Gültig von", "date"],
+        ["bis", "Gültig bis", "date"],
+      ];
+      felderAktuell.forEach(function (paar) {
+        var input = document.createElement(paar[2] === "area" ? "textarea" : "input");
+        if (paar[2] === "date") input.type = "date";
+        else if (paar[2] !== "area") input.type = "text";
+        input.value = eintrag[paar[0]] || "";
         input.addEventListener("input", function () {
-          daten[index][feld] = input.value;
+          daten[index][paar[0]] = input.value;
+          if (paar[0] === "titel") ueberschrift.textContent = input.value || "Ohne Titel";
           stufe.aktuelles = daten;
           speichereStufe();
           zeichneLeiste();
         });
-        karte.appendChild(input);
+        var lab = el("label", "", paar[1]);
+        lab.appendChild(input);
+        karte.appendChild(lab);
       });
       var sichtbar = document.createElement("input");
       sichtbar.type = "checkbox";
@@ -1482,8 +1820,8 @@ import {
       karte.appendChild(label);
       var foto = document.createElement("input");
       foto.type = "file";
+      foto.className = "datei-input";
       foto.accept = "image/jpeg,image/png,image/webp";
-      foto.setAttribute("aria-label", "Foto für " + (eintrag.titel || "Aktuelles"));
       foto.addEventListener("change", function () {
         var datei = foto.files && foto.files[0];
         if (!datei) return;
@@ -1491,14 +1829,15 @@ import {
         aktuellIndex = index;
         ladeAktuellCrop(datei);
       });
-      var fotoLabel = el("label", "", "Foto zuschneiden");
-      fotoLabel.appendChild(foto);
+      var fotoLabel = el("label", "datei-wahl", "");
+      var fotoText = el("span", "btn", "Foto auswählen");
+      fotoLabel.append(foto, fotoText);
       karte.appendChild(fotoLabel);
       box.appendChild(karte);
     });
     box.appendChild(schalter("Angebot hinzufügen", false, "", function () {
       daten.push({
-        slug: "", titel: "Neues Angebot", text: "Kurztext", bild: "images/kk/bauzaun-10075.webp",
+        slug: "", titel: "Neues Angebot", text: "Kurztext", bild: "",
         alt: "Angebot", typ: "Angebot", art: "beides", badge: "", gruppe: "Bauzaun & Absperrgitter",
         angebotspreis: "", streichpreis: "", datum: new Date().toISOString().slice(0, 10), von: "", bis: "", sichtbar: false,
       });
@@ -1514,7 +1853,6 @@ import {
       if (typeof quelle[key] !== "string") return;
       var input = document.createElement("input");
       input.value = (stufe.texte && stufe.texte[key]) || quelle[key];
-      input.setAttribute("aria-label", key);
       input.addEventListener("input", function () {
         if (!stufe.texte) stufe.texte = {};
         if (input.value === quelle[key]) delete stufe.texte[key];
@@ -1522,7 +1860,7 @@ import {
         speichereStufe();
         zeichneLeiste();
       });
-      var zeile = el("label", "", key);
+      var zeile = el("label", "", TEXT_LABEL[key] || key.replace(/([A-Z])/g, " $1"));
       zeile.appendChild(input);
       texte.appendChild(zeile);
     });
@@ -1549,6 +1887,7 @@ import {
     var sy = maxY * py;
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     ctx.drawImage(cropBild, sx, sy, sichtW, sichtH, 0, 0, canvas.width, canvas.height);
+    rasterZeichnen(ctx, canvas.width, canvas.height);
     cropBild._sx = sx;
     cropBild._sy = sy;
     cropBild._sw = sichtW;
@@ -1596,7 +1935,57 @@ import {
   });
   document.getElementById("neu-produkt").addEventListener("click", function () { oeffneEditor("", true); });
   document.getElementById("zur-freigabe").addEventListener("click", function () { zeigeBereich("freigabe"); });
-  document.getElementById("editor-zu").addEventListener("click", function () { document.getElementById("editor").close(); });
+  document.getElementById("editor-zu").addEventListener("click", function () { schliesseEditor(); });
+  document.getElementById("editor-abbrechen").addEventListener("click", function () { schliesseEditor(); });
+  document.getElementById("aktuell-abbrechen").addEventListener("click", function () {
+    document.getElementById("aktuell-dialog").close();
+  });
+  document.getElementById("editor").addEventListener("cancel", function (event) {
+    if (editorZuErlaubt || !editorSchmutzig()) return;
+    event.preventDefault();
+    schliesseEditor();
+  });
+  cropZiehen("crop", "crop-x", "crop-y", cropZeichnen);
+  cropZiehen("aktuell-crop", "aktuell-x", "aktuell-y", aktuellCropZeichnen);
+  var tabKnoten = BEREICHE.map(function (id) { return document.getElementById("tab-" + id); });
+  tabKnoten.forEach(function (tab, index) {
+    tab.addEventListener("keydown", function (event) {
+      var next = index;
+      if (event.key === "ArrowRight") next = (index + 1) % tabKnoten.length;
+      else if (event.key === "ArrowLeft") next = (index - 1 + tabKnoten.length) % tabKnoten.length;
+      else if (event.key === "Home") next = 0;
+      else if (event.key === "End") next = tabKnoten.length - 1;
+      else return;
+      event.preventDefault();
+      zeigeBereich(BEREICHE[next]);
+      tabKnoten[next].focus();
+    });
+  });
+  document.addEventListener("keydown", function (event) {
+    if (event.key !== "Escape") return;
+    var links = document.getElementById("kopf-links");
+    if (!links.classList.contains("ist-offen")) return;
+    links.classList.remove("ist-offen");
+    document.getElementById("kopf-mehr").setAttribute("aria-expanded", "false");
+  });
+  document.addEventListener("click", function (event) {
+    var links = document.getElementById("kopf-links");
+    if (!links.classList.contains("ist-offen")) return;
+    if (event.target.closest("#kopf-links") || event.target.closest("#kopf-mehr")) return;
+    links.classList.remove("ist-offen");
+    document.getElementById("kopf-mehr").setAttribute("aria-expanded", "false");
+  });
+  var tabLeiste = document.querySelector(".tabs");
+  function tabFade() {
+    var rahmen = document.querySelector(".tabs-rahmen");
+    if (!rahmen || !tabLeiste) return;
+    rahmen.classList.toggle("kann-scrollen", tabLeiste.scrollWidth > tabLeiste.clientWidth + 8);
+  }
+  if (tabLeiste) {
+    tabLeiste.addEventListener("scroll", tabFade);
+    window.addEventListener("resize", tabFade);
+    tabFade();
+  }
   document.getElementById("sammel-alle").addEventListener("click", function () {
     gefiltert().forEach(function (produkt) { auswahl.add(produkt.slug); });
     zeichneListe();
@@ -1611,15 +2000,30 @@ import {
   document.getElementById("sammel-papier").addEventListener("click", function () { sammelAnwenden("papier"); });
   liste.addEventListener("dragover", function (event) {
     var karte = event.target.closest && event.target.closest(".zeile");
+    liste.querySelectorAll(".ist-ziel").forEach(function (knoten) {
+      if (knoten !== karte) knoten.classList.remove("ist-ziel");
+    });
     if (!karte || !ziehSlug) return;
     event.preventDefault();
+    var rect = karte.getBoundingClientRect();
+    var hinter = event.clientY > rect.top + rect.height / 2;
+    karte.classList.add("ist-ziel");
+    karte.dataset.drop = hinter ? "nach" : "vor";
   });
   liste.addEventListener("drop", function (event) {
     var karte = event.target.closest && event.target.closest(".zeile");
     if (!karte || !ziehSlug) return;
     event.preventDefault();
-    verschiebe(ziehSlug, karte.dataset.slug);
+    var hinter = karte.dataset.drop === "nach";
+    karte.classList.remove("ist-ziel");
+    verschiebe(ziehSlug, karte.dataset.slug, hinter);
     ziehSlug = "";
+  });
+  document.getElementById("reihenfolge").addEventListener("click", function () {
+    var an = !liste.classList.contains("ist-reihenfolge");
+    liste.classList.toggle("ist-reihenfolge", an);
+    this.setAttribute("aria-pressed", an ? "true" : "false");
+    this.textContent = an ? "Reihenfolge fertig" : "Reihenfolge ändern";
   });
   document.getElementById("ed-mieten").addEventListener("click", function () {
     setzeSchalter("ed-mieten", document.getElementById("ed-mieten").getAttribute("aria-pressed") !== "true");
@@ -1642,6 +2046,7 @@ import {
   document.getElementById("foto").addEventListener("change", function (event) {
     var datei = event.target.files && event.target.files[0];
     var fehler = document.getElementById("editor-fehler");
+    document.getElementById("foto-name").textContent = datei ? datei.name : "Keine Datei ausgewählt";
     if (!datei) return;
     if (!/^image\/(jpeg|png|webp)$/.test(datei.type)) {
       fehler.hidden = false;
@@ -1670,7 +2075,9 @@ import {
     var slug = document.getElementById("ed-slug").value.trim();
     if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
       fehler.hidden = false;
-      fehler.textContent = "Zuerst eine Seitenadresse aus Kleinbuchstaben und Bindestrichen.";
+      fehler.textContent = "Nur Kleinbuchstaben, Zahlen und Bindestriche.";
+      document.getElementById("slug-fehler").hidden = false;
+      document.getElementById("slug-fehler").textContent = "Nur Kleinbuchstaben, Zahlen und Bindestriche.";
       return;
     }
     var vorschau = document.createElement("canvas");
@@ -1707,9 +2114,26 @@ import {
     }
     var diff = editorNeu ? gelesen.felder : geaenderteFelder(gelesen.felder);
     if (editorNeu) {
-      if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(gelesen.slug) || nachSlug.has(gelesen.slug)) {
+      var slugFeld = document.getElementById("slug-fehler");
+      if (!gelesen.slug) {
         fehler.hidden = false;
-        fehler.textContent = "Die Seitenadresse fehlt, ist ungültig oder schon vergeben.";
+        fehler.textContent = "Die Seitenadresse fehlt.";
+        slugFeld.hidden = false;
+        slugFeld.textContent = "Die Seitenadresse fehlt.";
+        return;
+      }
+      if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(gelesen.slug)) {
+        fehler.hidden = false;
+        fehler.textContent = "Nur Kleinbuchstaben, Zahlen und Bindestriche.";
+        slugFeld.hidden = false;
+        slugFeld.textContent = "Nur Kleinbuchstaben, Zahlen und Bindestriche.";
+        return;
+      }
+      if (nachSlug.has(gelesen.slug)) {
+        fehler.hidden = false;
+        fehler.textContent = "Die Seitenadresse ist schon vergeben.";
+        slugFeld.hidden = false;
+        slugFeld.textContent = "Die Seitenadresse ist schon vergeben.";
         return;
       }
       if (!gelesen.felder.bilder) {
@@ -1731,6 +2155,8 @@ import {
       setze(editorSlug, "unterkategorie", gelesen.felder.unterkategorie);
     }
     speichereStufe();
+    editorZuErlaubt = true;
+    editorSnapshot = JSON.stringify(editorFelder());
     document.getElementById("editor").close();
     zeichneListe();
     zeichneLeiste();
@@ -1758,7 +2184,9 @@ import {
       Number(document.getElementById("aktuell-x").value) / 1000,
       Number(document.getElementById("aktuell-y").value) / 1000,
     );
-    canvas.getContext("2d").drawImage(cropBild, box.sx, box.sy, box.sw, box.sh, 0, 0, canvas.width, canvas.height);
+    var ctx = canvas.getContext("2d");
+    ctx.drawImage(cropBild, box.sx, box.sy, box.sw, box.sh, 0, 0, canvas.width, canvas.height);
+    rasterZeichnen(ctx, canvas.width, canvas.height);
     cropBild._sx = box.sx;
     cropBild._sy = box.sy;
     cropBild._sw = box.sw;

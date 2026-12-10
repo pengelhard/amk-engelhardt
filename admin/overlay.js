@@ -75,7 +75,9 @@ function modusAus() {
   try { sessionStorage.removeItem(MODUS_KEY); } catch { /* Flag bleibt nur im Tab. */ }
   if (beobachter) beobachter.disconnect();
   document.documentElement.classList.remove("amk-admin-an");
-  document.querySelectorAll(".amk-admin-leiste, .amk-admin-drawer, .amk-admin-schleier, .amk-admin-edit, .amk-admin-hinweis").forEach(function (knoten) {
+  document.documentElement.classList.remove("amk-admin-offen");
+  document.documentElement.style.removeProperty("--amk-admin-h");
+  document.querySelectorAll(".amk-admin-leiste, .amk-admin-drawer, .amk-admin-schleier, .amk-admin-edit, .amk-admin-hinweis, .amk-admin-toast, .amk-admin-dialog").forEach(function (knoten) {
     knoten.remove();
   });
   document.querySelectorAll(".amk-admin-geaendert").forEach(function (knoten) {
@@ -112,6 +114,110 @@ function unterListe(label) {
   return namen;
 }
 
+function messeLeiste() {
+  var leiste = document.querySelector(".amk-admin-leiste");
+  if (!leiste) return;
+  var h = Math.ceil(leiste.getBoundingClientRect().height);
+  document.documentElement.style.setProperty("--amk-admin-h", h + "px");
+  var tab = document.querySelector(".tabbar");
+  if (tab && getComputedStyle(tab).display !== "none") {
+    document.documentElement.style.setProperty("--h-tabbar", Math.ceil(tab.getBoundingClientRect().height) + "px");
+  }
+}
+
+function lesbareZeilen() {
+  var entwurf = lese(ENTWURF_KEY) || {};
+  var stufe = stufeLesen();
+  var zeilen = [];
+  Object.keys(entwurf).forEach(function (slug) {
+    var produkt = katalog.get(slug);
+    var teile = Object.keys(entwurf[slug] || {});
+    zeilen.push(((produkt && produkt.name) || slug) + ": " + (teile.join(", ") || "Angaben") + " geändert");
+  });
+  Object.keys(stufe.felder || {}).forEach(function (slug) {
+    var produkt = katalog.get(slug);
+    var namen = Object.keys(stufe.felder[slug]).filter(function (key) { return key !== "loesen"; });
+    if (!namen.length) return;
+    zeilen.push(((stufe.felder[slug].name) || (produkt && produkt.name) || slug) + ": " + namen.join(", ") + " geändert");
+  });
+  Object.keys(stufe.neu || {}).forEach(function (slug) {
+    var titel = (stufe.neu[slug].felder && stufe.neu[slug].felder.name) || slug;
+    zeilen.push(titel + ": neu angelegt");
+  });
+  return zeilen;
+}
+
+function overlayToast(text) {
+  var alt = document.querySelector(".amk-admin-toast");
+  if (alt) alt.remove();
+  var knoten = document.createElement("p");
+  knoten.className = "amk-admin-toast";
+  knoten.setAttribute("role", "status");
+  knoten.textContent = text;
+  document.body.appendChild(knoten);
+  window.setTimeout(function () { knoten.remove(); }, 5000);
+}
+
+function overlayFrage(opts) {
+  return new Promise(function (resolve) {
+    var dialog = document.createElement("dialog");
+    dialog.className = "amk-admin-dialog";
+    var titel = document.createElement("h2");
+    titel.textContent = opts.titel || "";
+    var text = document.createElement("p");
+    text.textContent = opts.text || "";
+    var liste = document.createElement("ul");
+    (opts.liste || []).forEach(function (zeile) {
+      var li = document.createElement("li");
+      li.textContent = zeile;
+      liste.appendChild(li);
+    });
+    var fehler = document.createElement("p");
+    fehler.hidden = true;
+    var aktionen = document.createElement("div");
+    aktionen.className = "amk-admin-dialog-aktionen";
+    var abbruch = document.createElement("button");
+    abbruch.type = "button";
+    abbruch.textContent = "Abbrechen";
+    var ok = document.createElement("button");
+    ok.type = "button";
+    ok.className = "amk-admin-prim";
+    ok.textContent = opts.ok || "Bestätigen";
+    var erledigt = false;
+    function fertig(wert) {
+      if (erledigt) return;
+      erledigt = true;
+      dialog.remove();
+      resolve(wert);
+    }
+    abbruch.addEventListener("click", function () { dialog.close(); });
+    ok.addEventListener("click", async function () {
+      if (opts.beiOk) {
+        ok.disabled = true;
+        ok.textContent = opts.warte || "Bitte warten …";
+        var wert = await opts.beiOk(fehler);
+        ok.disabled = false;
+        ok.textContent = opts.ok || "Bestätigen";
+        if (wert === false) return;
+        dialog.removeEventListener("close", beiClose);
+        dialog.close();
+        fertig(wert);
+        return;
+      }
+      dialog.removeEventListener("close", beiClose);
+      dialog.close();
+      fertig(true);
+    });
+    function beiClose() { fertig(false); }
+    dialog.addEventListener("close", beiClose);
+    aktionen.append(abbruch, ok);
+    dialog.append(titel, text, liste, fehler, aktionen);
+    document.body.appendChild(dialog);
+    dialog.showModal();
+    abbruch.focus();
+  });
+}
+
 function leisteZeichnen(name) {
   var alt = document.querySelector(".amk-admin-leiste");
   if (alt) alt.remove();
@@ -120,25 +226,66 @@ function leisteZeichnen(name) {
   var zahl = zaehleAenderungen(entwurf, stufe);
   var leiste = document.createElement("div");
   leiste.className = "amk-admin-leiste";
+  var punkt = document.createElement("span");
+  punkt.className = "amk-admin-punkt";
+  punkt.setAttribute("aria-hidden", "true");
+  var kurz = document.createElement("span");
+  kurz.className = "amk-admin-kurz";
+  kurz.textContent = zahl.aenderungen + (zahl.aenderungen === 1 ? " Änderung" : " Änderungen");
   var text = document.createElement("p");
-  text.textContent = "Admin-Modus aktiv (" + name + "). " + zahl.aenderungen + (zahl.aenderungen === 1 ? " Änderung" : " Änderungen") + " im Entwurf.";
+  text.className = "amk-admin-lang";
+  text.textContent = "Admin-Modus aktiv (" + name + "). " + kurz.textContent + " im Entwurf.";
   var publiziere = document.createElement("button");
   publiziere.type = "button";
   publiziere.className = "amk-admin-prim";
   publiziere.textContent = "Veröffentlichen";
   publiziere.disabled = zahl.aenderungen === 0;
   publiziere.addEventListener("click", function () { veroeffentlichen(name, publiziere); });
+  var verwerfen = document.createElement("button");
+  verwerfen.type = "button";
+  verwerfen.className = "amk-admin-ruhig amk-admin-desktop";
+  verwerfen.textContent = "Alle verwerfen";
+  verwerfen.disabled = zahl.aenderungen === 0;
+  verwerfen.addEventListener("click", function () { allesVerwerfen(name); });
   var heim = document.createElement("a");
+  heim.className = "amk-admin-desktop";
   heim.href = wurzel() + "admin/";
   heim.textContent = "Schaltzentrale";
   var aus = document.createElement("button");
   aus.type = "button";
-  aus.className = "amk-admin-ruhig";
+  aus.className = "amk-admin-ruhig amk-admin-desktop";
   aus.textContent = "Admin-Modus beenden";
   aus.addEventListener("click", modusAus);
-  leiste.append(text, publiziere, heim, aus);
+  var mehr = document.createElement("button");
+  mehr.type = "button";
+  mehr.className = "amk-admin-mehr";
+  mehr.textContent = "⋯";
+  mehr.setAttribute("aria-label", "Weitere Aktionen");
+  mehr.setAttribute("aria-expanded", "false");
+  var menu = document.createElement("div");
+  menu.className = "amk-admin-menu";
+  menu.hidden = true;
+  var heimMobil = document.createElement("a");
+  heimMobil.href = wurzel() + "admin/";
+  heimMobil.textContent = "Schaltzentrale";
+  var ausMobil = document.createElement("button");
+  ausMobil.type = "button";
+  ausMobil.textContent = "Admin-Modus beenden";
+  ausMobil.addEventListener("click", modusAus);
+  menu.append(heimMobil, ausMobil);
+  mehr.addEventListener("click", function () {
+    menu.hidden = !menu.hidden;
+    mehr.setAttribute("aria-expanded", menu.hidden ? "false" : "true");
+  });
+  leiste.append(punkt, kurz, text, publiziere, verwerfen, heim, aus, mehr, menu);
   document.body.appendChild(leiste);
   document.documentElement.classList.add("amk-admin-an");
+  messeLeiste();
+  if (window.ResizeObserver) {
+    var beob = new ResizeObserver(messeLeiste);
+    beob.observe(leiste);
+  }
+  window.addEventListener("resize", messeLeiste);
 }
 
 function fehlerZeigen(text) {
@@ -154,33 +301,65 @@ function fehlerZeigen(text) {
   leiste.appendChild(p);
 }
 
+async function allesVerwerfen(name) {
+  var zeilen = lesbareZeilen();
+  if (!zeilen.length) return;
+  var menge = zeilen.length === 1 ? "1 Änderung" : zeilen.length + " Änderungen";
+  var ja = await overlayFrage({
+    titel: menge + " wirklich verwerfen?",
+    text: "Die gesammelten Änderungen gehen verloren.",
+    ok: "Änderungen verwerfen",
+  });
+  if (!ja) return;
+  schreibe(ENTWURF_KEY, {});
+  stufeSchreiben({ felder: {}, neu: {}, taxonomie: null, aktuelles: null, texte: null });
+  try { sessionStorage.removeItem(STUFE_KEY + "-bilder"); } catch { /* leer */ }
+  leisteZeichnen(name);
+  markiere();
+  overlayToast("Änderungen verworfen");
+}
+
 async function veroeffentlichen(name, knopf) {
-  var entwurf = lese(ENTWURF_KEY) || {};
-  var stufe = stufeLesen();
-  var body = entwurfBody(entwurf, stufe, "Admin-Modus");
+  var zeilen = lesbareZeilen();
+  if (!zeilen.length) return;
+  var bestaetigt = await overlayFrage({
+    titel: "Veröffentlichen?",
+    text: "Diese Änderungen gehen live.",
+    liste: zeilen,
+    ok: "Jetzt veröffentlichen",
+    warte: "Wird veröffentlicht …",
+    beiOk: async function (fehlerFeld) {
+      var entwurf = lese(ENTWURF_KEY) || {};
+      var stufe = stufeLesen();
+      var body = entwurfBody(entwurf, stufe, "Admin-Modus");
+      var res;
+      try {
+        res = await fetch(wurzel() + "api/admin/publish", {
+          method: "POST",
+          credentials: "same-origin",
+          cache: "no-store",
+          redirect: "manual",
+          headers: { "content-type": "application/json", accept: "application/json" },
+          body: JSON.stringify(body),
+        });
+      } catch {
+        fehlerFeld.hidden = false;
+        fehlerFeld.textContent = "Keine Verbindung. Bitte später erneut versuchen.";
+        return false;
+      }
+      var daten = {};
+      try { daten = await res.json(); } catch { daten = {}; }
+      if (!res.ok) {
+        fehlerFeld.hidden = false;
+        fehlerFeld.textContent = daten.fehler || "Veröffentlichen ist fehlgeschlagen.";
+        return false;
+      }
+      return { entwurf: entwurf };
+    },
+  });
+  if (!bestaetigt) return;
+  var entwurf = bestaetigt.entwurf || lese(ENTWURF_KEY) || {};
   knopf.disabled = true;
-  var res;
-  try {
-    res = await fetch(wurzel() + "api/admin/publish", {
-      method: "POST",
-      credentials: "same-origin",
-      cache: "no-store",
-      redirect: "manual",
-      headers: { "content-type": "application/json", accept: "application/json" },
-      body: JSON.stringify(body),
-    });
-  } catch {
-    fehlerZeigen("Veröffentlichen ist hier nicht erreichbar.");
-    knopf.disabled = false;
-    return;
-  }
-  var daten = {};
-  try { daten = await res.json(); } catch { daten = {}; }
-  if (!res.ok) {
-    fehlerZeigen(daten.fehler || "Veröffentlichen ist fehlgeschlagen.");
-    knopf.disabled = false;
-    return;
-  }
   var live = lese(LIVE_KEY) || {};
   Object.keys(entwurf).forEach(function (slug) { live[slug] = Object.assign({}, live[slug] || {}, entwurf[slug]); });
   schreibe(LIVE_KEY, live);
@@ -190,8 +369,7 @@ async function veroeffentlichen(name, knopf) {
   leisteZeichnen(name);
   markiere();
   fehlerZeigen("");
-  var leiste = document.querySelector(".amk-admin-leiste p");
-  if (leiste) leiste.textContent = "Veröffentlicht. Die Live-Seite zieht den Stand in etwa 30–60 Sekunden nach.";
+  overlayToast("Veröffentlicht – live in ca. 1 Minute");
 }
 
 function knopf(text, klasse, klick) {
@@ -207,30 +385,40 @@ function knopf(text, klasse, klick) {
   return el;
 }
 
-function schublade(slug) {
-  document.querySelectorAll(".amk-admin-drawer, .amk-admin-schleier").forEach(function (el) { el.remove(); });
+function schublade(slug, ausloeser) {
+  document.querySelectorAll(".amk-admin-drawer").forEach(function (el) { el.remove(); });
   var produkt = katalog.get(slug);
-  var schleier = document.createElement("div");
-  schleier.className = "amk-admin-schleier";
-  var drawer = document.createElement("aside");
+  var drawer = document.createElement("dialog");
   drawer.className = "amk-admin-drawer";
-  drawer.setAttribute("role", "dialog");
-  drawer.setAttribute("aria-modal", "true");
   drawer.setAttribute("aria-label", "Produkt bearbeiten");
+  var aus = ausloeser && ausloeser.focus ? ausloeser : document.activeElement;
   function zu() {
+    document.documentElement.classList.remove("amk-admin-offen");
+    if (drawer.open) drawer.close();
     drawer.remove();
-    schleier.remove();
+    if (aus && aus.focus) aus.focus();
   }
-  schleier.addEventListener("click", zu);
+  drawer.addEventListener("cancel", function (event) {
+    event.preventDefault();
+    zu();
+  });
+  drawer.addEventListener("click", function (event) {
+    var rect = drawer.getBoundingClientRect();
+    var innen = event.clientX >= rect.left && event.clientX <= rect.right && event.clientY >= rect.top && event.clientY <= rect.bottom;
+    if (!innen) zu();
+  });
   if (!produkt) {
     drawer.appendChild(document.createElement("h2")).textContent = "Produkt";
     var fehlend = document.createElement("p");
     fehlend.textContent = "Dieses Produkt steht nicht im Admin-Katalog.";
     var link = document.createElement("a");
     link.href = wurzel() + "admin/";
+    link.className = "amk-admin-voll";
     link.textContent = "Vollständig in Schaltzentrale öffnen";
     drawer.append(fehlend, link, knopf("Schließen", "", zu));
-    document.body.append(schleier, drawer);
+    document.body.appendChild(drawer);
+    document.documentElement.classList.add("amk-admin-offen");
+    drawer.showModal();
     return;
   }
   var ist = stand(slug).ist;
@@ -296,6 +484,7 @@ function schublade(slug) {
     return lab;
   }
   var voll = document.createElement("a");
+  voll.className = "amk-admin-voll";
   voll.href = wurzel() + "admin/#produkt-" + slug;
   voll.textContent = "Vollständig in Schaltzentrale öffnen";
   var meldung = document.createElement("p");
@@ -325,17 +514,32 @@ function schublade(slug) {
     if (Object.keys(extra).length) stufe.felder[slug] = extra;
     else delete stufe.felder[slug];
     stufeSchreiben(stufe);
+    document.querySelectorAll(".pkarte, article.tile").forEach(function (karte) {
+      var linkKarte = karte.querySelector("a[href*='produkt/']");
+      var treffer = slugAusHref(linkKarte && linkKarte.getAttribute("href"));
+      if (treffer !== slug && karte.getAttribute("data-slug") !== slug) return;
+      var h3 = karte.querySelector("h3");
+      if (h3 && name.value.trim()) h3.textContent = name.value.trim();
+      var teaser = karte.querySelector(".pkarte-teaser");
+      if (teaser) teaser.textContent = kurz.value.trim();
+    });
     zu();
-    leisteZeichnen(document.querySelector(".amk-admin-leiste p") ? nameAusLeiste() : "");
+    leisteZeichnen(nameAusLeiste());
     markiere();
+    overlayToast("Im Entwurf gespeichert");
   });
   var schliessen = knopf("Schließen", "", zu);
   var aktionen = document.createElement("div");
   aktionen.className = "amk-admin-aktionen";
   aktionen.append(speichern, schliessen);
-  drawer.append(
+  var scroll = document.createElement("div");
+  scroll.className = "amk-admin-scroll";
+  var gruppe = document.createElement("p");
+  gruppe.textContent = "Verfügbar für";
+  scroll.append(
     titel,
     label("Sichtbar / Status", status),
+    gruppe,
     schalter,
     label("Titel", name),
     label("Kurztext", kurz),
@@ -343,10 +547,15 @@ function schublade(slug) {
     label("Unterkategorie", unter),
     voll,
     meldung,
-    aktionen,
   );
-  document.body.append(schleier, drawer);
-  status.focus();
+  var huelle = document.createElement("div");
+  huelle.className = "amk-admin-innen";
+  huelle.append(scroll, aktionen);
+  drawer.appendChild(huelle);
+  document.body.appendChild(drawer);
+  document.documentElement.classList.add("amk-admin-offen");
+  drawer.showModal();
+  name.focus();
 }
 
 function nameAusLeiste() {
@@ -369,8 +578,8 @@ function setzeKnopf(ziel, slug, inline) {
     ? Boolean(ziel.nextElementSibling && ziel.nextElementSibling.classList.contains("amk-admin-edit"))
     : Boolean(ziel.querySelector(":scope > .amk-admin-edit"));
   if (!schon) {
-    var el = knopf("Bearbeiten", inline ? "amk-admin-edit amk-admin-edit--inline" : "amk-admin-edit", function () {
-      schublade(slug);
+    var el = knopf("Bearbeiten", inline ? "amk-admin-edit amk-admin-edit--inline" : "amk-admin-edit", function (event) {
+      schublade(slug, event.currentTarget);
     });
     if (inline) ziel.insertAdjacentElement("afterend", el);
     else ziel.appendChild(el);
@@ -382,6 +591,15 @@ function setzeKnopf(ziel, slug, inline) {
     var alt = ziel.querySelector(":scope > .amk-admin-hinweis");
     if (alt) alt.remove();
   }
+}
+
+function nebenTitel(titel, text, klick) {
+  if (!titel || titel.parentElement.classList.contains("amk-admin-titelzeile")) return;
+  var zeile = document.createElement("div");
+  zeile.className = "amk-admin-titelzeile";
+  titel.replaceWith(zeile);
+  zeile.appendChild(titel);
+  zeile.appendChild(knopf(text, "amk-admin-edit", klick));
 }
 
 function markiere() {
@@ -396,18 +614,22 @@ function markiere() {
       setzeKnopf(karte, slug, false);
     });
   });
-  BEARBEITEN.panels.forEach(function (selektor) {
-    document.querySelectorAll(selektor).forEach(function (panel) {
-      if (panel.querySelector(":scope > .amk-admin-edit")) return;
-      if (selektor === ".produkt-panel-kopf") {
-        setzeKnopf(panel, slugAusPfad(), false);
-        return;
-      }
-      var el = knopf("Bearbeiten", "amk-admin-edit", function () {
-        location.href = wurzel() + "admin/#kategorien";
-      });
-      panel.appendChild(el);
+  document.querySelectorAll(".katalog-abschnitt .katalog-abschnitt-titel").forEach(function (titel) {
+    nebenTitel(titel, "Kategorien bearbeiten", function () {
+      location.href = wurzel() + "admin/#kategorien";
     });
+  });
+  if (document.querySelector("[data-kat-kacheln]")) {
+    var h1 = document.querySelector("h1");
+    nebenTitel(h1, "Kategorien bearbeiten", function () {
+      location.href = wurzel() + "admin/#kategorien";
+    });
+  }
+  document.querySelectorAll(".produkt-panel-kopf").forEach(function (panel) {
+    if (panel.querySelector(".amk-admin-edit")) return;
+    var ziel = panel.querySelector("h2, h1") || panel;
+    if (ziel === panel) setzeKnopf(panel, slugAusPfad(), true);
+    else nebenTitel(ziel, "Bearbeiten", function () { schublade(slugAusPfad()); });
   });
   document.querySelectorAll(BEARBEITEN.detail).forEach(function (titel) {
     setzeKnopf(titel, slugAusPfad(), true);
