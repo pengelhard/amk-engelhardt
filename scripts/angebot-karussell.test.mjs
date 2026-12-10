@@ -64,6 +64,16 @@ test("Karussell-Rad und Angebotsseite", { skip, timeout: 120000 }, async () => {
     assert.equal(kaufFarbe, "rgb(255, 255, 255)");
 
     await seite.locator(".start-neu .tiles").scrollIntoViewIfNeeded();
+    await seite.waitForFunction(() => {
+      const band = document.querySelector(".start-neu .tiles").getBoundingClientRect();
+      return band.top > 40 && band.bottom < window.innerHeight - 8;
+    });
+    const vde = await seite.locator(".vde-hinweis").innerText();
+    assert.match(vde, /Neu/);
+    assert.match(vde, /VDE-zertifizierte Bauzäune/);
+    assert.match(vde, /Auf Anfrage erhältlich/);
+    assert.equal(await seite.locator(".vde-hinweis a").getAttribute("href"), "anfrage/");
+    assert.doesNotMatch(vde, /€|Werktag/);
     await seite.evaluate(() => {
       document.querySelector(".start-neu .tiles").scrollLeft = 0;
       window.__rad = [];
@@ -71,22 +81,30 @@ test("Karussell-Rad und Angebotsseite", { skip, timeout: 120000 }, async () => {
         window.__rad.push(event.defaultPrevented);
       });
     });
+    async function zeigerAufKachel() {
+      const kachel = await seite.locator(".start-neu .tile").first().boundingBox();
+      assert.ok(kachel);
+      await seite.mouse.move(kachel.x + kachel.width / 2, kachel.y + Math.min(90, kachel.height / 3));
+    }
     async function zeigerAufBand() {
       const band = await seite.locator(".start-neu .tiles").boundingBox();
       assert.ok(band);
-      await seite.mouse.move(band.x + band.width / 2, band.y + band.height / 2);
+      await seite.mouse.move(band.x + band.width / 2, band.y + Math.min(90, band.height / 3));
     }
-    await zeigerAufBand();
+    await zeigerAufKachel();
+    const yVorLauf = await seite.evaluate(() => window.scrollY);
     for (let i = 0; i < 5; i += 1) await seite.mouse.wheel(0, 40);
     await seite.waitForTimeout(80);
     const lauf = await seite.evaluate(() => ({
       left: document.querySelector(".start-neu .tiles").scrollLeft,
+      y: window.scrollY,
       snap: getComputedStyle(document.querySelector(".start-neu .tiles")).scrollSnapType,
       events: window.__rad.slice(),
     }));
     assert.equal(lauf.events.length, 5);
     assert.ok(lauf.events.every((verhindert) => verhindert === true));
     assert.ok(lauf.left >= 160 && lauf.left <= 240, String(lauf.left));
+    assert.equal(lauf.y, yVorLauf);
     assert.equal(lauf.snap, "none");
 
     await seite.evaluate(() => {
@@ -94,11 +112,18 @@ test("Karussell-Rad und Angebotsseite", { skip, timeout: 120000 }, async () => {
       window.__rad = [];
     });
     await zeigerAufBand();
+    const yVorAnfang = await seite.evaluate(() => window.scrollY);
     await seite.mouse.wheel(0, -120);
-    const amAnfang = await seite.evaluate(() => window.__rad[0]);
-    assert.equal(amAnfang, false);
+    await seite.waitForTimeout(80);
+    const amAnfang = await seite.evaluate(() => ({
+      prevented: window.__rad[0],
+      y: window.scrollY,
+      left: document.querySelector(".start-neu .tiles").scrollLeft,
+    }));
+    assert.equal(amAnfang.prevented, true);
+    assert.equal(amAnfang.y, yVorAnfang);
+    assert.equal(amAnfang.left, 0);
 
-    await seite.locator(".start-neu .tiles").scrollIntoViewIfNeeded();
     const yVorAnschlag = await seite.evaluate(() => {
       const band = document.querySelector(".start-neu .tiles");
       band.scrollLeft = band.scrollWidth;
@@ -114,9 +139,9 @@ test("Karussell-Rad und Angebotsseite", { skip, timeout: 120000 }, async () => {
       left: document.querySelector(".start-neu .tiles").scrollLeft,
       max: document.querySelector(".start-neu .tiles").scrollWidth - document.querySelector(".start-neu .tiles").clientWidth,
     }));
-    assert.equal(anschlag.prevented, false);
+    assert.equal(anschlag.prevented, true);
     assert.ok(anschlag.left >= anschlag.max - 2, String(anschlag.left));
-    assert.ok(anschlag.y > yVorAnschlag, String(anschlag.y));
+    assert.equal(anschlag.y, yVorAnschlag);
 
     await seite.setViewportSize({ width: 390, height: 844 });
     await seite.goto(`${base}/mieten/bauzaun/`, { waitUntil: "networkidle" });

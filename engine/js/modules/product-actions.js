@@ -8,6 +8,7 @@ import {
   autoSchelle,
   autoSicht,
   istPaket,
+  plus30Menge,
   setZeile,
   zubehoerZeile,
 } from "./feld-paket.mjs";
@@ -331,7 +332,7 @@ import {
       if (!feld) return;
       var min = parseInt(feld.getAttribute("data-min"), 10);
       if (isNaN(min)) min = 1;
-      feld.value = String(clamp((parseInt(feld.value, 10) || 0) + 30, min));
+      feld.value = String(clamp(plus30Menge(feld.value), min));
       malenAuswahl();
     });
     ["fuss", "schelle", "sicht"].forEach(function (art) {

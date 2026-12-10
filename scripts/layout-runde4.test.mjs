@@ -145,15 +145,15 @@ test("Katalog, Panel und Footer folgen dem neuen UX", { skip, timeout: 180000 },
     await feld.fill("1");
     await feld.dispatchEvent("change");
     await panel.locator("[data-plus30]").click();
-    await klein.page.waitForFunction(() => /= 108,5 m Gesamtlänge · 1 × Ständer inklusive \+ 1 Feld/.test(document.querySelector("[data-meter]")?.textContent || ""));
+    await klein.page.waitForFunction(() => /= 105 m Gesamtlänge · 1 × Ständer inklusive/.test(document.querySelector("[data-meter]")?.textContent || ""));
     assert.doesNotMatch(await panel.locator(".produkt-panel-fuss").innerText(), /0 × Ständer/);
     assert.equal(await panel.locator("[data-auswahl]").isHidden(), true);
     assert.equal(await panel.locator("[data-fuss-mit]").isChecked(), false);
     assert.equal(await panel.locator("[data-schelle-mit]").isChecked(), false);
     assert.equal(await panel.locator("[data-sicht-mit]").isChecked(), false);
-    assert.equal(await panel.locator("[data-paket-menge]").inputValue(), "31");
-    assert.equal(await panel.locator('[data-zubehoer="fuss"]').inputValue(), "32");
-    assert.equal(await panel.locator('[data-zubehoer="schelle"]').inputValue(), "31");
+    assert.equal(await panel.locator("[data-paket-menge]").inputValue(), "30");
+    assert.equal(await panel.locator('[data-zubehoer="fuss"]').inputValue(), "31");
+    assert.equal(await panel.locator('[data-zubehoer="schelle"]').inputValue(), "30");
     assert.equal(await klein.page.evaluate(() => {
       const blatt = document.querySelector(".produkt-panel-blatt");
       return document.documentElement.scrollWidth <= window.innerWidth + 1
