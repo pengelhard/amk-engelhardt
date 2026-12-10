@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
-  <title>Anfrage – AMK Engelhardt</title>
+  <title>Anfragekorb – AMK Engelhardt</title>
   <meta name="description" content="Anfrage an AMK Engelhardt. Der Button öffnet das eigene E-Mail-Programm an info@bauzaun-mieten.net.">
   <link rel="canonical" href="https://pengelhard.github.io/amk-engelhardt/anfrage/">
-  <meta property="og:title" content="Anfrage – AMK Engelhardt">
+  <meta property="og:title" content="Anfragekorb – AMK Engelhardt">
   <meta property="og:description" content="Anfrage an info@bauzaun-mieten.net. Preis auf Anfrage.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://pengelhard.github.io/amk-engelhardt/anfrage/">
@@ -39,14 +39,18 @@
     </header>
   </div>
   <main id="inhalt">
-    <section class="hero hero--band hero--field">
-      <div class="wrap hero-copy">
-<nav class="crumbs" aria-label="Brotkrumen"><a href="../">Start</a> <span aria-hidden="true">›</span> <span aria-current="page">Anfrage</span></nav>
-        <h1>Anfrage</h1>
-              </div>
-    </section>
-    <section class="copy">
+    <section class="copy korb-seite">
       <div class="wrap cart-wrap">
+        <header class="korb-kopfzeile">
+          <nav class="crumbs" aria-label="Brotkrumen"><a href="../">Start</a> <span aria-hidden="true">›</span> <span aria-current="page">Anfrage</span></nav>
+          <h1 id="anfrage-titel">Anfragekorb</h1>
+          <p class="korb-unter">Unverbindlich · Preis auf Anfrage</p>
+          <div class="korb-schritte" id="anfrage-schritte" hidden>
+            <button type="button" data-schritt="1" aria-current="step" aria-controls="anfrage-schritt-1">1. Artikel</button>
+            <span class="korb-schritte-pfeil" aria-hidden="true">→</span>
+            <button type="button" data-schritt="2" aria-controls="anfrage-schritt-2">2. Angaben</button>
+          </div>
+        </header>
         <noscript>
           <p>Schreiben Sie an <a href="mailto:info@bauzaun-mieten.net">info@bauzaun-mieten.net</a> und nennen Sie die Artikel.</p>
         </noscript>
@@ -60,35 +64,46 @@
         </div>
         <form id="anfrage-form" hidden novalidate>
           <div class="hp" aria-hidden="true"><label for="botcheck">Website</label><input id="botcheck" name="botcheck" type="text" tabindex="-1" autocomplete="off"></div>
-          
-          <h2 id="anfrage-titel">Ihre Anfrage</h2>
-          <p class="price-once">Preis auf Anfrage</p>
-          <div id="anfrage-liste">
-            <div class="auswahl-kasten" id="anfrage-miete-bereich" hidden>
-              <ul class="cart" id="anfrage-liste-miete"></ul>
-              <div id="anfrage-miete">
-            <div id="anfrage-zeit">
-            <h4 id="anfrage-zeit-titel">Zeitraum</h4>
-            <div class="form-grid">
-              <div class="field">
-                <label for="von">Zeitraum von</label>
-                <input id="von" name="von" type="date" autocomplete="off">
-              </div>
-              <div class="field">
-                <label for="bis">Zeitraum bis</label>
-                <input id="bis" name="bis" type="date" autocomplete="off">
-              </div>
+          <div class="korb-schritt" id="anfrage-schritt-1">
+            <div class="korb-abschnitte" id="anfrage-liste">
+              <section class="korb-gruppe korb-gruppe--miete" id="anfrage-miete-bereich" hidden>
+                <h2 class="korb-gruppe-titel" id="anfrage-miete-titel">Mieten</h2>
+                <ul class="cart" id="anfrage-liste-miete"></ul>
+              </section>
+              <section class="korb-gruppe korb-gruppe--kauf" id="anfrage-kauf-bereich" hidden>
+                <h2 class="korb-gruppe-titel" id="anfrage-kauf-titel">Kaufen</h2>
+                <ul class="cart" id="anfrage-liste-kauf"></ul>
+              </section>
             </div>
-            <p class="zeit-hinweis">Wer unterschiedliche Zeiträume braucht, zum Beispiel Anhänger und Schilder zu verschiedenen Terminen, stellt bitte zwei Anfragen.</p>
+            <button type="button" class="btn korb-weiter" id="anfrage-weiter">Weiter zu Ihren Angaben →</button>
+          </div>
+          <div class="korb-schritt" id="anfrage-schritt-2" hidden>
+            <button type="button" class="korb-zurueck" id="anfrage-zurueck">← Zurück zu den Artikeln</button>
+            <p class="korb-summe" id="anfrage-summe"></p>
+            <div class="korb-block" id="anfrage-zeit" hidden>
+              <h2 id="anfrage-zeit-titel">Zeitraum</h2>
+              <div class="korb-zeit">
+                <div class="field">
+                  <label for="von">Von</label>
+                  <input id="von" name="von" type="date" autocomplete="off">
+                </div>
+                <div class="field">
+                  <label for="bis">Bis</label>
+                  <input id="bis" name="bis" type="date" autocomplete="off">
+                </div>
+              </div>
+              <p class="zeit-hinweis" id="anfrage-zeit-hinweis" hidden>Unterschiedliche Zeiträume bitte als zwei Anfragen.</p>
             </div>
-            <h4 id="anfrage-fahrt-titel">Anfahrt &amp; Leistungen</h4>
-            <fieldset class="choices leistung-kreise">
-              <legend class="visually-hidden">Anfahrt und Leistungen</legend>
-              <label class="choice"><input type="radio" name="leistung" value="lieferung" checked> <span>Lieferung, Aufbau und Abbau</span></label>
-              <label class="choice"><input type="radio" name="leistung" value="nur"> <span>Nur Lieferung</span></label>
-              <label class="choice"><input type="radio" name="leistung" value="abholung"> <span>Selbstabholung</span></label>
-            </fieldset>
-            <div class="form-grid">
+            <div class="korb-block" id="anfrage-fahrt">
+              <h2 id="anfrage-fahrt-titel">Leistung</h2>
+              <fieldset class="korb-pills">
+                <legend class="visually-hidden" id="anfrage-fahrt-legende">Leistung</legend>
+                <label class="korb-pill"><input type="radio" name="leistung" value="lieferung" checked> <span data-leistung-lieferung>Lieferung, Aufbau &amp; Abbau</span></label>
+                <label class="korb-pill" data-leistung-nur><input type="radio" name="leistung" value="nur"> <span>Nur Lieferung</span></label>
+                <label class="korb-pill"><input type="radio" name="leistung" value="abholung"> <span>Selbstabholung</span></label>
+              </fieldset>
+            </div>
+            <div class="korb-ort" id="anfrage-ort">
               <div class="field">
                 <label for="ort">Einsatzort</label>
                 <input id="ort" name="ort" type="text" autocomplete="address-level2">
@@ -98,63 +113,57 @@
                 <input id="plz" name="plz" type="text" inputmode="numeric" autocomplete="postal-code">
               </div>
             </div>
+            <div id="anfrage-verkehr" hidden>
+              <label class="choice"><input type="checkbox" name="genehmigung" value="ja"> <span>Genehmigung/Verkehrsrechtliche Anordnung durch AMK</span></label>
+            </div>
+            <div id="anfrage-zaun" hidden>
+              <h2>Zaun</h2>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="laenge">Zaunlänge in Metern</label>
+                  <input id="laenge" name="laenge" type="text" inputmode="decimal" autocomplete="off">
+                </div>
+                <div class="field">
+                  <label for="hoehe">Höhe in Metern</label>
+                  <input id="hoehe" name="hoehe" type="text" inputmode="decimal" autocomplete="off">
+                </div>
               </div>
             </div>
-            <div class="auswahl-kasten" id="anfrage-kauf-bereich" hidden>
-              <ul class="cart" id="anfrage-liste-kauf"></ul>
-            </div>
-          </div>
-          <div id="anfrage-verkehr" hidden>
-            <label class="choice"><input type="checkbox" name="genehmigung" value="ja"> <span>Genehmigung/Verkehrsrechtliche Anordnung durch AMK</span></label>
-            <div class="field" id="anfrage-einsatz" hidden>
-              <label for="einsatzort">Einsatzort</label>
-              <input id="einsatzort" name="einsatzort" type="text" autocomplete="address-level2">
-            </div>
-          </div>
-          <div id="anfrage-zaun" hidden>
-            <h4>Zaun</h4>
-            <div class="form-grid">
+            <h2>Ihre Angaben</h2>
+            <div class="korb-kontakt">
               <div class="field">
-                <label for="laenge">Zaunlänge in Metern</label>
-                <input id="laenge" name="laenge" type="text" inputmode="decimal" autocomplete="off">
+                <label for="name">Name</label>
+                <input id="name" name="name" type="text" autocomplete="name" required>
               </div>
               <div class="field">
-                <label for="hoehe">Höhe in Metern</label>
-                <input id="hoehe" name="hoehe" type="text" inputmode="decimal" autocomplete="off">
+                <label for="telefon">Telefon</label>
+                <input id="telefon" name="telefon" type="tel" autocomplete="tel">
+              </div>
+              <div class="field">
+                <label for="email">E-Mail</label>
+                <input id="email" name="email" type="email" autocomplete="email">
               </div>
             </div>
-          </div>
-          <h2>Ihre Angaben</h2>
-          <div class="form-grid">
-            <div class="field">
-              <label for="name">Name</label>
-              <input id="name" name="name" type="text" autocomplete="name" required>
+            <p class="field-hinweis">Telefon oder E-Mail genügt.</p>
+            <details class="korb-mehr" id="anfrage-mehr">
+              <summary>+ Firma oder Nachricht hinzufügen</summary>
+              <div class="field">
+                <label for="firma">Firma</label>
+                <input id="firma" name="firma" type="text" autocomplete="organization">
+              </div>
+              <div class="field">
+                <label for="nachricht">Nachricht</label>
+                <textarea id="nachricht" name="nachricht"></textarea>
+              </div>
+            </details>
+            <label class="choice"><input type="checkbox" name="datenschutz" value="ja" required> <span>Ich habe die <a href="../datenschutz/">Datenschutzhinweise</a> gelesen. Die Angaben dürfen für diese Anfrage verwendet werden.</span></label>
+            <div class="actions korb-aktionen">
+              <button class="btn korb-senden" type="submit">Anfrage senden</button>
+              <a class="btn btn-line" id="anfrage-wa" href="https://wa.me/4915114803644">Per WhatsApp senden</a>
             </div>
-            <div class="field">
-              <label for="firma">Firma, falls vorhanden</label>
-              <input id="firma" name="firma" type="text" autocomplete="organization">
-            </div>
-            <div class="field">
-              <label for="telefon">Telefon</label>
-              <input id="telefon" name="telefon" type="tel" autocomplete="tel">
-            </div>
-            <div class="field">
-              <label for="email">E-Mail</label>
-              <input id="email" name="email" type="email" autocomplete="email">
-            </div>
+            <p class="form-hinweis">Anfrage senden öffnet Ihr E-Mail-Programm.</p>
+            <p id="anfrage-status" class="form-status" role="status"></p>
           </div>
-          <p class="field-hinweis">Telefon oder E-Mail genügt.</p>
-          <div class="field">
-            <label for="nachricht">Nachricht</label>
-            <textarea id="nachricht" name="nachricht"></textarea>
-          </div>
-          <label class="choice"><input type="checkbox" name="datenschutz" value="ja" required> <span>Ich habe die <a href="../datenschutz/">Datenschutzhinweise</a> gelesen. Die Angaben dürfen für diese Anfrage verwendet werden.</span></label>
-          <div class="actions korb-aktionen">
-            <button class="btn" type="submit">Anfrage senden</button>
-            <a class="btn btn-line" id="anfrage-wa" href="https://wa.me/4915114803644">Per WhatsApp senden</a>
-          </div>
-          <p class="form-hinweis">Anfrage senden öffnet Ihr E-Mail-Programm.</p>
-          <p id="anfrage-status" class="form-status" role="status"></p>
         </form>
       </div>
     </section>
@@ -211,6 +220,6 @@
   <script src="../js/zeitraum.js"></script>
   <script src="../js/form-config.js"></script>
   <script src="../js/formular.js"></script>
-  <script src="../js/anfrage.js?v=bj"></script>
+  <script src="../js/anfrage.js?v=bk"></script>
 </body>
 </html>

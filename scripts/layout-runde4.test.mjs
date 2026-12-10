@@ -477,19 +477,22 @@ test("Layout Runde 4: Hero, Kopf, Suche und Formular", { skip, timeout: 240000 }
         ]));
       });
       await ansicht.goto(`${base}/anfrage/`, { waitUntil: "networkidle" });
-      await ansicht.waitForSelector("#telefon");
       await ansicht.waitForSelector(".korb-zeile");
       await ansicht.waitForSelector(".korb-meter", { timeout: 8000 });
-      const form = await ansicht.evaluate((schmal) => {
+      const form = await ansicht.evaluate(() => {
         const fund = [];
         const haupt = document.querySelector("main")?.innerText || "";
+        const offen = (sel) => {
+          const el = document.querySelector(sel);
+          return !!(el && !el.closest("[hidden]") && el.getClientRects().length);
+        };
         if (/Per WhatsApp schreiben/.test(haupt)) fund.push("WhatsApp-Knopf oben");
         if (/Text kopieren/.test(haupt)) fund.push("Text kopieren noch da");
-        if (!/Anfrage senden/.test(haupt) || !/Per WhatsApp senden/.test(haupt)) fund.push("Senden-Knöpfe fehlen");
-        document.querySelectorAll('input[type="radio"], input[type="checkbox"]').forEach((feld) => {
-          const box = feld.getBoundingClientRect();
-          if (box.width > 32 || box.height > 32) fund.push(`${feld.name} ${Math.round(box.width)}×${Math.round(box.height)}`);
-        });
+        if (/Ihre Anfrage/.test(haupt)) fund.push("doppelte Überschrift");
+        if (!/Anfragekorb \(2 Artikel\)/.test(haupt)) fund.push("Kopf ohne Artikelzahl");
+        if (!/1\. Artikel/.test(haupt) || !/2\. Angaben/.test(haupt)) fund.push("Schritte fehlen");
+        if (offen("#telefon") || offen("#name") || offen("#von") || offen("#email")) fund.push("Felder in Schritt 1");
+        if (!offen("#anfrage-weiter")) fund.push("Weiter-Knopf fehlt");
         document.querySelectorAll(".korb-zeile").forEach((zeile) => {
           const box = zeile.getBoundingClientRect();
           if (box.height > 150) fund.push(`Position ${Math.round(box.height)} px`);
@@ -500,27 +503,37 @@ test("Layout Runde 4: Hero, Kopf, Suche und Formular", { skip, timeout: 240000 }
           if (!badge) fund.push("Badge fehlt");
           else fund.push(`badge:${getComputedStyle(badge).backgroundColor}:${getComputedStyle(badge).color}:${badge.textContent}`);
         });
-        const felder = ["#name", "#firma", "#telefon", "#email"].map((sel) => document.querySelector(sel));
+        if (document.documentElement.scrollWidth > document.documentElement.clientWidth + 1) fund.push("Overflow");
+        return fund;
+      });
+      await ansicht.locator("#anfrage-weiter").click();
+      await ansicht.waitForSelector("#telefon", { state: "visible" });
+      const angaben = await ansicht.evaluate((schmal) => {
+        const fund = [];
+        const haupt = document.querySelector("main")?.innerText || "";
+        if (!/Anfrage senden/.test(haupt) || !/Per WhatsApp senden/.test(haupt)) fund.push("Senden-Knöpfe fehlen");
+        if (!/Mietzeitraum/.test(haupt) || !/1× Mieten · 1× Kaufen/.test(haupt)) fund.push("Zusammenfassung fehlt");
+        document.querySelectorAll('input[type="radio"], input[type="checkbox"]').forEach((feld) => {
+          const box = feld.getBoundingClientRect();
+          if (box.width > 32 || box.height > 32) fund.push(`${feld.name} ${Math.round(box.width)}×${Math.round(box.height)}`);
+        });
+        const felder = ["#name", "#telefon", "#email"].map((sel) => document.querySelector(sel));
         if (felder.some((feld) => !feld)) fund.push("Felder fehlen");
-        else if (schmal) {
+        else {
           const formBox = document.querySelector("#anfrage-form")?.getBoundingClientRect();
           felder.forEach((feld, index) => {
             const box = feld.getBoundingClientRect();
-            if (formBox && box.width < formBox.width * 0.9) fund.push(`${feld.id} schmal ${Math.round(box.width)}`);
+            if (schmal && formBox && box.width < formBox.width * 0.9) fund.push(`${feld.id} schmal ${Math.round(box.width)}`);
             if (index > 0 && box.top < felder[index - 1].getBoundingClientRect().bottom - 1) fund.push(`${feld.id} nicht untereinander`);
             if (Math.abs(box.left - felder[0].getBoundingClientRect().left) > 1) fund.push(`${feld.id} verrutscht`);
           });
-        } else {
-          const paare = [[felder[0], felder[1]], [felder[2], felder[3]]];
-          paare.forEach(([links, rechts]) => {
-            if (Math.abs(links.getBoundingClientRect().top - rechts.getBoundingClientRect().top) > 1) {
-              fund.push(`${links.id}/${rechts.id} nicht auf einer Oberkante`);
-            }
-          });
         }
+        const firma = document.querySelector("#firma");
+        if (firma && firma.getClientRects().length) fund.push("Firma steht offen");
         if (document.documentElement.scrollWidth > document.documentElement.clientWidth + 1) fund.push("Overflow");
         return fund;
       }, breite < 768);
+      angaben.forEach((eintrag) => fehler.push(`${breite} Angaben: ${eintrag}`));
       form.forEach((eintrag) => {
         if (!eintrag.startsWith("badge:")) {
           fehler.push(`${breite} Anfrage: ${eintrag}`);
@@ -622,6 +635,91 @@ test("Layout Runde 4: Hero, Kopf, Suche und Formular", { skip, timeout: 240000 }
     await kopf(ansicht, 1920);
     await panel(ansicht, "/mieten/");
     await panel(ansicht, "/kaufen/");
+
+    async function korb(posten) {
+      const seite = await browser.newPage({ viewport: { width: 390, height: 844 } });
+      await seite.addInitScript(`localStorage.setItem("amk-wunsch", ${JSON.stringify(JSON.stringify(posten))});`);
+      await seite.goto(`${base}/anfrage/`, { waitUntil: "networkidle" });
+      await seite.waitForSelector(".korb-zeile");
+      return seite;
+    }
+    function sichtbar(seite, selector) {
+      return seite.locator(selector).evaluate((el) => !el.closest("[hidden]") && el.getClientRects().length > 0);
+    }
+
+    const kauf = await korb([
+      { id: "kauf:bauzaun-10075", name: "Bauzaun Profi", qty: 2, welt: "kauf", slug: "bauzaun-10075" },
+      { id: "kauf:fuss", name: "Betonfuß", qty: 1, welt: "kauf", slug: "fuss" },
+    ]);
+    assert.equal(await sichtbar(kauf, "#von"), false);
+    assert.equal(await sichtbar(kauf, "#telefon"), false);
+    assert.match(await kauf.locator("#anfrage-liste").innerText(), /Bauzaun Profi/);
+    await kauf.locator("#anfrage-schritte [data-schritt='2']").click();
+    await kauf.waitForSelector("#telefon", { state: "visible" });
+    assert.equal(await sichtbar(kauf, "#anfrage-zeit"), false);
+    assert.equal(await kauf.locator("#von").evaluate((el) => el.required), false);
+    assert.equal(await sichtbar(kauf, "[data-leistung-nur]"), false);
+    assert.match(await kauf.locator("#anfrage-summe").innerText(), /^2× Kaufen$/);
+    await kauf.locator(".korb-pill", { hasText: "Selbstabholung" }).click();
+    assert.equal(await sichtbar(kauf, "#ort"), false);
+    assert.equal(await sichtbar(kauf, "#plz"), false);
+    assert.equal(await kauf.locator("#ort").evaluate((el) => el.required), false);
+    assert.equal(await kauf.locator("#plz").evaluate((el) => el.required), false);
+    await kauf.locator(".korb-pill").filter({ hasText: /^\s*Lieferung\s*$/ }).click();
+    assert.equal(await sichtbar(kauf, "#ort"), true);
+    assert.equal(await kauf.locator("#ort").evaluate((el) => el.required), true);
+    assert.equal(await kauf.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), true);
+    await kauf.close();
+
+    const miete = await korb([
+      { id: "miete:bauzaun-10075", name: "Bauzaun Profi", qty: 4, welt: "miete", slug: "bauzaun-10075", kat: "bauzaun" },
+    ]);
+    await miete.locator("#anfrage-weiter").click();
+    await miete.waitForSelector("#von", { state: "visible" });
+    assert.match(await miete.locator("#anfrage-zeit-titel").innerText(), /^Zeitraum$/);
+    assert.equal(await miete.locator("#von").evaluate((el) => el.required), true);
+    assert.equal(await sichtbar(miete, "#anfrage-zeit-hinweis"), false);
+    assert.equal(await sichtbar(miete, "#anfrage-verkehr"), false);
+    assert.match(await miete.locator("#anfrage-summe").innerText(), /^1× Mieten$/);
+    const vonBis = await miete.evaluate(() => {
+      const von = document.querySelector("#von").getBoundingClientRect();
+      const bis = document.querySelector("#bis").getBoundingClientRect();
+      return Math.abs(von.top - bis.top) < 2 && von.right <= bis.left + 1;
+    });
+    assert.equal(vonBis, true);
+    await miete.locator(".korb-pill", { hasText: "Selbstabholung" }).click();
+    assert.equal(await sichtbar(miete, "#ort"), false);
+    assert.equal(await sichtbar(miete, "#plz"), false);
+    assert.equal(await miete.locator("#plz").evaluate((el) => el.required), false);
+    await miete.locator("#anfrage-zurueck").click();
+    await miete.waitForSelector("#anfrage-weiter", { state: "visible" });
+    assert.equal(await sichtbar(miete, "#telefon"), false);
+    assert.equal(await sichtbar(miete, ".korb-zeile"), true);
+    assert.equal(await miete.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), true);
+    await miete.close();
+
+    const mix = await korb([
+      { id: "miete:bauzaun-10075", name: "Bauzaun Profi", qty: 1, welt: "miete", slug: "bauzaun-10075", kat: "bauzaun" },
+      { id: "miete:leitbake", name: "Leitbake", qty: 1, welt: "miete", slug: "leitbake", kat: "verkehrssicherung" },
+      { id: "miete:schild", name: "Umleitung", qty: 1, welt: "miete", slug: "schild", kat: "verkehrssicherung" },
+      { id: "kauf:fuss", name: "Betonfuß", qty: 1, welt: "kauf", slug: "fuss" },
+      { id: "kauf:schelle", name: "Schelle", qty: 1, welt: "kauf", slug: "schelle" },
+    ]);
+    assert.equal(await sichtbar(mix, "#name"), false);
+    assert.match(await mix.locator("h1").innerText(), /Anfragekorb \(5 Artikel\)/);
+    await mix.locator("#anfrage-weiter").click();
+    await mix.waitForSelector("#anfrage-zeit-titel", { state: "visible" });
+    assert.match(await mix.locator("#anfrage-zeit-titel").innerText(), /Mietzeitraum/);
+    assert.match(await mix.locator("#anfrage-fahrt-titel").innerText(), /Lieferung & Aufbau/);
+    assert.match(await mix.locator("#anfrage-summe").innerText(), /3× Mieten · 2× Kaufen/);
+    assert.equal(await sichtbar(mix, "#anfrage-verkehr"), true);
+    assert.equal(await sichtbar(mix, "#anfrage-zeit-hinweis"), true);
+    await mix.locator("#anfrage-zurueck").click();
+    assert.equal(await sichtbar(mix, "#anfrage-schritt-1"), true);
+    assert.equal(await sichtbar(mix, "#anfrage-schritt-2"), false);
+    assert.equal(await mix.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), true);
+    await mix.close();
+
     assert.deepEqual(fehler, []);
   } finally {
     await browser.close();

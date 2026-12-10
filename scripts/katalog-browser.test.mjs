@@ -157,6 +157,18 @@ test("Mieten und Kaufen haben dieselben Maße", { skip, timeout: 180000 }, async
     await mieten.goto(`${base}/anfrage/`, { waitUntil: "networkidle" });
     await mieten.waitForSelector(".korb-zeile");
     assert.match(await mieten.locator("#anfrage-liste").innerText(), /Bauzaun|Feld|Gitter|Zaun/);
+    assert.equal(await mieten.locator("#telefon").isVisible(), false);
+    assert.equal(await mieten.locator("#von").isVisible(), false);
+    assert.equal(await mieten.locator("#name").isVisible(), false);
+    await mieten.locator("#anfrage-weiter").click();
+    await mieten.waitForSelector("#telefon", { state: "visible" });
+    assert.equal(await mieten.locator("#anfrage-zeit").isVisible(), false);
+    await mieten.locator(".korb-pill", { hasText: "Selbstabholung" }).click();
+    assert.equal(await mieten.locator("#ort").isVisible(), false);
+    assert.equal(await mieten.locator("#plz").isVisible(), false);
+    await mieten.locator("#anfrage-zurueck").click();
+    await mieten.waitForSelector(".korb-zeile", { state: "visible" });
+    assert.equal(await mieten.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), true);
     await mieten.screenshot({ path: path.join(bilder, "anfrage-voll-390.png"), fullPage: false });
     await mieten.evaluate(() => localStorage.clear());
     await mieten.goto(`${base}/produkt/bauzaun-10075/`, { waitUntil: "networkidle" });
