@@ -17,6 +17,8 @@ var katalog = new Map();
 var taxonomie = [];
 var aktiv = true;
 var beobachter = null;
+var leistenBeobachter = null;
+var masseGebunden = false;
 
 function wurzel() {
   var tag = document.querySelector("script[src*='assets/shell.']");
@@ -74,6 +76,7 @@ function modusAus() {
   aktiv = false;
   try { sessionStorage.removeItem(MODUS_KEY); } catch { /* Flag bleibt nur im Tab. */ }
   if (beobachter) beobachter.disconnect();
+  if (leistenBeobachter) leistenBeobachter.disconnect();
   document.documentElement.classList.remove("amk-admin-an");
   document.documentElement.classList.remove("amk-admin-offen");
   document.documentElement.style.removeProperty("--amk-admin-h");
@@ -114,14 +117,24 @@ function unterListe(label) {
   return namen;
 }
 
+function adminMobil() {
+  return window.matchMedia("(max-width: 720px)").matches;
+}
+
+function setzeVar(name, wert) {
+  if (document.documentElement.style.getPropertyValue(name) === wert) return;
+  document.documentElement.style.setProperty(name, wert);
+}
+
 function messeLeiste() {
   var leiste = document.querySelector(".amk-admin-leiste");
   if (!leiste) return;
-  var h = Math.ceil(leiste.getBoundingClientRect().height);
-  document.documentElement.style.setProperty("--amk-admin-h", h + "px");
+  var mobil = adminMobil();
+  var h = mobil && !leiste.querySelector(".amk-admin-fehler") ? 44 : Math.ceil(leiste.getBoundingClientRect().height);
+  setzeVar("--amk-admin-h", h + "px");
   var tab = document.querySelector(".tabbar");
   if (tab && getComputedStyle(tab).display !== "none") {
-    document.documentElement.style.setProperty("--h-tabbar", Math.ceil(tab.getBoundingClientRect().height) + "px");
+    setzeVar("--h-tabbar", Math.ceil(tab.getBoundingClientRect().height) + "px");
   }
 }
 
@@ -237,7 +250,7 @@ function leisteZeichnen(name) {
   text.textContent = "Admin-Modus aktiv (" + name + "). " + kurz.textContent + " im Entwurf.";
   var publiziere = document.createElement("button");
   publiziere.type = "button";
-  publiziere.className = "amk-admin-prim";
+  publiziere.className = zahl.aenderungen ? "amk-admin-prim" : "amk-admin-ruhig amk-admin-bereit";
   publiziere.textContent = "Veröffentlichen";
   publiziere.disabled = zahl.aenderungen === 0;
   publiziere.addEventListener("click", function () { veroeffentlichen(name, publiziere); });
@@ -282,10 +295,14 @@ function leisteZeichnen(name) {
   document.documentElement.classList.add("amk-admin-an");
   messeLeiste();
   if (window.ResizeObserver) {
-    var beob = new ResizeObserver(messeLeiste);
-    beob.observe(leiste);
+    if (leistenBeobachter) leistenBeobachter.disconnect();
+    leistenBeobachter = new ResizeObserver(messeLeiste);
+    leistenBeobachter.observe(leiste);
   }
-  window.addEventListener("resize", messeLeiste);
+  if (!masseGebunden) {
+    masseGebunden = true;
+    window.addEventListener("resize", messeLeiste);
+  }
 }
 
 function fehlerZeigen(text) {
@@ -574,14 +591,32 @@ function hinweis(ziel) {
 
 function setzeKnopf(ziel, slug, inline) {
   if (!aktiv || !slug) return;
-  var schon = inline
-    ? Boolean(ziel.nextElementSibling && ziel.nextElementSibling.classList.contains("amk-admin-edit"))
-    : Boolean(ziel.querySelector(":scope > .amk-admin-edit"));
+  var karte = ziel.classList.contains("pkarte");
+  var schon = karte
+    ? Boolean(ziel.querySelector(":scope > .amk-admin-fuss .amk-admin-edit"))
+    : inline
+      ? Boolean(ziel.nextElementSibling && ziel.nextElementSibling.classList.contains("amk-admin-edit"))
+      : Boolean(ziel.querySelector(":scope > .amk-admin-edit"));
   if (!schon) {
     var el = knopf("Bearbeiten", inline ? "amk-admin-edit amk-admin-edit--inline" : "amk-admin-edit", function (event) {
       schublade(slug, event.currentTarget);
     });
-    if (inline) ziel.insertAdjacentElement("afterend", el);
+    if (karte) {
+      var fuss = document.createElement("div");
+      fuss.className = "amk-admin-fuss";
+      var details = document.createElement("button");
+      details.type = "button";
+      details.className = "amk-admin-details";
+      details.textContent = "Details ›";
+      details.addEventListener("click", function (event) {
+        event.preventDefault();
+        event.stopPropagation();
+        var link = ziel.querySelector("a.pkarte-link, a[href*='produkt/']");
+        if (link) link.click();
+      });
+      fuss.append(el, details);
+      ziel.appendChild(fuss);
+    } else if (inline) ziel.insertAdjacentElement("afterend", el);
     else ziel.appendChild(el);
   }
   var an = imEntwurf(lese(ENTWURF_KEY) || {}, stufeLesen(), slug);
@@ -627,9 +662,15 @@ function markiere() {
   }
   document.querySelectorAll(".produkt-panel-kopf").forEach(function (panel) {
     if (panel.querySelector(".amk-admin-edit")) return;
-    var ziel = panel.querySelector("h2, h1") || panel;
-    if (ziel === panel) setzeKnopf(panel, slugAusPfad(), true);
-    else nebenTitel(ziel, "Bearbeiten", function () { schublade(slugAusPfad()); });
+    var ziel = panel.querySelector("h2, h1");
+    if (!ziel) {
+      setzeKnopf(panel, slugAusPfad(), true);
+      return;
+    }
+    var el = knopf("Bearbeiten", "amk-admin-edit amk-admin-edit--kopf", function (event) {
+      schublade(slugAusPfad(), event.currentTarget);
+    });
+    panel.appendChild(el);
   });
   document.querySelectorAll(BEARBEITEN.detail).forEach(function (titel) {
     setzeKnopf(titel, slugAusPfad(), true);

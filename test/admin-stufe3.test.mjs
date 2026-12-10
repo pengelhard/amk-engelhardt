@@ -54,7 +54,8 @@ test("Besucher ohne Schalter laden kein Overlay und werden nicht umgeleitet", ()
   }
   const seite = fs.readFileSync(path.join(root, "admin/index.html"), "utf8");
   assert.match(seite, /Website im Admin-Modus öffnen/);
-  assert.match(seite, /Alle gefilterten auswählen/);
+  assert.match(seite, /Mehrere auswählen/);
+  assert.match(seite, /Alle in dieser Ansicht auswählen/);
   assert.match(seite, /In Papierkorb/);
   assert.match(seite, /cms\//);
 });

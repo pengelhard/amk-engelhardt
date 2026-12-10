@@ -1,12 +1,14 @@
-html.amk-admin-an { scroll-padding-top: calc(var(--amk-admin-h, 3rem) + var(--h-header, 72px)); }
+@media (min-width: 721px) {
+  html.amk-admin-an { scroll-padding-top: calc(var(--amk-admin-h, 3rem) + var(--h-header, 72px)); }
 
-html.amk-admin-an body { padding-top: var(--amk-admin-h, 3rem); }
+  html.amk-admin-an body { padding-top: var(--amk-admin-h, 3rem); }
 
-.site-header { top: var(--amk-admin-h, 0px); }
+  html.amk-admin-an .site-header { top: var(--amk-admin-h, 0px); }
 
-html.amk-admin-an .top { top: var(--amk-admin-h, 0px); }
+  html.amk-admin-an .top { top: var(--amk-admin-h, 0px); }
 
-html.amk-admin-an .kat-leiste { top: calc(var(--amk-admin-h, 0px) + var(--h-header, 72px) + 1px); }
+  html.amk-admin-an .kat-leiste { top: calc(var(--amk-admin-h, 0px) + var(--h-header, 72px) + 1px); }
+}
 
 html.amk-admin-offen { overflow: hidden; }
 
@@ -45,6 +47,17 @@ html.amk-admin-offen { overflow: hidden; }
 }
 
 .amk-admin-leiste .amk-admin-prim { background: var(--mode-1-bg, #f5b400); color: var(--mode-1-fg, #1a1a18); }
+
+.amk-admin-leiste .amk-admin-prim:disabled,
+.amk-admin-leiste .amk-admin-bereit {
+  background: transparent;
+  color: var(--footer-fg, #fff);
+  border-color: transparent;
+  opacity: 0.72;
+  min-height: 32px;
+  padding-inline: 0.45rem;
+  font-weight: 600;
+}
 
 .amk-admin-leiste .amk-admin-ruhig { background: transparent; color: var(--footer-fg, #fff); border-color: var(--footer-fg, #fff); }
 
@@ -106,6 +119,30 @@ article.tile,
 .produkt-panel-kopf,
 .produkt-kopf { position: relative; }
 
+.amk-admin-fuss {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0 0.75rem 0.65rem;
+}
+
+html.amk-admin-an .pkarte-link::after { content: none; }
+
+.amk-admin-details {
+  margin-left: auto;
+  border: 0;
+  background: transparent;
+  color: var(--muted, #5c574c);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1;
+  min-height: 32px;
+  padding: 0;
+  cursor: pointer;
+}
+
 .amk-admin-edit {
   position: static;
   z-index: 4;
@@ -113,15 +150,27 @@ article.tile,
   align-items: center;
   justify-content: center;
   min-width: 44px;
-  min-height: 44px;
-  margin: 0.35rem 0.5rem 0.5rem;
+  min-height: 32px;
+  margin: 0;
   padding: 0 0.7rem;
   border: 1px solid #8a8578;
   border-radius: 999px;
   background: #fff;
   color: #1a1a18;
   font: inherit;
+  font-size: 0.875rem;
   cursor: pointer;
+}
+
+html.amk-admin-an .produkt-panel-kopf .amk-admin-edit--kopf {
+  grid-column: 1 / -1;
+  justify-self: start;
+  margin: 0 0.75rem 0.35rem;
+}
+
+html.amk-admin-an .produkt-panel-kopf-titel {
+  overflow-wrap: normal;
+  word-break: normal;
 }
 
 .amk-admin-edit--inline { margin: 0.35rem 0 0.75rem; }
@@ -286,25 +335,49 @@ dialog.amk-admin-dialog::backdrop { background: rgba(26, 26, 24, .55); }
 }
 
 @media (max-width: 720px) {
+  html.amk-admin-an { scroll-padding-top: calc(var(--h-header, 72px) + 1px); }
+
   html.amk-admin-an body {
     padding-top: 0;
-    padding-bottom: calc(var(--h-tabbar, 49px) + var(--amk-admin-h, 48px) + 12px);
+    padding-bottom: calc(var(--h-tabbar, 49px) + var(--amk-admin-h, 44px) + 8px);
   }
 
   html.amk-admin-an .site-header,
-  html.amk-admin-an .top,
-  .site-header { top: 0; }
+  html.amk-admin-an .top { top: 0; }
+
+  html.amk-admin-an .kat-leiste { top: calc(var(--h-header, 72px) + 1px); }
 
   .amk-admin-leiste {
     top: auto;
     bottom: var(--h-tabbar, 49px);
+    height: 44px;
+    min-height: 44px;
     flex-wrap: nowrap;
-    padding-top: 0.35rem;
-    padding-bottom: 0.35rem;
+    align-items: center;
+    gap: 0.35rem;
+    overflow: visible;
+    padding: 0 0.5rem;
+    font-size: 0.875rem;
+  }
+
+  .amk-admin-leiste:has(.amk-admin-fehler) {
+    height: auto;
+    min-height: 44px;
+    padding-block: 0.25rem;
   }
 
   .amk-admin-leiste .amk-admin-lang,
   .amk-admin-leiste .amk-admin-desktop { display: none; }
+
+  .amk-admin-leiste a,
+  .amk-admin-leiste button { min-height: 32px; padding-inline: 0.55rem; }
+
+  .amk-admin-leiste .amk-admin-mehr { min-width: 36px; padding-inline: 0.45rem; }
+
+  .amk-admin-menu {
+    top: auto;
+    bottom: calc(100% + 8px);
+  }
 
   dialog.amk-admin-drawer {
     top: auto;
