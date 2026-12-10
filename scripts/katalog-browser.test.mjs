@@ -514,3 +514,84 @@ test("Bauzaun-Set, +30-Chip und Füße/Schellen", { skip, timeout: 180000 }, asy
     server.kill();
   }
 });
+
+test("Schilder-Raster, Relevanz und Orientierung", { skip, timeout: 180000 }, async () => {
+  const { chromium } = createRequire(playwrightPkg)("playwright-core");
+  const port = 8931;
+  const server = spawn("python3", ["-m", "http.server", String(port), "--bind", "127.0.0.1"], { cwd: path.join(root, "dist"), stdio: "ignore" });
+  const base = `http://127.0.0.1:${port}`;
+  const browser = await chromium.launch({ executablePath: chrome, headless: true, args: ["--no-sandbox"] });
+  try {
+    await new Promise((resolve, reject) => {
+      const timer = setTimeout(() => reject(new Error("Server startet nicht")), 8000);
+      const ask = () => {
+        const req = http.get(`${base}/kaufen/verkehr/`, (res) => {
+          res.resume();
+          if (res.statusCode === 200) {
+            clearTimeout(timer);
+            resolve();
+          } else setTimeout(ask, 150);
+        });
+        req.on("error", () => setTimeout(ask, 150));
+      };
+      ask();
+    });
+    const seite = await browser.newPage({ viewport: { width: 390, height: 844, isMobile: true, hasTouch: true } });
+    await seite.goto(`${base}/kaufen/verkehr/richt/`, { waitUntil: "networkidle" });
+    await seite.waitForSelector(".schilder-raster .pkarte");
+    const anfang = await seite.locator(".schilder-raster .pkarte").count();
+    assert.ok(anfang >= 10 && anfang <= 12, String(anfang));
+    const haupt = await seite.locator("main").innerText();
+    assert.doesNotMatch(haupt, /Schilder nach Plan/);
+    assert.match(haupt, /Alle Schilder anzeigen \(\d+\)/);
+    assert.equal(await seite.locator(".karussell-stand").filter({ hasText: /1\s*\/\s*1/ }).count(), 0);
+    await seite.locator("[data-schilder-suche]").fill("283");
+    await seite.waitForFunction(() => /Haltverbot/.test(document.querySelector(".schilder-raster")?.innerText || ""));
+    const zu283 = await seite.locator(".schilder-raster .pkarte").count();
+    assert.ok(zu283 >= 1 && zu283 < 40, String(zu283));
+    await seite.locator("[data-schilder-suche]").fill("Halteverbot");
+    await seite.waitForFunction(() => /Z 283/.test(document.querySelector(".schilder-raster")?.innerText || ""));
+    await seite.locator("[data-schilder-suche]").fill("");
+    await seite.locator("[data-schilder-alle]").click();
+    await seite.waitForFunction(() => document.querySelectorAll(".schilder-raster .pkarte").length > 40);
+    assert.equal(await seite.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), true);
+    await seite.goto(`${base}/kaufen/verkehr/schilder/`, { waitUntil: "networkidle" });
+    await seite.waitForSelector(".pkarte");
+    assert.equal(await seite.locator(".karussell-stand").count(), 0);
+    await seite.goto(`${base}/suche/?q=Bauzaun`, { waitUntil: "networkidle" });
+    await seite.waitForSelector(".suche-karte");
+    const erste = seite.locator(".suche-karte").first();
+    assert.match(await erste.innerText(), /Bauzaun Profi 3,5 × 2,0 m/);
+    assert.equal(await erste.locator(".welt-badge.ist-miete").count(), 1);
+    assert.equal(await erste.locator(".welt-badge.ist-kauf").count(), 1);
+    await seite.setViewportSize({ width: 1440, height: 900 });
+    await seite.goto(`${base}/`, { waitUntil: "networkidle" });
+    const kante = await seite.evaluate(() => {
+      const hero = document.querySelector(".hero--start .hero-copy")?.getBoundingClientRect();
+      const kachel = document.querySelector(".start-kat .wrap")?.getBoundingClientRect();
+      if (!hero || !kachel) return 99;
+      return Math.abs(hero.left - kachel.left);
+    });
+    assert.ok(kante <= 1, String(kante));
+    await seite.goto(`${base}/kaufen/bauzaun/`, { waitUntil: "networkidle" });
+    await seite.waitForSelector("[data-filter-auf]");
+    const filterBreite = await seite.locator("[data-filter-auf]").evaluate((el) => el.getBoundingClientRect().width);
+    assert.ok(filterBreite < 520, String(filterBreite));
+    await seite.locator("[data-kategorien-auf]").click();
+    await seite.waitForSelector("[data-kat-sheet] [data-kat-sprung]");
+    assert.equal(await seite.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), true);
+    await seite.setViewportSize({ width: 390, height: 844 });
+    for (const pfad of ["/kaufen/verkehr/", "/suche/?q=Bauzaun", "/kontakt/", "/service/"]) {
+      await seite.goto(`${base}${pfad}`, { waitUntil: "networkidle" });
+      assert.equal(await seite.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), true, pfad);
+    }
+    await seite.setViewportSize({ width: 1440, height: 900 });
+    for (const pfad of ["/kaufen/verkehr/", "/kontakt/", "/service/"]) {
+      await seite.goto(`${base}${pfad}`, { waitUntil: "networkidle" });
+      assert.equal(await seite.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), true, pfad);
+    }
+  } finally {
+    await browser.close();
+    server.kill();
+  }
+});

@@ -108,10 +108,14 @@ function karte(eintrag) {
   var meta = "";
   if (eintrag.nr) meta += '<span class="suche-nr">' + esc(eintrag.nr) + "</span>";
   if (eintrag.gruppe) meta += '<span class="suche-gruppe">' + esc(eintrag.gruppe) + "</span>";
+  var badges = "";
+  if (eintrag.mieten) badges += '<span class="welt-badge ist-miete">' + esc(t("mieten")) + "</span>";
+  if (eintrag.kaufen) badges += '<span class="welt-badge ist-kauf">' + esc(t("kaufen")) + "</span>";
   var nummer = meta ? '<span class="suche-karte-meta">' + meta + "</span>" : "";
+  var badgeZeile = badges ? '<span class="suche-badges">' + badges + "</span>" : "";
   return '<article class="suche-karte">'
     + '<a class="suche-karte-haupt" href="' + esc(adresse(titelZiel)) + '">' + bild
-    + '<span class="suche-karte-text"><strong>' + esc(eintrag.name) + "</strong>" + nummer + "</span></a>"
+    + '<span class="suche-karte-text"><strong>' + esc(eintrag.name) + "</strong>" + badgeZeile + nummer + "</span></a>"
     + '<p class="suche-karte-aktion">' + knoepfe + "</p></article>";
 }
 
