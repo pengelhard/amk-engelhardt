@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import { baueBezuege } from "../functions/api/admin/stufe2.js";
 import { root as repoRoot } from "./lib.mjs";
 import { ladeProdukte } from "./produkte-lib.mjs";
 
@@ -61,7 +62,32 @@ export function adminEintrag(produkt, zeichen) {
     hatFoto: Boolean(bild),
     istVerkehrszeichen: zeichenIst,
     istKatalogkarte: !zeichenIst,
+    kurzmass: produkt.kurzmass || "",
+    herkunft: produkt.herkunft || "",
+    papierkorb: produkt.papierkorb === true,
+    zubehoer: (produkt.zubehoer || []).map((wert) => String(wert)),
   };
+}
+
+export function adminInhalte(start = repoRoot) {
+  return {
+    aktuelles: JSON.parse(fs.readFileSync(path.join(start, "site/content/aktuelles.json"), "utf8")),
+    texte: JSON.parse(fs.readFileSync(path.join(start, "site/texte.json"), "utf8")),
+  };
+}
+
+export function schreibeAdminInhalte(start = repoRoot, dist = path.join(start, "dist")) {
+  const datei = path.join(dist, "admin", "inhalte.json");
+  fs.mkdirSync(path.dirname(datei), { recursive: true });
+  fs.writeFileSync(datei, `${JSON.stringify(adminInhalte(start))}\n`);
+}
+
+export function schreibeBezuege(start = repoRoot) {
+  const datei = path.join(start, "data/admin-bezuege.json");
+  const text = `${JSON.stringify(baueBezuege(ladeProdukte(start)), null, 2)}\n`;
+  fs.mkdirSync(path.dirname(datei), { recursive: true });
+  fs.writeFileSync(datei, text);
+  return text;
 }
 
 export function adminKatalog(start = repoRoot) {

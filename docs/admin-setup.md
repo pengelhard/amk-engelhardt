@@ -60,4 +60,14 @@ Die Ausgabe hat die Form `pbkdf2$100000$<saltHex>$<hashHex>` (SHA-256, 100.000 I
 
 Ein Klick auf „Jetzt veröffentlichen“ macht einen Commit über die GitHub Git Data API: Blobs, Tree, Commit, dann `PATCH` auf `refs/heads/main`. Die Nachricht lautet `Admin: <Kurzfassung> (<Name>)`. Dadurch startet ein einzelner Seiten-Build. Die Live-Seite zieht den Stand in etwa 30–60 Sekunden nach.
 
-Geändert werden nur `status`, `mieten`, `kaufen`, `kategorie` und `unterkategorie` in `site/content/produkte/<slug>.json`. Ein sichtbares Produkt (`verfuegbar`) braucht Mieten oder Kaufen. Kategorie und Unterkategorie müssen in `site/taxonomie.json` stehen.
+Die schnellen Schalter ändern nur `status`, `mieten`, `kaufen`, `kategorie` und `unterkategorie` in `site/content/produkte/<slug>.json`. Ein sichtbares Produkt (`verfuegbar`) braucht Mieten oder Kaufen. Kategorie und Unterkategorie müssen in `site/taxonomie.json` stehen.
+
+Stufe 2 hängt am selben Knopf und am selben Commit. Der Entwurf kann zusätzlich enthalten:
+
+- neue und bearbeitete Produkte (Name, Texte, Technik, Zubehör, Anhängerfelder, Papierkorb)
+- WebP-Bilder unter `images/produkte/<slug>.webp` und `images/produkte/<slug>-640.webp` (4:3, höchstens 500 KiB, ohne EXIF; der Zuschnitt passiert im Browser)
+- Unterkategorien in `site/taxonomie.json` (anlegen, umbenennen, sortieren, löschen, umhängen)
+- `site/content/aktuelles.json` für Aktuelles und Angebote
+- bestehende Schlüssel in `site/texte.json` für Beschriftungen
+
+`site/brand.json` bleibt außen vor. `indexieren` und `preiseAnzeigen` ändern sich hier nicht. Eine Unterkategorie mit Produkten lässt sich nicht löschen. Umbenennen und Umhängen gehen bis 40 Produkte, damit der eine Commit durchläuft. Der Papierkorb setzt `papierkorb` und `ausgeblendet`. Solange Zubehör oder Aktuelles auf das Produkt zeigt, lehnt der Server ab, außer die Anfrage löst diese Verknüpfungen. `data/admin-bezuege.json` hält dafür die Verweise fest und wird im selben Commit mitgeschrieben.
