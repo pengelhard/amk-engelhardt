@@ -28,11 +28,11 @@
   ],
   "bilder": [
     {
-      "pfad": "images/leitbake-hell.webp",
+      "pfad": "images/produkte/schranke-10024-4.webp",
       "alt": "Leitbake hell RA1",
-      "breite": 429,
-      "hoehe": 1024,
-      "klein": "images/leitbake-hell-640.webp"
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/schranke-10024-4-640.webp"
     },
     {
       "pfad": "images/produkte/schranke-10024-4-kk-1.webp",
@@ -52,7 +52,7 @@
   "zubehoer": [],
   "varianten": [],
   "sortierung": 56,
-  "quelle": "https://commons.wikimedia.org/wiki/File:Warnbake_(fcm).jpg",
+  "quelle": "https://kkservice.de/absperrgitter/",
   "abschnitt": "Schranken",
   "liste": true,
   "seite": true,
@@ -64,10 +64,10 @@
     "kat": "verkehrssicherung",
     "gruppe": "Schranken",
     "lead": "Leitbake hell RA1.",
-    "bild": "images/leitbake-hell.webp",
-    "bildSmall": "images/leitbake-hell-640.webp",
-    "width": 429,
-    "height": 1024,
+    "bild": "images/produkte/schranke-10024-4.webp",
+    "bildSmall": "images/produkte/schranke-10024-4-640.webp",
+    "width": 1200,
+    "height": 900,
     "alt": "Leitbake hell RA1",
     "kicker": "1.300 × 310 mm · 2,7 kg",
     "specs": [
@@ -84,10 +84,9 @@
         "2,7 kg"
       ]
     ],
-    "quelle": "https://commons.wikimedia.org/wiki/File:Warnbake_(fcm).jpg",
-    "seite": "https://commons.wikimedia.org/wiki/File:Warnbake_(fcm).jpg",
+    "quelle": "https://kkservice.de/absperrgitter/",
+    "seite": "https://kkservice.de/absperrgitter/",
     "code": "10024.4",
-    "rechte": "CC BY-SA 4.0, Frank C. Müller, Wikimedia Commons",
     "preis": null,
     "bestand": null,
     "shop": "verkehr",

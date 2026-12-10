@@ -28,11 +28,11 @@
   ],
   "bilder": [
     {
-      "pfad": "images/schranke-rotweiss.webp",
+      "pfad": "images/produkte/schranke-10024-3.webp",
       "alt": "Kunststoff Schrankenzaun mit Folie RA2",
-      "breite": 500,
-      "hoehe": 255,
-      "klein": "images/schranke-rotweiss-640.webp"
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/schranke-10024-3-640.webp"
     },
     {
       "pfad": "images/produkte/schranke-10024-3-kk-1.webp",
@@ -45,7 +45,7 @@
   "zubehoer": [],
   "varianten": [],
   "sortierung": 55,
-  "quelle": "https://commons.wikimedia.org/wiki/File:Baustellenabsperrung_mit_Warnleuchten.JPG",
+  "quelle": "https://kkservice.de/absperrgitter/",
   "abschnitt": "Schranken",
   "liste": true,
   "seite": true,
@@ -57,10 +57,10 @@
     "kat": "verkehrssicherung",
     "gruppe": "Schranken",
     "lead": "Kunststoff Schrankenzaun mit Folie RA2.",
-    "bild": "images/schranke-rotweiss.webp",
-    "bildSmall": "images/schranke-rotweiss-640.webp",
-    "width": 500,
-    "height": 255,
+    "bild": "images/produkte/schranke-10024-3.webp",
+    "bildSmall": "images/produkte/schranke-10024-3-640.webp",
+    "width": 1200,
+    "height": 900,
     "alt": "Kunststoff Schrankenzaun mit Folie RA2",
     "kicker": "12 kg",
     "specs": [
@@ -77,10 +77,9 @@
         "12kg"
       ]
     ],
-    "quelle": "https://commons.wikimedia.org/wiki/File:Baustellenabsperrung_mit_Warnleuchten.JPG",
-    "seite": "https://commons.wikimedia.org/wiki/File:Baustellenabsperrung_mit_Warnleuchten.JPG",
+    "quelle": "https://kkservice.de/absperrgitter/",
+    "seite": "https://kkservice.de/absperrgitter/",
     "code": "10024.3",
-    "rechte": "Public domain, noebse, Wikimedia Commons",
     "preis": null,
     "bestand": null,
     "shop": "verkehr",

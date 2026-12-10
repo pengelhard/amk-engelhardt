@@ -1,34 +1,5 @@
 [
   {
-    "slug": "bauzaun-profi-set-30",
-    "name": "Bauzaun Profi Komplett-Set (30 Felder)",
-    "kat": "bauzaun",
-    "gruppe": "2,0 m",
-    "lead": "30 Felder, Palette, Füße und Schellen.",
-    "bild": "images/produkte/bauzaun-10075-kk-1.webp",
-    "bildSmall": "images/produkte/bauzaun-10075-kk-1-640.webp",
-    "width": 1200,
-    "height": 900,
-    "alt": "Bauzaun Profi Komplett-Set (30 Felder)",
-    "kicker": "30 Felder · 105 m",
-    "specs": [],
-    "quelle": "",
-    "seite": "",
-    "code": "",
-    "rechte": "",
-    "preis": null,
-    "bestand": null,
-    "shop": "bauzaune",
-    "attr": {},
-    "text": [
-      "30 Bauzaunfelder Profi 3,5 × 2,0 m (105 m) inkl. Mobilzaun-Palette TP30, 31 Füße & 30 Schellen"
-    ],
-    "pdf": null,
-    "modi": [
-      "kauf"
-    ]
-  },
-  {
     "slug": "bauzaun-10075",
     "name": "Bauzaun Profi 3,5 × 2,0 m",
     "kat": "bauzaun",
@@ -3423,10 +3394,10 @@
     "kat": "verkehrssicherung",
     "gruppe": "Schranken",
     "lead": "Kunststoff Schrankenzaun mit Folie RA1.",
-    "bild": "images/schranke-folie-ra1.webp",
-    "bildSmall": "images/schranke-folie-ra1-640.webp",
-    "width": 610,
-    "height": 420,
+    "bild": "images/produkte/schranke-10024-1.webp",
+    "bildSmall": "images/produkte/schranke-10024-1-640.webp",
+    "width": 1200,
+    "height": 900,
     "alt": "Kunststoff Schrankenzaun mit Folie RA1",
     "kicker": "12 kg",
     "specs": [
@@ -3443,10 +3414,9 @@
         "12kg"
       ]
     ],
-    "quelle": "https://commons.wikimedia.org/wiki/File:The_Stow,_Harlow,_Essex,_England_-_plastic_barriers.jpg",
-    "seite": "https://commons.wikimedia.org/wiki/File:The_Stow,_Harlow,_Essex,_England_-_plastic_barriers.jpg",
+    "quelle": "https://kkservice.de/absperrgitter/",
+    "seite": "https://kkservice.de/absperrgitter/",
     "code": "10024.1",
-    "rechte": "CC BY-SA 4.0, Acabashi, Wikimedia Commons",
     "preis": null,
     "bestand": null,
     "shop": "verkehr",
@@ -3466,10 +3436,10 @@
     ],
     "bilder": [
       {
-        "src": "images/schranke-folie-ra1.webp",
-        "small": "images/schranke-folie-ra1-640.webp",
-        "w": 610,
-        "h": 420,
+        "src": "images/produkte/schranke-10024-1.webp",
+        "small": "images/produkte/schranke-10024-1-640.webp",
+        "w": 1200,
+        "h": 900,
         "alt": "Kunststoff Schrankenzaun mit Folie RA1"
       },
       {
@@ -3487,10 +3457,10 @@
     "kat": "verkehrssicherung",
     "gruppe": "Schranken",
     "lead": "Kunststoff Schrankenzaun mit Folie RA2.",
-    "bild": "images/schranke-rotweiss.webp",
-    "bildSmall": "images/schranke-rotweiss-640.webp",
-    "width": 500,
-    "height": 255,
+    "bild": "images/produkte/schranke-10024-3.webp",
+    "bildSmall": "images/produkte/schranke-10024-3-640.webp",
+    "width": 1200,
+    "height": 900,
     "alt": "Kunststoff Schrankenzaun mit Folie RA2",
     "kicker": "12 kg",
     "specs": [
@@ -3507,10 +3477,9 @@
         "12kg"
       ]
     ],
-    "quelle": "https://commons.wikimedia.org/wiki/File:Baustellenabsperrung_mit_Warnleuchten.JPG",
-    "seite": "https://commons.wikimedia.org/wiki/File:Baustellenabsperrung_mit_Warnleuchten.JPG",
+    "quelle": "https://kkservice.de/absperrgitter/",
+    "seite": "https://kkservice.de/absperrgitter/",
     "code": "10024.3",
-    "rechte": "Public domain, noebse, Wikimedia Commons",
     "preis": null,
     "bestand": null,
     "shop": "verkehr",
@@ -3529,10 +3498,10 @@
     ],
     "bilder": [
       {
-        "src": "images/schranke-rotweiss.webp",
-        "small": "images/schranke-rotweiss-640.webp",
-        "w": 500,
-        "h": 255,
+        "src": "images/produkte/schranke-10024-3.webp",
+        "small": "images/produkte/schranke-10024-3-640.webp",
+        "w": 1200,
+        "h": 900,
         "alt": "Kunststoff Schrankenzaun mit Folie RA2"
       },
       {
@@ -3550,10 +3519,10 @@
     "kat": "verkehrssicherung",
     "gruppe": "Schranken",
     "lead": "Leitbake hell RA1.",
-    "bild": "images/leitbake-hell.webp",
-    "bildSmall": "images/leitbake-hell-640.webp",
-    "width": 429,
-    "height": 1024,
+    "bild": "images/produkte/schranke-10024-4.webp",
+    "bildSmall": "images/produkte/schranke-10024-4-640.webp",
+    "width": 1200,
+    "height": 900,
     "alt": "Leitbake hell RA1",
     "kicker": "1.300 × 310 mm · 2,7 kg",
     "specs": [
@@ -3570,10 +3539,9 @@
         "2,7 kg"
       ]
     ],
-    "quelle": "https://commons.wikimedia.org/wiki/File:Warnbake_(fcm).jpg",
-    "seite": "https://commons.wikimedia.org/wiki/File:Warnbake_(fcm).jpg",
+    "quelle": "https://kkservice.de/absperrgitter/",
+    "seite": "https://kkservice.de/absperrgitter/",
     "code": "10024.4",
-    "rechte": "CC BY-SA 4.0, Frank C. Müller, Wikimedia Commons",
     "preis": null,
     "bestand": null,
     "shop": "verkehr",
@@ -3592,10 +3560,10 @@
     ],
     "bilder": [
       {
-        "src": "images/leitbake-hell.webp",
-        "small": "images/leitbake-hell-640.webp",
-        "w": 429,
-        "h": 1024,
+        "src": "images/produkte/schranke-10024-4.webp",
+        "small": "images/produkte/schranke-10024-4-640.webp",
+        "w": 1200,
+        "h": 900,
         "alt": "Leitbake hell RA1"
       },
       {

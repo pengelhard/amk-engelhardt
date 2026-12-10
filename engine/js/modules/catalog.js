@@ -163,21 +163,6 @@
     return '<article class="pkarte' + klasse + '"><a class="pkarte-link" href="' + esc(href) + '">' + bild + '<div class="pkarte-text">' + badge + nr + "<h3>" + esc(produkt.name) + "</h3>" + mass + teaser + "</div></a></article>";
   }
 
-  function istHighlight(produkt) {
-    return welt.id === "kauf" && produkt.paket && Number(produkt.paket.felder) > 0;
-  }
-
-  function highlightKarte(produkt) {
-    var href = prefix + "produkt/" + produkt.slug + "/";
-    var bild = produkt.bild
-      ? '<span class="katalog-highlight-bild"><img src="' + esc(prefix + produkt.bild) + '" alt="' + esc(produkt.alt) + '" width="640" height="480" loading="lazy" decoding="async"></span>'
-      : '<span class="katalog-highlight-bild"></span>';
-    var zeile = (produkt.kurz ? produkt.kurz + " · " : "") + "Palette, Füße, Schellen inklusive";
-    return '<article class="katalog-highlight"><a class="katalog-highlight-link" href="' + esc(href) + '">' + bild
-      + '<div class="katalog-highlight-text"><span class="badge katalog-highlight-badge">Komplett-Set</span><h3>'
-      + esc(produkt.name) + '</h3><p class="katalog-highlight-zeile">' + esc(zeile) + "</p></div></a></article>";
-  }
-
   function abschnitteVon(liste) {
     var map = new Map();
     liste.forEach(function (produkt) {
@@ -399,60 +384,25 @@
     zeichneSchilder();
   }
 
-  function oeffneKategorien(abschnitte) {
-    var knoten = document.querySelector("[data-kat-sheet]");
-    if (!knoten) {
-      knoten = document.createElement("div");
-      knoten.className = "sheet";
-      knoten.setAttribute("data-kat-sheet", "");
-      knoten.hidden = true;
-      knoten.innerHTML = '<button type="button" class="sheet-hinter" data-kat-zu aria-label="Schließen"></button>'
-        + '<div class="sheet-karte" role="dialog" aria-modal="true" aria-labelledby="kat-sheet-titel">'
-        + '<div class="sheet-kopf"><h2 id="kat-sheet-titel">Kategorien</h2>'
-        + '<button type="button" class="btn btn-line" data-kat-zu>Schließen</button></div>'
-        + '<div class="kat-sprung-liste" data-kat-sprung-liste></div></div>';
-      document.body.appendChild(knoten);
-      knoten.addEventListener("click", function (event) {
-        if (event.target.closest("[data-kat-zu]")) knoten.hidden = true;
-        var sprung = event.target.closest("[data-kat-sprung]");
-        if (!sprung) return;
-        knoten.hidden = true;
-        springe(sprung.getAttribute("data-kat-sprung"), false);
+  var abschnittBeobachter = null;
+  function beobachteAbschnitte() {
+    if (abschnittBeobachter) abschnittBeobachter.disconnect();
+    if (!("IntersectionObserver" in window)) return;
+    var koepfe = wurzel.querySelectorAll(".katalog-abschnitt");
+    if (!koepfe.length) return;
+    abschnittBeobachter = new IntersectionObserver(function (eintraege) {
+      var sichtbar = eintraege.filter(function (eintrag) { return eintrag.isIntersecting; })
+        .sort(function (a, b) { return b.intersectionRatio - a.intersectionRatio; })[0];
+      if (!sichtbar || !sichtbar.target.id) return;
+      var id = sichtbar.target.id;
+      var select = wurzel.querySelector("[data-unter-wahl]");
+      if (select && select.value !== id) select.value = id;
+      wurzel.querySelectorAll("[data-sprung]").forEach(function (knopf) {
+        if (knopf.getAttribute("data-sprung") === id) knopf.setAttribute("aria-current", "true");
+        else knopf.removeAttribute("aria-current");
       });
-      knoten.addEventListener("keydown", function (event) {
-        if (event.key === "Escape") knoten.hidden = true;
-      });
-    }
-    var liste = knoten.querySelector("[data-kat-sprung-liste]");
-    liste.innerHTML = abschnitte.map(function (abschnitt) {
-      var wert = "abschnitt-" + abschnitt.id;
-      var n = abschnitt.menge != null ? abschnitt.menge : abschnitt.produkte.length;
-      return '<button type="button" data-kat-sprung="' + esc(wert) + '">' + esc(abschnitt.label) + " (" + n + ")</button>";
-    }).join("");
-    knoten.hidden = false;
-    var erster = liste.querySelector("button");
-    if (erster) erster.focus();
-  }
-
-  function orientierung(abschnitte) {
-    var box = document.querySelector("[data-katalog-orientierung]");
-    if (!box) {
-      box = document.createElement("div");
-      box.className = "katalog-orientierung";
-      box.setAttribute("data-katalog-orientierung", "");
-      box.innerHTML = '<button type="button" class="btn btn-line" data-nach-oben hidden>↑ Nach oben</button>'
-        + '<button type="button" class="btn" data-kategorien-auf>Kategorien</button>';
-      document.body.appendChild(box);
-      var oben = box.querySelector("[data-nach-oben]");
-      var sync = function () { oben.hidden = window.scrollY < 480; };
-      window.addEventListener("scroll", sync, { passive: true });
-      oben.addEventListener("click", function () {
-        var reduziert = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        window.scrollTo({ top: 0, behavior: reduziert ? "auto" : "smooth" });
-      });
-      sync();
-    }
-    box.querySelector("[data-kategorien-auf]").onclick = function () { oeffneKategorien(abschnitte); };
+    }, { rootMargin: "-35% 0px -55% 0px", threshold: [0.15, 0.4] });
+    koepfe.forEach(function (el) { abschnittBeobachter.observe(el); });
   }
 
   function karussellStand(schiene) {
@@ -515,8 +465,7 @@
         var id = "abschnitt-" + abschnitt.id;
         if (abschnitt.schilder) return schilderAbschnitt(id);
         var titel = esc(abschnitt.label) + " · " + abschnitt.produkte.length + " " + esc(t("artikel"));
-        var highlights = abschnitt.produkte.filter(istHighlight);
-        var karten = abschnitt.produkte.filter(function (produkt) { return !istHighlight(produkt); });
+        var karten = abschnitt.produkte;
         var stand = karten.length > 1
           ? '<p class="karussell-stand" aria-live="polite">1 / ' + karten.length + "</p>"
           : "";
@@ -526,7 +475,6 @@
           : "";
         return '<section class="katalog-abschnitt" id="' + esc(id) + '" data-kategorie="' + esc(abschnitt.kategorie) + '">'
           + '<h2 class="katalog-abschnitt-titel">' + titel + "</h2>"
-          + highlights.map(highlightKarte).join("")
           + karussell + "</section>";
       }).join("");
       raster.querySelectorAll(".katalog-schiene").forEach(function (schiene) {
@@ -535,7 +483,7 @@
       });
       if (schilderAktiv) bindeSchilder();
     }
-    orientierung(spruenge);
+    beobachteAbschnitte();
     var mehr = wurzel.querySelector("[data-mehr]");
     if (mehr) mehr.hidden = true;
     var zielId = "";

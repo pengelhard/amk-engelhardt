@@ -3,8 +3,10 @@ import { meterText } from "./laufmeter.mjs";
 import {
   FUSS_ARTIKEL,
   SCHELLEN_ARTIKEL,
+  SICHT_ARTIKEL,
   autoFuss,
   autoSchelle,
+  autoSicht,
   istPaket,
   setZeile,
   zubehoerZeile,
@@ -146,14 +148,23 @@ import {
     var knopf = '<button type="button" class="btn" data-legen' + (option.panel ? ' aria-live="polite"' : "") + ">" + esc(demnaechst ? (texte("anfragen") || label) : label) + "</button>";
     var hauptKlasse = zaunPanel ? "aktion-haupt aktion-haupt--paket" : "aktion-haupt";
     var haupt = option.panel ? '<div class="' + hauptKlasse + '">' + varianteHtml + (zaunPanel ? "" : knopf) + "</div>" : varianteHtml;
+    function haken(art, label, an) {
+      return '<label class="paket-mit"><input type="checkbox" data-' + art + '-mit' + (an ? " checked" : "") + ' aria-controls="paket-' + art + '-wahl"> '
+        + esc(label) + "</label>";
+    }
     var zubehoerHtml = zaunPanel
-      ? '<label class="paket-mit"><input type="checkbox" data-zubehoer-mit' + (zaunSet ? " checked" : "") + ' aria-controls="paket-zubehoer"> '
-        + esc(texte("zubehoerMit") || "Füße & Schellen mit dazulegen") + "</label>"
-        + '<p class="paket-inkl" data-paket-inkl hidden></p>'
-        + '<div class="paket-zubehoer" id="paket-zubehoer" data-paket-zubehoer' + (zaunSet ? "" : " hidden") + ">"
-        + wahlZeile("Füße", "fuss", FUSS_ARTIKEL, "Keine Füße")
-        + wahlZeile("Schellen", "schelle", SCHELLEN_ARTIKEL, "Keine Schellen")
+      ? '<div class="paket-optionen">'
+        + haken("fuss", "Füße dazulegen", zaunSet)
+        + haken("schelle", "Schellen dazulegen", zaunSet)
+        + haken("sicht", "Sichtschutz dazulegen", false)
         + "</div>"
+        + '<p class="paket-inkl" data-paket-inkl hidden></p>'
+        + '<div class="paket-wahl" id="paket-fuss-wahl" data-fuss-wahl' + (zaunSet ? "" : " hidden") + ">"
+        + wahlZeile("Füße", "fuss", FUSS_ARTIKEL, "Keine Füße") + "</div>"
+        + '<div class="paket-wahl" id="paket-schelle-wahl" data-schelle-wahl' + (zaunSet ? "" : " hidden") + ">"
+        + wahlZeile("Schellen", "schelle", SCHELLEN_ARTIKEL, "Keine Schellen") + "</div>"
+        + '<div class="paket-wahl" id="paket-sicht-wahl" data-sicht-wahl hidden>'
+        + wahlZeile("Sichtschutz", "sicht", SICHT_ARTIKEL, "Kein Sichtschutz") + "</div>"
       : "";
 
     host.innerHTML = '<div class="aktion' + (option.panel ? " aktion--panel" : "") + (zaunPanel ? " aktion--zaun" : "") + '">'
@@ -207,7 +218,11 @@ import {
     function syncZubehoer() {
       if (!zaunPanel) return;
       var basis = basisMenge();
-      [["fuss", autoFuss(basis, zaunSet ? produkt.paket : false)], ["schelle", autoSchelle(basis, zaunSet ? produkt.paket : false)]].forEach(function (paar) {
+      [
+        ["fuss", autoFuss(basis, zaunSet ? produkt.paket : false)],
+        ["schelle", autoSchelle(basis, zaunSet ? produkt.paket : false)],
+        ["sicht", autoSicht(basis)],
+      ].forEach(function (paar) {
         var select = host.querySelector("[data-" + paar[0] + "-art]");
         var input = host.querySelector('[data-zubehoer="' + paar[0] + '"]');
         if (!select || !input) return;
@@ -224,8 +239,8 @@ import {
       });
     }
 
-    function zubehoerAn() {
-      var haken = host.querySelector("[data-zubehoer-mit]");
+    function optionAn(art) {
+      var haken = host.querySelector("[data-" + art + "-mit]");
       return !!(haken && haken.checked);
     }
 
@@ -235,9 +250,9 @@ import {
     }
 
     function inklText() {
-      if (!zubehoerAn()) return "";
       var teile = [];
-      [["fuss", FUSS_ARTIKEL], ["schelle", SCHELLEN_ARTIKEL]].forEach(function (paar) {
+      [["fuss", FUSS_ARTIKEL], ["schelle", SCHELLEN_ARTIKEL], ["sicht", SICHT_ARTIKEL]].forEach(function (paar) {
+        if (!optionAn(paar[0])) return;
         var select = host.querySelector("[data-" + paar[0] + "-art]");
         var input = host.querySelector('[data-zubehoer="' + paar[0] + '"]');
         if (!select || !input || !select.value) return;
@@ -319,15 +334,18 @@ import {
       feld.value = String(clamp((parseInt(feld.value, 10) || 0) + 30, min));
       malenAuswahl();
     });
-    var mitHaken = host.querySelector("[data-zubehoer-mit]");
-    if (mitHaken) mitHaken.addEventListener("change", function () {
-      var box = host.querySelector("[data-paket-zubehoer]");
-      if (box) box.hidden = !mitHaken.checked;
-      malenAuswahl();
+    ["fuss", "schelle", "sicht"].forEach(function (art) {
+      var haken = host.querySelector("[data-" + art + "-mit]");
+      if (!haken) return;
+      haken.addEventListener("change", function () {
+        var box = host.querySelector("[data-" + art + "-wahl]");
+        if (box) box.hidden = !haken.checked;
+        malenAuswahl();
+      });
     });
-    host.querySelectorAll("[data-fuss-art], [data-schelle-art]").forEach(function (select) {
+    host.querySelectorAll("[data-fuss-art], [data-schelle-art], [data-sicht-art]").forEach(function (select) {
       select.addEventListener("change", function () {
-        var art = select.hasAttribute("data-fuss-art") ? "fuss" : "schelle";
+        var art = select.hasAttribute("data-fuss-art") ? "fuss" : (select.hasAttribute("data-schelle-art") ? "schelle" : "sicht");
         var input = host.querySelector('[data-zubehoer="' + art + '"]');
         if (input && !select.value) input.dataset.hand = "";
         malenAuswahl();
@@ -356,9 +374,9 @@ import {
         return null;
       }
       function extraZeilen() {
-        if (!zubehoerAn()) return [];
         var liste = [];
-        [["fuss", FUSS_ARTIKEL], ["schelle", SCHELLEN_ARTIKEL]].forEach(function (paar) {
+        [["fuss", FUSS_ARTIKEL], ["schelle", SCHELLEN_ARTIKEL], ["sicht", SICHT_ARTIKEL]].forEach(function (paar) {
+          if (!optionAn(paar[0])) return;
           var select = host.querySelector("[data-" + paar[0] + "-art]");
           var input = host.querySelector('[data-zubehoer="' + paar[0] + '"]');
           if (!select || !input || !select.value) return;

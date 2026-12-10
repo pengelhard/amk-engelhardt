@@ -15,6 +15,11 @@ export const SCHELLEN_ARTIKEL = [
   { slug: "zubehoer-10003", name: "Sicherheitsschelle", kurz: "Sicherheitsschelle" },
 ];
 
+export const SICHT_ARTIKEL = [
+  { slug: "sichtschutznetz", name: "Sichtschutznetz", kurz: "Netz" },
+  { slug: "sichtschutzfolie", name: "Sichtschutzfolie", kurz: "Folie" },
+];
+
 export function istPaket(produkt) {
   return Boolean(produkt && produkt.paket && Number(produkt.paket.felder) > 0);
 }
@@ -41,6 +46,11 @@ export function autoSchelle(menge, set) {
   const n = Math.max(0, Math.round(Number(menge) || 0));
   if (set && typeof set === "object") return n * (Math.round(Number(set.schellen)) || STAENDER_FELDER);
   return set ? n * STAENDER_FELDER : n;
+}
+
+/** Ein Sichtschutz je Feld. */
+export function autoSicht(menge) {
+  return Math.max(0, Math.round(Number(menge) || 0));
 }
 
 export function zubehoerZeile(nachbar, welt, slug, name, qty, korb) {

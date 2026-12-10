@@ -208,7 +208,7 @@ export function katalogDaten(produkte, taxonomie) {
         fuss: Math.round(Number(produkt.paket.fuss) || 31),
         schellen: Math.round(Number(produkt.paket.schellen) || 30),
       };
-    } else if (ort.kategorie.dreissig && eintrag.feldLaenge && Math.abs(eintrag.feldLaenge - 3.5) < 0.05) {
+    } else if (ort.kategorie.dreissig) {
       eintrag.dreissig = true;
     }
     const bilder = (produkt.bilder || []).slice(0, 6).filter((bild) => bild && bild.pfad).map((bild) => ({

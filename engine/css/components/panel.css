@@ -68,8 +68,8 @@
   flex: 0 0 auto;
   flex-direction: column;
   align-items: stretch;
-  gap: 4px;
-  padding: 4px var(--s-3);
+  gap: 2px;
+  padding: 2px var(--s-3);
   background: var(--surface-card);
   border-top: 1px solid var(--border);
 }
@@ -176,7 +176,7 @@
 .produkt-panel-technik { margin: var(--s-4) 0 var(--s-2); font-size: var(--fs-3); }
 .produkt-panel-preis { margin: var(--s-4) 0 0; font-weight: 700; }
 .produkt-panel-kontext { margin-top: var(--s-3); }
-.aktion-meter { margin: 0; color: var(--muted); font-size: var(--fs-2); }
+.aktion-meter { margin: 0; color: var(--muted); font-size: var(--fs-2); line-height: 1.15; }
 
 .aktion--panel .aktion-haupt--paket { grid-template-columns: minmax(0, 1fr); }
 .aktion--panel .aktion-haupt--paket [data-legen] { grid-column: 1; width: 100%; }
@@ -194,19 +194,26 @@
   min-height: var(--tap);
   padding: 0 0.55rem;
   white-space: nowrap;
-  font-size: var(--fs-2);
+  font-size: 1rem;
 }
 
+.paket-optionen {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  min-width: 0;
+}
 .paket-mit {
   display: flex;
   align-items: center;
-  gap: var(--s-2);
-  min-height: 36px;
+  gap: 4px;
+  min-height: var(--tap);
   margin: 0;
   font-size: 1rem;
   font-weight: 700;
-  line-height: 1.2;
+  line-height: 1.1;
 }
+.paket-wahl[hidden] { display: none; }
 .paket-mit input {
   width: 1.25rem;
   height: 1.25rem;
@@ -218,8 +225,7 @@
   font-size: 1rem;
   line-height: 1.2;
 }
-.paket-inkl[hidden],
-.paket-zubehoer[hidden] { display: none; }
+.paket-inkl[hidden] { display: none; }
 .paket-zubehoer { display: grid; gap: var(--s-2); min-width: 0; }
 .paket-zeile {
   display: grid;

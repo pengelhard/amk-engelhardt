@@ -28,11 +28,11 @@
   ],
   "bilder": [
     {
-      "pfad": "images/schranke-folie-ra1.webp",
+      "pfad": "images/produkte/schranke-10024-1.webp",
       "alt": "Kunststoff Schrankenzaun mit Folie RA1",
-      "breite": 610,
-      "hoehe": 420,
-      "klein": "images/schranke-folie-ra1-640.webp"
+      "breite": 1200,
+      "hoehe": 900,
+      "klein": "images/produkte/schranke-10024-1-640.webp"
     },
     {
       "pfad": "images/produkte/schranke-10024-1-kk-1.webp",
@@ -45,7 +45,7 @@
   "zubehoer": [],
   "varianten": [],
   "sortierung": 54,
-  "quelle": "https://commons.wikimedia.org/wiki/File:The_Stow,_Harlow,_Essex,_England_-_plastic_barriers.jpg",
+  "quelle": "https://kkservice.de/absperrgitter/",
   "abschnitt": "Schranken",
   "liste": true,
   "seite": true,
@@ -57,10 +57,10 @@
     "kat": "verkehrssicherung",
     "gruppe": "Schranken",
     "lead": "Kunststoff Schrankenzaun mit Folie RA1.",
-    "bild": "images/schranke-folie-ra1.webp",
-    "bildSmall": "images/schranke-folie-ra1-640.webp",
-    "width": 610,
-    "height": 420,
+    "bild": "images/produkte/schranke-10024-1.webp",
+    "bildSmall": "images/produkte/schranke-10024-1-640.webp",
+    "width": 1200,
+    "height": 900,
     "alt": "Kunststoff Schrankenzaun mit Folie RA1",
     "kicker": "12 kg",
     "specs": [
@@ -77,10 +77,9 @@
         "12kg"
       ]
     ],
-    "quelle": "https://commons.wikimedia.org/wiki/File:The_Stow,_Harlow,_Essex,_England_-_plastic_barriers.jpg",
-    "seite": "https://commons.wikimedia.org/wiki/File:The_Stow,_Harlow,_Essex,_England_-_plastic_barriers.jpg",
+    "quelle": "https://kkservice.de/absperrgitter/",
+    "seite": "https://kkservice.de/absperrgitter/",
     "code": "10024.1",
-    "rechte": "CC BY-SA 4.0, Acabashi, Wikimedia Commons",
     "preis": null,
     "bestand": null,
     "shop": "verkehr",
