@@ -45,6 +45,10 @@
           <nav class="crumbs" aria-label="Brotkrumen"><a href="../">Start</a> <span aria-hidden="true">›</span> <span aria-current="page">Anfrage</span></nav>
           <h1 id="anfrage-titel">Anfragekorb</h1>
           <p class="korb-unter">Unverbindlich · Preis auf Anfrage</p>
+          <div class="anfrage-thema" id="anfrage-thema" hidden>
+            <p class="anfrage-thema-text" id="anfrage-thema-name"></p>
+            <button type="button" class="anfrage-thema-weg" id="anfrage-thema-weg" aria-label="Thema entfernen">×</button>
+          </div>
           <div class="korb-schritte" id="anfrage-schritte" hidden>
             <button type="button" data-schritt="1" aria-current="step" aria-controls="anfrage-schritt-1">1. Artikel</button>
             <span class="korb-schritte-pfeil" aria-hidden="true">→</span>
@@ -54,13 +58,9 @@
         <noscript>
           <p>Schreiben Sie an <a href="mailto:info@bauzaun-mieten.net">info@bauzaun-mieten.net</a> und nennen Sie die Artikel.</p>
         </noscript>
-        <div id="anfrage-leer" class="cart-empty" hidden>
-          <h2>Noch nichts ausgewählt</h2>
-          <div class="actions actions--equal">
-            <a class="btn btn-welt-miete" href="../mieten/">Mieten ansehen</a>
-            <a class="btn btn-welt-kauf" href="../kaufen/">Kaufen ansehen</a>
-          </div>
-          <p><a href="beratung/">Individuelle Beratung anfragen</a></p>
+        <div id="anfrage-leer" class="cart-empty cart-empty--hinweis" hidden>
+          <p>Noch keine Artikel im Korb. Sie können welche aus <a href="../mieten/">Mieten</a> oder <a href="../kaufen/">Kaufen</a> hinzufügen — oder hier direkt eine freie Textanfrage schicken.</p>
+          <p><a href="beratung/">Individuelle Beratung</a></p>
         </div>
         <form id="anfrage-form" hidden novalidate>
           <div class="hp" aria-hidden="true"><label for="botcheck">Website</label><input id="botcheck" name="botcheck" type="text" tabindex="-1" autocomplete="off"></div>
@@ -92,7 +92,7 @@
               <ul class="korb-auswahl-liste" id="anfrage-auswahl-liste"></ul>
               <button type="button" class="korb-aendern" id="anfrage-aendern">Ändern</button>
             </details>
-            <div class="korb-block" id="anfrage-zeit" hidden>
+            <div class="korb-block korb-nur-posten" id="anfrage-zeit" hidden>
               <h2 id="anfrage-zeit-titel">Zeitraum</h2>
               <div class="korb-zeit">
                 <div class="field">
@@ -106,7 +106,7 @@
               </div>
               <p class="zeit-hinweis" id="anfrage-zeit-hinweis" hidden>Unterschiedliche Zeiträume bitte als zwei Anfragen.</p>
             </div>
-            <div class="korb-block" id="anfrage-fahrt">
+            <div class="korb-block korb-nur-posten" id="anfrage-fahrt">
               <h2 id="anfrage-fahrt-titel">Leistung</h2>
               <fieldset class="korb-pills">
                 <legend class="visually-hidden" id="anfrage-fahrt-legende">Leistung</legend>
@@ -115,7 +115,7 @@
                 <label class="korb-pill"><input type="radio" name="leistung" value="abholung"> <span>Selbstabholung</span></label>
               </fieldset>
             </div>
-            <div class="korb-ort" id="anfrage-ort">
+            <div class="korb-ort korb-nur-posten" id="anfrage-ort">
               <div class="field">
                 <label for="ort">Einsatzort</label>
                 <input id="ort" name="ort" type="text" autocomplete="address-level2">
@@ -169,14 +169,14 @@
               </div>
             </details>
             <label class="choice"><input type="checkbox" name="datenschutz" value="ja" required> <span>Ich habe die <a href="../datenschutz/">Datenschutzhinweise</a> gelesen. Die Angaben dürfen für diese Anfrage verwendet werden.</span></label>
-            <p class="form-hinweis">„Anfrage senden“ öffnet Ihr E-Mail-Programm mit fertiger Artikelliste.</p>
+            <p class="form-hinweis" id="anfrage-mail-hinweis">„Anfrage senden“ öffnet Ihr E-Mail-Programm mit fertiger Artikelliste.</p>
             <div class="actions korb-aktionen">
               <button class="btn korb-senden" type="submit">Anfrage senden</button>
               <a class="btn korb-wa" id="anfrage-wa" href="https://wa.me/4915114803644">Per WhatsApp senden</a>
             </div>
             <p id="anfrage-status" class="form-status" role="status"></p>
             </div>
-            <aside class="korb-seite-karte">
+            <aside class="korb-seite-karte" id="anfrage-seite-karte">
               <h2 class="korb-seite-titel" id="anfrage-seite-summe">Ihre Auswahl</h2>
               <ul class="korb-auswahl-liste" id="anfrage-seite-liste"></ul>
               <button type="button" class="korb-aendern" id="anfrage-seite-aendern">Ändern</button>
@@ -239,6 +239,6 @@
   <script src="../js/zeitraum.js"></script>
   <script src="../js/form-config.js"></script>
   <script src="../js/formular.js"></script>
-  <script type="module" src="../js/anfrage.js?v=bn"></script>
+  <script type="module" src="../js/anfrage.js?v=bo"></script>
 </body>
 </html>

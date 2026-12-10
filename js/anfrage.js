@@ -1,4 +1,4 @@
-import { anfrageWaText } from "./anfrage-text.mjs";
+import { anfrageBetreff, anfrageWaText, themaVon } from "./anfrage-text.mjs";
 
 (function () {
   var form = document.getElementById("anfrage-form");
@@ -101,6 +101,8 @@ import { anfrageWaText } from "./anfrage-text.mjs";
     return '<li class="korb-zeile"><a class="korb-bild" href="' + esc(href) + '">' + bildHtml + '</a><div class="korb-haupt"><div class="korb-kopf"><a class="korb-name" href="' + esc(href) + '">' + esc(item.name) + '</a><span class="' + badge + '">' + esc(welt) + '</span><button type="button" class="korb-weg" data-weg="' + esc(item.id) + '" aria-label="' + esc(texte("entfernen") + " " + item.name) + '">×</button></div><div class="korb-werkzeug"><div class="stepper"><button type="button" data-step="-1" data-id="' + esc(item.id) + '" aria-label="' + esc(texte("weniger")) + '">−</button><input data-menge="' + esc(item.id) + '" inputmode="numeric" value="' + esc(item.qty) + '" aria-label="' + esc(texte("menge") + " " + item.name) + '"><button type="button" data-step="1" data-id="' + esc(item.id) + '" aria-label="' + esc(texte("mehrMenge")) + '">+</button></div>' + meterHtml + "</div></div></li>";
   }
   var schritt = 1;
+  var warLeer = true;
+  var themaId = "";
   function katVon(item) {
     var kat = String(item.kat || "");
     if (kat) return kat;
@@ -128,7 +130,8 @@ import { anfrageWaText } from "./anfrage-text.mjs";
   }
   function leistungWert() { return val("leistung") || "lieferung"; }
   function zeigeSchritt(nr, scrollen) {
-    if (!window.CART.all().length) nr = 1;
+    var leerKorb = !window.CART.all().length;
+    if (leerKorb) nr = 2;
     schritt = nr === 2 ? 2 : 1;
     var eins = document.getElementById("anfrage-schritt-1");
     var zwei = document.getElementById("anfrage-schritt-2");
@@ -138,6 +141,13 @@ import { anfrageWaText } from "./anfrage-text.mjs";
       if (knopf.getAttribute("data-schritt") === String(schritt)) knopf.setAttribute("aria-current", "step");
       else knopf.removeAttribute("aria-current");
     });
+    form.classList.toggle("anfrage-form--text", leerKorb);
+    var zurueckKnopf = document.getElementById("anfrage-zurueck");
+    if (zurueckKnopf) zurueckKnopf.hidden = leerKorb;
+    var auswahl = document.getElementById("anfrage-auswahl");
+    if (auswahl) auswahl.hidden = leerKorb;
+    var seiteKarte = document.getElementById("anfrage-seite-karte");
+    if (seiteKarte) seiteKarte.hidden = leerKorb;
     if (scrollen) window.scrollTo({ top: 0, behavior: "smooth" });
   }
   function syncAnsicht(daten) {
@@ -165,8 +175,10 @@ import { anfrageWaText } from "./anfrage-text.mjs";
     var fahrtName = kombiniert ? "Lieferung & Aufbau" : (miete.length ? "Leistung" : "Lieferung");
     if (fahrtTitel) fahrtTitel.textContent = fahrtName;
     if (fahrtLegende) fahrtLegende.textContent = fahrtName;
+    var fahrt = document.getElementById("anfrage-fahrt");
+    if (fahrt) fahrt.hidden = daten.length === 0;
     var ortBox = document.getElementById("anfrage-ort");
-    if (ortBox) ortBox.hidden = abholung;
+    if (ortBox) ortBox.hidden = daten.length === 0 || abholung;
     var verkehr = document.getElementById("anfrage-verkehr");
     if (verkehr) verkehr.hidden = !daten.some(istVerkehr);
     var zaun = document.getElementById("anfrage-zaun");
@@ -177,7 +189,7 @@ import { anfrageWaText } from "./anfrage-text.mjs";
     });
     ["ort", "plz"].forEach(function (id) {
       var feld = document.getElementById(id);
-      if (feld) feld.required = !abholung && daten.length > 0;
+      if (feld) feld.required = daten.length > 0 && !abholung;
     });
     schreibeAuswahl(daten, miete, kauf);
     var weitere = document.getElementById("anfrage-weitere");
@@ -207,10 +219,39 @@ import { anfrageWaText } from "./anfrage-text.mjs";
     var details = document.getElementById("anfrage-mehr");
     if (details && val("firma")) details.open = true;
   }
+  function aktuellesThema() { return themaVon(themaId); }
+  function liesThema() {
+    try { return new URLSearchParams(window.location.search).get("thema") || ""; }
+    catch (error) { return ""; }
+  }
+  function syncThema() {
+    var thema = aktuellesThema();
+    var box = document.getElementById("anfrage-thema");
+    var name = document.getElementById("anfrage-thema-name");
+    if (name) name.textContent = thema ? "Thema: " + thema.label : "";
+    if (box) box.hidden = !thema;
+    var nachrichtFeld = document.getElementById("nachricht");
+    if (nachrichtFeld) {
+      if (thema) nachrichtFeld.setAttribute("placeholder", thema.platzhalter);
+      else nachrichtFeld.removeAttribute("placeholder");
+    }
+    var label = form.querySelector('label[for="nachricht"]');
+    var optional = window.CART.all().length > 0 || !!thema;
+    if (label) label.textContent = optional ? "Nachricht (optional)" : "Nachricht";
+    var mailHinweis = document.getElementById("anfrage-mail-hinweis");
+    if (mailHinweis) {
+      mailHinweis.textContent = window.CART.all().length
+        ? "„Anfrage senden“ öffnet Ihr E-Mail-Programm mit fertiger Artikelliste."
+        : "„Anfrage senden“ öffnet Ihr E-Mail-Programm mit Ihrer Nachricht.";
+    }
+  }
   function render(items) {
     var daten = items || window.CART.all();
+    if (warLeer && daten.length) schritt = 1;
+    if (!daten.length) schritt = 2;
+    warLeer = daten.length === 0;
     leer.hidden = daten.length > 0;
-    form.hidden = daten.length === 0;
+    form.hidden = false;
     var schritte = document.getElementById("anfrage-schritte");
     if (schritte) schritte.hidden = daten.length === 0;
     var titel = document.getElementById("anfrage-titel");
@@ -235,7 +276,7 @@ import { anfrageWaText } from "./anfrage-text.mjs";
     var kaufTitel = document.getElementById("anfrage-kauf-titel");
     if (mieteTitel) mieteTitel.textContent = "Mieten (" + miete.length + ")";
     if (kaufTitel) kaufTitel.textContent = "Kaufen (" + kauf.length + ")";
-    if (!daten.length) schritt = 1;
+    syncThema();
     syncAnsicht(daten);
     zeigeSchritt(schritt, false);
   }
@@ -265,16 +306,59 @@ import { anfrageWaText } from "./anfrage-text.mjs";
   function nachricht() {
     var daten = readMeta();
     daten.leistung = leistungWert();
+    var thema = aktuellesThema();
     return anfrageWaText({
       items: window.CART.all(),
       meta: daten,
       laengen: laengen,
       dreissig: dreissig,
+      thema: thema ? thema.label : "",
     });
+  }
+  function betreffText() {
+    var formular = (window.SITE && window.SITE.formular) || {};
+    return anfrageBetreff(formular.betreff || texte("anfrage"), aktuellesThema());
   }
   function mailto() {
     var formular = (window.SITE && window.SITE.formular) || {};
-    return "mailto:" + (formular.ziel || "") + "?subject=" + encodeURIComponent(formular.betreff || texte("anfrage")) + "&body=" + encodeURIComponent(nachricht());
+    return "mailto:" + (formular.ziel || "") + "?subject=" + encodeURIComponent(betreffText()) + "&body=" + encodeURIComponent(nachricht());
+  }
+  function pruefeAngaben() {
+    var name = form.elements.name;
+    var telefon = form.elements.telefon;
+    var email = form.elements.email;
+    var datenschutz = form.elements.datenschutz;
+    var nachrichtFeld = document.getElementById("nachricht");
+    var erster = null;
+    klar(name); klar(telefon); klar(email); klar(datenschutz); klar(nachrichtFeld);
+    if (!val("name")) { fehler(name, texte("namePflicht")); erster = erster || name; }
+    if (!val("telefon") && !val("email")) { fehler(telefon, texte("kontaktPflicht")); erster = erster || telefon; }
+    if (val("email") && email.validity && email.validity.typeMismatch) { fehler(email, texte("mailPflicht")); erster = erster || email; }
+    if (datenschutz && !datenschutz.checked) { fehler(datenschutz, texte("datenschutzPflicht")); erster = erster || datenschutz; }
+    var posten = window.CART.all();
+    if (!posten.length && !aktuellesThema() && !val("nachricht")) {
+      fehler(nachrichtFeld, "Bitte eine Nachricht schreiben.");
+      erster = erster || nachrichtFeld;
+    }
+    if (istMiete(posten)) {
+      var von = document.getElementById("von");
+      var bis = document.getElementById("bis");
+      klar(von); klar(bis);
+      if (!val("von") || !val("bis") || val("bis") < val("von")) {
+        var ziel = !val("von") ? von : bis;
+        fehler(ziel, texte("zeitPflicht"));
+        erster = erster || ziel;
+      }
+    }
+    if (posten.length && leistungWert() !== "abholung") {
+      var ort = document.getElementById("ort");
+      var plz = document.getElementById("plz");
+      klar(ort); klar(plz);
+      if (ort && !val("ort")) { fehler(ort, "Bitte den Einsatzort angeben."); erster = erster || ort; }
+      if (plz && !val("plz")) { fehler(plz, "Bitte die PLZ angeben."); erster = erster || plz; }
+    }
+    if (erster) { erster.focus(); return false; }
+    return true;
   }
 
   document.getElementById("anfrage-liste").addEventListener("click", function (event) {
@@ -323,46 +407,28 @@ import { anfrageWaText } from "./anfrage-text.mjs";
   var wa = document.getElementById("anfrage-wa");
   if (wa && window.SITE && window.SITE.whatsappUrl) {
     wa.href = window.SITE.whatsappUrl;
-    wa.addEventListener("click", function () {
+    wa.addEventListener("click", function (event) {
+      if (!pruefeAngaben()) { event.preventDefault(); return; }
       var basis = window.SITE.whatsappUrl;
       var trenner = basis.indexOf("?") >= 0 ? "&" : "?";
       wa.href = basis + trenner + "text=" + encodeURIComponent(nachricht());
     });
   }
+  var themaWeg = document.getElementById("anfrage-thema-weg");
+  if (themaWeg) themaWeg.addEventListener("click", function () {
+    themaId = "";
+    try {
+      var url = new URL(window.location.href);
+      url.searchParams.delete("thema");
+      window.history.replaceState(null, "", url.pathname + url.search + url.hash);
+    } catch (error) {}
+    syncThema();
+  });
 
   form.addEventListener("submit", function (event) {
     event.preventDefault();
-    if (!window.CART.all().length) return;
-    if (schritt !== 2) { zeigeSchritt(2, true); return; }
-    var name = form.elements.name;
-    var telefon = form.elements.telefon;
-    var email = form.elements.email;
-    var datenschutz = form.elements.datenschutz;
-    var erster = null;
-    klar(name); klar(telefon); klar(email); klar(datenschutz);
-    if (!val("name")) { fehler(name, texte("namePflicht")); erster = erster || name; }
-    if (!val("telefon") && !val("email")) { fehler(telefon, texte("kontaktPflicht")); erster = erster || telefon; }
-    if (val("email") && email.validity && email.validity.typeMismatch) { fehler(email, texte("mailPflicht")); erster = erster || email; }
-    if (datenschutz && !datenschutz.checked) { fehler(datenschutz, texte("datenschutzPflicht")); erster = erster || datenschutz; }
-    var posten = window.CART.all();
-    if (istMiete(posten)) {
-      var von = document.getElementById("von");
-      var bis = document.getElementById("bis");
-      klar(von); klar(bis);
-      if (!val("von") || !val("bis") || val("bis") < val("von")) {
-        var ziel = !val("von") ? von : bis;
-        fehler(ziel, texte("zeitPflicht"));
-        erster = erster || ziel;
-      }
-    }
-    if (leistungWert() !== "abholung") {
-      var ort = document.getElementById("ort");
-      var plz = document.getElementById("plz");
-      klar(ort); klar(plz);
-      if (ort && !val("ort")) { fehler(ort, "Bitte den Einsatzort angeben."); erster = erster || ort; }
-      if (plz && !val("plz")) { fehler(plz, "Bitte die PLZ angeben."); erster = erster || plz; }
-    }
-    if (erster) { erster.focus(); return; }
+    if (window.CART.all().length && schritt !== 2) { zeigeSchritt(2, true); return; }
+    if (!pruefeAngaben()) return;
     var falle = form.querySelector('[name="botcheck"]');
     var adapter = window.FORM_ADAPTER;
     if (falle && String(falle.value || "").trim()) {
@@ -377,15 +443,17 @@ import { anfrageWaText } from "./anfrage-text.mjs";
     adapter.send({
       status: status,
       mailto: mailto(),
-      subject: (window.SITE.formular || {}).betreff || "",
+      subject: betreffText(),
       name: val("name"),
       email: val("email"),
       message: nachricht()
     });
   });
 
+  themaId = (themaVon(liesThema()) || {}).id || "";
   fill(loadMeta());
   mehrSync();
+  syncThema();
   if (window.CART.subscribe) window.CART.subscribe(render);
   render(window.CART.all());
   holeLaengen().then(function () { render(window.CART.all()); });
