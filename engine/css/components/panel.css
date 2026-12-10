@@ -135,6 +135,18 @@
   border-color: var(--surface-inverse);
 }
 
+.panel-modus { margin: var(--s-3) 0 0; }
+.panel-modus button[data-panel-modus="miete"][aria-pressed="true"] {
+  background: var(--mode-1-bg);
+  color: var(--mode-1-fg);
+  border-color: var(--mode-1-bg);
+}
+.panel-modus button[data-panel-modus="kauf"][aria-pressed="true"] {
+  background: var(--mode-2-bg);
+  color: var(--mode-2-fg);
+  border-color: var(--mode-2-bg);
+}
+
 .produkt-panel-scroll {
   flex: 1 1 auto;
   min-height: 10rem;
@@ -262,6 +274,12 @@
 .stepper input:disabled { opacity: 0.45; }
 
 @media (min-width: 800px) {
+  .produkt-panel-fuss {
+    padding: 18px 24px 24px;
+    gap: 14px;
+  }
+  .produkt-panel-fuss .aktion--panel { gap: 14px; }
+  .produkt-panel-fuss .aktion-folge { gap: 12px; }
   .produkt-panel-blatt {
     left: auto;
     top: 0;

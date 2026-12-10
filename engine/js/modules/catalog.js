@@ -70,11 +70,6 @@
     return;
   }
 
-  var stand = { l: [], h: [] };
-  var params = new URLSearchParams(location.search);
-  if (params.get("l")) stand.l = params.get("l").split(",");
-  if (params.get("h")) stand.h = params.get("h").split(",");
-
   var daten = { produkte: [], facetten: {} };
 
   function passende(liste) {
@@ -82,8 +77,6 @@
       if (produkt.modi.indexOf(welt.id) < 0 && produkt.status !== "demnaechst") return false;
       if (gruppe && produkt.gruppe !== gruppe.id) return false;
       if (kategorie && produkt.kategorie !== kategorie.id) return false;
-      if (stand.l.length && stand.l.indexOf(produkt.laenge) < 0) return false;
-      if (stand.h.length && stand.h.indexOf(produkt.hoehe) < 0) return false;
       return true;
     });
   }
@@ -119,35 +112,6 @@
       var lang = bruch < 0 ? esc(text) : esc(text.slice(0, bruch)) + "<br>" + esc(text.slice(bruch + 1));
       return '<a class="kat-kachel" href="' + esc(pfad(welt, eintrag, null)) + '"' + aktuell + ">" + bild + '<span class="kat-name"><span class="kat-lang">' + lang + '</span><span class="kat-kurz">' + esc(eintrag.kurz || eintrag.label) + "</span></span></a>";
     }).join("");
-  }
-
-  function filterSichtbar() {
-    var knopf = wurzel.querySelector("[data-filter-auf]");
-    if (!knopf) return;
-    var kats = kategorie ? [kategorie] : ((gruppe && gruppe.kategorien) || []);
-    var hat = kats.some(function (kat) { return kat.filter === "mass" && daten.facetten[kat.id]; });
-    knopf.hidden = !hat;
-    var zahl = stand.l.length + stand.h.length;
-    knopf.textContent = t("filter") + (zahl ? " (" + zahl + ")" : "");
-    knopf.onclick = function () {
-      var facet = { laenge: [], hoehe: [] };
-      kats.forEach(function (kat) {
-        var quelle = daten.facetten[kat.id];
-        if (!quelle) return;
-        quelle.laenge.forEach(function (wert) { if (facet.laenge.indexOf(wert) < 0) facet.laenge.push(wert); });
-        quelle.hoehe.forEach(function (wert) { if (facet.hoehe.indexOf(wert) < 0) facet.hoehe.push(wert); });
-      });
-      if (window.KATALOG_FILTER) window.KATALOG_FILTER.oeffne(facet, stand, function (neu) {
-        stand.l = neu.l;
-        stand.h = neu.h;
-        var query = new URLSearchParams(location.search);
-        if (stand.l.length) query.set("l", stand.l.join(",")); else query.delete("l");
-        if (stand.h.length) query.set("h", stand.h.join(",")); else query.delete("h");
-        query.delete("mehr");
-        history.replaceState(null, "", location.pathname + (query.toString() ? "?" + query : ""));
-        zeichneListe();
-      });
-    };
   }
 
   function karte(produkt) {
@@ -455,7 +419,6 @@
     }
     var spruenge = sprungZiele(abschnitte);
     sprungNav(spruenge);
-    filterSichtbar();
     var ergebnis = wurzel.querySelector("[data-ergebnis]");
     var name = (gruppe && gruppe.label) || "";
     if (ergebnis) ergebnis.textContent = name ? name + " · " + liste.length + " " + t("artikel") : "";

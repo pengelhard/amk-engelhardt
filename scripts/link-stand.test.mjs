@@ -134,7 +134,7 @@ test("Neuheiten nutzen dieselben Katalogprodukte", () => {
   assert.equal(bySlug["bauzaun-10075"].art, "miete");
   assert.equal(bySlug["bauzaun-10075"].badge, "VDE-zertifiziert");
   assert.equal(bySlug["fahrzeugtransporter"].art, "beides");
-  assert.equal(bySlug["plane-10012"].art, "beides");
+  assert.equal(bySlug["plane-10012"].art, "kauf");
   assert.equal(bySlug["schranke-10024-1"].art, "beides");
   assert.equal(bySlug["plane-10012"].badge, undefined);
   const script = fs.readFileSync(path.join(root, "js/aktuelles.js"), "utf8");

@@ -102,13 +102,10 @@ test("Mieten und Kaufen haben dieselben Maße", { skip, timeout: 180000 }, async
     assert.ok(spalten.texte.some((text) => text.includes("Anhänger")));
     await mieten.screenshot({ path: path.join(bilder, "mieten-kompakt.png"), fullPage: false });
     await mieten.goto(`${base}/mieten/bauzaun/bauzaun/`, { waitUntil: "networkidle" });
-    await mieten.click("[data-filter-auf]");
-    await mieten.waitForSelector("[data-filter-sheet] .pill");
-    const pillen = await mieten.locator(".pill").allTextContents();
-    assert.equal(pillen.some((text) => text.includes("0,001")), false);
-    const pill = await box(mieten, ".pill");
-    assert.ok(pill.height >= 48);
-    await mieten.screenshot({ path: path.join(bilder, "filter.png"), fullPage: false });
+    assert.equal(await mieten.locator("[data-filter-auf], [data-filter-sheet]").count(), 0);
+    const auswahl = await box(mieten, "[data-unter-wahl]");
+    assert.ok(auswahl.height >= 44, String(auswahl.height));
+    await mieten.screenshot({ path: path.join(bilder, "unterkategorie.png"), fullPage: false });
     const klein = await browser.newPage({ viewport: { width: 360, height: 740, isMobile: true, hasTouch: true } });
     await klein.goto(`${base}/mieten/bauzaun/bauzaun/`, { waitUntil: "networkidle" });
     assert.equal(await klein.locator("[data-helfer], .bauzaun-rechner").count(), 0);
@@ -388,22 +385,20 @@ test("Bauzaun-Set, +30-Chip und Füße/Schellen", { skip, timeout: 180000 }, asy
     const sprungLeiste = await seite.evaluate(() => {
       const werk = document.querySelector(".kat-werkzeug").getBoundingClientRect();
       const wahl = document.querySelector("[data-unter-wahl]").getBoundingClientRect();
-      const filter = document.querySelector("[data-filter-auf]");
-      const filterBox = filter && !filter.hidden ? filter.getBoundingClientRect() : null;
       const chips = getComputedStyle(document.querySelector(".unter-spruenge")).display;
       return {
         chips,
         wahl: getComputedStyle(document.querySelector(".unter-wahl")).display,
-        gleicheZeile: !filterBox || Math.abs(wahl.top - filterBox.top) < 12,
-        anteil: filterBox ? wahl.width / (wahl.width + filterBox.width) : 1,
+        filter: document.querySelector("[data-filter-auf], [data-filter-sheet]") !== null,
+        anteil: wahl.width / werk.width,
         hoehe: werk.height,
         overflow: document.documentElement.scrollWidth <= window.innerWidth + 1,
       };
     });
     assert.equal(sprungLeiste.chips, "none");
     assert.notEqual(sprungLeiste.wahl, "none");
-    assert.equal(sprungLeiste.gleicheZeile, true);
-    assert.ok(sprungLeiste.anteil > 0.55 && sprungLeiste.anteil < 0.75, String(sprungLeiste.anteil));
+    assert.equal(sprungLeiste.filter, false);
+    assert.ok(sprungLeiste.anteil > 0.9, String(sprungLeiste.anteil));
     assert.ok(sprungLeiste.hoehe < 80, String(sprungLeiste.hoehe));
     assert.equal(sprungLeiste.overflow, true);
     await seite.locator('.pkarte-link[href$="bauzaun-10029/"]').click();
@@ -588,7 +583,8 @@ test("Schilder-Raster, Relevanz und Orientierung", { skip, timeout: 180000 }, as
     assert.equal(await seite.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), true);
     await seite.goto(`${base}/kaufen/verkehr/schilder/`, { waitUntil: "networkidle" });
     await seite.waitForSelector(".pkarte");
-    assert.equal(await seite.locator(".karussell-stand").count(), 0);
+    assert.match(await seite.locator("main").innerText(), /K1 Bakenfuß/);
+    assert.equal(await seite.locator(".karussell-stand").filter({ hasText: /1\s*\/\s*1/ }).count(), 0);
     await seite.goto(`${base}/suche/?q=Bauzaun`, { waitUntil: "networkidle" });
     await seite.waitForSelector(".suche-karte");
     const erste = seite.locator(".suche-karte").first();
@@ -605,10 +601,78 @@ test("Schilder-Raster, Relevanz und Orientierung", { skip, timeout: 180000 }, as
     });
     assert.ok(kante <= 1, String(kante));
     await seite.goto(`${base}/kaufen/bauzaun/`, { waitUntil: "networkidle" });
-    await seite.waitForSelector("[data-filter-auf]");
-    const filterBreite = await seite.locator("[data-filter-auf]").evaluate((el) => el.getBoundingClientRect().width);
-    assert.ok(filterBreite < 520, String(filterBreite));
+    assert.equal(await seite.locator("[data-filter-auf], [data-filter-sheet]").count(), 0);
     assert.equal(await seite.locator("[data-kategorien-auf], .katalog-orientierung").count(), 0);
+    const kopf = await seite.evaluate(() => {
+      const link = document.querySelector(".nav a");
+      const liste = document.querySelector(".nav ul");
+      const korb = document.querySelector(".header-bar .inquiry");
+      return {
+        schrift: parseFloat(getComputedStyle(link).fontSize),
+        abstand: parseFloat(getComputedStyle(liste).columnGap || getComputedStyle(liste).gap),
+        rahmen: getComputedStyle(korb).textDecorationLine,
+        text: korb.innerText.replace(/\s+/g, " ").trim(),
+      };
+    });
+    assert.ok(kopf.schrift >= 15 && kopf.schrift <= 17, String(kopf.schrift));
+    assert.ok(kopf.abstand >= 16, String(kopf.abstand));
+    assert.equal(kopf.rahmen, "none");
+    assert.match(kopf.text, /^Anfrage$/);
+    await seite.goto(`${base}/`, { waitUntil: "networkidle" });
+    await seite.waitForSelector("#neuheiten a[data-modus='miete']");
+    await seite.waitForSelector("#neuheiten a[data-modus='kauf']");
+    await seite.locator("#neuheiten a[data-modus='miete']").first().click();
+    await seite.waitForSelector(".produkt-panel.ist-offen [data-panel-modus='miete'][aria-pressed='true']");
+    const fuss = await seite.evaluate(() => {
+      const box = document.querySelector(".produkt-panel-fuss");
+      const stil = getComputedStyle(box);
+      return { unten: parseFloat(stil.paddingBottom), luecke: parseFloat(stil.gap) };
+    });
+    assert.ok(fuss.unten >= 16, String(fuss.unten));
+    assert.ok(fuss.luecke >= 12, String(fuss.luecke));
+    await seite.locator("[data-panel-modus='kauf']").click();
+    await seite.waitForSelector("[data-panel-modus='kauf'][aria-pressed='true']");
+    await seite.evaluate(() => localStorage.clear());
+    await seite.locator(".produkt-panel [data-legen]").click();
+    await seite.waitForFunction(() => window.CART && window.CART.all().some((zeile) => zeile.welt === "kauf"));
+    assert.equal(await seite.evaluate(() => window.CART.all().every((zeile) => zeile.welt === "kauf")), true);
+    const korbText = await seite.evaluate(() => {
+      const korb = document.querySelector(".header-bar .inquiry");
+      const zahl = korb.querySelector(".inquiry-count");
+      const vor = getComputedStyle(zahl, "::before").content;
+      const nach = getComputedStyle(zahl, "::after").content;
+      return `${korb.innerText} ${vor} ${zahl.textContent} ${nach}`;
+    });
+    assert.match(korbText, /Anfrage/);
+    assert.match(korbText, /["']?\s*\(?\d+\)?/);
+    assert.match(korbText, /\(/);
+    assert.match(korbText, /\)/);
+    await seite.keyboard.press("Escape");
+    await seite.setViewportSize({ width: 390, height: 844 });
+    await seite.goto(`${base}/`, { waitUntil: "networkidle" });
+    await seite.waitForSelector(".start-neu .tile");
+    const rad = await seite.evaluate(() => {
+      const band = document.querySelector(".start-neu .tiles");
+      band.scrollLeft = 0;
+      window.scrollTo(0, 0);
+      const event = new WheelEvent("wheel", { deltaY: 140, deltaX: 0, bubbles: true, cancelable: true });
+      const ziel = band.querySelector(".tile") || band;
+      const durch = ziel.dispatchEvent(event);
+      return { links: band.scrollLeft, abgefangen: durch === false, seite: window.scrollY };
+    });
+    assert.equal(rad.abgefangen, true);
+    assert.ok(rad.links > 0, String(rad.links));
+    assert.equal(rad.seite, 0);
+    await seite.setViewportSize({ width: 1440, height: 900 });
+    await seite.goto(`${base}/mieten/bauzaun/`, { waitUntil: "networkidle" });
+    const sortiment = await seite.locator("main").innerText();
+    for (const name of ["engmaschig", "Mittelrohr", "Ausgleich", "1,2 m", "Paneel", "Lauftor", "Bühne", "Schwelle", "Stützstrebe", "Aushebesicherung"]) {
+      assert.match(sortiment, new RegExp(name, "i"));
+    }
+    assert.doesNotMatch(sortiment, /Palette|Lagergestell|Stacheldraht/);
+    await seite.goto(`${base}/mieten/verkehr/schilder/`, { waitUntil: "networkidle" });
+    await seite.waitForSelector(".pkarte");
+    assert.match(await seite.locator("main").innerText(), /K1 Bakenfuß/);
     assert.equal(await seite.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), true);
     await seite.setViewportSize({ width: 390, height: 844 });
     for (const pfad of ["/kaufen/verkehr/", "/suche/?q=Bauzaun", "/kontakt/", "/service/"]) {

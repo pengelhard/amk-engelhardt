@@ -21,6 +21,21 @@
     if (href) link.setAttribute("href", href);
   });
 
+  document.addEventListener("wheel", function (event) {
+    var ziel = event.target && event.target.closest ? event.target.closest(".start-neu .tiles, .katalog-schiene") : null;
+    if (!ziel || ziel.scrollWidth <= ziel.clientWidth + 1) return;
+    var dy = event.deltaY;
+    var dx = event.deltaX;
+    if (event.deltaMode === 1) { dy *= 16; dx *= 16; }
+    else if (event.deltaMode === 2) { dy *= ziel.clientHeight; dx *= ziel.clientWidth; }
+    if (Math.abs(dy) <= Math.abs(dx)) return;
+    var max = ziel.scrollWidth - ziel.clientWidth;
+    if (dy < 0 && ziel.scrollLeft <= 0) return;
+    if (dy > 0 && ziel.scrollLeft >= max - 1) return;
+    event.preventDefault();
+    ziel.scrollLeft += dy;
+  }, { passive: false });
+
   function eineLeiste() {
     var tabJetzt = document.querySelector(".tabbar");
     if (!tabJetzt) return;

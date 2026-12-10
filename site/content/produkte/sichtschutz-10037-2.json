@@ -4,7 +4,7 @@
   "slug": "sichtschutz-10037-2",
   "kategorie": "Bauzaun & Absperrgitter",
   "unterkategorie": "Sichtschutz & Planen",
-  "mieten": false,
+  "mieten": true,
   "kaufen": true,
   "status": "verfuegbar",
   "einzelstueck": false,
@@ -106,6 +106,7 @@
     ],
     "pdf": "https://kkservice.de/download/10037.2.pdf",
     "modi": [
+      "miete",
       "kauf"
     ]
   }

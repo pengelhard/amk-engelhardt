@@ -29,7 +29,13 @@
 }
 
 .hero--start .hero-schatten {
-  background: linear-gradient(to top, var(--mode-2-bg) 0%, var(--mode-2-bg) 34%, transparent 78%);
+  background: linear-gradient(
+    72deg,
+    color-mix(in srgb, var(--mode-2-bg) 84%, transparent) 0%,
+    color-mix(in srgb, var(--mode-2-bg) 46%, transparent) 22%,
+    color-mix(in srgb, var(--mode-2-bg) 8%, transparent) 40%,
+    transparent 56%
+  );
   pointer-events: none;
 }
 

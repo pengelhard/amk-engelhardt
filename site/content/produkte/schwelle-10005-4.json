@@ -4,7 +4,7 @@
   "slug": "schwelle-10005-4",
   "kategorie": "Bauzaun & Absperrgitter",
   "unterkategorie": "Bodenleitschwellen",
-  "mieten": false,
+  "mieten": true,
   "kaufen": true,
   "status": "verfuegbar",
   "einzelstueck": false,
@@ -85,6 +85,7 @@
     ],
     "pdf": null,
     "modi": [
+      "miete",
       "kauf"
     ]
   }

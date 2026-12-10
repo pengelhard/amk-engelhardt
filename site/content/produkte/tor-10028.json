@@ -4,7 +4,7 @@
   "slug": "tor-10028",
   "kategorie": "Bauzaun & Absperrgitter",
   "unterkategorie": "Türen & Tore",
-  "mieten": false,
+  "mieten": true,
   "kaufen": true,
   "status": "verfuegbar",
   "einzelstueck": false,
@@ -114,6 +114,7 @@
     ],
     "pdf": null,
     "modi": [
+      "miete",
       "kauf"
     ]
   }

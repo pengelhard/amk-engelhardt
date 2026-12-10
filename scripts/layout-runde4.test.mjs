@@ -116,7 +116,8 @@ test("Katalog, Panel und Footer folgen dem neuen UX", { skip, timeout: 180000 },
     });
     assert.ok(await bild.getAttribute("src"));
     const panel = klein.page.locator(".produkt-panel");
-    assert.equal(await panel.locator(".segment, [data-wa], [data-tel], [data-panel-voll]").count(), 0);
+    assert.equal(await panel.locator("[data-wa], [data-tel], [data-panel-voll]").count(), 0);
+    assert.equal(await panel.locator("[data-panel-modus]").count(), 2);
     assert.match(await panel.locator("[data-panel-text]").innerText(), /10075|feuerverzinkt|Gitterfeld|Mobilität/i);
     const scroll = await klein.page.locator(".produkt-panel-scroll").evaluate((el) => getComputedStyle(el).overflowY);
     assert.match(scroll, /auto|scroll/);

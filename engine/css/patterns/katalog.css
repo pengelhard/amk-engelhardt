@@ -243,6 +243,20 @@ html[data-welt="kauf"] {
   color: var(--c-white);
 }
 .katalog-karussell { min-width: 0; }
+.katalog-schiene,
+.start-neu .tiles {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--muted) 50%, transparent) transparent;
+}
+.katalog-schiene::-webkit-scrollbar,
+.start-neu .tiles::-webkit-scrollbar { height: 8px; }
+.katalog-schiene::-webkit-scrollbar-track,
+.start-neu .tiles::-webkit-scrollbar-track { background: transparent; }
+.katalog-schiene::-webkit-scrollbar-thumb,
+.start-neu .tiles::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--muted) 45%, transparent);
+  border-radius: var(--r-pill);
+}
 .katalog-schiene {
   display: flex;
   gap: var(--s-3);
@@ -515,10 +529,7 @@ html[data-welt="kauf"] {
     padding-block: var(--s-2);
     background: var(--surface-page);
   }
-  .kat-werkzeug:has([data-filter-auf]:not([hidden])) {
-    grid-template-columns: minmax(0, 1.86fr) minmax(7.5rem, 1fr);
-  }
-  .unter-wahl { display: block; min-width: 0; }
+  .unter-wahl { display: block; width: 100%; min-width: 0; }
   .unter-wahl-label {
     position: absolute;
     width: 1px;

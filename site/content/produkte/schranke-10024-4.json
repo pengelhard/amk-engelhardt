@@ -4,7 +4,7 @@
   "slug": "schranke-10024-4",
   "kategorie": "Verkehrsabsicherung & Schilder",
   "unterkategorie": "Leitbaken",
-  "mieten": false,
+  "mieten": true,
   "kaufen": true,
   "status": "verfuegbar",
   "einzelstueck": false,
@@ -101,6 +101,7 @@
     ],
     "pdf": null,
     "modi": [
+      "miete",
       "kauf"
     ]
   }

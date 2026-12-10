@@ -4,7 +4,7 @@
   "slug": "absperrung-10041",
   "kategorie": "Bauzaun & Absperrgitter",
   "unterkategorie": "Absperrgitter",
-  "mieten": false,
+  "mieten": true,
   "kaufen": true,
   "status": "verfuegbar",
   "einzelstueck": false,
@@ -103,6 +103,7 @@
     ],
     "pdf": "https://kkservice.de/download/10041.pdf",
     "modi": [
+      "miete",
       "kauf"
     ]
   }
