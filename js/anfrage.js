@@ -95,12 +95,100 @@
     var meterHtml = meter ? '<span class="korb-meter">' + esc(meter) + "</span>" : "";
     return '<li class="korb-zeile"><a class="korb-bild" href="' + esc(href) + '">' + bildHtml + '</a><div class="korb-haupt"><div class="korb-kopf"><a class="korb-name" href="' + esc(href) + '">' + esc(item.name) + '</a><span class="' + badge + '">' + esc(welt) + '</span><button type="button" class="korb-weg" data-weg="' + esc(item.id) + '" aria-label="' + esc(texte("entfernen") + " " + item.name) + '">×</button></div><div class="korb-werkzeug"><div class="stepper"><button type="button" data-step="-1" data-id="' + esc(item.id) + '" aria-label="' + esc(texte("weniger")) + '">−</button><input data-menge="' + esc(item.id) + '" inputmode="numeric" value="' + esc(item.qty) + '" aria-label="' + esc(texte("menge") + " " + item.name) + '"><button type="button" data-step="1" data-id="' + esc(item.id) + '" aria-label="' + esc(texte("mehrMenge")) + '">+</button></div>' + meterHtml + "</div></div></li>";
   }
+  var schritt = 1;
+  function katVon(item) {
+    var kat = String(item.kat || "");
+    if (kat) return kat;
+    var id = (String(item.id || "") + " " + String(item.slug || "")).toLowerCase();
+    if (id.indexOf("verkehr") !== -1 || id.indexOf("schild") !== -1) return "verkehr";
+    if (id.indexOf("anhaenger") !== -1) return "anhaenger";
+    if (id.indexOf("absperr") !== -1 || id.indexOf("gitter") !== -1) return "gitter";
+    if (id.indexOf("bauzaun") !== -1) return "bauzaun";
+    return "";
+  }
+  function gemischteMiete(items) {
+    var kats = {};
+    items.forEach(function (item) {
+      if (weltVon(item) !== "miete") return;
+      var kat = katVon(item);
+      if (kat) kats[kat] = true;
+    });
+    return Object.keys(kats).length > 1;
+  }
+  function summeText(miete, kauf) {
+    var teile = [];
+    if (miete.length) teile.push(miete.length + "× Mieten");
+    if (kauf.length) teile.push(kauf.length + "× Kaufen");
+    return teile.join(" · ");
+  }
+  function leistungWert() { return val("leistung") || "lieferung"; }
+  function zeigeSchritt(nr, scrollen) {
+    if (!window.CART.all().length) nr = 1;
+    schritt = nr === 2 ? 2 : 1;
+    var eins = document.getElementById("anfrage-schritt-1");
+    var zwei = document.getElementById("anfrage-schritt-2");
+    if (eins) eins.hidden = schritt !== 1;
+    if (zwei) zwei.hidden = schritt !== 2;
+    document.querySelectorAll("#anfrage-schritte [data-schritt]").forEach(function (knopf) {
+      if (knopf.getAttribute("data-schritt") === String(schritt)) knopf.setAttribute("aria-current", "step");
+      else knopf.removeAttribute("aria-current");
+    });
+    if (scrollen) window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  function syncAnsicht(daten) {
+    var miete = daten.filter(function (item) { return weltVon(item) === "miete"; });
+    var kauf = daten.filter(function (item) { return weltVon(item) !== "miete"; });
+    var nurKauf = miete.length === 0 && kauf.length > 0;
+    var kombiniert = miete.length > 0 && kauf.length > 0;
+    var nur = document.querySelector("[data-leistung-nur]");
+    if (nur) nur.hidden = nurKauf;
+    if (nurKauf && leistungWert() === "nur") {
+      var standard = form.querySelector('input[name="leistung"][value="lieferung"]');
+      if (standard) standard.checked = true;
+    }
+    var abholung = leistungWert() === "abholung";
+    var lieferText = document.querySelector("[data-leistung-lieferung]");
+    if (lieferText) lieferText.textContent = miete.length ? "Lieferung, Aufbau & Abbau" : "Lieferung";
+    var zeit = document.getElementById("anfrage-zeit");
+    if (zeit) zeit.hidden = miete.length === 0;
+    var zeitTitel = document.getElementById("anfrage-zeit-titel");
+    if (zeitTitel) zeitTitel.textContent = kombiniert ? "Mietzeitraum" : "Zeitraum";
+    var hinweis = document.getElementById("anfrage-zeit-hinweis");
+    if (hinweis) hinweis.hidden = miete.length === 0 || !gemischteMiete(daten);
+    var fahrtTitel = document.getElementById("anfrage-fahrt-titel");
+    var fahrtLegende = document.getElementById("anfrage-fahrt-legende");
+    var fahrtName = kombiniert ? "Lieferung & Aufbau" : (miete.length ? "Leistung" : "Lieferung");
+    if (fahrtTitel) fahrtTitel.textContent = fahrtName;
+    if (fahrtLegende) fahrtLegende.textContent = fahrtName;
+    var ortBox = document.getElementById("anfrage-ort");
+    if (ortBox) ortBox.hidden = abholung;
+    var verkehr = document.getElementById("anfrage-verkehr");
+    if (verkehr) verkehr.hidden = !daten.some(istVerkehr);
+    var zaun = document.getElementById("anfrage-zaun");
+    if (zaun) zaun.hidden = true;
+    ["von", "bis"].forEach(function (id) {
+      var feld = document.getElementById(id);
+      if (feld) feld.required = miete.length > 0;
+    });
+    ["ort", "plz"].forEach(function (id) {
+      var feld = document.getElementById(id);
+      if (feld) feld.required = !abholung && daten.length > 0;
+    });
+    var summe = document.getElementById("anfrage-summe");
+    if (summe) summe.textContent = summeText(miete, kauf);
+  }
+  function mehrSync() {
+    var details = document.getElementById("anfrage-mehr");
+    if (details && (val("firma") || val("nachricht"))) details.open = true;
+  }
   function render(items) {
     var daten = items || window.CART.all();
     leer.hidden = daten.length > 0;
     form.hidden = daten.length === 0;
+    var schritte = document.getElementById("anfrage-schritte");
+    if (schritte) schritte.hidden = daten.length === 0;
     var titel = document.getElementById("anfrage-titel");
-    if (titel) titel.textContent = (texte("ihreAnfrage") || "Ihre Anfrage") + " (" + daten.length + ")";
+    if (titel) titel.textContent = daten.length ? "Anfragekorb (" + daten.length + " Artikel)" : "Anfragekorb";
     var miete = daten.filter(function (item) { return weltVon(item) === "miete"; });
     var kauf = daten.filter(function (item) { return weltVon(item) !== "miete"; });
     var mieteListe = document.getElementById("anfrage-liste-miete");
@@ -117,16 +205,13 @@
     var kaufBox = document.getElementById("anfrage-kauf-bereich");
     if (mieteBox) mieteBox.hidden = miete.length === 0;
     if (kaufBox) kaufBox.hidden = kauf.length === 0;
-    var zeit = document.getElementById("anfrage-zeit");
-    if (zeit) zeit.hidden = miete.length === 0;
-    var verkehr = document.getElementById("anfrage-verkehr");
-    if (verkehr) verkehr.hidden = !daten.some(istVerkehr);
-    var zaun = document.getElementById("anfrage-zaun");
-    if (zaun) zaun.hidden = true;
-    ["von", "bis", "ort", "plz"].forEach(function (id) {
-      var feld = document.getElementById(id);
-      if (feld) feld.required = miete.length > 0 && (id === "von" || id === "bis" || id === "ort" || id === "plz");
-    });
+    var mieteTitel = document.getElementById("anfrage-miete-titel");
+    var kaufTitel = document.getElementById("anfrage-kauf-titel");
+    if (mieteTitel) mieteTitel.textContent = "Mieten (" + miete.length + ")";
+    if (kaufTitel) kaufTitel.textContent = "Kaufen (" + kauf.length + ")";
+    if (!daten.length) schritt = 1;
+    syncAnsicht(daten);
+    zeigeSchritt(schritt, false);
   }
   function fehler(feld, text) {
     var id = (feld.id || feld.name) + "-fehler";
@@ -160,15 +245,16 @@
       lines.push(art + " — " + item.name + " — " + texte("menge") + " " + item.qty + (meter ? " — " + meter : ""));
     });
     lines.push("");
-    if (istMiete(items)) {
-      if (val("von") || val("bis")) lines.push("Zeitraum: " + val("von") + " bis " + val("bis"));
-      var leistung = val("leistung");
-      var leistungText = leistung === "abholung" ? "Selbstabholung" : (leistung === "nur" ? "Nur Lieferung" : "Lieferung, Aufbau und Abbau");
-      lines.push("Leistung: " + leistungText);
+    var mieteDabei = istMiete(items);
+    var abholung = leistungWert() === "abholung";
+    var leistungText = abholung ? "Selbstabholung" : (leistungWert() === "nur" ? "Nur Lieferung" : (mieteDabei ? "Lieferung, Aufbau und Abbau" : "Lieferung"));
+    if (mieteDabei && (val("von") || val("bis"))) lines.push("Zeitraum: " + val("von") + " bis " + val("bis"));
+    lines.push((mieteDabei ? "Leistung: " : "Lieferung: ") + leistungText);
+    if (!abholung) {
       if (val("ort")) lines.push("Einsatzort: " + val("ort"));
       if (val("plz")) lines.push("PLZ: " + val("plz"));
     }
-    if (val("genehmigung") === "ja") lines.push("Genehmigung/Verkehrsrechtliche Anordnung");
+    if (items.some(istVerkehr) && val("genehmigung") === "ja") lines.push("Genehmigung/Verkehrsrechtliche Anordnung");
     lines.push("");
     lines.push("Name: " + val("name"));
     if (val("firma")) lines.push("Firma: " + val("firma"));
@@ -203,7 +289,24 @@
     window.CART.set(feld.getAttribute("data-menge"), n);
   });
 
-  form.addEventListener("input", function () { saveMeta(readMeta()); });
+  form.addEventListener("input", function () {
+    saveMeta(readMeta());
+    mehrSync();
+  });
+  form.addEventListener("change", function (event) {
+    saveMeta(readMeta());
+    if (event.target && event.target.name === "leistung") syncAnsicht(window.CART.all());
+  });
+  var schritte = document.getElementById("anfrage-schritte");
+  if (schritte) schritte.addEventListener("click", function (event) {
+    var knopf = event.target.closest("[data-schritt]");
+    if (!knopf || !window.CART.all().length) return;
+    zeigeSchritt(Number(knopf.getAttribute("data-schritt")), true);
+  });
+  var weiter = document.getElementById("anfrage-weiter");
+  if (weiter) weiter.addEventListener("click", function () { zeigeSchritt(2, true); });
+  var zurueck = document.getElementById("anfrage-zurueck");
+  if (zurueck) zurueck.addEventListener("click", function () { zeigeSchritt(1, true); });
   var status = document.getElementById("anfrage-status");
   var wa = document.getElementById("anfrage-wa");
   if (wa && window.SITE && window.SITE.whatsappUrl) {
@@ -218,6 +321,7 @@
   form.addEventListener("submit", function (event) {
     event.preventDefault();
     if (!window.CART.all().length) return;
+    if (schritt !== 2) { zeigeSchritt(2, true); return; }
     var name = form.elements.name;
     var telefon = form.elements.telefon;
     var email = form.elements.email;
@@ -228,7 +332,8 @@
     if (!val("telefon") && !val("email")) { fehler(telefon, texte("kontaktPflicht")); erster = erster || telefon; }
     if (val("email") && email.validity && email.validity.typeMismatch) { fehler(email, texte("mailPflicht")); erster = erster || email; }
     if (datenschutz && !datenschutz.checked) { fehler(datenschutz, texte("datenschutzPflicht")); erster = erster || datenschutz; }
-    if (istMiete(window.CART.all())) {
+    var posten = window.CART.all();
+    if (istMiete(posten)) {
       var von = document.getElementById("von");
       var bis = document.getElementById("bis");
       klar(von); klar(bis);
@@ -237,6 +342,13 @@
         fehler(ziel, texte("zeitPflicht"));
         erster = erster || ziel;
       }
+    }
+    if (leistungWert() !== "abholung") {
+      var ort = document.getElementById("ort");
+      var plz = document.getElementById("plz");
+      klar(ort); klar(plz);
+      if (ort && !val("ort")) { fehler(ort, "Bitte den Einsatzort angeben."); erster = erster || ort; }
+      if (plz && !val("plz")) { fehler(plz, "Bitte die PLZ angeben."); erster = erster || plz; }
     }
     if (erster) { erster.focus(); return; }
     var falle = form.querySelector('[name="botcheck"]');
@@ -261,6 +373,7 @@
   });
 
   fill(loadMeta());
+  mehrSync();
   if (window.CART.subscribe) window.CART.subscribe(render);
   render(window.CART.all());
   holeLaengen().then(function () { render(window.CART.all()); });

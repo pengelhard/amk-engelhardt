@@ -158,3 +158,168 @@ fieldset.choices .choice {
 @media (min-width: 800px) {
   fieldset.choices { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+
+.korb-seite { padding-block: var(--s-3); }
+.korb-kopfzeile { display: grid; gap: var(--s-1); scroll-margin-top: var(--h-header); }
+.korb-kopfzeile .crumbs { margin-bottom: 0; }
+.korb-kopfzeile .crumbs a,
+.korb-kopfzeile .crumbs span {
+  min-height: 0;
+  padding-inline: 0;
+  font-size: var(--fs-2);
+}
+.korb-kopfzeile h1 {
+  font-size: var(--fs-5);
+  line-height: 1.15;
+}
+.korb-unter {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--fs-2);
+}
+.korb-schritte {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2);
+  margin-top: var(--s-2);
+}
+.korb-schritte button {
+  min-height: var(--tap);
+  padding: 0 var(--s-3);
+  border: 1px solid var(--border);
+  border-radius: var(--r-pill);
+  background: var(--surface-card);
+  color: var(--on-card);
+  font: inherit;
+  font-weight: 700;
+}
+.korb-schritte button[aria-current="step"] {
+  background: var(--mode-2-bg);
+  color: var(--mode-2-fg);
+  border-color: var(--mode-2-bg);
+}
+.korb-schritte-pfeil { color: var(--muted); font-weight: 700; }
+.korb-seite h2 {
+  font-size: var(--fs-4);
+  line-height: 1.2;
+}
+.korb-gruppe {
+  display: grid;
+  gap: var(--s-2);
+  margin: 0;
+  padding: var(--s-1) 0 var(--s-1) var(--s-3);
+  border-left: 3px solid var(--border);
+}
+.korb-gruppe--miete { border-left-color: var(--mode-1-bg); }
+.korb-gruppe--kauf { border-left-color: var(--mode-2-bg); }
+.korb-gruppe-titel { margin: 0; }
+.korb-abschnitte { display: grid; gap: var(--s-4); }
+.korb-weiter { width: 100%; }
+.korb-zurueck {
+  justify-self: start;
+  min-height: var(--tap);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--on-page);
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.korb-summe {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--fs-2);
+  font-weight: 700;
+}
+.korb-block { display: grid; gap: var(--s-2); }
+.korb-zeit,
+.korb-ort,
+.korb-kontakt {
+  display: grid;
+  gap: var(--s-2);
+  align-items: start;
+}
+.korb-zeit { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.korb-ort { grid-template-columns: minmax(0, 1fr) 7.5rem; }
+.korb-kontakt { grid-template-columns: minmax(0, 1fr); }
+.korb-zeit .field,
+.korb-ort .field,
+.korb-kontakt .field,
+.korb-mehr .field { margin: 0; min-width: 0; }
+.korb-zeit input,
+.korb-ort input,
+.korb-kontakt input,
+.korb-mehr input,
+.korb-mehr textarea {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+.zeit-hinweis { margin: 0; color: var(--muted); font-size: var(--fs-2); }
+.korb-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.korb-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  min-height: var(--tap);
+  padding: 0 var(--s-3);
+  border: 1px solid var(--border);
+  border-radius: var(--r-pill);
+  background: var(--surface-card);
+  color: var(--on-card);
+  font-weight: 700;
+}
+.korb-pill input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  min-width: 0;
+  max-width: 1px;
+  min-height: 0;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+.korb-pill:has(input:checked) {
+  background: var(--mode-2-bg);
+  color: var(--mode-2-fg);
+  border-color: var(--mode-2-bg);
+}
+.korb-pill:has(input:focus-visible) {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+.korb-mehr { margin: 0; }
+.korb-mehr:not([open]) > :not(summary) { display: none; }
+.korb-mehr[open] { display: grid; gap: var(--s-3); }
+.korb-mehr summary {
+  min-height: var(--tap);
+  padding-block: var(--s-2);
+  font-weight: 700;
+  cursor: pointer;
+}
+.korb-senden {
+  background: var(--mode-1-bg);
+  color: var(--mode-1-fg);
+  border-color: var(--mode-1-bg);
+}
+.korb-schritt { display: grid; gap: var(--s-4); }
+
+@media (min-width: 768px) {
+  .korb-weiter { width: min(100%, 28rem); }
+}
