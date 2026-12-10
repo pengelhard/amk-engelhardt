@@ -21,20 +21,71 @@
     if (href) link.setAttribute("href", href);
   });
 
+  var radSelektor = ".start-neu .tiles, .katalog-schiene, .produkt-panel-galerie";
+  var radHuelle = ".start-neu .kauf-board, .katalog-karussell";
+
+  function radZiel(knoten) {
+    var ziel = knoten && knoten.closest ? knoten.closest(radSelektor) : null;
+    if (!ziel || ziel.scrollWidth <= ziel.clientWidth + 1) return null;
+    var stil = window.getComputedStyle(ziel);
+    if (stil.overflowX !== "auto" && stil.overflowX !== "scroll") return null;
+    return ziel;
+  }
+
+  function radVon(knoten) {
+    var start = knoten && knoten.nodeType === 1 ? knoten : (knoten && knoten.parentElement);
+    if (!start || !start.closest) return null;
+    var direkt = radZiel(start);
+    if (direkt) return direkt;
+    var huelle = start.closest(radHuelle);
+    if (!huelle) return null;
+    return radZiel(huelle.querySelector(radSelektor));
+  }
+
+  function radLos(ziel) {
+    ziel.style.scrollSnapType = "";
+    ziel.style.scrollBehavior = "";
+  }
+
+  var radTimer = 0;
+  function seiteOhneRuck() {
+    document.documentElement.style.scrollBehavior = "auto";
+    window.clearTimeout(radTimer);
+    radTimer = window.setTimeout(function () {
+      document.documentElement.style.scrollBehavior = "";
+    }, 160);
+  }
+
+  document.addEventListener("pointerdown", function (event) {
+    if (event.pointerType !== "touch" && event.pointerType !== "pen") return;
+    var ziel = radZiel(event.target);
+    if (ziel) radLos(ziel);
+  }, { passive: true });
+
   document.addEventListener("wheel", function (event) {
-    var ziel = event.target && event.target.closest ? event.target.closest(".start-neu .tiles, .katalog-schiene") : null;
-    if (!ziel || ziel.scrollWidth <= ziel.clientWidth + 1) return;
+    var ziel = radVon(event.target);
+    if (!ziel) return;
     var dy = event.deltaY;
     var dx = event.deltaX;
     if (event.deltaMode === 1) { dy *= 16; dx *= 16; }
     else if (event.deltaMode === 2) { dy *= ziel.clientHeight; dx *= ziel.clientWidth; }
-    if (Math.abs(dy) <= Math.abs(dx)) return;
+    var seitlich = Math.abs(dy) <= Math.abs(dx);
     var max = ziel.scrollWidth - ziel.clientWidth;
-    if (dy < 0 && ziel.scrollLeft <= 0) return;
-    if (dy > 0 && ziel.scrollLeft >= max - 1) return;
-    event.preventDefault();
-    ziel.scrollLeft += dy;
-  }, { passive: false });
+    var galerie = ziel.classList.contains("produkt-panel-galerie");
+    if (galerie && seitlich) return;
+    if (galerie && ((dy < 0 && ziel.scrollLeft <= 0) || (dy > 0 && ziel.scrollLeft >= max - 1))) {
+      seiteOhneRuck();
+      return;
+    }
+    if (event.cancelable) event.preventDefault();
+    seiteOhneRuck();
+    ziel.style.scrollSnapType = "none";
+    ziel.style.scrollBehavior = "auto";
+    var naechst = ziel.scrollLeft + (seitlich ? dx : dy);
+    if (naechst < 0) naechst = 0;
+    if (naechst > max) naechst = max;
+    ziel.scrollLeft = naechst;
+  }, { passive: false, capture: true });
 
   function eineLeiste() {
     var tabJetzt = document.querySelector(".tabbar");

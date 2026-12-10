@@ -25,6 +25,15 @@
     if (kategorie) teile.push(kategorie.slug);
     return prefix + teile.join("/") + "/";
   }
+  function kategorieLeer(weltEintrag, gruppeEintrag, kategorieEintrag) {
+    if (!kategorieEintrag || !daten || !daten.produkte || !daten.produkte.length) return false;
+    return !daten.produkte.some(function (produkt) {
+      if (!gruppeEintrag || produkt.gruppe !== gruppeEintrag.id) return false;
+      if (produkt.kategorie !== kategorieEintrag.id) return false;
+      if (produkt.status === "demnaechst") return true;
+      return (produkt.modi || []).indexOf(weltEintrag.id) >= 0;
+    });
+  }
 
   var welt = weltVon(wurzel.getAttribute("data-welt"));
   if (!welt) return;
@@ -96,6 +105,7 @@
     schalter.innerHTML = (tax.welten || []).map(function (eintrag) {
       var zielGruppe = ebene === "welt" ? null : gruppe;
       var zielKat = ebene === "kategorie" ? kategorie : null;
+      if (kategorieLeer(eintrag, zielGruppe, zielKat)) zielKat = null;
       var aktuell = eintrag.id === welt.id ? ' aria-current="page"' : "";
       return '<a href="' + esc(pfad(eintrag, zielGruppe, zielKat)) + '" data-modus="' + esc(eintrag.id) + '"' + aktuell + ">" + esc(t(eintrag.labelKey)) + "</a>";
     }).join("");
@@ -494,6 +504,7 @@
   beobachte();
   fetch(prefix + "data/catalog.json").then(function (antwort) { return antwort.json(); }).then(function (json) {
     daten = json || daten;
+    kopf();
     zeichneListe();
   }).catch(function () { zeichneListe(); });
 })();

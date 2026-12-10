@@ -3,6 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import test from "node:test";
 import { root } from "./lib.mjs";
+import { plus30Menge } from "../engine/js/modules/feld-paket.mjs";
 import { aktionOeffnen, aktionPop, naechsterSlug, navigationsSlugs, slugAusPfad } from "../engine/js/modules/panel-state.mjs";
 
 test("Öffnen stellt die Produktadresse, Zurück die Katalogadresse und den Fokus", () => {
@@ -59,6 +60,16 @@ test("Highlight-Liste überspringt Infokacheln und blendet Pfeile bei einem Prod
   assert.match(script, /--h-unter-top/);
 });
 
+test("der Ständer-Knopf springt von der Startmenge 1 auf 30 und zählt danach in 30er-Schritten", () => {
+  assert.equal(plus30Menge(1), 30);
+  assert.equal(plus30Menge("1"), 30);
+  assert.equal(plus30Menge(30), 60);
+  assert.equal(plus30Menge(60), 90);
+  assert.equal(plus30Menge(5), 35);
+  const aktion = fs.readFileSync(path.join(root, "engine/js/modules/product-actions.js"), "utf8");
+  assert.match(aktion, /plus30Menge\(feld\.value\)/);
+});
+
 test("das Panel bleibt ein Dialog und lässt Links ohne Skript in Ruhe", () => {
   const quelle = fs.readFileSync(path.join(root, "engine/js/modules/panel.js"), "utf8");
   const stil = fs.readFileSync(path.join(root, "engine/css/components/panel.css"), "utf8");
@@ -70,7 +81,14 @@ test("das Panel bleibt ein Dialog und lässt Links ohne Skript in Ruhe", () => {
   assert.match(quelle, /replaceState/);
   assert.match(quelle, /Escape/);
   assert.doesNotMatch(quelle, /data-panel-voll/);
+  assert.doesNotMatch(quelle, /data-panel-modus/);
+  assert.match(quelle, /data-galerie-vor/);
   assert.match(quelle, /data-panel-text/);
+  assert.match(stil, /scrollbar-width:\s*none/);
+  assert.match(stil, /overscroll-behavior:\s*contain/);
+  assert.match(stil, /html\.panel-offen/);
+  const aktion = fs.readFileSync(path.join(root, "engine/js/modules/product-actions.js"), "utf8");
+  assert.doesNotMatch(aktion, /Keine Füße|Keine Schellen|Kein Sichtschutz/);
   assert.doesNotMatch(quelle, /data-wa|data-tel/);
   assert.match(quelle, /prefers-reduced-motion/);
   assert.match(stil, /translateX\(100%\)/);

@@ -141,6 +141,13 @@
     return '<div class="tile-aktionen">' + knoepfe + "</div>";
   }
 
+  function kanalText(art) {
+    if (art === "miete") return "Miete";
+    if (art === "kauf") return "Kauf";
+    if (art === "beides") return "Miete und Kauf";
+    return "";
+  }
+
   function card(entry, root, home, katalog) {
     var img = localPath(entry.bild);
     var small = localPath(entry.bildKlein);
@@ -154,11 +161,13 @@
       ? '<img loading="lazy" src="' + esc(root + img) + '" srcset="' + srcset + '" sizes="' + (home ? "80vw" : "(min-width: 1100px) 22vw, (min-width: 720px) 45vw, 100vw") + '" width="' + width + '" height="' + height + '" alt="' + esc(entry.alt || title) + '" decoding="async">'
       : "";
     var art = artOf(entry);
+    var knoepfe = aktionen(entry, root, katalog);
     var badges = [];
     if (etikett(entry)) badges.push(etikett(entry));
-    if (art === "miete") badges.push("Miete");
-    else if (art === "kauf") badges.push("Kauf");
-    else if (art === "beides") badges.push("Miete und Kauf");
+    if (!knoepfe) {
+      var kanal = kanalText(art);
+      if (kanal) badges.push(kanal);
+    }
     var extra = String(entry.badge || "").trim();
     if (extra) badges.push(extra);
     var badge = badges.slice(0, 2).map(function (text) {
@@ -166,19 +175,12 @@
       return '<span class="badge' + klasse + '">' + esc(text) + "</span> ";
     }).join("");
     var badgeHtml = badge ? '<span class="tile-badges">' + badge + "</span>" : "";
-    if (home) {
-      return (
-        '<article class="tile" data-art="' + esc(art) + '"><a href="' + esc(ziel(entry, root)) + '">' +
-        '<span class="frame">' + bild + badgeHtml + "</span>" +
-        "<h3>" + esc(title) + "</h3><p>" + esc(entry.text || "") + "</p>" + angebotPreis(entry) + "</a>" + aktionen(entry, root, katalog) + "</article>"
-      );
-    }
-    var picture = bild ? '<span class="frame">' + bild + "</span>" : "";
+    var kopf = bild ? '<span class="frame">' + bild + badgeHtml + "</span>" : badgeHtml;
     return (
-      '<article class="tile" data-art="' + esc(art) + '"><a href="' + esc(ziel(entry, root)) + '">' + picture +
-      "<h3>" + esc(title) + "</h3></a>" +
-      (badge ? '<p class="tile-badges">' + badge + "</p>" : "") +
-      "<p>" + esc(entry.text || "") + "</p>" + angebotPreis(entry) + "</article>"
+      '<article class="tile" data-art="' + esc(art) + '"><a href="' + esc(ziel(entry, root)) + '">' +
+      kopf +
+      "<h3>" + esc(title) + "</h3><p>" + esc(entry.text || "") + "</p>" + angebotPreis(entry) + "</a>" +
+      knoepfe + "</article>"
     );
   }
 

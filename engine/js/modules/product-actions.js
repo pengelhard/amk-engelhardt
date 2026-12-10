@@ -8,6 +8,7 @@ import {
   autoSchelle,
   autoSicht,
   istPaket,
+  plus30Menge,
   setZeile,
   zubehoerZeile,
 } from "./feld-paket.mjs";
@@ -79,11 +80,11 @@ import {
     function kleinStepper(art, wert, name) {
       return '<div class="stepper"><button type="button" data-step="-1" aria-label="' + esc(texte("weniger") || "weniger") + '">−</button><input data-zubehoer="' + esc(art) + '" data-min="0" inputmode="numeric" value="' + esc(wert) + '" aria-label="' + esc(name) + '"><button type="button" data-step="1" aria-label="' + esc(texte("mehrMenge") || "mehr") + '">+</button></div>';
     }
-    function wahlZeile(label, art, liste, keine) {
+    function wahlZeile(label, art, liste) {
       var id = "paket-" + art;
       var optionen = liste.map(function (eintrag) {
         return '<option value="' + esc(eintrag.slug) + '">' + esc(eintrag.name) + "</option>";
-      }).join("") + '<option value="">' + esc(keine) + "</option>";
+      }).join("");
       return '<div class="paket-zeile"><label for="' + id + '">' + esc(label) + '</label><select id="' + id + '" data-' + art + '-art>' + optionen + "</select>" + kleinStepper(art, 0, label) + "</div>";
     }
 
@@ -160,11 +161,11 @@ import {
         + "</div>"
         + '<p class="paket-inkl" data-paket-inkl hidden></p>'
         + '<div class="paket-wahl" id="paket-fuss-wahl" data-fuss-wahl' + (zaunSet ? "" : " hidden") + ">"
-        + wahlZeile("Füße", "fuss", FUSS_ARTIKEL, "Keine Füße") + "</div>"
+        + wahlZeile("Füße", "fuss", FUSS_ARTIKEL) + "</div>"
         + '<div class="paket-wahl" id="paket-schelle-wahl" data-schelle-wahl' + (zaunSet ? "" : " hidden") + ">"
-        + wahlZeile("Schellen", "schelle", SCHELLEN_ARTIKEL, "Keine Schellen") + "</div>"
+        + wahlZeile("Schellen", "schelle", SCHELLEN_ARTIKEL) + "</div>"
         + '<div class="paket-wahl" id="paket-sicht-wahl" data-sicht-wahl hidden>'
-        + wahlZeile("Sichtschutz", "sicht", SICHT_ARTIKEL, "Kein Sichtschutz") + "</div>"
+        + wahlZeile("Sichtschutz", "sicht", SICHT_ARTIKEL) + "</div>"
       : "";
 
     host.innerHTML = '<div class="aktion' + (option.panel ? " aktion--panel" : "") + (zaunPanel ? " aktion--zaun" : "") + '">'
@@ -331,7 +332,7 @@ import {
       if (!feld) return;
       var min = parseInt(feld.getAttribute("data-min"), 10);
       if (isNaN(min)) min = 1;
-      feld.value = String(clamp((parseInt(feld.value, 10) || 0) + 30, min));
+      feld.value = String(clamp(plus30Menge(feld.value), min));
       malenAuswahl();
     });
     ["fuss", "schelle", "sicht"].forEach(function (art) {

@@ -125,29 +125,77 @@ import { istPaket } from "./feld-paket.mjs";
     return wunsch;
   }
 
-  function fuellen(produkt) {
-    var box = geruest();
-    var scroll = box.querySelector("[data-scroll]");
-    var fuss = box.querySelector("[data-fuss]");
+  function sperre(an) {
+    var html = document.documentElement;
+    if (an) {
+      if (!html.classList.contains("panel-offen")) {
+        var breite = window.innerWidth - html.clientWidth;
+        html.style.setProperty("--panel-sperre", (breite > 0 ? breite : 0) + "px");
+      }
+      html.classList.add("panel-offen");
+      return;
+    }
+    html.classList.remove("panel-offen");
+    html.style.removeProperty("--panel-sperre");
+  }
+
+  function galerieHtml(produkt) {
     var bilder = produkt.bilder && produkt.bilder.length ? produkt.bilder : (produkt.bild ? [{ src: produkt.bild, alt: produkt.alt || produkt.name }] : []);
     var galerie = bilder.map(function (bild) {
       var src = bild.src || bild.pfad || "";
       var adresse = src ? new URL(src, wurzel()).href : "";
       return '<img src="' + esc(adresse) + '" alt="' + esc(bild.alt || produkt.name || "") + '" width="640" height="480" decoding="async">';
     }).join("");
+    var eins = bilder.length < 2;
+    var pfeile = eins ? "" : '<button type="button" class="galerie-pfeil galerie-pfeil--zurueck" data-galerie-zurueck aria-label="Vorheriges Bild">‹</button>'
+      + '<button type="button" class="galerie-pfeil galerie-pfeil--vor" data-galerie-vor aria-label="Nächstes Bild">›</button>'
+      + '<p class="galerie-stand" data-galerie-stand>1 / ' + bilder.length + "</p>";
+    return '<div class="produkt-panel-buehne">'
+      + '<div class="produkt-panel-galerie" data-galerie' + (eins ? ' data-eins="ja"' : "") + ">" + galerie + "</div>"
+      + pfeile + "</div>";
+  }
+
+  function galerieBind(scroll) {
+    var band = scroll.querySelector("[data-galerie]");
+    if (!band || band.hasAttribute("data-eins")) return;
+    var bilder = band.querySelectorAll("img");
+    if (bilder.length < 2) return;
+    var zurueck = scroll.querySelector("[data-galerie-zurueck]");
+    var vor = scroll.querySelector("[data-galerie-vor]");
+    var stand = scroll.querySelector("[data-galerie-stand]");
+    function schritt() {
+      var luecke = parseFloat(getComputedStyle(band).columnGap) || 0;
+      return (band.clientWidth || 1) + luecke;
+    }
+    function index() {
+      return Math.max(0, Math.min(bilder.length - 1, Math.round(band.scrollLeft / schritt())));
+    }
+    function malen() {
+      var bei = index();
+      if (stand) stand.textContent = (bei + 1) + " / " + bilder.length;
+      if (zurueck) zurueck.disabled = bei <= 0;
+      if (vor) vor.disabled = bei >= bilder.length - 1;
+    }
+    function geh(richtung) {
+      var ziel = Math.max(0, Math.min(bilder.length - 1, index() + richtung));
+      band.scrollTo({ left: ziel * schritt(), behavior: reduziert ? "auto" : "smooth" });
+    }
+    if (zurueck) zurueck.addEventListener("click", function () { geh(-1); });
+    if (vor) vor.addEventListener("click", function () { geh(1); });
+    band.addEventListener("scroll", malen, { passive: true });
+    malen();
+  }
+
+  function fuellen(produkt) {
+    var box = geruest();
+    var scroll = box.querySelector("[data-scroll]");
+    var fuss = box.querySelector("[data-fuss]");
     var titel = box.querySelector("#panel-titel");
     if (titel) titel.textContent = produkt.name || "";
-    var modi = modiVon(produkt);
     var welt = wunschWelt(produkt);
-    var beides = modi.indexOf("miete") >= 0 && modi.indexOf("kauf") >= 0;
-    var kontext = beides
-      ? '<div class="segment panel-modus" role="group" data-panel-modus-gruppe aria-label="' + esc((texte("mieten") || "Mieten") + " " + (texte("kaufen") || "Kaufen")) + '">'
-        + modi.map(function (modus) {
-          var name = modus === "miete" ? (texte("mieten") || "Mieten") : (texte("kaufen") || "Kaufen");
-          return '<button type="button" data-panel-modus="' + modus + '" aria-pressed="' + (modus === welt ? "true" : "false") + '">' + esc(name) + "</button>";
-        }).join("")
-        + "</div>"
-      : '<p class="badge produkt-panel-kontext" data-kontext>' + esc(welt === "miete" ? (texte("mieten") || "Mieten") : (texte("kaufen") || "Kaufen")) + "</p>";
+    var miete = welt === "miete";
+    var kontext = '<p class="badge produkt-panel-kontext ' + (miete ? "badge--miete" : "badge--kauf") + '" data-kontext>'
+      + esc(miete ? (texte("mieten") || "Mieten") : (texte("kaufen") || "Kaufen")) + "</p>";
     var nummer = produkt.nr
       ? '<p class="produkt-panel-nr">' + esc((texte("artikelNr") || "Art. {nr}").replace("{nr}", produkt.nr)) + "</p>"
       : "";
@@ -157,7 +205,7 @@ import { istPaket } from "./feld-paket.mjs";
       return "<div><dt>" + esc(zeile[0] || "") + "</dt><dd>" + esc(zeile[1] || "") + "</dd></div>";
     }).join("");
     var text = produkt.text ? '<div class="produkt-panel-text" data-panel-text>' + beschreibung(produkt.text) + "</div>" : "";
-    scroll.innerHTML = '<div class="produkt-panel-galerie">' + galerie + "</div>"
+    scroll.innerHTML = galerieHtml(produkt)
       + kontext
       + nummer
       + mass
@@ -165,32 +213,20 @@ import { istPaket } from "./feld-paket.mjs";
       + text
       + (specs ? '<h3 class="produkt-panel-technik">' + esc(texte("technik") || "Technische Daten") + '</h3><dl class="produkt-panel-daten">' + specs + "</dl>" : "")
       + (istPaket(produkt) ? "" : '<p class="produkt-panel-preis">' + esc(texte("preis")) + "</p>");
-    function fussZeichnen() {
-      var gewaehlt = wunschWelt(produkt);
-      scroll.querySelectorAll("[data-panel-modus]").forEach(function (knopf) {
-        knopf.setAttribute("aria-pressed", knopf.getAttribute("data-panel-modus") === gewaehlt ? "true" : "false");
+    fuss.innerHTML = "";
+    if (window.AKTION) {
+      window.AKTION.zeichne(fuss, produkt, {
+        kompakt: false,
+        panel: true,
+        welt: welt,
+        schalter: false,
+        kontakte: false,
+        badge: false,
+        katalog: stand.karte,
+        schliessen: function () { schliessen(false); }
       });
-      fuss.innerHTML = "";
-      if (window.AKTION) {
-        window.AKTION.zeichne(fuss, produkt, {
-          kompakt: false,
-          panel: true,
-          welt: gewaehlt,
-          schalter: false,
-          kontakte: false,
-          badge: false,
-          katalog: stand.karte,
-          schliessen: function () { schliessen(false); }
-        });
-      }
     }
-    scroll.querySelectorAll("[data-panel-modus]").forEach(function (knopf) {
-      knopf.addEventListener("click", function () {
-        stand.modus = knopf.getAttribute("data-panel-modus") === "miete" ? "miete" : "kauf";
-        fussZeichnen();
-      });
-    });
-    fussZeichnen();
+    galerieBind(scroll);
     zeigePfeile();
   }
 
@@ -216,7 +252,7 @@ import { istPaket } from "./feld-paket.mjs";
       else history.replaceState(status, "", entscheid.url);
       var huelle = geruest();
       huelle.classList.add("ist-offen");
-      document.documentElement.classList.add("panel-offen");
+      sperre(true);
       fuellen(karte.get(slug));
       var blatt = huelle.querySelector(".produkt-panel-blatt");
       if (blatt) blatt.focus();
@@ -232,7 +268,7 @@ import { istPaket } from "./feld-paket.mjs";
     stand.slug = "";
     var huelle = geruest();
     huelle.classList.remove("ist-offen");
-    document.documentElement.classList.remove("panel-offen");
+    sperre(false);
     if (zu.fokus && typeof zu.fokus.focus === "function") zu.fokus.focus();
     if (!ausHistorie) history.back();
   }

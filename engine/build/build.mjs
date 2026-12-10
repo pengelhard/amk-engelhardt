@@ -238,7 +238,7 @@ export function baue(start = root) {
       if (produkt.seite !== false && produkt.slug) slugs.add(produkt.slug);
     }
   }
-  schreibeKatalogSeiten(start, site);
+  schreibeKatalogSeiten(start, site, ladeProdukte(start));
   kopiere(path.join(start, "data"), path.join(dist, "data"));
   schreib(path.join(dist, "data/catalog.json"), `${JSON.stringify(katalogDaten(ladeProdukte(start), taxonomie))}\n`);
   schreib(path.join(dist, "data/aktuelles.json"), lies(path.join(start, "site/content/aktuelles.json")));

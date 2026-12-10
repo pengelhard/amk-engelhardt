@@ -182,9 +182,47 @@
 .mengen-rechner label { display: grid; gap: var(--s-1); font-weight: 700; }
 .mengen-rechner .btn { justify-self: start; min-width: 12rem; }
 
+.vde-hinweis {
+  display: grid;
+  gap: var(--s-3);
+  margin-top: var(--s-4);
+  padding: var(--s-4);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--mode-1-bg);
+  border-radius: var(--r-lg);
+  background: var(--surface-card);
+  color: var(--on-card);
+}
+
+.vde-badge {
+  background: var(--mode-1-bg);
+  color: var(--mode-1-fg);
+}
+
+.vde-text {
+  display: grid;
+  gap: var(--s-2);
+  min-width: 0;
+}
+
+.vde-text p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.vde-hinweis .btn { justify-self: stretch; }
+
 .tile-badges { display: flex; flex-wrap: wrap; gap: var(--s-2); margin: 0 0 var(--s-2); }
 
 @media (min-width: 768px) {
+  .vde-hinweis {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--s-4) var(--s-5);
+    padding: var(--s-4) var(--s-5);
+  }
+  .vde-hinweis .btn { justify-self: end; }
   .start-kat .kat-kacheln { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .start-kat .kat-kachel { aspect-ratio: 3 / 2; min-height: 16rem; }
   .vertrauen-liste { grid-template-columns: repeat(3, minmax(0, 1fr)); }

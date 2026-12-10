@@ -117,7 +117,22 @@ test("Katalog, Panel und Footer folgen dem neuen UX", { skip, timeout: 180000 },
     assert.ok(await bild.getAttribute("src"));
     const panel = klein.page.locator(".produkt-panel");
     assert.equal(await panel.locator("[data-wa], [data-tel], [data-panel-voll]").count(), 0);
-    assert.equal(await panel.locator("[data-panel-modus]").count(), 2);
+    assert.equal(await panel.locator("[data-panel-modus], .segment").count(), 0);
+    assert.equal((await panel.locator("[data-kontext]").innerText()).trim(), "Kaufen");
+    assert.equal(await panel.locator("[data-kontext]").evaluate((el) => getComputedStyle(el).textDecorationLine), "none");
+    const sperre = await klein.page.evaluate(() => ({
+      html: getComputedStyle(document.documentElement).overflowY,
+      body: getComputedStyle(document.body).overflowY,
+      over: getComputedStyle(document.querySelector(".produkt-panel-scroll")).overscrollBehavior,
+      scrollbar: getComputedStyle(document.querySelector(".produkt-panel-galerie")).scrollbarWidth,
+    }));
+    assert.equal(sperre.html, "hidden");
+    assert.equal(sperre.body, "hidden");
+    assert.match(sperre.over, /contain/);
+    assert.equal(sperre.scrollbar, "none");
+    assert.equal(await panel.locator(".galerie-pfeil").count(), 2);
+    assert.equal(await panel.locator("[data-fuss-art] option", { hasText: "Keine Füße" }).count(), 0);
+    assert.equal(await panel.locator("[data-schelle-art] option", { hasText: "Keine Schellen" }).count(), 0);
     assert.match(await panel.locator("[data-panel-text]").innerText(), /10075|feuerverzinkt|Gitterfeld|Mobilität/i);
     const scroll = await klein.page.locator(".produkt-panel-scroll").evaluate((el) => getComputedStyle(el).overflowY);
     assert.match(scroll, /auto|scroll/);
@@ -130,15 +145,15 @@ test("Katalog, Panel und Footer folgen dem neuen UX", { skip, timeout: 180000 },
     await feld.fill("1");
     await feld.dispatchEvent("change");
     await panel.locator("[data-plus30]").click();
-    await klein.page.waitForFunction(() => /= 108,5 m Gesamtlänge · 1 × Ständer inklusive \+ 1 Feld/.test(document.querySelector("[data-meter]")?.textContent || ""));
+    await klein.page.waitForFunction(() => /= 105 m Gesamtlänge · 1 × Ständer inklusive/.test(document.querySelector("[data-meter]")?.textContent || ""));
     assert.doesNotMatch(await panel.locator(".produkt-panel-fuss").innerText(), /0 × Ständer/);
     assert.equal(await panel.locator("[data-auswahl]").isHidden(), true);
     assert.equal(await panel.locator("[data-fuss-mit]").isChecked(), false);
     assert.equal(await panel.locator("[data-schelle-mit]").isChecked(), false);
     assert.equal(await panel.locator("[data-sicht-mit]").isChecked(), false);
-    assert.equal(await panel.locator("[data-paket-menge]").inputValue(), "31");
-    assert.equal(await panel.locator('[data-zubehoer="fuss"]').inputValue(), "32");
-    assert.equal(await panel.locator('[data-zubehoer="schelle"]').inputValue(), "31");
+    assert.equal(await panel.locator("[data-paket-menge]").inputValue(), "30");
+    assert.equal(await panel.locator('[data-zubehoer="fuss"]').inputValue(), "31");
+    assert.equal(await panel.locator('[data-zubehoer="schelle"]').inputValue(), "30");
     assert.equal(await klein.page.evaluate(() => {
       const blatt = document.querySelector(".produkt-panel-blatt");
       return document.documentElement.scrollWidth <= window.innerWidth + 1
@@ -352,6 +367,21 @@ test("Layout Runde 4: Hero, Kopf, Suche und Formular", { skip, timeout: 240000 }
           fehler.push(`${breite} Start: Kaufen-Knopf ${hintergrund} ${schrift}`);
         }
       });
+      const neuKauf = ansicht.locator("#neuheiten a.tile-modus--kauf").first();
+      await neuKauf.waitFor({ state: "visible" });
+      const neuStil = await neuKauf.evaluate((el) => {
+        const normal = getComputedStyle(el);
+        el.focus();
+        const fokus = getComputedStyle(el).color;
+        return { hintergrund: normal.backgroundColor, schrift: normal.color, fokus };
+      });
+      await neuKauf.hover();
+      const hoverSchrift = await neuKauf.evaluate((el) => getComputedStyle(el).color);
+      for (const schrift of [neuStil.schrift, neuStil.fokus, hoverSchrift]) {
+        if (!nahe(rgb(schrift), [255, 255, 255]) || kontrast(schrift, neuStil.hintergrund) < 7) {
+          fehler.push(`${breite} Neuheiten: Kaufen-Schrift ${schrift} auf ${neuStil.hintergrund}`);
+        }
+      }
       if (breite === 390) {
         await ansicht.locator(".start-neu .tile a").first().click();
         try {
