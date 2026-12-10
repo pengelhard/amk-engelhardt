@@ -120,7 +120,7 @@
       var text = String(eintrag.label || "");
       var bruch = text.indexOf(" & ");
       var lang = bruch < 0 ? esc(text) : esc(text.slice(0, bruch)) + "<br>" + esc(text.slice(bruch + 1));
-      return '<a class="kat-kachel" href="' + esc(pfad(welt, eintrag, null)) + '"' + aktuell + ">" + bild + '<span class="kat-name"><span class="kat-lang">' + lang + '</span><span class="kat-kurz">' + esc(eintrag.kurz || eintrag.label) + "</span></span></a>";
+      return '<a class="kat-kachel" data-gruppe="' + esc(eintrag.id) + '" href="' + esc(pfad(welt, eintrag, null)) + '"' + aktuell + ">" + bild + '<span class="kat-name"><span class="kat-lang">' + lang + '</span><span class="kat-kurz">' + esc(eintrag.kurz || eintrag.label) + "</span></span></a>";
     }).join("");
   }
 

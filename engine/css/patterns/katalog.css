@@ -106,6 +106,9 @@ html[data-welt="kauf"] {
 }
 .kat-leiste[data-kompakt="true"] .kat-bild {
   height: 0;
+  min-height: 0;
+  max-height: 0;
+  aspect-ratio: auto;
   opacity: 0;
 }
 .kat-leiste[data-kompakt="true"] .kat-kachel::after { content: none; }
@@ -510,7 +513,16 @@ html[data-welt="kauf"] {
 @media (min-width: 800px) {
   .katalog .welt-schalter { max-width: 26.25rem; }
   .kat-leiste { margin-inline: 0; padding-inline: 0; }
-  .kat-bild { height: 140px; }
+  /* Ab etwa 1024 px rund +20 %, auf der vollen Zeile gedeckelt bei 175 px (+25 % zu 140 px). Darunter bleibt die bisherige Mindesthöhe. */
+  .kat-leiste .kat-bild {
+    height: auto;
+    aspect-ratio: 1.91 / 1;
+    min-height: 140px;
+    max-height: 175px;
+  }
+  .kat-leiste .kat-kachel[data-gruppe="zaun"] .kat-bild img { object-position: center 60%; }
+  .kat-leiste .kat-kachel[data-gruppe="verkehr"] .kat-bild img { object-position: center 66%; }
+  .kat-leiste .kat-kachel[data-gruppe="anhaenger"] .kat-bild img { object-position: center 46%; }
   .kat-name { font-size: var(--fs-2); }
   .katalog-raster { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .sheet-karte { left: auto; top: 0; width: 24rem; max-height: none; border-radius: 0; }
