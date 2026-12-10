@@ -519,7 +519,7 @@ html[data-welt="kauf"] {
   .katalog-abschnitt { scroll-margin-top: calc(var(--h-header) + var(--h-bar-compact) + 4.5rem); }
   .kat-werkzeug {
     position: sticky;
-    top: calc(var(--h-header) + var(--h-bar-compact));
+    top: var(--h-unter-top, calc(var(--h-header) + var(--h-bar-compact)));
     z-index: 19;
     display: grid;
     grid-template-columns: minmax(0, 1fr);

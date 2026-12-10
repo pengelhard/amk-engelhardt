@@ -3,7 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import test from "node:test";
 import { root } from "./lib.mjs";
-import { aktionOeffnen, aktionPop, naechsterSlug, slugAusPfad } from "../engine/js/modules/panel-state.mjs";
+import { aktionOeffnen, aktionPop, naechsterSlug, navigationsSlugs, slugAusPfad } from "../engine/js/modules/panel-state.mjs";
 
 test("Öffnen stellt die Produktadresse, Zurück die Katalogadresse und den Fokus", () => {
   const katalog = "/amk-engelhardt/kaufen/?gruppe=zaun&kat=bauzaune";
@@ -24,6 +24,39 @@ test("Öffnen stellt die Produktadresse, Zurück die Katalogadresse und den Foku
   assert.equal(naechsterSlug(["bauzaun-10075"], "bauzaun-10075", 1), "bauzaun-10075");
   assert.equal(slugAusPfad("/amk-engelhardt/produkt/bauzaun-10075/"), "bauzaun-10075");
   assert.equal(slugAusPfad("/amk-engelhardt/kaufen/"), "");
+});
+
+test("Highlight-Liste überspringt Infokacheln und blendet Pfeile bei einem Produkt aus", () => {
+  const basis = "https://example.test/";
+  const hrefs = [
+    "produkt/bauzaun-10075/?modus=miete",
+    "produkt/bauzaun-10075/?modus=kauf",
+    "kaufen/?gruppe=zaun",
+    "produkt/plane-10012/",
+    "../aktuelles/",
+  ];
+  assert.deepEqual(navigationsSlugs(hrefs, basis, null), ["bauzaun-10075", "plane-10012"]);
+  const bekannt = new Set(["bauzaun-10075"]);
+  assert.deepEqual(navigationsSlugs(hrefs, "https://example.test/aktuelles/", bekannt), ["bauzaun-10075"]);
+  assert.deepEqual(
+    navigationsSlugs(["../produkt/schranke-10024-1/", "produkt/fehlt/"], "https://example.test/aktuelles/", null),
+    ["schranke-10024-1", "fehlt"]
+  );
+  assert.equal(naechsterSlug(["bauzaun-10075"], "bauzaun-10075", 1), "bauzaun-10075");
+  assert.equal(naechsterSlug(["bauzaun-10075", "plane-10012"], "bauzaun-10075", 1), "plane-10012");
+  const quelle = fs.readFileSync(path.join(root, "engine/js/modules/panel.js"), "utf8");
+  const stil = fs.readFileSync(path.join(root, "engine/css/components/panel.css"), "utf8");
+  assert.match(quelle, /data-aktuelles/);
+  assert.match(quelle, /stand\.folge/);
+  assert.match(quelle, /pfeile\.hidden = liste\(\)\.length <= 1/);
+  assert.match(stil, /\.produkt-panel-pfeile\[hidden\]\s*\{\s*display:\s*none/);
+  assert.match(stil, /min-width:\s*fit-content/);
+  assert.match(stil, /flex-wrap:\s*wrap/);
+  assert.match(stil, /overflow-wrap:\s*normal/);
+  const katalog = fs.readFileSync(path.join(root, "engine/css/patterns/katalog.css"), "utf8");
+  const script = fs.readFileSync(path.join(root, "engine/js/modules/catalog.js"), "utf8");
+  assert.match(katalog, /--h-unter-top/);
+  assert.match(script, /--h-unter-top/);
 });
 
 test("das Panel bleibt ein Dialog und lässt Links ohne Skript in Ruhe", () => {

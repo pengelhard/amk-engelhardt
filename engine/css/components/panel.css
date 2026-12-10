@@ -40,6 +40,7 @@
 }
 
 .produkt-panel-pfeile { display: flex; gap: var(--s-2); }
+.produkt-panel-pfeile[hidden] { display: none; }
 
 .produkt-panel-kopf .btn {
   width: var(--tap);
@@ -196,34 +197,54 @@
 
 .paket-menge {
   display: flex;
+  flex-wrap: wrap;
   gap: var(--s-2);
   align-items: center;
   min-width: 0;
+  max-width: 100%;
 }
-.paket-menge .stepper { flex: 1 1 auto; width: auto; min-width: 0; max-width: none; }
+.paket-menge .stepper {
+  flex: 1 1 12rem;
+  width: auto;
+  min-width: min(100%, 12rem);
+  max-width: 100%;
+}
 .paket-plus30 {
-  flex: 0 1 auto;
+  flex: 0 0 auto;
+  width: auto;
+  max-width: 100%;
+  min-width: fit-content;
   min-height: var(--tap);
-  padding: 0 0.55rem;
+  padding: 0 var(--s-3);
   white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
   font-size: 1rem;
 }
 
 .paket-optionen {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 4px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2) var(--s-3);
   min-width: 0;
+  max-width: 100%;
 }
 .paket-mit {
   display: flex;
   align-items: center;
-  gap: 4px;
+  flex: 1 1 auto;
+  gap: var(--s-2);
+  min-width: min(100%, max-content);
+  max-width: 100%;
   min-height: var(--tap);
   margin: 0;
   font-size: 1rem;
   font-weight: 700;
-  line-height: 1.1;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: manual;
 }
 .paket-wahl[hidden] { display: none; }
 .paket-mit input {

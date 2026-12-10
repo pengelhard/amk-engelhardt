@@ -41,3 +41,20 @@ export function naechsterSlug(liste, slug, richtung) {
   if (ziel < 0 || ziel >= liste.length) return slug;
   return liste[ziel];
 }
+
+export function navigationsSlugs(hrefs, basis, bekannt) {
+  const slugs = [];
+  const basisUrl = basis || "https://example.test/";
+  for (const href of hrefs || []) {
+    let slug = "";
+    try {
+      slug = slugAusPfad(new URL(String(href || ""), basisUrl).pathname);
+    } catch (error) {
+      slug = "";
+    }
+    if (!slug || slugs.includes(slug)) continue;
+    if (bekannt && typeof bekannt.has === "function" && !bekannt.has(slug)) continue;
+    slugs.push(slug);
+  }
+  return slugs;
+}

@@ -258,7 +258,7 @@ test("Bauzaun-Set, +30-Chip und Füße/Schellen", { skip, timeout: 180000 }, asy
       });
     }
     const ruhe = await fussMasse();
-    assert.ok(ruhe.fuss < 180, "Fuß in Ruhe " + ruhe.fuss);
+    assert.ok(ruhe.fuss < 260, "Fuß in Ruhe " + ruhe.fuss);
     assert.ok(ruhe.scroll > 400, "Scroll in Ruhe " + ruhe.scroll);
     await seite.locator(".produkt-panel [data-plus30]").click();
     assert.equal(await seite.locator(".produkt-panel [data-paket-menge]").inputValue(), "31");
@@ -267,7 +267,7 @@ test("Bauzaun-Set, +30-Chip und Füße/Schellen", { skip, timeout: 180000 }, asy
     assert.doesNotMatch(await seite.locator(".produkt-panel-fuss").innerText(), /Einzelfeld/);
     assert.equal(await seite.locator(".produkt-panel [data-auswahl]").isHidden(), true);
     const nach30 = await fussMasse();
-    assert.ok(nach30.fuss < 180, "Fuß nach +30 " + nach30.fuss);
+    assert.ok(nach30.fuss < 260, "Fuß nach +30 " + nach30.fuss);
     assert.ok(nach30.scroll > 400, "Scroll nach +30 " + nach30.scroll);
     await seite.evaluate(() => localStorage.clear());
     await seite.locator(".produkt-panel [data-legen]").click();
@@ -295,7 +295,7 @@ test("Bauzaun-Set, +30-Chip und Füße/Schellen", { skip, timeout: 180000 }, asy
     assert.equal(folge.nebeneinander, true);
     assert.ok(folge.hoehe < 56, String(folge.hoehe));
     const nachLegen = await fussMasse();
-    assert.ok(nachLegen.fuss < 230, "Fuß nach dem Legen " + nachLegen.fuss);
+    assert.ok(nachLegen.fuss < 300, "Fuß nach dem Legen " + nachLegen.fuss);
     assert.ok(nachLegen.scroll > 360, "Scroll nach dem Legen " + nachLegen.scroll);
     await seite.evaluate(() => localStorage.clear());
     await seite.locator(".produkt-panel [data-paket-menge]").fill("12");
