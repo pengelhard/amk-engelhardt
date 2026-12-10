@@ -76,13 +76,22 @@
               </section>
             </div>
             <div class="korb-weiter-block">
-              <button type="button" class="btn korb-weiter" id="anfrage-weiter">Weiter zu Ihren Angaben →</button>
+              <div class="korb-weiter-leiste">
+                <p class="korb-weiter-zahl" id="anfrage-weiter-zahl"></p>
+                <button type="button" class="btn korb-weiter" id="anfrage-weiter">Weiter zu Ihren Angaben →</button>
+              </div>
               <a class="korb-weitere" id="anfrage-weitere" href="../mieten/">← Weitere Artikel ansehen</a>
             </div>
           </div>
           <div class="korb-schritt" id="anfrage-schritt-2" hidden>
             <button type="button" class="korb-zurueck" id="anfrage-zurueck">← Zurück zu den Artikeln</button>
-            <p class="korb-summe" id="anfrage-summe"></p>
+            <div class="korb-angaben">
+            <div class="korb-formular">
+            <details class="korb-auswahl" id="anfrage-auswahl">
+              <summary><span id="anfrage-summe">Ihre Auswahl</span></summary>
+              <ul class="korb-auswahl-liste" id="anfrage-auswahl-liste"></ul>
+              <button type="button" class="korb-aendern" id="anfrage-aendern">Ändern</button>
+            </details>
             <div class="korb-block" id="anfrage-zeit" hidden>
               <h2 id="anfrage-zeit-titel">Zeitraum</h2>
               <div class="korb-zeit">
@@ -160,12 +169,19 @@
               </div>
             </details>
             <label class="choice"><input type="checkbox" name="datenschutz" value="ja" required> <span>Ich habe die <a href="../datenschutz/">Datenschutzhinweise</a> gelesen. Die Angaben dürfen für diese Anfrage verwendet werden.</span></label>
+            <p class="form-hinweis">„Anfrage senden“ öffnet Ihr E-Mail-Programm mit fertiger Artikelliste.</p>
             <div class="actions korb-aktionen">
               <button class="btn korb-senden" type="submit">Anfrage senden</button>
-              <a class="btn btn-line" id="anfrage-wa" href="https://wa.me/4915114803644">Per WhatsApp senden</a>
+              <a class="btn korb-wa" id="anfrage-wa" href="https://wa.me/4915114803644">Per WhatsApp senden</a>
             </div>
-            <p class="form-hinweis">Anfrage senden öffnet Ihr E-Mail-Programm.</p>
             <p id="anfrage-status" class="form-status" role="status"></p>
+            </div>
+            <aside class="korb-seite-karte">
+              <h2 class="korb-seite-titel" id="anfrage-seite-summe">Ihre Auswahl</h2>
+              <ul class="korb-auswahl-liste" id="anfrage-seite-liste"></ul>
+              <button type="button" class="korb-aendern" id="anfrage-seite-aendern">Ändern</button>
+            </aside>
+            </div>
           </div>
         </form>
       </div>
@@ -223,6 +239,6 @@
   <script src="../js/zeitraum.js"></script>
   <script src="../js/form-config.js"></script>
   <script src="../js/formular.js"></script>
-  <script src="../js/anfrage.js?v=bl"></script>
+  <script src="../js/anfrage.js?v=bm"></script>
 </body>
 </html>

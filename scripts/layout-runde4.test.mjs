@@ -143,8 +143,14 @@ test("Katalog, Panel und Footer folgen dem neuen UX", { skip, timeout: 180000 },
     }), true);
     await klein.page.goto(`${base}/mieten/bauzaun/`, { waitUntil: "networkidle" });
     assert.equal(await klein.page.locator(".pkarte h3", { hasText: "Komplett-Set" }).count(), 0);
+    assert.equal(await klein.page.locator(".katalog-highlight").count(), 0);
     await klein.page.goto(`${base}/kaufen/bauzaun/`, { waitUntil: "networkidle" });
-    await klein.page.locator(".pkarte h3", { hasText: "Komplett-Set" }).first().click();
+    const highlight = klein.page.locator(".katalog-highlight");
+    assert.equal(await highlight.count(), 1);
+    assert.equal((await highlight.locator(".katalog-highlight-badge").innerText()).trim(), "Komplett-Set");
+    assert.match(await highlight.locator(".katalog-highlight-zeile").innerText(), /30 Felder · 105 m · Palette, Füße, Schellen inklusive/);
+    assert.equal(await klein.page.locator(".katalog-schiene h3", { hasText: "Komplett-Set" }).count(), 0);
+    await highlight.locator("a").click();
     await klein.page.waitForSelector(".produkt-panel.ist-offen [data-paket-menge]");
     assert.match(await klein.page.locator(".produkt-panel [data-meter]").innerText(), /1 Set = 30 Felder = 105 m/);
     assert.equal(await klein.page.locator('.produkt-panel [data-zubehoer="fuss"]').inputValue(), "31");
@@ -153,6 +159,8 @@ test("Katalog, Panel und Footer folgen dem neuen UX", { skip, timeout: 180000 },
     await klein.page.evaluate(() => localStorage.clear());
     await klein.page.locator(".produkt-panel [data-legen]").click();
     await klein.page.waitForFunction(() => window.CART && window.CART.all().length === 3);
+    assert.equal((await klein.page.locator(".korb-toast").innerText()).trim(), "✓ Im Anfragekorb");
+    assert.ok(await klein.page.locator("[data-wunsch-count].ist-puls").count() > 0);
     assert.match(await klein.page.locator("#panel-titel").innerText(), /Komplett-Set/);
     assert.match(await klein.page.locator(".produkt-panel [data-legen]").innerText(), /Im Anfragekorb/);
     const inklSet = await klein.page.locator(".produkt-panel [data-paket-inkl]").innerText();
@@ -677,7 +685,12 @@ test("Layout Runde 4: Hero, Kopf, Suche und Formular", { skip, timeout: 240000 }
     assert.equal(await sichtbar(kauf, "#anfrage-zeit"), false);
     assert.equal(await kauf.locator("#von").evaluate((el) => el.required), false);
     assert.equal(await sichtbar(kauf, "[data-leistung-nur]"), false);
-    assert.match(await kauf.locator("#anfrage-summe").innerText(), /^2× Kaufen$/);
+    assert.match(await kauf.locator("#anfrage-summe").innerText(), /Ihre Auswahl \(2× Kaufen\)/);
+    const weiterFarbe = await kauf.evaluate(() => {
+      const stil = getComputedStyle(document.querySelector("#anfrage-weiter"));
+      return [stil.backgroundColor, stil.color];
+    });
+    assert.deepEqual(weiterFarbe, ["rgb(31, 77, 58)", "rgb(255, 255, 255)"]);
     await kauf.locator(".korb-pill", { hasText: "Selbstabholung" }).click();
     assert.equal(await sichtbar(kauf, "#ort"), false);
     assert.equal(await sichtbar(kauf, "#plz"), false);
@@ -703,7 +716,8 @@ test("Layout Runde 4: Hero, Kopf, Suche und Formular", { skip, timeout: 240000 }
     assert.equal(await miete.locator("#von").evaluate((el) => el.required), true);
     assert.equal(await sichtbar(miete, "#anfrage-zeit-hinweis"), false);
     assert.equal(await sichtbar(miete, "#anfrage-verkehr"), false);
-    assert.match(await miete.locator("#anfrage-summe").innerText(), /^1× Mieten$/);
+    assert.match(await miete.locator("#anfrage-summe").innerText(), /Ihre Auswahl \(1× Mieten\)/);
+    assert.equal(await miete.locator("#anfrage-auswahl").evaluate((el) => el.open), false);
     const vonBis = await miete.evaluate(() => {
       const von = document.querySelector("#von").getBoundingClientRect();
       const bis = document.querySelector("#bis").getBoundingClientRect();
@@ -736,10 +750,14 @@ test("Layout Runde 4: Hero, Kopf, Suche und Formular", { skip, timeout: 240000 }
     await mix.waitForSelector("#anfrage-zeit-titel", { state: "visible" });
     assert.match(await mix.locator("#anfrage-zeit-titel").innerText(), /Mietzeitraum/);
     assert.match(await mix.locator("#anfrage-fahrt-titel").innerText(), /Lieferung & Aufbau/);
-    assert.match(await mix.locator("#anfrage-summe").innerText(), /3× Mieten · 2× Kaufen/);
+    assert.match(await mix.locator("#anfrage-summe").innerText(), /Ihre Auswahl \(3× Mieten · 2× Kaufen\)/);
     assert.equal(await sichtbar(mix, "#anfrage-verkehr"), true);
     assert.equal(await sichtbar(mix, "#anfrage-zeit-hinweis"), true);
-    await mix.locator("#anfrage-zurueck").click();
+    assert.equal(await mix.locator("#anfrage-auswahl").evaluate((el) => el.open), false);
+    await mix.locator("#anfrage-auswahl summary").click();
+    assert.match(await mix.locator("#anfrage-auswahl-liste").innerText(), /1× Bauzaun Profi/);
+    assert.equal(await sichtbar(mix, "#anfrage-aendern"), true);
+    await mix.locator("#anfrage-aendern").click();
     assert.equal(await sichtbar(mix, "#anfrage-schritt-1"), true);
     assert.equal(await sichtbar(mix, "#anfrage-schritt-2"), false);
     assert.equal(await mix.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), true);
@@ -758,6 +776,63 @@ test("Layout Runde 4: Hero, Kopf, Suche und Formular", { skip, timeout: 240000 }
     assert.equal(await firmaSeite.locator("#firma").inputValue(), "Musterbau");
     assert.equal(await firmaSeite.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), true);
     await firmaSeite.close();
+
+    const sechs = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    await sechs.addInitScript(`localStorage.setItem("amk-wunsch", ${JSON.stringify(JSON.stringify([1, 2, 3, 4, 5, 6].map((n) => ({
+      id: `kauf:posten-${n}`,
+      name: `Posten ${n}`,
+      qty: 1,
+      welt: "kauf",
+      slug: `posten-${n}`,
+    }))))});`);
+    await sechs.goto(`${base}/anfrage/`, { waitUntil: "networkidle" });
+    await sechs.waitForSelector(".korb-zeile");
+    const bar = await sechs.evaluate(() => {
+      const leiste = document.querySelector(".korb-weiter-leiste");
+      const tab = document.querySelector(".tabbar");
+      const leisteBox = leiste.getBoundingClientRect();
+      const tabBox = tab.getBoundingClientRect();
+      return {
+        fixed: getComputedStyle(leiste).position === "fixed",
+        sichtbar: leisteBox.bottom <= window.innerHeight + 1 && leisteBox.top >= 0,
+        ueber: Math.abs(leisteBox.bottom - tabBox.top) <= 1,
+        zahl: document.querySelector("#anfrage-weiter-zahl").textContent,
+        overflow: document.documentElement.scrollWidth <= window.innerWidth + 1,
+      };
+    });
+    assert.equal(bar.fixed, true);
+    assert.equal(bar.sichtbar, true);
+    assert.equal(bar.ueber, true);
+    assert.equal(bar.zahl, "6 Artikel");
+    assert.equal(bar.overflow, true);
+    await sechs.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    assert.equal(await sechs.evaluate(() => {
+      const link = document.querySelector("#anfrage-weitere").getBoundingClientRect();
+      const leiste = document.querySelector(".korb-weiter-leiste").getBoundingClientRect();
+      return link.bottom <= leiste.top + 1 && link.height > 20;
+    }), true);
+    await sechs.locator("#anfrage-weiter").click();
+    await sechs.waitForSelector("#anfrage-auswahl summary");
+    assert.match(await sechs.locator("#anfrage-summe").innerText(), /Ihre Auswahl \(6× Kaufen\)/);
+    assert.equal(await sechs.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), true);
+    await sechs.setViewportSize({ width: 1440, height: 900 });
+    const desktop = await sechs.evaluate(() => {
+      const form = document.querySelector(".korb-formular").getBoundingClientRect();
+      const karte = document.querySelector(".korb-seite-karte").getBoundingClientRect();
+      return {
+        nebeneinander: karte.left >= form.right - 2,
+        formBreit: form.width <= 700,
+        detailsWeg: getComputedStyle(document.querySelector(".korb-auswahl")).display === "none",
+        aendern: document.querySelector("#anfrage-seite-aendern").getClientRects().length > 0,
+        overflow: document.documentElement.scrollWidth <= window.innerWidth + 1,
+      };
+    });
+    assert.equal(desktop.nebeneinander, true);
+    assert.equal(desktop.formBreit, true);
+    assert.equal(desktop.detailsWeg, true);
+    assert.equal(desktop.aendern, true);
+    assert.equal(desktop.overflow, true);
+    await sechs.close();
 
     assert.deepEqual(fehler, []);
   } finally {

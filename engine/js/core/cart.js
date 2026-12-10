@@ -186,6 +186,11 @@
       void node.offsetWidth;
       node.classList.add("ist-puls");
     });
+    document.querySelectorAll("a.inquiry, a.menu-korb").forEach(function (node) {
+      node.classList.remove("ist-korb-hinweis");
+      void node.offsetWidth;
+      node.classList.add("ist-korb-hinweis");
+    });
     if (!knopf || !knopf.classList) return;
     knopf.classList.remove("ist-gehakt");
     void knopf.offsetWidth;
@@ -289,6 +294,21 @@
     return save(items);
   }
 
+  var toastTimer = 0;
+  function zeigeToast(text) {
+    var alt = document.querySelector(".korb-toast");
+    if (alt) alt.remove();
+    window.clearTimeout(toastTimer);
+    var knoten = document.createElement("p");
+    knoten.className = "korb-toast";
+    knoten.setAttribute("role", "status");
+    knoten.textContent = text;
+    document.body.appendChild(knoten);
+    toastTimer = window.setTimeout(function () {
+      if (knoten.parentNode) knoten.remove();
+    }, 1800);
+  }
+
   function putMany(entries) {
     var items = load();
     var erste = "";
@@ -304,7 +324,10 @@
       if (!erste) erste = incoming.id;
     });
     save(items);
-    if (erste) bestaetige(null, erste);
+    if (erste) {
+      bestaetige(null, erste);
+      zeigeToast("✓ Im Anfragekorb");
+    }
     return items;
   }
 
