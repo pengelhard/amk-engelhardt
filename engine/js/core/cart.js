@@ -96,6 +96,10 @@
       var katZaun = "bau" + "zaun";
       if (kat === katZaun || kat === "verkehrssicherung" || kat === "anhaenger") next.kat = kat;
       if (item.herkunft === "auto" || item.herkunft === "manuell") next.herkunft = item.herkunft;
+      if (item.slug) next.slug = String(item.slug).slice(0, 120);
+      if (item.welt === "miete" || item.welt === "kauf") next.welt = item.welt;
+      if (item.variante) next.variante = String(item.variante).slice(0, 80);
+      if (item.einheit === "stk" || item.einheit === "felder" || item.einheit === "m") next.einheit = item.einheit;
       return next;
     });
   }
@@ -206,92 +210,19 @@
     localStorage.setItem(keyV2(), JSON.stringify({ schema: 2, items: items }));
   }
 
+  var zuhoerer = [];
+
   function save(items, quiet) {
     var next = normalize(items);
     if (keyLegacy()) localStorage.setItem(keyLegacy(), JSON.stringify(next));
     spiegel(next);
     paint(next);
-    if (!quiet && window.CART && typeof window.CART.onChange === "function") {
-      window.CART.onChange(next);
+    if (!quiet) {
+      if (window.CART && typeof window.CART.onChange === "function") window.CART.onChange(next);
+      zuhoerer.slice().forEach(function (fn) { fn(next); });
     }
     return next;
   }
-
-  var toast = document.createElement("div");
-  toast.className = "toast";
-  toast.setAttribute("role", "status");
-  toast.hidden = true;
-  toast.innerHTML = '<p class="toast-title"></p><p class="toast-note" hidden></p><div class="toast-actions"><button type="button" class="btn btn-ghost" data-toast-stay></button><a class="btn" data-toast-go href="anfrage/"></a></div>';
-  toast.querySelector("[data-toast-stay]").textContent = texte("weiter");
-  toast.querySelector("[data-toast-go]").textContent = texte("zurAnfrage");
-  document.body.appendChild(toast);
-
-  function hideToast() { toast.hidden = true; }
-  var timer = 0;
-  toast.querySelector("[data-toast-stay]").addEventListener("click", hideToast);
-  toast.addEventListener("focusin", function () { window.clearTimeout(timer); });
-  toast.addEventListener("pointerenter", function () { window.clearTimeout(timer); });
-
-  function toastNames(input) {
-    var list = Array.isArray(input) ? input : [input];
-    var names = [];
-    list.forEach(function (item) {
-      if (!item) return;
-      if (typeof item === "string") {
-        if (item) names.push(item);
-        return;
-      }
-      var name = item.name || "";
-      if (item.konfig && item.konfig.menge) {
-        var unit = item.konfig.einheit === "felder"
-          ? (String(item.konfig.menge) === "1" ? " Feld" : " Felder")
-          : " m";
-        name = name + " · " + item.konfig.menge + unit;
-      }
-      if (name) names.push(name);
-    });
-    return names;
-  }
-
-  function showToast(input) {
-    var names = toastNames(input);
-    var title = toast.querySelector(".toast-title");
-    if (title) {
-      if (!names.length) title.textContent = texte("gelegt");
-      else if (names.length === 1) title.textContent = names[0] + " " + texte("liegt");
-      else if (names.length === 2) title.textContent = names[0] + " " + texte("und") + " " + names[1] + " " + texte("liegen");
-      else title.textContent = names[0] + " " + texte("und") + " " + (names.length - 1) + " " + texte("weitere") + " " + texte("liegen");
-    }
-    var link = document.querySelector("a.inquiry");
-    var go = toast.querySelector("[data-toast-go]");
-    if (link && go) go.setAttribute("href", link.getAttribute("href"));
-    toast.hidden = false;
-    window.clearTimeout(timer);
-    timer = window.setTimeout(hideToast, 7000);
-    toast.querySelector("[data-toast-stay]").focus();
-  }
-
-  document.addEventListener("click", function (event) {
-    var node = event.target.closest("[data-add]");
-    if (!node) return;
-    event.preventDefault();
-    var id = node.getAttribute("data-add");
-    var name = node.getAttribute("data-name") || id;
-    var note = node.getAttribute("data-note") || "";
-    var noteNode = toast.querySelector(".toast-note");
-    if (noteNode) {
-      noteNode.hidden = !note;
-      noteNode.textContent = note;
-    }
-    var items = load();
-    var found = null;
-    items.forEach(function (item) { if (item.id === id) found = item; });
-    if (found) found.qty += 1;
-    else items.push({ id: id, name: name, qty: 1, bild: node.getAttribute("data-bild") || "", note: note });
-    save(items);
-    showToast(name);
-    bestaetige(node, id);
-  });
 
   function merge(items, incoming) {
     var found = null;
@@ -322,7 +253,6 @@
     });
     if (!added.length) return items;
     save(items);
-    showToast(added);
     var knopf = document.activeElement && document.activeElement.closest ? document.activeElement.closest("button, .btn") : null;
     bestaetige(knopf, added[0].id);
     return items;
@@ -341,10 +271,49 @@
     var items = load().filter(function (entry) { return !ids[entry.id]; });
     incoming.forEach(function (entry) { items.push(entry); });
     save(items);
-    showToast(incoming);
     var knopf = document.activeElement && document.activeElement.closest ? document.activeElement.closest("button, .btn") : null;
     bestaetige(knopf, incoming[0].id);
     return items;
+  }
+
+  function set(id, qty) {
+    var key = String(id || "");
+    var n = parseInt(qty, 10);
+    if (!n || n < 1) return remove(key);
+    if (n > 9999) n = 9999;
+    var items = load();
+    var found = null;
+    items.forEach(function (item) { if (item.id === key) found = item; });
+    if (!found) return items;
+    found.qty = n;
+    return save(items);
+  }
+
+  function putMany(entries) {
+    var items = load();
+    var erste = "";
+    (entries || []).forEach(function (entry) {
+      if (!entry || !entry.id) return;
+      var key = String(entry.id);
+      items = items.filter(function (item) { return item.id !== key; });
+      var qty = parseInt(entry.qty, 10);
+      if (!qty || qty < 1) return;
+      var incoming = normalize([entry])[0];
+      if (!incoming) return;
+      items.push(incoming);
+      if (!erste) erste = incoming.id;
+    });
+    save(items);
+    if (erste) bestaetige(null, erste);
+    return items;
+  }
+
+  function subscribe(fn) {
+    if (typeof fn !== "function") return function () {};
+    zuhoerer.push(fn);
+    return function () {
+      zuhoerer = zuhoerer.filter(function (eintrag) { return eintrag !== fn; });
+    };
   }
 
   function remove(id) {
@@ -356,6 +325,19 @@
     return next;
   }
 
-  window.CART = { load: load, save: save, add: add, replace: replace, remove: remove, count: function () { return countOf(load()); }, all: load, onChange: null };
+  window.CART = {
+    load: load,
+    save: save,
+    add: add,
+    replace: replace,
+    remove: remove,
+    set: set,
+    putMany: putMany,
+    clear: function () { return save([]); },
+    count: function () { return countOf(load()); },
+    all: load,
+    subscribe: subscribe,
+    onChange: null
+  };
   paint(load());
 })();

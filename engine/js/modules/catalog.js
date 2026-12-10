@@ -167,8 +167,7 @@
 
   function aktion(produkt) {
     if (produkt.status === "demnaechst" || (gruppe && gruppe.kontakt)) return "";
-    var id = welt.id + ":" + produkt.slug;
-    return '<p class="pkarte-aktion"><button type="button" class="btn" data-add="' + esc(id) + '" data-name="' + esc(produkt.name) + '" data-bild="' + esc(produkt.bild) + '">' + esc(t("inAnfrage")) + "</button></p>";
+    return '<div class="pkarte-aktion" data-aktion-host data-slug="' + esc(produkt.slug) + '"></div>';
   }
 
   function karte(produkt) {
@@ -191,7 +190,22 @@
     if (ergebnis) ergebnis.textContent = name ? name + " · " + liste.length + " " + t("artikel") : "";
     gezeigt = schritt * stand.mehr;
     var raster = wurzel.querySelector("[data-raster]");
-    if (raster) raster.innerHTML = liste.slice(0, gezeigt).map(karte).join("");
+    var sichtbar = liste.slice(0, gezeigt);
+    if (raster) {
+      raster.innerHTML = sichtbar.map(karte).join("");
+      var versuche = 0;
+      function male() {
+        if (!window.AKTION) return false;
+        window.AKTION.karten(raster, sichtbar, welt.id, prefix);
+        return true;
+      }
+      if (!male()) {
+        var timer = window.setInterval(function () {
+          versuche += 1;
+          if (male() || versuche > 40) window.clearInterval(timer);
+        }, 25);
+      }
+    }
     var mehr = wurzel.querySelector("[data-mehr]");
     if (mehr) {
       mehr.hidden = liste.length <= gezeigt;

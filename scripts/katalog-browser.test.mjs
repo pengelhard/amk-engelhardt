@@ -120,6 +120,65 @@ test("Mieten und Kaufen haben dieselben Maße", { skip, timeout: 180000 }, async
     assert.doesNotMatch(text, /im Verkauf/);
     assert.equal(await mieten.locator("main .pkarte").filter({ hasText: "Hochlader" }).count(), 0);
     await mieten.screenshot({ path: path.join(bilder, "anhaenger.png"), fullPage: false });
+    async function ueberlapp(seite) {
+      return seite.evaluate(() => {
+        const status = document.querySelector(".produkt-panel [data-aktion-status]");
+        if (!status || status.hidden) return "Status fehlt";
+        const statusBox = status.getBoundingClientRect();
+        const knoepfe = [...document.querySelectorAll(".produkt-panel-fuss .btn, [data-produkt-aktion] .btn")];
+        for (const knopf of knoepfe) {
+          if (status.contains(knopf)) return "Status enthält einen Knopf";
+          const box = knopf.getBoundingClientRect();
+          if (box.width < 2 || box.height < 2) continue;
+          const frei = statusBox.bottom <= box.top + 1 || box.bottom <= statusBox.top + 1 || statusBox.right <= box.left + 1 || box.right <= statusBox.left + 1;
+          if (!frei) return "Überlappung";
+        }
+        return "";
+      });
+    }
+    await mieten.evaluate(() => localStorage.clear());
+    await mieten.goto(`${base}/anfrage/`, { waitUntil: "networkidle" });
+    await mieten.screenshot({ path: path.join(bilder, "anfrage-leer-390.png"), fullPage: false });
+    await mieten.goto(`${base}/kaufen/bauzaun/bauzaun/`, { waitUntil: "networkidle" });
+    await mieten.waitForSelector(".pkarte .btn");
+    await mieten.locator(".pkarte-bild, .pkarte h3 a").first().click();
+    await mieten.waitForSelector(".produkt-panel.ist-offen [data-legen]");
+    await mieten.screenshot({ path: path.join(bilder, "panel-vorher-390.png"), fullPage: false });
+    await mieten.locator(".produkt-panel.ist-offen [data-legen]").click();
+    await mieten.waitForSelector(".produkt-panel [data-aktion-status]:not([hidden])");
+    assert.equal(await ueberlapp(mieten), "");
+    const zaehler = await mieten.locator(".tabbar [data-wunsch-count]").innerText();
+    assert.equal(zaehler.trim(), "1");
+    await mieten.screenshot({ path: path.join(bilder, "panel-nachher-390.png"), fullPage: false });
+    await mieten.goto(`${base}/anfrage/`, { waitUntil: "networkidle" });
+    await mieten.waitForSelector(".korb-zeile");
+    assert.match(await mieten.locator("#anfrage-liste").innerText(), /Bauzaun|Feld|Gitter|Zaun/);
+    await mieten.screenshot({ path: path.join(bilder, "anfrage-voll-390.png"), fullPage: false });
+    await mieten.evaluate(() => localStorage.clear());
+    await mieten.goto(`${base}/produkt/bauzaun-10075/`, { waitUntil: "networkidle" });
+    await mieten.waitForSelector('[data-art="einzelfeld"]');
+    assert.equal(await mieten.locator('[data-art="einzelfeld"]').inputValue(), "1");
+    assert.equal(await mieten.locator('[data-art="set"]').inputValue(), "0");
+    await mieten.screenshot({ path: path.join(bilder, "bauzaun-390.png"), fullPage: false });
+    await mieten.locator("[data-produkt-aktion] [data-legen]").click();
+    await mieten.waitForSelector("[data-produkt-aktion] [data-aktion-status]:not([hidden])");
+    const korb = await mieten.evaluate(() => window.CART.all());
+    assert.equal(korb.length, 1);
+    assert.equal(korb[0].qty, 1);
+    assert.match(korb[0].id, /einzelfeld/);
+    assert.equal(korb.some((zeile) => zeile.qty >= 5), false);
+    await mieten.goto(`${base}/produkt/kofferanhaenger/`, { waitUntil: "networkidle" });
+    await mieten.screenshot({ path: path.join(bilder, "anhaenger-seite-390.png"), fullPage: false });
+    await klein.goto(`${base}/kaufen/bauzaun/bauzaun/`, { waitUntil: "networkidle" });
+    await klein.locator(".pkarte h3 a").first().click();
+    await klein.waitForSelector(".produkt-panel.ist-offen");
+    const blatt = await box(klein, ".produkt-panel-blatt");
+    assert.ok(blatt.height <= 740 * 0.88 + 8, String(blatt.height));
+    await klein.screenshot({ path: path.join(bilder, "panel-360.png"), fullPage: false });
+    await desktop.goto(`${base}/kaufen/bauzaun/bauzaun/`, { waitUntil: "networkidle" });
+    await desktop.locator(".pkarte h3 a").first().click();
+    await desktop.waitForSelector(".produkt-panel.ist-offen");
+    await desktop.screenshot({ path: path.join(bilder, "panel-1280.png"), fullPage: false });
     await kaufen.goto(`${base}/kaufen/verkehr/richt/`, { waitUntil: "networkidle" });
     await kaufen.waitForSelector(".pkarte");
     const hoehe = await kaufen.evaluate(() => document.body.scrollHeight);

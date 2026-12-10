@@ -24,7 +24,11 @@ const CSS = [
   ["components", path.join(engine, "css/components/chip.css")],
   ["components", path.join(engine, "css/components/card.css")],
   ["components", path.join(engine, "css/components/hero.css")],
+  ["components", path.join(engine, "css/components/stepper.css")],
+  ["components", path.join(engine, "css/components/panel.css")],
   ["patterns", path.join(engine, "css/patterns/katalog.css")],
+  ["patterns", path.join(engine, "css/patterns/produkt.css")],
+  ["patterns", path.join(engine, "css/patterns/korb.css")],
   ["patterns", path.join(engine, "css/patterns/suche.css")],
   ["pages", path.join(engine, "css/pages/start.css")],
   ["pages", path.join(engine, "css/pages/inhalt.css")],
@@ -121,9 +125,9 @@ function aktivVon(rel) {
 
 function seitenSkript(prefix, cssHref, site, suche) {
   const katalog = site.modul?.katalog !== false
-    ? `<script type="module" src="${prefix}js/panel.js"></script>\n`
+    ? `<script type="module" src="${prefix}js/product-actions.js"></script>\n<script type="module" src="${prefix}js/panel.js"></script>\n`
     : "";
-  const kern = `<script src="${prefix}assets/shell.${hash(bundelJs())}.js"></script>\n<script src="${prefix}js/wunsch-bruecke.js"></script>\n${katalog}`;
+  const kern = `<script src="${prefix}assets/shell.${hash(bundelJs())}.js"></script>\n${katalog}`;
   const sucheTag = suche ? `<script type="module" src="${prefix}js/search.js"></script>\n` : "";
   return kern + sucheTag;
 }
@@ -222,9 +226,10 @@ export function baue(start = root) {
   schreib(path.join(dist, "assets", jsName), js);
   schreib(path.join(dist, "js/search.js"), lies(path.join(engine, "js/modules/search.js")));
   schreib(path.join(dist, "js/suche-kern.mjs"), lies(path.join(start, "scripts/suche-kern.mjs")));
-  schreib(path.join(dist, "scripts/panel-kern.mjs"), lies(path.join(start, "scripts/panel-kern.mjs")));
-  const panel = path.join(start, "css/panel.css");
-  if (fs.existsSync(panel)) schreib(path.join(dist, "css/panel.css"), lies(panel));
+  schreib(path.join(dist, "js/product-actions.js"), lies(path.join(engine, "js/modules/product-actions.js")));
+  schreib(path.join(dist, "js/aktion-kern.mjs"), lies(path.join(engine, "js/modules/aktion-kern.mjs")));
+  schreib(path.join(dist, "js/panel.js"), lies(path.join(engine, "js/modules/panel.js")));
+  schreib(path.join(dist, "js/panel-state.mjs"), lies(path.join(engine, "js/modules/panel-state.mjs")));
   const slugs = new Set();
   if (site.modul?.katalog !== false) {
     erzeuge(start, { htmlWurzel: dist });

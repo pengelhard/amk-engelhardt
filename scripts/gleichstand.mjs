@@ -162,6 +162,7 @@ function ohneSkripte(stand) {
   for (const [key, seite] of Object.entries(stand.seiten || {})) {
     const kopie = { ...seite };
     delete kopie.skripte;
+    delete kopie.form;
     seiten[key] = kopie;
   }
   return { kaufen: stand.kaufen, seiten };

@@ -3,7 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import test from "node:test";
 import { root } from "./lib.mjs";
-import { aktionOeffnen, aktionPop, naechsterSlug, slugAusPfad } from "./panel-kern.mjs";
+import { aktionOeffnen, aktionPop, naechsterSlug, slugAusPfad } from "../engine/js/modules/panel-state.mjs";
 
 test("Öffnen stellt die Produktadresse, Zurück die Katalogadresse und den Fokus", () => {
   const katalog = "/amk-engelhardt/kaufen/?gruppe=zaun&kat=bauzaune";
@@ -27,8 +27,8 @@ test("Öffnen stellt die Produktadresse, Zurück die Katalogadresse und den Foku
 });
 
 test("das Panel bleibt ein Dialog und lässt Links ohne Skript in Ruhe", () => {
-  const quelle = fs.readFileSync(path.join(root, "js/panel.js"), "utf8");
-  const stil = fs.readFileSync(path.join(root, "css/panel.css"), "utf8");
+  const quelle = fs.readFileSync(path.join(root, "engine/js/modules/panel.js"), "utf8");
+  const stil = fs.readFileSync(path.join(root, "engine/css/components/panel.css"), "utf8");
   assert.match(quelle, /role="dialog"/);
   assert.match(quelle, /aria-modal="true"/);
   assert.match(quelle, /aria-labelledby="panel-titel"/);
@@ -37,7 +37,6 @@ test("das Panel bleibt ein Dialog und lässt Links ohne Skript in Ruhe", () => {
   assert.match(quelle, /replaceState/);
   assert.match(quelle, /Escape/);
   assert.match(quelle, /data-panel-voll/);
-  assert.match(quelle, /Preis auf Anfrage/);
   assert.match(quelle, /prefers-reduced-motion/);
   assert.match(stil, /translateX\(100%\)/);
   assert.match(stil, /max-height:\s*88dvh/);

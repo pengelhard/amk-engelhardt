@@ -1,0 +1,64 @@
+.hp {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+.hp input { min-height: 0; }
+.cart-wrap { display: grid; gap: var(--s-4); }
+.cart-empty { display: grid; gap: var(--s-4); }
+.actions--equal {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s-2);
+}
+.actions--equal .btn { width: 100%; }
+
+.btn-welt-miete {
+  background: var(--mode-1-bg);
+  color: var(--mode-1-fg);
+  border-color: var(--mode-1-bg);
+}
+.btn-welt-kauf {
+  background: var(--mode-2-bg);
+  color: var(--mode-2-fg);
+  border-color: var(--mode-2-bg);
+}
+
+.korb-liste { display: grid; gap: var(--s-4); margin: 0; padding: 0; list-style: none; }
+.korb-zeile {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  gap: var(--s-3);
+  padding: var(--s-3);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  background: var(--surface-card);
+  color: var(--on-card);
+}
+.korb-zeile img {
+  width: 4.5rem;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--r-sm);
+  background: var(--surface-page);
+}
+.korb-haupt { display: grid; gap: var(--s-2); align-content: start; }
+.korb-werkzeug { display: flex; flex-wrap: wrap; gap: var(--s-2); align-items: center; }
+
+.field { display: grid; gap: var(--s-1); margin: 0 0 var(--s-3); }
+.field p { margin: 0; color: var(--muted); font-size: var(--fs-2); }
+.field-error { margin: 0; color: var(--danger); font-size: var(--fs-2); }
+.form-grid { display: grid; gap: var(--s-3); }
+.korb-aktionen { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.korb-aktionen .btn { min-height: var(--tap-lg); }
+.form-status { min-height: 1.5em; }
+.choice { display: flex; align-items: center; gap: var(--s-2); min-height: var(--tap); }
+
+@media (min-width: 800px) {
+  .form-grid { grid-template-columns: 1fr 1fr; }
+}
