@@ -466,15 +466,35 @@
       if (passend) zielId = "abschnitt-" + passend.id;
     }
     if (zielId) window.requestAnimationFrame(function () { springe(zielId, true); });
+    pinUnterwahl();
+    window.requestAnimationFrame(pinUnterwahl);
+  }
+
+  function pinUnterwahl() {
+    var leiste = wurzel.querySelector("[data-kat-leiste]");
+    if (!leiste) return;
+    var angegeben = parseFloat(getComputedStyle(leiste).top);
+    if (!isFinite(angegeben)) angegeben = 0;
+    var top = Math.ceil(angegeben + leiste.getBoundingClientRect().height);
+    document.documentElement.style.setProperty("--h-unter-top", top + "px");
   }
 
   function beobachte() {
     var marker = wurzel.querySelector("[data-kat-sentinel]");
     var leiste = wurzel.querySelector("[data-kat-leiste]");
+    pinUnterwahl();
+    window.requestAnimationFrame(pinUnterwahl);
+    window.addEventListener("resize", pinUnterwahl);
+    if (leiste && window.ResizeObserver) new ResizeObserver(pinUnterwahl).observe(leiste);
+    var kopf = document.querySelector(".top");
+    if (kopf && window.ResizeObserver) new ResizeObserver(pinUnterwahl).observe(kopf);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(pinUnterwahl);
     if (!marker || !leiste || !("IntersectionObserver" in window)) return;
     var kopfHoehe = getComputedStyle(document.documentElement).getPropertyValue("--h-header") || "72px";
     var beobachter = new IntersectionObserver(function (eintraege) {
       leiste.setAttribute("data-kompakt", eintraege[0].isIntersecting ? "false" : "true");
+      pinUnterwahl();
+      window.requestAnimationFrame(pinUnterwahl);
     }, { rootMargin: "-" + kopfHoehe.trim() + " 0px 0px 0px", threshold: 0 });
     beobachter.observe(marker);
   }

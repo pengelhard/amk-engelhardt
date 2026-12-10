@@ -1,4 +1,4 @@
-import { aktionOeffnen, aktionPop, naechsterSlug, slugAusPfad } from "./panel-state.mjs";
+import { aktionOeffnen, aktionPop, naechsterSlug, navigationsSlugs, slugAusPfad } from "./panel-state.mjs";
 import { istPaket } from "./feld-paket.mjs";
 
 (function () {
@@ -22,7 +22,7 @@ import { istPaket } from "./feld-paket.mjs";
     return pfad.endsWith("/") ? pfad : pfad + "/";
   }
 
-  var stand = { offen: false, slug: "", katalogUrl: "", fokus: null, modus: "", karte: new Map() };
+  var stand = { offen: false, slug: "", katalogUrl: "", fokus: null, modus: "", folge: null, karte: new Map() };
   var dialog = null;
   var reduziert = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -58,14 +58,36 @@ import { istPaket } from "./feld-paket.mjs";
     return huelle;
   }
 
-  function liste() {
-    var slugs = [];
-    document.querySelectorAll("[data-katalog] a[href*='/produkt/']").forEach(function (link) {
-      var slug = slugAusPfad(new URL(link.href, location.href).pathname);
-      if (slug && slugs.indexOf(slug) < 0) slugs.push(slug);
+  function hrefsIn(knoten) {
+    var adressen = [];
+    if (!knoten) return adressen;
+    knoten.querySelectorAll("a[href]").forEach(function (link) {
+      adressen.push(link.getAttribute("href") || "");
     });
-    if (stand.slug && slugs.indexOf(stand.slug) < 0) slugs.unshift(stand.slug);
+    return adressen;
+  }
+
+  function liste() {
+    var bekannt = stand.karte.size ? stand.karte : null;
+    var slugs = stand.folge
+      ? stand.folge.filter(function (slug) { return !bekannt || bekannt.has(slug); })
+      : navigationsSlugs(
+        Array.prototype.map.call(document.querySelectorAll("[data-katalog] a[href]"), function (link) {
+          return link.getAttribute("href") || "";
+        }),
+        location.href,
+        bekannt
+      );
+    if (stand.slug && slugs.indexOf(stand.slug) < 0 && (!bekannt || bekannt.has(stand.slug))) slugs.unshift(stand.slug);
     return slugs;
+  }
+
+  function zeigePfeile() {
+    var box = dialog;
+    if (!box) return;
+    var pfeile = box.querySelector(".produkt-panel-pfeile");
+    if (!pfeile) return;
+    pfeile.hidden = liste().length <= 1;
   }
 
   function fett(text) {
@@ -207,6 +229,7 @@ import { istPaket } from "./feld-paket.mjs";
       });
     }
     galerieBind(scroll);
+    zeigePfeile();
   }
 
   function oeffne(slug, ausloeser, modus) {
@@ -279,11 +302,15 @@ import { istPaket } from "./feld-paket.mjs";
 
   document.addEventListener("click", function (event) {
     var link = event.target.closest("a[href]");
-    if (!link || !link.closest("[data-katalog]")) return;
+    if (!link) return;
+    var katalog = link.closest("[data-katalog]");
+    var aktuell = link.closest("[data-aktuelles]");
+    if (!katalog && !aktuell) return;
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
     var slug = slugAusPfad(new URL(link.href, location.href).pathname);
     if (!slug) return;
     event.preventDefault();
+    stand.folge = aktuell ? navigationsSlugs(hrefsIn(aktuell), location.href, null) : null;
     var modus = link.getAttribute("data-modus") || new URL(link.href, location.href).searchParams.get("modus") || "";
     oeffne(slug, link, modus);
   });
