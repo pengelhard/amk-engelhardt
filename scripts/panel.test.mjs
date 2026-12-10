@@ -4,7 +4,7 @@ import path from "node:path";
 import test from "node:test";
 import { root } from "./lib.mjs";
 import { plus30Menge } from "../engine/js/modules/feld-paket.mjs";
-import { aktionOeffnen, aktionPop, naechsterSlug, navigationsSlugs, slugAusPfad } from "../engine/js/modules/panel-state.mjs";
+import { aktionOeffnen, aktionPop, naechsterSlug, navigationsSlugs, slugAusPfad, wischRichtung, wischZielErlaubt } from "../engine/js/modules/panel-state.mjs";
 
 test("Öffnen stellt die Produktadresse, Zurück die Katalogadresse und den Fokus", () => {
   const katalog = "/amk-engelhardt/kaufen/?gruppe=zaun&kat=bauzaune";
@@ -94,11 +94,50 @@ test("das Panel bleibt ein Dialog und lässt Links ohne Skript in Ruhe", () => {
   assert.match(stil, /translateX\(100%\)/);
   assert.match(stil, /max-height:\s*88dvh/);
   assert.match(stil, /translateY\(0\)/);
-  assert.match(stil, /max\(480px, 40vw\)/);
+  assert.match(stil, /min\(960px, max\(720px, 64vw\)\)/);
   assert.match(stil, /\.produkt-panel-kopf-titel\s*\{[^}]*font-size:\s*var\(--fs-3\)/);
   assert.match(stil, /min-width:\s*800px\)\s*\{[^}]*\.produkt-panel-kopf-titel\s*\{[^}]*font-size:\s*var\(--fs-6\)/);
+  assert.match(stil, /min-width:\s*800px\)[\s\S]*grid-template-columns:\s*minmax\(0,\s*1\.15fr\)\s*minmax\(22rem,\s*0\.9fr\)/);
+  assert.match(stil, /\.produkt-panel-sprung\[hidden\]\s*\{\s*display:\s*none/);
   assert.match(aktion, /zubehoerZiel/);
   assert.match(aktion, /dataset\.auto/);
-  assert.match(quelle, /zubehoerZiel:\s*scroll/);
+  assert.match(quelle, /zubehoerZiel:\s*wahl/);
+  assert.match(quelle, /el\.scrollTop = 0/);
+  assert.match(quelle, /data-mengen-sprung/);
+  assert.match(quelle, /Menge & Zubehör wählen ↓/);
+  assert.match(quelle, /wischZielErlaubt\(event\.target, liste\(\)\.length\)/);
   assert.doesNotMatch(quelle, /preventDefault\(\)[\s\S]{0,80}href\s*=/);
+});
+
+test("Wisch wechselt nur bei klarem horizontalem Zug und nie auf Galerie oder Bedienelementen", () => {
+  assert.equal(wischRichtung(59, 0), 0);
+  assert.equal(wischRichtung(60, 0), -1);
+  assert.equal(wischRichtung(-60, 0), 1);
+  assert.equal(wischRichtung(-80, 60), 0);
+  assert.equal(wischRichtung(-90, 60), 0);
+  assert.equal(wischRichtung(-100, 60), 1);
+  assert.equal(wischRichtung(100, -10), -1);
+  function knoten(treffer) {
+    return {
+      closest(selektor) {
+        return treffer.some((name) => selektor.split(",").some((teil) => teil.trim() === name)) ? this : null;
+      },
+    };
+  }
+  const text = knoten([]);
+  const galerie = knoten([".produkt-panel-galerie"]);
+  const buehne = knoten([".produkt-panel-buehne"]);
+  const knopf = knoten(["button"]);
+  const feld = knoten(["input"]);
+  const label = knoten(["label"]);
+  const link = knoten(["a"]);
+  assert.equal(wischZielErlaubt(text, 2), true);
+  assert.equal(wischZielErlaubt(text, 1), false);
+  assert.equal(wischZielErlaubt(galerie, 3), false);
+  assert.equal(wischZielErlaubt(buehne, 3), false);
+  assert.equal(wischZielErlaubt(knopf, 3), false);
+  assert.equal(wischZielErlaubt(feld, 3), false);
+  assert.equal(wischZielErlaubt(label, 3), false);
+  assert.equal(wischZielErlaubt(link, 3), false);
+  assert.equal(wischZielErlaubt(null, 3), false);
 });

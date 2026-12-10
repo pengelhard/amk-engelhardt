@@ -34,6 +34,23 @@ export function aktionPop(aktuell) {
   };
 }
 
+export const WISCH_GALERIE = ".produkt-panel-buehne, .produkt-panel-galerie, .galerie-pfeil";
+export const WISCH_BEDIENUNG = "input, select, textarea, button, label, a";
+
+export function wischRichtung(dx, dy) {
+  const x = Number(dx) || 0;
+  const y = Number(dy) || 0;
+  if (Math.abs(x) < 60) return 0;
+  if (!(Math.abs(x) > 1.5 * Math.abs(y))) return 0;
+  return x < 0 ? 1 : -1;
+}
+
+export function wischZielErlaubt(el, listeLaenge) {
+  if (!(Number(listeLaenge) > 1) || !el || typeof el.closest !== "function") return false;
+  if (el.closest(WISCH_GALERIE) || el.closest(WISCH_BEDIENUNG)) return false;
+  return true;
+}
+
 export function naechsterSlug(liste, slug, richtung) {
   const index = Array.isArray(liste) ? liste.indexOf(slug) : -1;
   if (index < 0) return slug;
