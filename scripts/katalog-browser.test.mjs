@@ -151,7 +151,8 @@ test("Mieten und Kaufen haben dieselben Maße", { skip, timeout: 180000 }, async
     await mieten.waitForSelector(".produkt-panel [data-aktion-status]:not([hidden])");
     assert.equal(await ueberlapp(mieten), "");
     const zaehler = await mieten.locator(".tabbar [data-wunsch-count]").innerText();
-    assert.equal(zaehler.trim(), "1");
+    const mitZubehoer = await mieten.locator(".produkt-panel [data-fuss-art]").count();
+    assert.equal(zaehler.trim(), mitZubehoer ? "3" : "1");
     await mieten.screenshot({ path: path.join(bilder, "panel-nachher-390.png"), fullPage: false });
     await mieten.goto(`${base}/anfrage/`, { waitUntil: "networkidle" });
     await mieten.waitForSelector(".korb-zeile");
@@ -187,6 +188,117 @@ test("Mieten und Kaufen haben dieselben Maße", { skip, timeout: 180000 }, async
     const ueberlauf = await kaufen.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1);
     assert.equal(ueberlauf, true);
     await kaufen.screenshot({ path: path.join(bilder, "zeichen.png"), fullPage: false });
+  } finally {
+    await browser.close();
+    server.kill();
+  }
+});
+
+test("Bauzaun-Set, +30-Chip und Füße/Schellen", { skip, timeout: 180000 }, async () => {
+  const { chromium } = createRequire(playwrightPkg)("playwright-core");
+  const port = 8918;
+  const server = spawn("python3", ["-m", "http.server", String(port), "--bind", "127.0.0.1"], { cwd: path.join(root, "dist"), stdio: "ignore" });
+  const base = `http://127.0.0.1:${port}`;
+  const browser = await chromium.launch({ executablePath: chrome, headless: true, args: ["--no-sandbox"] });
+  try {
+    await new Promise((resolve, reject) => {
+      const timer = setTimeout(() => reject(new Error("Server startet nicht")), 8000);
+      const ask = () => {
+        const req = http.get(`${base}/mieten/bauzaun/`, (res) => {
+          res.resume();
+          if (res.statusCode === 200) {
+            clearTimeout(timer);
+            resolve();
+          } else setTimeout(ask, 150);
+        });
+        req.on("error", () => setTimeout(ask, 150));
+      };
+      ask();
+    });
+    const seite = await browser.newPage({ viewport: { width: 390, height: 844, isMobile: true, hasTouch: true } });
+    await seite.goto(`${base}/mieten/bauzaun/`, { waitUntil: "networkidle" });
+    assert.equal(await seite.locator(".pkarte h3", { hasText: "Komplett-Set" }).count(), 0);
+    await seite.locator(".pkarte").filter({
+      has: seite.locator("h3", { hasText: /^Bauzaun Profi 3,5 × 2,0 m$/ }),
+    }).locator(".pkarte-link").click();
+    await seite.waitForSelector(".produkt-panel.ist-offen [data-plus30]");
+    assert.equal(await seite.locator(".produkt-panel [data-paket-menge]").inputValue(), "1");
+    assert.equal(await seite.locator('.produkt-panel [data-zubehoer="fuss"]').inputValue(), "2");
+    assert.equal(await seite.locator('.produkt-panel [data-zubehoer="schelle"]').inputValue(), "1");
+    await seite.locator(".produkt-panel [data-plus30]").click();
+    assert.equal(await seite.locator(".produkt-panel [data-paket-menge]").inputValue(), "31");
+    assert.match(await seite.locator(".produkt-panel [data-meter]").innerText(), /= 108,5 m Gesamtlänge \(1 Ständer \+ 1 Feld\)/);
+    await seite.locator(".produkt-panel [data-paket-menge]").fill("12");
+    await seite.locator(".produkt-panel [data-paket-menge]").dispatchEvent("change");
+    await seite.locator(".produkt-panel [data-plus30]").click();
+    assert.equal(await seite.locator(".produkt-panel [data-paket-menge]").inputValue(), "42");
+    assert.match(await seite.locator(".produkt-panel [data-meter]").innerText(), /= 147 m Gesamtlänge \(1 Ständer \+ 12 Felder\)/);
+    await seite.locator(".produkt-panel [data-paket-menge]").fill("60");
+    await seite.locator(".produkt-panel [data-paket-menge]").dispatchEvent("change");
+    assert.match(await seite.locator(".produkt-panel [data-meter]").innerText(), /= 210 m Gesamtlänge \(2 Ständer\)/);
+    assert.equal(await seite.locator('.produkt-panel [data-zubehoer="fuss"]').inputValue(), "61");
+    assert.equal(await seite.locator('.produkt-panel [data-zubehoer="schelle"]').inputValue(), "60");
+    await seite.locator('.produkt-panel [data-zubehoer="fuss"]').fill("7");
+    await seite.locator('.produkt-panel [data-zubehoer="fuss"]').dispatchEvent("change");
+    await seite.locator(".produkt-panel [data-paket-menge]").fill("4");
+    await seite.locator(".produkt-panel [data-paket-menge]").dispatchEvent("change");
+    assert.equal(await seite.locator('.produkt-panel [data-zubehoer="fuss"]').inputValue(), "7");
+    assert.equal(await seite.locator('.produkt-panel [data-zubehoer="schelle"]').inputValue(), "4");
+    const ueber = await seite.evaluate(() => {
+      const blatt = document.querySelector(".produkt-panel-blatt");
+      return document.documentElement.scrollWidth <= window.innerWidth + 1
+        && blatt.scrollWidth <= blatt.clientWidth + 1;
+    });
+    assert.equal(ueber, true);
+    await seite.evaluate(() => localStorage.clear());
+    await seite.locator(".produkt-panel [data-legen]").click();
+    await seite.waitForFunction(() => window.CART && window.CART.all().length === 3);
+    const korb = await seite.evaluate(() => window.CART.all());
+    assert.equal(korb.every((zeile) => zeile.welt === "miete"), true);
+    assert.equal(korb[0].slug, "bauzaun-10075");
+    assert.equal(korb[0].qty, 4);
+    assert.equal(korb[1].slug, "fuss-10005");
+    assert.equal(korb[1].qty, 7);
+    assert.equal(korb[2].slug, "zubehoer-10002-1");
+    assert.equal(korb[2].qty, 4);
+    assert.match(await seite.locator(".produkt-panel [data-aktion-status]").innerText(), /Bauzaun Profi 3,5 × 2,0 m/);
+    assert.match(await seite.locator(".produkt-panel [data-aktion-status]").innerText(), /Betonfuß 31 kg/);
+    assert.match(await seite.locator(".produkt-panel [data-aktion-status]").innerText(), /Verbindungsschelle 2,5 mm/);
+    await seite.evaluate(() => localStorage.clear());
+    await seite.locator(".produkt-panel [data-fuss-art]").selectOption("");
+    await seite.locator(".produkt-panel [data-schelle-art]").selectOption("");
+    assert.equal(await seite.locator('.produkt-panel [data-zubehoer="fuss"]').inputValue(), "0");
+    assert.equal(await seite.locator('.produkt-panel [data-zubehoer="schelle"]').inputValue(), "0");
+    await seite.locator(".produkt-panel [data-legen]").click();
+    await seite.waitForFunction(() => window.CART && window.CART.all().length === 1);
+    const nurZaun = await seite.evaluate(() => window.CART.all());
+    assert.equal(nurZaun.length, 1);
+    assert.equal(nurZaun[0].slug, "bauzaun-10075");
+    await seite.goto(`${base}/kaufen/bauzaun/`, { waitUntil: "networkidle" });
+    const setKarte = seite.locator(".pkarte h3", { hasText: "Bauzaun Profi Komplett-Set (30 Felder)" });
+    assert.equal(await setKarte.count(), 1);
+    await setKarte.first().click();
+    await seite.waitForSelector(".produkt-panel.ist-offen [data-paket-menge]");
+    assert.equal(await seite.locator(".produkt-panel [data-plus30]").count(), 0);
+    assert.match(await seite.locator(".produkt-panel [data-meter]").innerText(), /1 Set = 30 Felder = 105 m/);
+    assert.equal(await seite.locator(".produkt-panel .produkt-panel-preis").count(), 0);
+    assert.equal(await seite.locator('.produkt-panel [data-zubehoer="fuss"]').inputValue(), "31");
+    assert.equal(await seite.locator('.produkt-panel [data-zubehoer="schelle"]').inputValue(), "30");
+    await seite.locator(".produkt-panel .aktion-haupt .stepper button[data-step='1']").click();
+    assert.equal(await seite.locator(".produkt-panel [data-paket-menge]").inputValue(), "2");
+    assert.match(await seite.locator(".produkt-panel [data-meter]").innerText(), /2 Sets = 60 Felder = 210 m/);
+    assert.equal(await seite.locator('.produkt-panel [data-zubehoer="fuss"]').inputValue(), "62");
+    assert.equal(await seite.locator('.produkt-panel [data-zubehoer="schelle"]').inputValue(), "60");
+    await seite.evaluate(() => localStorage.clear());
+    await seite.locator(".produkt-panel [data-legen]").click();
+    await seite.waitForFunction(() => window.CART && window.CART.all().length === 3);
+    const kauf = await seite.evaluate(() => window.CART.all());
+    assert.equal(kauf.every((zeile) => zeile.welt === "kauf"), true);
+    assert.equal(kauf[0].slug, "bauzaun-profi-set-30");
+    assert.equal(kauf[0].qty, 2);
+    assert.equal(kauf[1].qty, 62);
+    assert.equal(kauf[2].qty, 60);
+    assert.equal(await seite.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), true);
   } finally {
     await browser.close();
     server.kill();

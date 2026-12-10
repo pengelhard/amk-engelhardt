@@ -124,12 +124,36 @@ test("Katalog, Panel und Footer folgen dem neuen UX", { skip, timeout: 180000 },
     await feld.fill("10");
     await feld.dispatchEvent("change");
     await klein.page.waitForFunction(() => /= 35,0 m Gesamtlänge \(10 × 3,5 m\)/.test(document.querySelector("[data-meter]")?.textContent || ""));
+    assert.equal(await panel.locator('[data-art="set"]').count(), 0);
+    assert.equal((await panel.locator("[data-plus30]").innerText()).trim(), "+30 (1 Ständer)");
     await feld.fill("1");
     await feld.dispatchEvent("change");
-    const set = klein.page.locator('.produkt-panel [data-art="set"]');
-    await set.fill("1");
-    await set.dispatchEvent("change");
-    await klein.page.waitForFunction(() => /108,5 m/.test(document.querySelector("[data-meter]")?.textContent || ""));
+    await panel.locator("[data-plus30]").click();
+    await klein.page.waitForFunction(() => /= 108,5 m Gesamtlänge \(1 Ständer \+ 1 Feld\)/.test(document.querySelector("[data-meter]")?.textContent || ""));
+    assert.equal(await panel.locator("[data-paket-menge]").inputValue(), "31");
+    assert.equal(await panel.locator('[data-zubehoer="fuss"]').inputValue(), "32");
+    assert.equal(await panel.locator('[data-zubehoer="schelle"]').inputValue(), "31");
+    assert.equal(await klein.page.evaluate(() => {
+      const blatt = document.querySelector(".produkt-panel-blatt");
+      return document.documentElement.scrollWidth <= window.innerWidth + 1
+        && blatt.scrollWidth <= blatt.clientWidth + 1;
+    }), true);
+    await klein.page.goto(`${base}/mieten/bauzaun/`, { waitUntil: "networkidle" });
+    assert.equal(await klein.page.locator(".pkarte h3", { hasText: "Komplett-Set" }).count(), 0);
+    await klein.page.goto(`${base}/kaufen/bauzaun/`, { waitUntil: "networkidle" });
+    await klein.page.locator(".pkarte h3", { hasText: "Komplett-Set" }).first().click();
+    await klein.page.waitForSelector(".produkt-panel.ist-offen [data-paket-menge]");
+    assert.match(await klein.page.locator(".produkt-panel [data-meter]").innerText(), /1 Set = 30 Felder = 105 m/);
+    assert.equal(await klein.page.locator('.produkt-panel [data-zubehoer="fuss"]').inputValue(), "31");
+    assert.equal(await klein.page.locator('.produkt-panel [data-zubehoer="schelle"]').inputValue(), "30");
+    assert.equal(await klein.page.locator(".produkt-panel [data-plus30]").count(), 0);
+    await klein.page.evaluate(() => localStorage.clear());
+    await klein.page.locator(".produkt-panel [data-legen]").click();
+    await klein.page.waitForFunction(() => window.CART && window.CART.all().length === 3);
+    const statusSet = await klein.page.locator(".produkt-panel [data-aktion-status]").innerText();
+    assert.match(statusSet, /Komplett-Set/);
+    assert.match(statusSet, /Betonfuß 31 kg/);
+    assert.match(statusSet, /Verbindungsschelle 2,5 mm/);
 
     await klein.page.goto(`${base}/mieten/anhaenger/`, { waitUntil: "networkidle" });
     const anhaenger = await klein.page.locator("main").innerText();

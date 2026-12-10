@@ -1,5 +1,14 @@
 import { artenVon, standardZeilen, startMengen } from "./aktion-kern.mjs";
 import { meterText } from "./laufmeter.mjs";
+import {
+  FUSS_ARTIKEL,
+  SCHELLEN_ARTIKEL,
+  autoFuss,
+  autoSchelle,
+  istPaket,
+  setZeile,
+  zubehoerZeile,
+} from "./feld-paket.mjs";
 
 (function () {
   function site() { return window.SITE || {}; }
@@ -62,8 +71,18 @@ import { meterText } from "./laufmeter.mjs";
     var beides = modi.indexOf("miete") !== -1 && modi.indexOf("kauf") !== -1;
     var label = texte(voll ? "korbEins" : "inAnfrage") || texte("korbEins");
 
-    function stepper(artId, wert, min, name) {
-      return '<div class="stepper"><button type="button" data-step="-1" aria-label="' + esc(texte("weniger") || "weniger") + '">−</button><input data-art="' + esc(artId) + '" inputmode="numeric" value="' + esc(wert) + '" data-min="' + min + '" aria-label="' + esc(name) + '"><button type="button" data-step="1" aria-label="' + esc(texte("mehrMenge") || "mehr") + '">+</button></div>';
+    function stepper(artId, wert, min, name, extra) {
+      return '<div class="stepper"><button type="button" data-step="-1" aria-label="' + esc(texte("weniger") || "weniger") + '">−</button><input data-art="' + esc(artId) + '" inputmode="numeric" value="' + esc(wert) + '" data-min="' + min + '" aria-label="' + esc(name) + '"' + (extra || "") + '><button type="button" data-step="1" aria-label="' + esc(texte("mehrMenge") || "mehr") + '">+</button></div>';
+    }
+    function kleinStepper(art, wert, name) {
+      return '<div class="stepper stepper--klein"><button type="button" data-step="-1" aria-label="' + esc(texte("weniger") || "weniger") + '">−</button><input data-zubehoer="' + esc(art) + '" data-min="0" inputmode="numeric" value="' + esc(wert) + '" aria-label="' + esc(name) + '"><button type="button" data-step="1" aria-label="' + esc(texte("mehrMenge") || "mehr") + '">+</button></div>';
+    }
+    function wahlZeile(label, art, liste, keine) {
+      var id = "paket-" + art;
+      var optionen = liste.map(function (eintrag) {
+        return '<option value="' + esc(eintrag.slug) + '">' + esc(eintrag.name) + "</option>";
+      }).join("") + '<option value="">' + esc(keine) + "</option>";
+      return '<div class="paket-zeile"><label for="' + id + '">' + esc(label) + '</label><select id="' + id + '" data-' + art + '-art>' + optionen + "</select>" + kleinStepper(art, 0, label) + "</div>";
     }
 
     var schalter = "";
@@ -87,8 +106,20 @@ import { meterText } from "./laufmeter.mjs";
     }
     if (demnaechst) schalter = '<p class="badge">' + esc(texte("demnaechst")) + "</p>" + schalter;
 
+    var zaunSet = option.panel === true && istPaket(produkt);
+    var zaunFeld = option.panel === true && produkt.dreissig === true;
+    var zaunPanel = zaunSet || zaunFeld;
+    var panelArten = zaunFeld ? arten.filter(function (art) { return art.id !== "set"; }) : arten;
     var varianteHtml = "";
-    if (!demnaechst && arten.length && voll) {
+    if (zaunSet) {
+      varianteHtml = stepper("menge", 1, 1, "Sets", " data-paket-menge");
+    } else if (zaunFeld) {
+      var zielArt = panelArten[0];
+      var feldStepper = zielArt
+        ? stepper(zielArt.id, mengen[zielArt.id] || 1, 1, zielArt.name, " data-paket-menge")
+        : stepper("menge", 1, 1, texte("menge") || produkt.name || "", " data-paket-menge");
+      varianteHtml = '<div class="paket-menge">' + feldStepper + '<button type="button" class="btn btn-line paket-plus30" data-plus30>+30 (1 Ständer)</button></div>';
+    } else if (!demnaechst && arten.length && voll) {
       varianteHtml = arten.map(function (art) {
         var start = mengen[art.id] || 0;
         return '<div class="aktion-variante"><p class="aktion-auswahl">' + esc(art.name) + "</p>"
@@ -113,12 +144,20 @@ import { meterText } from "./laufmeter.mjs";
       ? '<div class="aktion-kontakte"><a class="btn btn-line" data-wa href="' + esc(whatsapp(produkt.name)) + '">' + esc(texte("whatsapp")) + '</a><a class="btn btn-line" data-tel href="' + esc(telefon()) + '">' + esc(texte("anrufen")) + "</a></div>"
       : "";
     var knopf = '<button type="button" class="btn" data-legen>' + esc(demnaechst ? (texte("anfragen") || label) : label) + "</button>";
-    var haupt = option.panel ? '<div class="aktion-haupt">' + varianteHtml + knopf + "</div>" : varianteHtml;
+    var hauptKlasse = zaunPanel ? "aktion-haupt aktion-haupt--paket" : "aktion-haupt";
+    var haupt = option.panel ? '<div class="' + hauptKlasse + '">' + varianteHtml + knopf + "</div>" : varianteHtml;
+    var zubehoerHtml = zaunPanel
+      ? '<div class="paket-zubehoer" data-paket-zubehoer>'
+        + wahlZeile("Füße", "fuss", FUSS_ARTIKEL, "Keine Füße")
+        + wahlZeile("Schellen", "schelle", SCHELLEN_ARTIKEL, "Keine Schellen")
+        + "</div>"
+      : "";
 
     host.innerHTML = '<div class="aktion' + (option.panel ? " aktion--panel" : "") + '">'
       + schalter
       + haupt
       + '<p class="aktion-meter" data-meter hidden></p>'
+      + zubehoerHtml
       + '<p class="aktion-auswahl" data-auswahl hidden></p>'
       + '<p class="aktion-status" data-aktion-status role="status" hidden></p>'
       + (option.panel ? "" : knopf)
@@ -156,15 +195,43 @@ import { meterText } from "./laufmeter.mjs";
       return (texte("ihreAuswahl") || "") + (texte("ihreAuswahl") ? ": " : "") + teile.join(", ");
     }
 
+    function basisMenge() {
+      var feld = host.querySelector("[data-paket-menge]");
+      return feld ? clamp(feld.value, 1) : 1;
+    }
+
+    function syncZubehoer() {
+      if (!zaunPanel) return;
+      var basis = basisMenge();
+      [["fuss", autoFuss(basis, zaunSet ? produkt.paket : false)], ["schelle", autoSchelle(basis, zaunSet ? produkt.paket : false)]].forEach(function (paar) {
+        var select = host.querySelector("[data-" + paar[0] + "-art]");
+        var input = host.querySelector('[data-zubehoer="' + paar[0] + '"]');
+        if (!select || !input) return;
+        var kasten = input.closest(".stepper");
+        var aus = !select.value;
+        input.disabled = aus;
+        if (kasten) kasten.querySelectorAll("button").forEach(function (knopf) { knopf.disabled = aus; });
+        if (aus) {
+          input.value = "0";
+          return;
+        }
+        if (input.dataset.hand === "1") return;
+        input.value = String(Math.min(9999, paar[1]));
+      });
+    }
+
     function malenMeter() {
       var ziel = host.querySelector("[data-meter]");
       if (!ziel) return;
-      var text = meterText(produkt, aktuelleMengen(), {
-        einfach: texte("meterEinfach"),
-        felder: texte("felder"),
-      });
+      var text = zaunSet
+        ? setZeile(basisMenge(), produkt.paket)
+        : meterText(produkt, aktuelleMengen(), {
+          einfach: texte("meterEinfach"),
+          felder: texte("felder"),
+        });
       ziel.hidden = !text;
       ziel.textContent = text;
+      syncZubehoer();
     }
 
     function malenAuswahl() {
@@ -183,11 +250,31 @@ import { meterText } from "./laufmeter.mjs";
       kasten.querySelectorAll("button").forEach(function (knopf) {
         knopf.addEventListener("click", function () {
           feld.value = String(clamp((parseInt(feld.value, 10) || 0) + (parseInt(knopf.getAttribute("data-step"), 10) || 0), min));
+          if (feld.hasAttribute("data-zubehoer")) feld.dataset.hand = "1";
           malenAuswahl();
         });
       });
       feld.addEventListener("change", function () {
         feld.value = String(clamp(feld.value, min));
+        if (feld.hasAttribute("data-zubehoer")) feld.dataset.hand = "1";
+        malenAuswahl();
+      });
+    });
+
+    var plus30 = host.querySelector("[data-plus30]");
+    if (plus30) plus30.addEventListener("click", function () {
+      var feld = host.querySelector("[data-paket-menge]");
+      if (!feld) return;
+      var min = parseInt(feld.getAttribute("data-min"), 10);
+      if (isNaN(min)) min = 1;
+      feld.value = String(clamp((parseInt(feld.value, 10) || 0) + 30, min));
+      malenAuswahl();
+    });
+    host.querySelectorAll("[data-fuss-art], [data-schelle-art]").forEach(function (select) {
+      select.addEventListener("change", function () {
+        var art = select.hasAttribute("data-fuss-art") ? "fuss" : "schelle";
+        var input = host.querySelector('[data-zubehoer="' + art + '"]');
+        if (input && !select.value) input.dataset.hand = "";
         malenAuswahl();
       });
     });
@@ -208,9 +295,26 @@ import { meterText } from "./laufmeter.mjs";
     var legen = host.querySelector("[data-legen]");
     if (legen) legen.addEventListener("click", function () {
       if (!window.CART || typeof window.CART.putMany !== "function") return;
+      function nachbar(slug) {
+        var karte = option.katalog;
+        if (karte && typeof karte.get === "function") return karte.get(slug) || null;
+        return null;
+      }
+      function extraZeilen() {
+        var liste = [];
+        [["fuss", FUSS_ARTIKEL], ["schelle", SCHELLEN_ARTIKEL]].forEach(function (paar) {
+          var select = host.querySelector("[data-" + paar[0] + "-art]");
+          var input = host.querySelector('[data-zubehoer="' + paar[0] + '"]');
+          if (!select || !input || !select.value) return;
+          var art = paar[1].filter(function (eintrag) { return eintrag.slug === select.value; })[0];
+          liste.push.apply(liste, zubehoerZeile(nachbar, welt, select.value, art && art.name, clamp(input.value, 0), produkt.korb));
+        });
+        return liste;
+      }
       var zeilen = demnaechst
         ? standardZeilen(Object.assign({}, produkt, { bestellarten: [] }), welt, { menge: 1 })
         : standardZeilen(produkt, welt, aktuelleMengen());
+      if (zaunPanel && !demnaechst) zeilen = zeilen.concat(extraZeilen());
       if (!zeilen.length) {
         var leer = host.querySelector("[data-aktion-status]");
         leer.hidden = false;
@@ -222,7 +326,9 @@ import { meterText } from "./laufmeter.mjs";
       var status = host.querySelector("[data-aktion-status]");
       var vorlage = texte("hinzugefuegt") || "";
       status.hidden = false;
-      status.textContent = vorlage.replace("{n}", String(summe));
+      status.textContent = zaunPanel
+        ? zeilen.map(function (zeile) { return zeile.name; }).join(", ")
+        : vorlage.replace("{n}", String(summe));
       var alt = host.querySelector("[data-aktion-folge]");
       if (alt) alt.remove();
       if (voll) {
