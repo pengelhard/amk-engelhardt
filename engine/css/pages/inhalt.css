@@ -18,7 +18,10 @@
   max-height: 46vh;
   object-fit: cover;
 }
-.hero--start .hero-copy { margin: calc(var(--s-6) * -1) auto var(--s-5); }
+.hero--start .hero-copy {
+  margin: calc(var(--s-6) * -1) auto var(--s-5);
+  padding-top: calc(var(--s-6) + var(--s-3));
+}
 
 .start-block, .trust, .copy, .detail { padding-block: var(--s-5); }
 .trust-points, .start-schritte { margin: var(--s-3) 0 0; padding: 0; list-style: none; }
@@ -40,7 +43,7 @@
   text-align: left;
 }
 .crumbs { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-bottom: var(--s-3); }
-.crumbs a, .crumbs span { display: inline-flex; align-items: center; min-height: var(--tap); }
+.crumbs a, .crumbs span { display: inline-flex; align-items: center; min-height: var(--tap); padding-inline: var(--s-2); }
 
 .toast {
   position: fixed;
@@ -67,4 +70,80 @@
 }
 
 .start-kat .kat-kacheln { margin-top: var(--s-4); }
-.start-kat .kat-name { color: var(--on-card); }
+.start-kat .kat-name { color: var(--on-card); hyphens: manual; overflow-wrap: anywhere; }
+
+.copy p { line-height: 1.6; }
+.copy p a, .prose p a {
+  display: inline-block;
+  line-height: 1.5;
+  margin-block: 2px;
+}
+
+.service-grid { display: grid; gap: var(--s-4); }
+.service-grid .card {
+  padding: var(--s-5);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  background: var(--surface-card);
+  color: var(--on-card);
+}
+.service-go { margin-top: var(--s-5); }
+.service-go .btn { min-height: var(--tap-lg); }
+
+.contact-layout {
+  display: grid;
+  gap: var(--s-5);
+  align-items: start;
+}
+.contact-dl { display: grid; gap: var(--s-3); margin: 0; }
+.contact-dl div {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  gap: var(--s-3);
+  align-items: baseline;
+}
+.contact-dl dt { margin: 0; font-weight: 700; }
+.contact-dl dd { margin: 0; }
+.contact-dl a { text-decoration: underline; text-underline-offset: 0.15em; }
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+  margin-top: var(--s-4);
+}
+.contact-actions .btn { white-space: nowrap; }
+.contact-karte { margin-top: var(--s-4); }
+.map-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--r-lg);
+  background: var(--surface-card);
+}
+.map-fallback img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.map-card {
+  display: grid;
+  gap: var(--s-2);
+  margin: var(--s-4);
+  padding: var(--s-4);
+  border-radius: var(--r-md);
+  background: var(--surface-card);
+  color: var(--on-card);
+}
+.map-load { margin: 0 var(--s-4) var(--s-4); }
+.map-legal, .map-attrib { color: var(--muted); font-size: var(--fs-2); }
+.text-btn {
+  min-height: var(--tap);
+  padding: 0 var(--s-3);
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+@media (min-width: 800px) {
+  .contact-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .contact-karte { margin-top: 0; }
+}

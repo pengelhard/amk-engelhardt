@@ -6,13 +6,20 @@ import { aktionOeffnen, aktionPop, naechsterSlug, produktPfad, slugAusPfad } fro
   function esc(wert) {
     return String(wert ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
-  function wurzel() {
+  function wurzelJetzt() {
     var knoten = document.querySelector("[data-root]");
     if (knoten) return new URL(knoten.getAttribute("data-root") || "./", location.href);
     var pfad = location.pathname || "/";
     var at = pfad.indexOf("/produkt/");
     if (at >= 0) return new URL(pfad.slice(0, at + 1), location.origin);
     return new URL("./", location.href);
+  }
+  var seitenwurzel = wurzelJetzt();
+  function wurzel() { return seitenwurzel; }
+  function hatMass(text) {
+    var wert = String(text || "").trim();
+    if (!wert || /^\d+(?:[.,]\d+)?\s*kg$/i.test(wert)) return false;
+    return /\d\s*[×x]\s*\d/.test(wert) || /\d+(?:[.,]\d+)?\s*(?:mm|cm|m)\b/i.test(wert);
   }
   function prefixPfad() {
     var pfad = wurzel().pathname;
@@ -39,8 +46,9 @@ import { aktionOeffnen, aktionPop, naechsterSlug, produktPfad, slugAusPfad } fro
     huelle.className = "produkt-panel";
     huelle.innerHTML = '<button type="button" class="produkt-panel-schleier" aria-label="' + esc(texte("schliessen") || "") + '"></button>'
       + '<div class="produkt-panel-blatt" role="dialog" aria-modal="true" aria-labelledby="panel-titel" tabindex="-1">'
-      + '<div class="produkt-panel-kopf"><button type="button" class="btn btn-line" data-zurueck aria-label="' + esc(texte("vorheriges") || "") + '">‹</button>'
-      + '<button type="button" class="btn btn-line" data-vor aria-label="' + esc(texte("naechstes") || "") + '">›</button>'
+      + '<div class="produkt-panel-kopf"><div class="produkt-panel-pfeile"><button type="button" class="btn btn-line" data-zurueck aria-label="' + esc(texte("vorheriges") || "") + '">‹</button>'
+      + '<button type="button" class="btn btn-line" data-vor aria-label="' + esc(texte("naechstes") || "") + '">›</button></div>'
+      + '<h2 id="panel-titel" class="produkt-panel-kopf-titel"></h2>'
       + '<button type="button" class="btn btn-line" data-zu aria-label="' + esc(texte("schliessen") || "") + '">×</button></div>'
       + '<div class="produkt-panel-scroll" data-scroll></div>'
       + '<div class="produkt-panel-fuss" data-fuss></div></div>';
@@ -74,15 +82,21 @@ import { aktionOeffnen, aktionPop, naechsterSlug, produktPfad, slugAusPfad } fro
       var adresse = src ? new URL(src, wurzel()).href : "";
       return '<img src="' + esc(adresse) + '" alt="' + esc(bild.alt || produkt.name || "") + '" width="640" height="480" decoding="async">';
     }).join("");
-    var fakten = produkt.kurz ? '<div><dt>' + esc(texte("masse") || "") + "</dt><dd>" + esc(produkt.kurz) + "</dd></div>" : "";
+    var titel = box.querySelector("#panel-titel");
+    if (titel) titel.textContent = produkt.name || "";
+    var fakten = "";
+    if (produkt.kurz && hatMass(produkt.kurz)) {
+      fakten = '<div><dt>' + esc(texte("masse") || "") + "</dt><dd>" + esc(produkt.kurz) + "</dd></div>";
+    } else if (produkt.kurz) {
+      fakten = "<div><dd>" + esc(produkt.kurz) + "</dd></div>";
+    }
     scroll.innerHTML = '<div class="produkt-panel-galerie">' + galerie + "</div>"
-      + '<h2 id="panel-titel">' + esc(produkt.name || "") + "</h2>"
       + (fakten ? '<dl class="produkt-panel-daten">' + fakten + "</dl>" : "")
       + '<p>' + esc(texte("preis")) + "</p>"
       + '<a class="produkt-panel-seite" data-panel-voll href="' + esc(new URL(produktPfad(produkt.slug, prefixPfad()), location.origin).href) + '">' + esc(texte("volleSeite")) + "</a>";
     fuss.innerHTML = "";
     var welt = document.documentElement.getAttribute("data-welt") || "";
-    if (window.AKTION) window.AKTION.zeichne(fuss, produkt, { kompakt: false, welt: welt, schliessen: function () { schliessen(false); } });
+    if (window.AKTION) window.AKTION.zeichne(fuss, produkt, { kompakt: false, panel: true, welt: welt, schliessen: function () { schliessen(false); } });
   }
 
   function oeffne(slug, ausloeser) {

@@ -131,13 +131,16 @@ export function hauptteil(produkt, produkte = []) {
   return `  <main id="inhalt">
     <section>
       <div class="wrap detail">
-        ${figure(produkt)}
-        <div>
+        <div class="detail-spalte">
+          ${figure(produkt)}
+          ${daten}
+        </div>
+        <div class="detail-kauf">
           ${crumbs(produkt)}
           <h1>${esc(produkt.name)}</h1>${leadHtml}
           <ul class="specs"><li><span>Preis</span><strong>${esc(preisText(produkt))}</strong></li></ul>
           <div data-produkt-aktion></div>
-          ${daten}${zubehoerBlock(produkt, produkte)}
+          ${zubehoerBlock(produkt, produkte)}
         </div>
       </div>
     </section>

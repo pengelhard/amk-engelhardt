@@ -94,7 +94,11 @@
   function kopf() {
     var h1 = wurzel.querySelector("h1");
     var lead = wurzel.querySelector(".katalog-lead");
-    if (h1) h1.textContent = t(welt.labelKey);
+    if (h1) {
+      if (ebene === "kategorie" && kategorie) h1.textContent = kategorie.label;
+      else if (ebene === "gruppe" && gruppe) h1.textContent = gruppe.label;
+      else h1.textContent = t(welt.labelKey);
+    }
     if (lead) lead.textContent = t("preis");
     var schalter = wurzel.querySelector(".welt-schalter");
     if (!schalter) return;
@@ -133,6 +137,16 @@
       return '<a class="chip" href="' + esc(pfad(welt, gruppe, kat)) + '"' + aktuell + ">" + esc(kat.label) + "</a>";
     }).join("");
     ziel.innerHTML = html;
+    chipKante();
+  }
+
+  function chipKante() {
+    var reihe = wurzel.querySelector(".chip-reihe");
+    if (!reihe) return;
+    var breit = window.matchMedia("(min-width: 800px)").matches;
+    var ueber = !breit && reihe.scrollWidth > reihe.clientWidth + 1;
+    if (ueber) reihe.setAttribute("data-overflow", "true");
+    else reihe.removeAttribute("data-overflow");
   }
 
   function filterSichtbar() {
@@ -173,7 +187,7 @@
   function karte(produkt) {
     var bild = produkt.bild ? '<a href="' + esc(prefix + "produkt/" + produkt.slug + "/") + '"><span class="pkarte-bild"><img src="' + esc(prefix + produkt.bild) + '" alt="' + esc(produkt.alt) + '" width="640" height="480" loading="lazy"></span></a>' : '<span class="pkarte-bild"></span>';
     var badge = produkt.status === "demnaechst" ? '<span class="badge">' + esc(t("demnaechst")) + "</span>" : "";
-    var mass = produkt.kurz ? '<p class="pkarte-mass">' + esc(produkt.kurz) + "</p>" : "";
+    var mass = '<p class="pkarte-mass">' + esc(produkt.kurz || "") + "</p>";
     var klasse = produkt.layout === "zeichen" ? " pkarte--zeichen" : "";
     var nr = produkt.layout === "zeichen" && produkt.nr && String(produkt.name || "").indexOf(produkt.nr) !== 0 ? '<p class="pkarte-nr">' + esc(produkt.nr) + "</p>" : "";
     return '<article class="pkarte' + klasse + '">' + bild + '<div class="pkarte-text">' + badge + nr + '<h3><a href="' + esc(prefix + "produkt/" + produkt.slug + "/") + '">' + esc(produkt.name) + "</a></h3>" + mass + "</div>" + aktion(produkt) + "</article>";
@@ -251,6 +265,7 @@
   kopf();
   leiste();
   beobachte();
+  window.addEventListener("resize", chipKante);
   fetch(prefix + "data/catalog.json").then(function (antwort) { return antwort.json(); }).then(function (json) {
     daten = json || daten;
     zeichneListe();

@@ -1,11 +1,13 @@
 .stepper {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--s-1);
+  display: grid;
+  grid-template-columns: var(--tap) minmax(0, 1fr) var(--tap);
+  gap: var(--s-2);
+  width: min(100%, 20rem);
 }
 
 .stepper button {
   width: var(--tap);
+  height: var(--tap);
   min-height: var(--tap);
   padding: 0;
   border: 2px solid var(--border);
@@ -17,8 +19,10 @@
 }
 
 .stepper input {
-  width: 4.5rem;
+  width: 100%;
+  min-width: 0;
   min-height: var(--tap);
+  height: var(--tap);
   padding: 0;
   text-align: center;
 }
