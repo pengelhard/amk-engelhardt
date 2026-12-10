@@ -75,7 +75,10 @@
                 <ul class="cart" id="anfrage-liste-kauf"></ul>
               </section>
             </div>
-            <button type="button" class="btn korb-weiter" id="anfrage-weiter">Weiter zu Ihren Angaben →</button>
+            <div class="korb-weiter-block">
+              <button type="button" class="btn korb-weiter" id="anfrage-weiter">Weiter zu Ihren Angaben →</button>
+              <a class="korb-weitere" id="anfrage-weitere" href="../mieten/">← Weitere Artikel ansehen</a>
+            </div>
           </div>
           <div class="korb-schritt" id="anfrage-schritt-2" hidden>
             <button type="button" class="korb-zurueck" id="anfrage-zurueck">← Zurück zu den Artikeln</button>
@@ -145,15 +148,15 @@
               </div>
             </div>
             <p class="field-hinweis">Telefon oder E-Mail genügt.</p>
+            <div class="field korb-nachricht">
+              <label for="nachricht">Nachricht (optional)</label>
+              <textarea id="nachricht" name="nachricht" rows="3"></textarea>
+            </div>
             <details class="korb-mehr" id="anfrage-mehr">
-              <summary>+ Firma oder Nachricht hinzufügen</summary>
+              <summary>+ Firma hinzufügen</summary>
               <div class="field">
                 <label for="firma">Firma</label>
                 <input id="firma" name="firma" type="text" autocomplete="organization">
-              </div>
-              <div class="field">
-                <label for="nachricht">Nachricht</label>
-                <textarea id="nachricht" name="nachricht"></textarea>
               </div>
             </details>
             <label class="choice"><input type="checkbox" name="datenschutz" value="ja" required> <span>Ich habe die <a href="../datenschutz/">Datenschutzhinweise</a> gelesen. Die Angaben dürfen für diese Anfrage verwendet werden.</span></label>
@@ -220,6 +223,6 @@
   <script src="../js/zeitraum.js"></script>
   <script src="../js/form-config.js"></script>
   <script src="../js/formular.js"></script>
-  <script src="../js/anfrage.js?v=bk"></script>
+  <script src="../js/anfrage.js?v=bl"></script>
 </body>
 </html>

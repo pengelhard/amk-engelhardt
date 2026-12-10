@@ -160,12 +160,18 @@ test("Mieten und Kaufen haben dieselben Maße", { skip, timeout: 180000 }, async
     assert.equal(await mieten.locator("#telefon").isVisible(), false);
     assert.equal(await mieten.locator("#von").isVisible(), false);
     assert.equal(await mieten.locator("#name").isVisible(), false);
+    assert.equal(await mieten.locator("#anfrage-weitere").isVisible(), true);
+    assert.match(await mieten.locator("#anfrage-weitere").innerText(), /Weitere Artikel ansehen/);
+    assert.equal(await mieten.locator("#anfrage-weitere").getAttribute("href"), "../kaufen/");
     await mieten.locator("#anfrage-weiter").click();
     await mieten.waitForSelector("#telefon", { state: "visible" });
+    assert.equal(await mieten.locator("#nachricht").isVisible(), true);
+    assert.equal(await mieten.locator("#firma").isVisible(), false);
     assert.equal(await mieten.locator("#anfrage-zeit").isVisible(), false);
     await mieten.locator(".korb-pill", { hasText: "Selbstabholung" }).click();
     assert.equal(await mieten.locator("#ort").isVisible(), false);
     assert.equal(await mieten.locator("#plz").isVisible(), false);
+    assert.equal(await mieten.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), true);
     await mieten.locator("#anfrage-zurueck").click();
     await mieten.waitForSelector(".korb-zeile", { state: "visible" });
     assert.equal(await mieten.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), true);
