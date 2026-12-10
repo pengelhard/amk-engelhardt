@@ -130,6 +130,9 @@ test("Katalog, Panel und Footer folgen dem neuen UX", { skip, timeout: 180000 },
     await feld.dispatchEvent("change");
     await panel.locator("[data-plus30]").click();
     await klein.page.waitForFunction(() => /= 108,5 m Gesamtlänge \(1 Ständer \+ 1 Feld\)/.test(document.querySelector("[data-meter]")?.textContent || ""));
+    assert.doesNotMatch(await panel.locator(".produkt-panel-fuss").innerText(), /0 × Komplett-Ständer/);
+    assert.equal(await panel.locator("[data-auswahl]").isHidden(), true);
+    assert.equal(await panel.locator("[data-zubehoer-mit]").isChecked(), false);
     assert.equal(await panel.locator("[data-paket-menge]").inputValue(), "31");
     assert.equal(await panel.locator('[data-zubehoer="fuss"]').inputValue(), "32");
     assert.equal(await panel.locator('[data-zubehoer="schelle"]').inputValue(), "31");
@@ -150,10 +153,13 @@ test("Katalog, Panel und Footer folgen dem neuen UX", { skip, timeout: 180000 },
     await klein.page.evaluate(() => localStorage.clear());
     await klein.page.locator(".produkt-panel [data-legen]").click();
     await klein.page.waitForFunction(() => window.CART && window.CART.all().length === 3);
-    const statusSet = await klein.page.locator(".produkt-panel [data-aktion-status]").innerText();
-    assert.match(statusSet, /Komplett-Set/);
-    assert.match(statusSet, /Betonfuß 31 kg/);
-    assert.match(statusSet, /Verbindungsschelle 2,5 mm/);
+    assert.match(await klein.page.locator("#panel-titel").innerText(), /Komplett-Set/);
+    assert.match(await klein.page.locator(".produkt-panel [data-legen]").innerText(), /Im Anfragekorb/);
+    const inklSet = await klein.page.locator(".produkt-panel [data-paket-inkl]").innerText();
+    assert.match(inklSet, /Betonfuß/);
+    assert.match(inklSet, /Schelle/);
+    assert.equal(await klein.page.locator(".produkt-panel [data-aktion-status]").isHidden(), true);
+    assert.equal(await klein.page.locator(".produkt-panel [data-zubehoer-mit]").isChecked(), true);
 
     await klein.page.goto(`${base}/mieten/anhaenger/`, { waitUntil: "networkidle" });
     const anhaenger = await klein.page.locator("main").innerText();

@@ -75,7 +75,7 @@ import {
       return '<div class="stepper"><button type="button" data-step="-1" aria-label="' + esc(texte("weniger") || "weniger") + '">−</button><input data-art="' + esc(artId) + '" inputmode="numeric" value="' + esc(wert) + '" data-min="' + min + '" aria-label="' + esc(name) + '"' + (extra || "") + '><button type="button" data-step="1" aria-label="' + esc(texte("mehrMenge") || "mehr") + '">+</button></div>';
     }
     function kleinStepper(art, wert, name) {
-      return '<div class="stepper stepper--klein"><button type="button" data-step="-1" aria-label="' + esc(texte("weniger") || "weniger") + '">−</button><input data-zubehoer="' + esc(art) + '" data-min="0" inputmode="numeric" value="' + esc(wert) + '" aria-label="' + esc(name) + '"><button type="button" data-step="1" aria-label="' + esc(texte("mehrMenge") || "mehr") + '">+</button></div>';
+      return '<div class="stepper"><button type="button" data-step="-1" aria-label="' + esc(texte("weniger") || "weniger") + '">−</button><input data-zubehoer="' + esc(art) + '" data-min="0" inputmode="numeric" value="' + esc(wert) + '" aria-label="' + esc(name) + '"><button type="button" data-step="1" aria-label="' + esc(texte("mehrMenge") || "mehr") + '">+</button></div>';
     }
     function wahlZeile(label, art, liste, keine) {
       var id = "paket-" + art;
@@ -143,21 +143,25 @@ import {
     var kontakte = voll && mitKontakte
       ? '<div class="aktion-kontakte"><a class="btn btn-line" data-wa href="' + esc(whatsapp(produkt.name)) + '">' + esc(texte("whatsapp")) + '</a><a class="btn btn-line" data-tel href="' + esc(telefon()) + '">' + esc(texte("anrufen")) + "</a></div>"
       : "";
-    var knopf = '<button type="button" class="btn" data-legen>' + esc(demnaechst ? (texte("anfragen") || label) : label) + "</button>";
+    var knopf = '<button type="button" class="btn" data-legen' + (option.panel ? ' aria-live="polite"' : "") + ">" + esc(demnaechst ? (texte("anfragen") || label) : label) + "</button>";
     var hauptKlasse = zaunPanel ? "aktion-haupt aktion-haupt--paket" : "aktion-haupt";
-    var haupt = option.panel ? '<div class="' + hauptKlasse + '">' + varianteHtml + knopf + "</div>" : varianteHtml;
+    var haupt = option.panel ? '<div class="' + hauptKlasse + '">' + varianteHtml + (zaunPanel ? "" : knopf) + "</div>" : varianteHtml;
     var zubehoerHtml = zaunPanel
-      ? '<div class="paket-zubehoer" data-paket-zubehoer>'
+      ? '<label class="paket-mit"><input type="checkbox" data-zubehoer-mit' + (zaunSet ? " checked" : "") + ' aria-controls="paket-zubehoer"> '
+        + esc(texte("zubehoerMit") || "Füße & Schellen mit dazulegen") + "</label>"
+        + '<p class="paket-inkl" data-paket-inkl hidden></p>'
+        + '<div class="paket-zubehoer" id="paket-zubehoer" data-paket-zubehoer' + (zaunSet ? "" : " hidden") + ">"
         + wahlZeile("Füße", "fuss", FUSS_ARTIKEL, "Keine Füße")
         + wahlZeile("Schellen", "schelle", SCHELLEN_ARTIKEL, "Keine Schellen")
         + "</div>"
       : "";
 
-    host.innerHTML = '<div class="aktion' + (option.panel ? " aktion--panel" : "") + '">'
+    host.innerHTML = '<div class="aktion' + (option.panel ? " aktion--panel" : "") + (zaunPanel ? " aktion--zaun" : "") + '">'
       + schalter
       + haupt
       + '<p class="aktion-meter" data-meter hidden></p>'
       + zubehoerHtml
+      + (zaunPanel ? knopf : "")
       + '<p class="aktion-auswahl" data-auswahl hidden></p>'
       + '<p class="aktion-status" data-aktion-status role="status" hidden></p>'
       + (option.panel ? "" : knopf)
@@ -186,7 +190,7 @@ import {
     }
 
     function auswahlText() {
-      if (demnaechst || !arten.length || !voll) return "";
+      if (demnaechst || !arten.length || !voll || zaunPanel) return "";
       var teile = arten.map(function (art) {
         var feld = host.querySelector('[data-art="' + art.id + '"]');
         var n = feld ? clamp(feld.value, 0) : 0;
@@ -220,6 +224,49 @@ import {
       });
     }
 
+    function zubehoerAn() {
+      var haken = host.querySelector("[data-zubehoer-mit]");
+      return !!(haken && haken.checked);
+    }
+
+    function kurzVon(liste, slug) {
+      var art = liste.filter(function (eintrag) { return eintrag.slug === slug; })[0];
+      return art ? (art.kurz || art.name || "") : "";
+    }
+
+    function inklText() {
+      if (!zubehoerAn()) return "";
+      var teile = [];
+      [["fuss", FUSS_ARTIKEL], ["schelle", SCHELLEN_ARTIKEL]].forEach(function (paar) {
+        var select = host.querySelector("[data-" + paar[0] + "-art]");
+        var input = host.querySelector('[data-zubehoer="' + paar[0] + '"]');
+        if (!select || !input || !select.value) return;
+        var menge = clamp(input.value, 0);
+        if (menge < 1) return;
+        var name = kurzVon(paar[1], select.value);
+        if (name) teile.push(menge + "× " + name);
+      });
+      return teile.length ? "Inkl. " + teile.join(", ") : "";
+    }
+
+    function malInkl() {
+      var ziel = host.querySelector("[data-paket-inkl]");
+      if (!ziel) return;
+      var text = inklText();
+      ziel.hidden = !text;
+      ziel.textContent = text;
+    }
+
+    function bestaetigungWeg() {
+      var knopfEl = host.querySelector("[data-legen]");
+      if (knopfEl && knopfEl.classList.contains("ist-im-korb")) {
+        knopfEl.classList.remove("ist-im-korb");
+        knopfEl.textContent = demnaechst ? (texte("anfragen") || label) : label;
+      }
+      var folge = host.querySelector("[data-aktion-folge]");
+      if (folge) folge.remove();
+    }
+
     function malenMeter() {
       var ziel = host.querySelector("[data-meter]");
       if (!ziel) return;
@@ -232,9 +279,11 @@ import {
       ziel.hidden = !text;
       ziel.textContent = text;
       syncZubehoer();
+      malInkl();
     }
 
     function malenAuswahl() {
+      bestaetigungWeg();
       var ziel = host.querySelector("[data-auswahl]");
       if (!ziel) return;
       var text = auswahlText();
@@ -270,6 +319,12 @@ import {
       feld.value = String(clamp((parseInt(feld.value, 10) || 0) + 30, min));
       malenAuswahl();
     });
+    var mitHaken = host.querySelector("[data-zubehoer-mit]");
+    if (mitHaken) mitHaken.addEventListener("change", function () {
+      var box = host.querySelector("[data-paket-zubehoer]");
+      if (box) box.hidden = !mitHaken.checked;
+      malenAuswahl();
+    });
     host.querySelectorAll("[data-fuss-art], [data-schelle-art]").forEach(function (select) {
       select.addEventListener("change", function () {
         var art = select.hasAttribute("data-fuss-art") ? "fuss" : "schelle";
@@ -301,6 +356,7 @@ import {
         return null;
       }
       function extraZeilen() {
+        if (!zubehoerAn()) return [];
         var liste = [];
         [["fuss", FUSS_ARTIKEL], ["schelle", SCHELLEN_ARTIKEL]].forEach(function (paar) {
           var select = host.querySelector("[data-" + paar[0] + "-art]");
@@ -325,12 +381,17 @@ import {
       var summe = zeilen.reduce(function (acc, zeile) { return acc + zeile.qty; }, 0);
       var status = host.querySelector("[data-aktion-status]");
       var vorlage = texte("hinzugefuegt") || "";
-      status.hidden = false;
-      status.textContent = zaunPanel
-        ? zeilen.map(function (zeile) { return zeile.name; }).join(", ")
-        : vorlage.replace("{n}", String(summe));
       var alt = host.querySelector("[data-aktion-folge]");
       if (alt) alt.remove();
+      if (option.panel) {
+        status.hidden = true;
+        status.textContent = "";
+        legen.classList.add("ist-im-korb");
+        legen.textContent = texte("imKorb") || "✓ Im Anfragekorb";
+      } else {
+        status.hidden = false;
+        status.textContent = vorlage.replace("{n}", String(summe));
+      }
       if (voll) {
         var folge = document.createElement("div");
         folge.className = "aktion-folge";
