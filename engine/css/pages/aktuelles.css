@@ -88,9 +88,13 @@
   color: var(--mode-1-fg);
   border-color: var(--mode-1-bg);
 }
-.start-neu .tile-modus--kauf {
+.start-neu a.tile-modus--kauf,
+.start-neu a.tile-modus--kauf:hover,
+.start-neu a.tile-modus--kauf:focus,
+.start-neu a.tile-modus--kauf:focus-visible,
+.start-neu a.tile-modus--kauf:visited {
   background: var(--mode-2-bg);
-  color: var(--mode-2-fg);
+  color: var(--c-white);
   border-color: var(--mode-2-bg);
 }
 

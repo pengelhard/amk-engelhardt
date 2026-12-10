@@ -31,6 +31,22 @@ function box(seite, selector) {
   return seite.locator(selector).first().boundingBox();
 }
 
+function kontrast(cssA, cssB) {
+  function kanal(wert) {
+    const c = wert / 255;
+    return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  }
+  function rgb(text) {
+    const treffer = String(text).match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
+    if (!treffer) return null;
+    const [r, g, b] = treffer.slice(1).map(Number);
+    return 0.2126 * kanal(r) + 0.7152 * kanal(g) + 0.0722 * kanal(b);
+  }
+  const hell = [rgb(cssA), rgb(cssB)].filter((wert) => wert != null).sort((a, b) => b - a);
+  if (hell.length < 2) return 0;
+  return (hell[0] + 0.05) / (hell[1] + 0.05);
+}
+
 test("Mieten und Kaufen haben dieselben Maße", { skip, timeout: 180000 }, async () => {
   const { chromium } = createRequire(playwrightPkg)("playwright-core");
   const port = 8917;
@@ -340,6 +356,47 @@ test("Bauzaun-Set, +30-Chip und Füße/Schellen", { skip, timeout: 180000 }, asy
     }
     assert.equal(touch.fussText, "Betonfuß 31 kg");
     assert.equal(touch.schelleText, "Verbindungsschelle 2,5 mm");
+    const kreuz = await seite.evaluate(() => {
+      const wurzel = document.querySelector(".produkt-panel-blatt");
+      function imBlick(el) {
+        const rect = el.getBoundingClientRect();
+        let node = el.parentElement;
+        while (node && node !== document.body) {
+          const stil = getComputedStyle(node);
+          if (/(auto|scroll|hidden|clip)/.test(`${stil.overflow} ${stil.overflowY} ${stil.overflowX}`)) {
+            const clip = node.getBoundingClientRect();
+            const x = Math.min(rect.right, clip.right) - Math.max(rect.left, clip.left);
+            const y = Math.min(rect.bottom, clip.bottom) - Math.max(rect.top, clip.top);
+            if (x < 8 || y < 8) return false;
+          }
+          node = node.parentElement;
+        }
+        return true;
+      }
+      const nodes = [...wurzel.querySelectorAll("button, a, input, select, label, h2, h3, p, dt, dd")].filter((el) => {
+        if (el.closest("[hidden]")) return false;
+        const stil = getComputedStyle(el);
+        if (stil.display === "none" || stil.visibility === "hidden") return false;
+        const box = el.getBoundingClientRect();
+        return box.width > 8 && box.height > 8 && imBlick(el);
+      });
+      const fund = [];
+      for (let i = 0; i < nodes.length; i += 1) {
+        for (let j = i + 1; j < nodes.length; j += 1) {
+          const a = nodes[i];
+          const b = nodes[j];
+          if (a.contains(b) || b.contains(a)) continue;
+          if (a.closest(".produkt-panel-buehne") && b.closest(".produkt-panel-buehne")) continue;
+          const ra = a.getBoundingClientRect();
+          const rb = b.getBoundingClientRect();
+          const x = Math.min(ra.right, rb.right) - Math.max(ra.left, rb.left);
+          const y = Math.min(ra.bottom, rb.bottom) - Math.max(ra.top, rb.top);
+          if (x > 6 && y > 6) fund.push(`${a.className} ∩ ${b.className}`.slice(0, 140));
+        }
+      }
+      return fund.slice(0, 6);
+    });
+    assert.deepEqual(kreuz, []);
     assert.ok(touch.fuss.w >= 280, String(touch.fuss.w));
     assert.ok(touch.schelle.w >= 280, String(touch.schelle.w));
     await seite.locator('.produkt-panel [data-zubehoer="fuss"]').fill("7");
@@ -369,10 +426,10 @@ test("Bauzaun-Set, +30-Chip und Füße/Schellen", { skip, timeout: 180000 }, asy
     assert.match(await seite.locator(".produkt-panel [data-paket-inkl]").innerText(), /Inkl\. 7× Betonfuß, 4× Schelle/);
     assert.equal(await seite.locator(".produkt-panel [data-aktion-status]").isHidden(), true);
     await seite.evaluate(() => localStorage.clear());
-    await seite.locator(".produkt-panel [data-fuss-art]").selectOption("");
-    await seite.locator(".produkt-panel [data-schelle-art]").selectOption("");
-    assert.equal(await seite.locator('.produkt-panel [data-zubehoer="fuss"]').inputValue(), "0");
-    assert.equal(await seite.locator('.produkt-panel [data-zubehoer="schelle"]').inputValue(), "0");
+    await seite.locator(".produkt-panel [data-fuss-mit]").uncheck();
+    await seite.locator(".produkt-panel [data-schelle-mit]").uncheck();
+    assert.equal(await seite.locator("[data-fuss-art] option", { hasText: "Keine Füße" }).count(), 0);
+    assert.equal(await seite.locator("[data-schelle-art] option", { hasText: "Keine Schellen" }).count(), 0);
     await seite.locator(".produkt-panel [data-legen]").click();
     await seite.waitForFunction(() => window.CART && window.CART.all().length === 1);
     const nurZaun = await seite.evaluate(() => window.CART.all());
@@ -621,8 +678,16 @@ test("Schilder-Raster, Relevanz und Orientierung", { skip, timeout: 180000 }, as
     await seite.goto(`${base}/`, { waitUntil: "networkidle" });
     await seite.waitForSelector("#neuheiten a[data-modus='miete']");
     await seite.waitForSelector("#neuheiten a[data-modus='kauf']");
-    await seite.locator("#neuheiten a[data-modus='miete']").first().click();
-    await seite.waitForSelector(".produkt-panel.ist-offen [data-panel-modus='miete'][aria-pressed='true']");
+    const kaufFarbe = await seite.locator("#neuheiten a.tile-modus--kauf").first().evaluate((el) => ({
+      schrift: getComputedStyle(el).color,
+      hintergrund: getComputedStyle(el).backgroundColor,
+    }));
+    assert.equal(kaufFarbe.schrift, "rgb(255, 255, 255)");
+    assert.ok(kontrast(kaufFarbe.schrift, kaufFarbe.hintergrund) >= 7, JSON.stringify(kaufFarbe));
+    await seite.locator("#neuheiten a[data-modus='kauf']").first().click();
+    await seite.waitForSelector(".produkt-panel.ist-offen [data-kontext]");
+    assert.equal(await seite.locator("[data-panel-modus], .produkt-panel .segment").count(), 0);
+    assert.equal((await seite.locator(".produkt-panel [data-kontext]").innerText()).trim(), "Kaufen");
     const fuss = await seite.evaluate(() => {
       const box = document.querySelector(".produkt-panel-fuss");
       const stil = getComputedStyle(box);
@@ -630,8 +695,6 @@ test("Schilder-Raster, Relevanz und Orientierung", { skip, timeout: 180000 }, as
     });
     assert.ok(fuss.unten >= 16, String(fuss.unten));
     assert.ok(fuss.luecke >= 12, String(fuss.luecke));
-    await seite.locator("[data-panel-modus='kauf']").click();
-    await seite.waitForSelector("[data-panel-modus='kauf'][aria-pressed='true']");
     await seite.evaluate(() => localStorage.clear());
     await seite.locator(".produkt-panel [data-legen]").click();
     await seite.waitForFunction(() => window.CART && window.CART.all().some((zeile) => zeile.welt === "kauf"));
@@ -670,6 +733,22 @@ test("Schilder-Raster, Relevanz und Orientierung", { skip, timeout: 180000 }, as
       assert.match(sortiment, new RegExp(name, "i"));
     }
     assert.doesNotMatch(sortiment, /Palette|Lagergestell|Stacheldraht/);
+    const unter = await seite.locator("[data-unter-wahl] option").allTextContents();
+    assert.equal(unter.some((text) => /Sichtschutz/i.test(text)), false);
+    const paneelAbschnitt = seite.locator("section", { has: seite.locator("h3", { hasText: "Geschlossenes Paneel 2,8 × 2,0 m" }) });
+    assert.equal(await paneelAbschnitt.count(), 1);
+    assert.match(await paneelAbschnitt.locator("h2").innerText(), /Bauzäune 2,0 m/);
+    await seite.setViewportSize({ width: 390, height: 844 });
+    await seite.locator(".pkarte-link[href$='sichtschutz-10037-2/']").evaluate((el) => el.click());
+    await seite.waitForSelector(".produkt-panel.ist-offen");
+    assert.equal(await seite.locator(".galerie-pfeil").count(), 0);
+    assert.equal(await seite.locator(".produkt-panel-galerie").evaluate((el) => getComputedStyle(el).scrollbarWidth), "none");
+    const vorher = await seite.evaluate(() => window.scrollY);
+    const feld = await seite.locator(".produkt-panel-scroll").boundingBox();
+    await seite.mouse.move(feld.x + 24, feld.y + 40);
+    await seite.mouse.wheel(0, 400);
+    assert.equal(await seite.evaluate(() => window.scrollY), vorher);
+    assert.equal(await seite.evaluate(() => getComputedStyle(document.body).overflowY), "hidden");
     await seite.goto(`${base}/mieten/verkehr/schilder/`, { waitUntil: "networkidle" });
     await seite.waitForSelector(".pkarte");
     assert.match(await seite.locator("main").innerText(), /K1 Bakenfuß/);

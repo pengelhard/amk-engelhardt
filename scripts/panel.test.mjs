@@ -37,7 +37,14 @@ test("das Panel bleibt ein Dialog und lässt Links ohne Skript in Ruhe", () => {
   assert.match(quelle, /replaceState/);
   assert.match(quelle, /Escape/);
   assert.doesNotMatch(quelle, /data-panel-voll/);
+  assert.doesNotMatch(quelle, /data-panel-modus/);
+  assert.match(quelle, /data-galerie-vor/);
   assert.match(quelle, /data-panel-text/);
+  assert.match(stil, /scrollbar-width:\s*none/);
+  assert.match(stil, /overscroll-behavior:\s*contain/);
+  assert.match(stil, /html\.panel-offen/);
+  const aktion = fs.readFileSync(path.join(root, "engine/js/modules/product-actions.js"), "utf8");
+  assert.doesNotMatch(aktion, /Keine Füße|Keine Schellen|Kein Sichtschutz/);
   assert.doesNotMatch(quelle, /data-wa|data-tel/);
   assert.match(quelle, /prefers-reduced-motion/);
   assert.match(stil, /translateX\(100%\)/);

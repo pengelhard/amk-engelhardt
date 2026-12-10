@@ -86,4 +86,10 @@ test("der Katalog zeigt Demnächst und blendet Verstecktes aus", () => {
   assert.equal(k1.gruppe, "verkehr");
   assert.equal(k1.kategorie, "schilder");
   assert.deepEqual(k1.modi, ["miete", "kauf"]);
+  assert.equal(k1.lead, "Fußplatte (K1) für Baken und Verkehrsschilder.");
+  const paneel = daten.produkte.find((eintrag) => eintrag.slug === "sichtschutz-10037-2");
+  assert.equal(paneel.kategorie, "bauzaun");
+  assert.equal(paneel.abschnittLabel, "Bauzäune 2,0 m");
+  assert.equal(paneel.modi.includes("miete"), true);
+  assert.equal(daten.produkte.some((eintrag) => eintrag.kategorie === "sichtschutz" && eintrag.modi.includes("miete")), false);
 });

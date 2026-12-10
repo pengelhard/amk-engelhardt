@@ -9,7 +9,7 @@
   "status": "verfuegbar",
   "einzelstueck": false,
   "preis": null,
-  "kurzbeschreibung": "Fuß für die Zaunfelder.",
+  "kurzbeschreibung": "Fußplatte (K1) für Baken und Verkehrsschilder.",
   "kurzmass": "28 kg",
   "beschreibung": "Das Modell 10006.2 ist ein einfacher K1-Kunststofffuß mit einem Gewicht von 28 kg. Aufgrund seiner Form eignet er sich sehr gut für unebenes Gebiet.",
   "technische_daten": [
@@ -48,7 +48,7 @@
     "name": "K1 Bakenfuß",
     "kat": "verkehrssicherung",
     "gruppe": "Schilder",
-    "lead": "Fuß für die Zaunfelder.",
+    "lead": "Fußplatte (K1) für Baken und Verkehrsschilder.",
     "bild": "images/kk/fuss-10006-2.webp",
     "bildSmall": "images/kk/fuss-10006-2-640.webp",
     "width": 1200,

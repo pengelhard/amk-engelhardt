@@ -28,7 +28,8 @@
             { "id": "h20-35", "label": "Bauzäune 3,5 × 2,0 m", "laenge": "3,5", "hoehe": "2" },
             { "id": "h20-22", "label": "Ausgleichselemente 2,2 × 2,0 m", "laenge": "2,2", "hoehe": "2" },
             { "id": "h25", "label": "Bauzäune 2,5 m Höhe", "hoehe": "2,5" },
-            { "id": "h12", "label": "Bauzäune 1,2 m Höhe", "hoehe": "1,2" }
+            { "id": "h12", "label": "Bauzäune 1,2 m Höhe", "hoehe": "1,2" },
+            { "id": "h20", "label": "Bauzäune 2,0 m", "hoehe": "2" }
           ]
         },
         { "id": "gitter", "slug": "absperrgitter", "label": "Absperrgitter", "unter": ["Absperrgitter"], "layout": "raster", "filter": "mass", "laufmeter": true, "dreissig": true },
