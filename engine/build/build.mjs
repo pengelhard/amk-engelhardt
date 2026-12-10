@@ -4,7 +4,7 @@ import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { erzeuge } from "../../scripts/generate-produkte.mjs";
 import { isRedirect, root } from "../../scripts/lib.mjs";
-import { ladeProdukte } from "../../scripts/produkte-lib.mjs";
+import { ladeProdukte, seiteImBau } from "../../scripts/produkte-lib.mjs";
 import { kontrastProbleme } from "./checks/contrast.mjs";
 import { cssProbleme, reinheit } from "./checks/purity.mjs";
 import { ladeSchema, pruefeSchema } from "./checks/schema.mjs";
@@ -235,7 +235,7 @@ export function baue(start = root) {
   if (site.modul?.katalog !== false) {
     erzeuge(start, { htmlWurzel: dist });
     for (const produkt of ladeProdukte(start)) {
-      if (produkt.seite !== false && produkt.slug) slugs.add(produkt.slug);
+      if (seiteImBau(produkt)) slugs.add(produkt.slug);
     }
   }
   schreibeKatalogSeiten(start, site, ladeProdukte(start));

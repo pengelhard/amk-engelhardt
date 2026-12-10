@@ -263,8 +263,10 @@ export function katalogDaten(produkte, taxonomie) {
         continue;
       }
       const teile = Array.isArray(kategorie.teile) ? kategorie.teile : [];
+      for (const teil of teile) naechsterRang(`${kategorie.id}-${teil.id}`);
       for (const item of items) {
-        const teil = teile.find((regel) => teilPasst(regel, { name: item.eintrag.name }, item.mass));
+        const mass = item.mass || massAus(item.eintrag.name);
+        const teil = teile.find((regel) => teilPasst(regel, { name: item.eintrag.name }, mass));
         if (teil) {
           item.eintrag.abschnittId = `${kategorie.id}-${teil.id}`;
           item.eintrag.abschnittLabel = teil.label;

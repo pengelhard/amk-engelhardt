@@ -12,6 +12,22 @@ export const KATEGORIEN = [
 
 export const STATUS = ["verfuegbar", "demnaechst", "verkauft", "ausgeblendet"];
 
+/**
+ * Ob der Build eine Seite unter produkt/<slug>/ schreibt.
+ * Ausgeblendete und verkaufte Artikel bleiben ohne öffentliche Seite.
+ * Ausnahme: die KK-Vorschau verlinkt ausgeblendete KK-Artikel,
+ * und die Sammelseite (layout sammel) bleibt erreichbar.
+ */
+export function seiteImBau(produkt) {
+  if (!produkt || produkt.seite === false || !produkt.slug) return false;
+  if (produkt.status === "ausgeblendet" || produkt.status === "verkauft") {
+    if (produkt.herkunft === "kk-katalog") return true;
+    if (produkt.layout === "sammel") return true;
+    return false;
+  }
+  return true;
+}
+
 /** Fachliche Unterkategorie → Katalogfelder für neue Produkte. */
 export const UNTERKATEGORIE = {
   "Bauzaun": { kategorie: "Bauzaun & Absperrgitter", shop: "bauzaune", kat: "bauzaun", abschnitt: "2,0 m" },
