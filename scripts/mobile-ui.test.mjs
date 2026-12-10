@@ -99,7 +99,7 @@ function wortbruch() {
   return fehler;
 }
 
-test("Mobile: Unterkategorie, Mengen-Pille, Zubehör und Panel-Pfeile", { skip, timeout: 180000 }, async () => {
+test("Mobile: Unterkategorie, Mengen-Pille, Zubehör und Panel-Pfeile", { skip, timeout: 240000 }, async () => {
   const { chromium } = createRequire(playwrightPkg)("playwright-core");
   const port = 8933;
   const server = spawn("python3", ["-m", "http.server", String(port), "--bind", "127.0.0.1"], { cwd: path.join(root, "dist"), stdio: "ignore" });
@@ -265,6 +265,170 @@ test("Mobile: Unterkategorie, Mengen-Pille, Zubehör und Panel-Pfeile", { skip, 
       assert.ok(teil.h >= 44 && teil.w >= 32, JSON.stringify(teil));
     }
     await schmal.close();
+
+    const fluss = await browser.newPage({ viewport: { width: 390, height: 844, isMobile: true, hasTouch: true } });
+    await fluss.goto(`${base}/kaufen/bauzaun/`, { waitUntil: "networkidle" });
+    await fluss.locator(".pkarte").filter({
+      has: fluss.locator("h3", { hasText: /^Bauzaun Profi 3,5 × 2,0 m$/ }),
+    }).locator(".pkarte-link").click();
+    await fluss.waitForSelector(".produkt-panel.ist-offen [data-plus30]");
+    const sprungStart = await fluss.evaluate(() => {
+      const sprung = document.querySelector("[data-mengen-sprung]");
+      const fuss = document.querySelector(".produkt-panel-fuss");
+      const knopf = document.querySelector("[data-legen]");
+      const scroll = document.querySelector("[data-scroll]");
+      scroll.scrollTop = 0;
+      const s = sprung.getBoundingClientRect();
+      const c = scroll.getBoundingClientRect();
+      return {
+        text: sprung.textContent,
+        sichtbar: !sprung.hidden && s.height > 20 && s.top >= c.bottom - 2,
+        knopfImFuss: fuss.contains(knopf),
+        fussLeer: fuss.childElementCount === 0,
+      };
+    });
+    assert.equal(sprungStart.text, "Menge & Zubehör wählen ↓");
+    assert.equal(sprungStart.sichtbar, true, JSON.stringify(sprungStart));
+    assert.equal(sprungStart.knopfImFuss, false);
+    assert.equal(sprungStart.fussLeer, true);
+    await fluss.locator("[data-mengen-sprung]").click();
+    await fluss.waitForFunction(() => {
+      const knopf = document.querySelector("[data-legen]");
+      const scroll = document.querySelector("[data-scroll]");
+      const sprung = document.querySelector("[data-mengen-sprung]");
+      const a = knopf.getBoundingClientRect();
+      const b = scroll.getBoundingClientRect();
+      return sprung.hidden && a.top >= b.top - 2 && a.bottom <= b.bottom + 12;
+    });
+    await fluss.locator("[data-fuss-mit]").check();
+    await fluss.locator("[data-schelle-mit]").check();
+    await fluss.locator("[data-sicht-mit]").check();
+    await fluss.waitForSelector("[data-sicht-wahl]:not([hidden])");
+    await fluss.evaluate(() => { document.querySelector("[data-scroll]").scrollTop = 0; });
+    await fluss.waitForFunction(() => {
+      const sprung = document.querySelector("[data-mengen-sprung]");
+      const scroll = document.querySelector("[data-scroll]");
+      return scroll.scrollTop === 0 && sprung && !sprung.hidden;
+    });
+    const wiederOben = await fluss.evaluate(() => {
+      const scroll = document.querySelector("[data-scroll]");
+      const galerie = document.querySelector(".produkt-panel-galerie").getBoundingClientRect();
+      const clip = scroll.getBoundingClientRect();
+      return galerie.top >= clip.top - 2 && galerie.bottom <= clip.bottom + 2;
+    });
+    assert.equal(wiederOben, true);
+    await fluss.evaluate(() => { document.querySelector("[data-scroll]").scrollTop = 420; });
+    const titelVorPfeil = await fluss.locator("#panel-titel").innerText();
+    await fluss.locator("[data-vor]").click();
+    await fluss.waitForFunction((alt) => document.querySelector("#panel-titel")?.textContent !== alt, titelVorPfeil);
+    const nachPfeil = await fluss.evaluate(() => ({
+      scroll: document.querySelector("[data-scroll]").scrollTop,
+      text: document.querySelector("[data-textspalte]").scrollTop,
+      wahl: document.querySelector("[data-menge]").scrollTop,
+    }));
+    assert.equal(nachPfeil.scroll, 0);
+    assert.equal(nachPfeil.text, 0);
+    assert.equal(nachPfeil.wahl, 0);
+    async function wischen(selektor, dx, dy) {
+      return fluss.evaluate(({ selektor, dx, dy }) => {
+        const el = document.querySelector(selektor);
+        const rect = el.getBoundingClientRect();
+        const startX = rect.left + Math.min(48, rect.width / 2);
+        const startY = rect.top + Math.min(36, rect.height / 2);
+        const basis = { bubbles: true, cancelable: true, pointerType: "touch", pointerId: 1, isPrimary: true };
+        el.dispatchEvent(new PointerEvent("pointerdown", Object.assign({ clientX: startX, clientY: startY }, basis)));
+        document.dispatchEvent(new PointerEvent("pointerup", Object.assign({ clientX: startX + dx, clientY: startY + dy }, basis)));
+        return document.querySelector("#panel-titel")?.textContent || "";
+      }, { selektor, dx, dy });
+    }
+    const vorWisch = await fluss.locator("#panel-titel").innerText();
+    assert.equal(await wischen(".produkt-panel-galerie", -120, 4), vorWisch);
+    assert.equal(await wischen("[data-plus30]", -120, 4), vorWisch);
+    assert.equal(await wischen(".paket-mit", -120, 4), vorWisch);
+    assert.equal(await wischen("[data-panel-text]", -20, 90), vorWisch);
+    await wischen("[data-panel-text]", -120, 8);
+    await fluss.waitForFunction((alt) => {
+      const titel = document.querySelector("#panel-titel")?.textContent || "";
+      return titel && titel !== alt;
+    }, vorWisch);
+    assert.equal(await fluss.locator("[data-scroll]").evaluate((el) => el.scrollTop), 0);
+    const vorRechts = await fluss.locator("#panel-titel").innerText();
+    await wischen("[data-panel-text]", 120, 6);
+    await fluss.waitForFunction((alt) => document.querySelector("#panel-titel")?.textContent === alt, vorWisch);
+    assert.notEqual(await fluss.locator("#panel-titel").innerText(), vorRechts);
+    await fluss.goto(`${base}/kaufen/anhaenger/`, { waitUntil: "networkidle" });
+    await fluss.locator(".pkarte-link").first().click();
+    await fluss.waitForSelector(".produkt-panel.ist-offen [data-legen]");
+    const ohneZubehoer = await fluss.evaluate(() => ({
+      optionen: document.querySelectorAll(".paket-optionen").length,
+      text: document.querySelector("[data-mengen-sprung]")?.textContent || "",
+    }));
+    assert.equal(ohneZubehoer.optionen, 0);
+    assert.equal(ohneZubehoer.text, "Menge wählen ↓");
+    await fluss.close();
+
+    const breit = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+    await breit.goto(`${base}/kaufen/bauzaun/`, { waitUntil: "networkidle" });
+    await breit.locator(".pkarte").filter({
+      has: breit.locator("h3", { hasText: /^Bauzaun Profi 3,5 × 2,0 m$/ }),
+    }).locator(".pkarte-link").click();
+    await breit.waitForSelector(".produkt-panel.ist-offen [data-legen]");
+    const spalten = await breit.evaluate(() => {
+      const scroll = document.querySelector("[data-scroll]");
+      const text = document.querySelector("[data-textspalte]");
+      const wahl = document.querySelector("[data-menge]");
+      const knopf = document.querySelector("[data-legen]");
+      const galerie = document.querySelector(".produkt-panel-galerie");
+      const sprung = getComputedStyle(document.querySelector("[data-mengen-sprung]")).display;
+      const titel = parseFloat(getComputedStyle(document.querySelector("#panel-titel")).fontSize);
+      return {
+        spalten: getComputedStyle(scroll).gridTemplateColumns,
+        textScroll: getComputedStyle(text).overflowY,
+        wahlScroll: getComputedStyle(wahl).overflowY,
+        galerieLinks: text.contains(galerie) && !wahl.contains(galerie),
+        knopfRechts: wahl.contains(knopf) && !text.contains(knopf),
+        sprung,
+        titel,
+        textHoeher: text.scrollHeight > text.clientHeight + 40,
+      };
+    });
+    assert.match(spalten.spalten, /\d+(\.\d+)?px \d+(\.\d+)?px/);
+    assert.match(spalten.textScroll, /auto|scroll/);
+    assert.match(spalten.wahlScroll, /auto|scroll/);
+    assert.equal(spalten.galerieLinks, true);
+    assert.equal(spalten.knopfRechts, true);
+    assert.equal(spalten.sprung, "none");
+    assert.ok(spalten.titel >= 32, String(spalten.titel));
+    assert.equal(spalten.textHoeher, true);
+    const knopfVorScroll = await breit.locator("[data-legen]").boundingBox();
+    await breit.locator("[data-textspalte]").evaluate((el) => { el.scrollTop = el.scrollHeight; });
+    const knopfNachScroll = await breit.locator("[data-legen]").boundingBox();
+    assert.ok(Math.abs(knopfVorScroll.y - knopfNachScroll.y) < 2, `${knopfVorScroll.y} ${knopfNachScroll.y}`);
+    assert.ok(await breit.locator("[data-textspalte]").evaluate((el) => el.scrollTop) > 40);
+    const desktopTitel = await breit.locator("#panel-titel").innerText();
+    await breit.locator("[data-vor]").click();
+    await breit.waitForFunction((alt) => document.querySelector("#panel-titel")?.textContent !== alt, desktopTitel);
+    const desktopTop = await breit.evaluate(() => ({
+      text: document.querySelector("[data-textspalte]").scrollTop,
+      wahl: document.querySelector("[data-menge]").scrollTop,
+      scroll: document.querySelector("[data-scroll]").scrollTop,
+      titel: document.querySelector("#panel-titel").textContent,
+    }));
+    assert.equal(desktopTop.text, 0);
+    assert.equal(desktopTop.wahl, 0);
+    assert.equal(desktopTop.scroll, 0);
+    assert.deepEqual(await breit.evaluate(wortbruch), []);
+    const pillDesktop = await breit.evaluate(textImRahmen, "[data-plus30]");
+    assert.equal(pillDesktop.drin, true, JSON.stringify(pillDesktop));
+    await breit.evaluate(({ dx, dy }) => {
+      const el = document.querySelector("[data-panel-text]");
+      const rect = el.getBoundingClientRect();
+      const basis = { bubbles: true, cancelable: true, pointerType: "touch", pointerId: 1, isPrimary: true };
+      el.dispatchEvent(new PointerEvent("pointerdown", Object.assign({ clientX: rect.left + 30, clientY: rect.top + 20 }, basis)));
+      document.dispatchEvent(new PointerEvent("pointerup", Object.assign({ clientX: rect.left + 30 + dx, clientY: rect.top + 20 + dy }, basis)));
+    }, { dx: -140, dy: 0 });
+    assert.equal(await breit.locator("#panel-titel").innerText(), desktopTop.titel);
+    await breit.close();
   } finally {
     await browser.close();
     server.kill();

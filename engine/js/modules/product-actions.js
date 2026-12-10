@@ -168,28 +168,34 @@ import {
         + wahlZeile("Sichtschutz", "sicht", SICHT_ARTIKEL) + "</div>"
       : "";
 
-    var zubehoerAusgelagert = Boolean(zaunPanel && option.zubehoerZiel);
+    var zubehoerAusgelagert = Boolean(option.panel && option.zubehoerZiel);
     if (zubehoerAusgelagert) {
       option.zubehoerZiel.querySelectorAll("[data-panel-zubehoer]").forEach(function (alt) { alt.remove(); });
       option.zubehoerZiel.insertAdjacentHTML("beforeend",
-        '<div class="aktion aktion--panel aktion--zaun panel-aktion-scroll" data-panel-zubehoer>'
+        '<div class="aktion aktion--panel' + (zaunPanel ? " aktion--zaun" : "") + ' panel-aktion-scroll" data-panel-zubehoer>'
+        + schalter
+        + '<div class="' + hauptKlasse + '">' + varianteHtml + "</div>"
+        + '<p class="aktion-meter" data-meter hidden></p>'
+        + zubehoerHtml
+        + knopf
+        + '<p class="aktion-auswahl" data-auswahl hidden></p>'
+        + '<p class="aktion-status" data-aktion-status role="status" hidden></p>'
+        + kontakte
+        + "</div>");
+      if (!host.contains(option.zubehoerZiel)) host.innerHTML = "";
+    } else {
+      host.innerHTML = '<div class="aktion' + (option.panel ? " aktion--panel" : "") + (zaunPanel ? " aktion--zaun" : "") + '">'
+        + schalter
         + haupt
         + '<p class="aktion-meter" data-meter hidden></p>'
         + zubehoerHtml
-        + "</div>");
+        + (zaunPanel ? knopf : "")
+        + '<p class="aktion-auswahl" data-auswahl hidden></p>'
+        + '<p class="aktion-status" data-aktion-status role="status" hidden></p>'
+        + (option.panel ? "" : knopf)
+        + kontakte
+        + "</div>";
     }
-
-    host.innerHTML = '<div class="aktion' + (option.panel ? " aktion--panel" : "") + (zaunPanel ? " aktion--zaun" : "") + '">'
-      + schalter
-      + (zubehoerAusgelagert ? "" : haupt)
-      + (zubehoerAusgelagert ? "" : '<p class="aktion-meter" data-meter hidden></p>')
-      + (zubehoerAusgelagert ? "" : zubehoerHtml)
-      + (zaunPanel ? knopf : "")
-      + '<p class="aktion-auswahl" data-auswahl hidden></p>'
-      + '<p class="aktion-status" data-aktion-status role="status" hidden></p>'
-      + (option.panel ? "" : knopf)
-      + kontakte
-      + "</div>";
 
     function finde(sel) {
       return (option.suchRoot || host).querySelector(sel);

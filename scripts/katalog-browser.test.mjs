@@ -493,50 +493,73 @@ test("Bauzaun-Set, +30-Chip und Füße/Schellen", { skip, timeout: 180000 }, asy
     assert.match(await seite.locator(".produkt-panel [data-paket-inkl]").innerText(), /Inkl\. 9× Betonfuß, 5× Schelle, 8× Netz/);
     for (const breite of [360, 400, 430]) {
       await seite.setViewportSize({ width: breite, height: 740 });
-      const lage = await seite.evaluate(() => {
+      await seite.evaluate(() => { document.querySelector(".produkt-panel-scroll").scrollTop = 0; });
+      await seite.waitForFunction(() => {
+        const sprung = document.querySelector("[data-mengen-sprung]");
+        return sprung && !sprung.hidden && /Menge & Zubehör wählen/.test(sprung.textContent);
+      });
+      const oben = await seite.evaluate(() => {
         const scroll = document.querySelector(".produkt-panel-scroll");
         const fuss = document.querySelector(".produkt-panel-fuss");
         const blatt = document.querySelector(".produkt-panel-blatt");
         const galerie = document.querySelector(".produkt-panel-galerie");
         const block = document.querySelector("[data-panel-zubehoer]");
-        const sicht = document.querySelector("[data-sicht-wahl]");
-        const knopf = document.querySelector(".produkt-panel-fuss [data-legen]");
+        const knopf = document.querySelector(".produkt-panel [data-legen]");
+        const sprung = document.querySelector("[data-mengen-sprung]");
         const scrollBox = scroll.getBoundingClientRect();
-        function imScroll(el) {
-          const box = el.getBoundingClientRect();
-          return box.height > 20 && box.top >= scrollBox.top - 2 && box.bottom <= scrollBox.bottom + 2;
-        }
-        scroll.scrollTop = 0;
-        const oben = imScroll(galerie);
-        scroll.scrollTop = scroll.scrollHeight;
-        const unten = imScroll(sicht);
+        const galerieBox = galerie.getBoundingClientRect();
+        const sprungBox = sprung.getBoundingClientRect();
         const fussBox = fuss.getBoundingClientRect();
-        const knopfBox = knopf.getBoundingClientRect();
         return {
           zubehoerImScroll: !!(block && scroll.contains(block) && !fuss.contains(block)),
           mengeImScroll: scroll.contains(document.querySelector("[data-paket-menge]")),
-          knopfImFuss: fuss.contains(knopf),
+          knopfImScroll: !!(knopf && scroll.contains(knopf) && !fuss.contains(knopf)),
+          knopfImFuss: !!(knopf && fuss.contains(knopf)),
           fussHoehe: Math.round(fussBox.height),
           scrollClient: scroll.clientHeight,
           kannScrollen: scroll.scrollHeight > scroll.clientHeight + 40,
-          oben,
-          unten,
-          knopfSichtbar: knopfBox.height >= 44 && knopfBox.top >= scrollBox.bottom - 2 && knopfBox.bottom <= window.innerHeight + 1,
+          oben: galerieBox.height > 20 && galerieBox.top >= scrollBox.top - 2 && galerieBox.bottom <= scrollBox.bottom + 2,
+          sprungOben: sprungBox.top >= scrollBox.bottom - 2,
           blattClip: blatt.scrollHeight <= blatt.clientHeight + 2,
-          fussUnterScroll: fussBox.top >= scrollBox.bottom - 2,
         };
       });
-      assert.equal(lage.zubehoerImScroll, true, String(breite));
-      assert.equal(lage.mengeImScroll, true, String(breite));
-      assert.equal(lage.knopfImFuss, true, String(breite));
-      assert.ok(lage.fussHoehe < 160, breite + " Fuß " + lage.fussHoehe);
-      assert.ok(lage.scrollClient > 200, breite + " Scroll " + lage.scrollClient);
-      assert.equal(lage.kannScrollen, true, String(breite));
-      assert.equal(lage.oben, true, String(breite));
-      assert.equal(lage.unten, true, String(breite));
-      assert.equal(lage.knopfSichtbar, true, JSON.stringify(lage));
-      assert.equal(lage.blattClip, true, String(breite));
-      assert.equal(lage.fussUnterScroll, true, String(breite));
+      assert.equal(oben.zubehoerImScroll, true, String(breite));
+      assert.equal(oben.mengeImScroll, true, String(breite));
+      assert.equal(oben.knopfImScroll, true, String(breite));
+      assert.equal(oben.knopfImFuss, false, String(breite));
+      assert.ok(oben.fussHoehe < 160, breite + " Fuß " + oben.fussHoehe);
+      assert.ok(oben.scrollClient > 200, breite + " Scroll " + oben.scrollClient);
+      assert.equal(oben.kannScrollen, true, String(breite));
+      assert.equal(oben.oben, true, String(breite));
+      assert.equal(oben.sprungOben, true, JSON.stringify(oben));
+      assert.equal(oben.blattClip, true, String(breite));
+      await seite.evaluate(() => {
+        const scroll = document.querySelector(".produkt-panel-scroll");
+        const sicht = document.querySelector("[data-sicht-wahl]");
+        const box = sicht.getBoundingClientRect();
+        const clip = scroll.getBoundingClientRect();
+        scroll.scrollTop += box.top - clip.top;
+      });
+      const sichtSichtbar = await seite.evaluate(() => {
+        const scroll = document.querySelector(".produkt-panel-scroll").getBoundingClientRect();
+        const box = document.querySelector("[data-sicht-wahl]").getBoundingClientRect();
+        return box.height > 20 && box.top >= scroll.top - 2 && box.bottom <= scroll.bottom + 2;
+      });
+      assert.equal(sichtSichtbar, true, String(breite));
+      await seite.evaluate(() => {
+        const scroll = document.querySelector(".produkt-panel-scroll");
+        const knopf = document.querySelector(".produkt-panel [data-legen]");
+        const box = knopf.getBoundingClientRect();
+        const clip = scroll.getBoundingClientRect();
+        scroll.scrollTop += box.top - clip.top;
+      });
+      await seite.waitForFunction(() => document.querySelector("[data-mengen-sprung]").hidden);
+      const knopfSichtbar = await seite.evaluate(() => {
+        const scroll = document.querySelector(".produkt-panel-scroll").getBoundingClientRect();
+        const box = document.querySelector(".produkt-panel [data-legen]").getBoundingClientRect();
+        return box.height >= 44 && box.top >= scroll.top - 2 && box.bottom <= scroll.bottom + 8;
+      });
+      assert.equal(knopfSichtbar, true, String(breite));
     }
     await seite.setViewportSize({ width: 390, height: 844 });
     await seite.goto(`${base}/kaufen/bauzaun/`, { waitUntil: "networkidle" });
@@ -793,12 +816,21 @@ test("Schilder-Raster, Relevanz und Orientierung", { skip, timeout: 180000 }, as
     assert.equal(await seite.locator("[data-panel-modus], .produkt-panel .segment").count(), 0);
     assert.equal((await seite.locator(".produkt-panel [data-kontext]").innerText()).trim(), "Kaufen");
     const fuss = await seite.evaluate(() => {
-      const box = document.querySelector(".produkt-panel-fuss");
-      const stil = getComputedStyle(box);
-      return { unten: parseFloat(stil.paddingBottom), luecke: parseFloat(stil.gap) };
+      const wahl = document.querySelector(".produkt-panel-wahl");
+      const stil = getComputedStyle(wahl);
+      const aktion = getComputedStyle(document.querySelector(".panel-aktion-scroll"));
+      const spalten = getComputedStyle(document.querySelector(".produkt-panel-scroll")).gridTemplateColumns;
+      return {
+        unten: parseFloat(stil.paddingBottom),
+        luecke: parseFloat(aktion.gap) || parseFloat(aktion.rowGap),
+        spalten,
+        titel: parseFloat(getComputedStyle(document.querySelector("#panel-titel")).fontSize),
+      };
     });
     assert.ok(fuss.unten >= 16, String(fuss.unten));
     assert.ok(fuss.luecke >= 12, String(fuss.luecke));
+    assert.ok(fuss.titel >= 32, String(fuss.titel));
+    assert.match(fuss.spalten, /\d+(\.\d+)?px \d+(\.\d+)?px/);
     await seite.evaluate(() => localStorage.clear());
     await seite.locator(".produkt-panel [data-legen]").click();
     await seite.waitForFunction(() => window.CART && window.CART.all().some((zeile) => zeile.welt === "kauf"));

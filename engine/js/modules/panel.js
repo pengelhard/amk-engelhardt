@@ -1,4 +1,4 @@
-import { aktionOeffnen, aktionPop, naechsterSlug, navigationsSlugs, slugAusPfad } from "./panel-state.mjs";
+import { aktionOeffnen, aktionPop, naechsterSlug, navigationsSlugs, slugAusPfad, wischRichtung, wischZielErlaubt } from "./panel-state.mjs";
 import { istPaket } from "./feld-paket.mjs";
 
 (function () {
@@ -47,6 +47,7 @@ import { istPaket } from "./feld-paket.mjs";
       + '<h2 id="panel-titel" class="produkt-panel-kopf-titel"></h2>'
       + '<button type="button" class="btn btn-line" data-zu aria-label="' + esc(texte("schliessen") || "") + '">×</button></div>'
       + '<div class="produkt-panel-scroll" data-scroll></div>'
+      + '<button type="button" class="produkt-panel-sprung" data-mengen-sprung hidden>Menge wählen ↓</button>'
       + '<div class="produkt-panel-fuss" data-fuss></div></div>';
     document.body.appendChild(huelle);
     dialog = huelle;
@@ -54,7 +55,10 @@ import { istPaket } from "./feld-paket.mjs";
     huelle.querySelector("[data-zu]").addEventListener("click", function () { schliessen(false); });
     huelle.querySelector("[data-zurueck]").addEventListener("click", function () { wechsel(-1); });
     huelle.querySelector("[data-vor]").addEventListener("click", function () { wechsel(1); });
-    ziehe(huelle.querySelector(".produkt-panel-blatt"));
+    var blatt = huelle.querySelector(".produkt-panel-blatt");
+    ziehe(blatt);
+    bindeSprung(huelle);
+    bindeWisch(blatt);
     return huelle;
   }
 
@@ -205,14 +209,18 @@ import { istPaket } from "./feld-paket.mjs";
       return "<div><dt>" + esc(zeile[0] || "") + "</dt><dd>" + esc(zeile[1] || "") + "</dd></div>";
     }).join("");
     var text = produkt.text ? '<div class="produkt-panel-text" data-panel-text>' + beschreibung(produkt.text) + "</div>" : "";
-    scroll.innerHTML = galerieHtml(produkt)
+    nachOben(box);
+    scroll.innerHTML = '<div class="produkt-panel-textspalte" data-textspalte>'
+      + galerieHtml(produkt)
       + kontext
       + nummer
       + mass
       + lead
       + text
       + (specs ? '<h3 class="produkt-panel-technik">' + esc(texte("technik") || "Technische Daten") + '</h3><dl class="produkt-panel-daten">' + specs + "</dl>" : "")
-      + (istPaket(produkt) ? "" : '<p class="produkt-panel-preis">' + esc(texte("preis")) + "</p>");
+      + (istPaket(produkt) ? "" : '<p class="produkt-panel-preis">' + esc(texte("preis")) + "</p>")
+      + '</div><div class="produkt-panel-wahl" id="panel-wahl" data-menge></div>';
+    var wahl = scroll.querySelector("[data-menge]");
     fuss.innerHTML = "";
     if (window.AKTION) {
       window.AKTION.zeichne(fuss, produkt, {
@@ -225,11 +233,14 @@ import { istPaket } from "./feld-paket.mjs";
         katalog: stand.karte,
         schliessen: function () { schliessen(false); },
         suchRoot: box,
-        zubehoerZiel: scroll
+        zubehoerZiel: wahl
       });
     }
     galerieBind(scroll);
     zeigePfeile();
+    nachOben(box);
+    beobachteGroesse(box);
+    sprungAktualisieren();
   }
 
   function oeffne(slug, ausloeser, modus) {
@@ -280,7 +291,96 @@ import { istPaket } from "./feld-paket.mjs";
     var slug = naechsterSlug(liste(), stand.slug, richtung);
     if (slug === stand.slug) return;
     stand.modus = "";
+    nachOben(geruest());
     oeffne(slug, stand.fokus);
+  }
+
+  function nachOben(box) {
+    if (!box) return;
+    box.querySelectorAll("[data-scroll], [data-textspalte], [data-menge]").forEach(function (el) {
+      el.scrollTop = 0;
+    });
+  }
+
+  function wahlImBlick(box) {
+    var scroll = box.querySelector("[data-scroll]");
+    if (!scroll) return true;
+    function hoehe(el) {
+      if (!el) return 0;
+      var rect = el.getBoundingClientRect();
+      var clip = scroll.getBoundingClientRect();
+      return Math.max(0, Math.min(rect.bottom, clip.bottom) - Math.max(rect.top, clip.top));
+    }
+    return hoehe(scroll.querySelector("[data-panel-zubehoer]")) >= 64
+      || hoehe(scroll.querySelector("[data-legen]")) >= 32;
+  }
+
+  function sprungText(box) {
+    return box.querySelector(".paket-optionen") ? "Menge & Zubehör wählen ↓" : "Menge wählen ↓";
+  }
+
+  function sprungAktualisieren() {
+    var box = dialog;
+    if (!box) return;
+    var knopf = box.querySelector("[data-mengen-sprung]");
+    if (!knopf) return;
+    var schmal = window.matchMedia("(max-width: 799px)").matches;
+    if (!schmal || !stand.offen) {
+      knopf.hidden = true;
+      return;
+    }
+    knopf.textContent = sprungText(box);
+    knopf.hidden = wahlImBlick(box);
+  }
+
+  var groesse = window.ResizeObserver ? new ResizeObserver(function () { sprungAktualisieren(); }) : null;
+
+  function beobachteGroesse(box) {
+    if (!groesse) return;
+    groesse.disconnect();
+    box.querySelectorAll("[data-textspalte], [data-menge], [data-panel-zubehoer]").forEach(function (el) {
+      groesse.observe(el);
+    });
+  }
+
+  function bindeSprung(box) {
+    var knopf = box.querySelector("[data-mengen-sprung]");
+    var scroll = box.querySelector("[data-scroll]");
+    knopf.addEventListener("click", function () {
+      var ziel = scroll.querySelector("[data-panel-zubehoer]") || scroll.querySelector("[data-legen]");
+      if (!ziel) return;
+      var oben = ziel.getBoundingClientRect().top - scroll.getBoundingClientRect().top + scroll.scrollTop;
+      scroll.scrollTo({ top: Math.max(0, oben - 8), behavior: reduziert ? "auto" : "smooth" });
+    });
+    scroll.addEventListener("scroll", sprungAktualisieren, { passive: true });
+    window.matchMedia("(max-width: 799px)").addEventListener("change", sprungAktualisieren);
+  }
+
+  function bindeWisch(blatt) {
+    var startX = 0;
+    var startY = 0;
+    var ziel = null;
+    var aktiv = false;
+    var schmal = window.matchMedia("(max-width: 799px)");
+    blatt.addEventListener("pointerdown", function (event) {
+      aktiv = false;
+      if (!schmal.matches || !stand.offen || !event.isPrimary) return;
+      if (event.pointerType !== "touch" && event.pointerType !== "pen") return;
+      if (!wischZielErlaubt(event.target, liste().length)) return;
+      aktiv = true;
+      startX = event.clientX;
+      startY = event.clientY;
+      ziel = event.target;
+    });
+    document.addEventListener("pointerup", function (event) {
+      if (!aktiv || !event.isPrimary) return;
+      aktiv = false;
+      if (!wischZielErlaubt(ziel, liste().length)) return;
+      var richtung = wischRichtung(event.clientX - startX, event.clientY - startY);
+      if (!richtung) return;
+      wechsel(richtung);
+    });
+    document.addEventListener("pointercancel", function () { aktiv = false; });
   }
 
   function ziehe(blatt) {
