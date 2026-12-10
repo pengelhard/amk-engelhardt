@@ -176,10 +176,12 @@
     });
     var summe = document.getElementById("anfrage-summe");
     if (summe) summe.textContent = summeText(miete, kauf);
+    var weitere = document.getElementById("anfrage-weitere");
+    if (weitere) weitere.href = miete.length === 0 && kauf.length > 0 ? "../kaufen/" : "../mieten/";
   }
   function mehrSync() {
     var details = document.getElementById("anfrage-mehr");
-    if (details && (val("firma") || val("nachricht"))) details.open = true;
+    if (details && val("firma")) details.open = true;
   }
   function render(items) {
     var daten = items || window.CART.all();

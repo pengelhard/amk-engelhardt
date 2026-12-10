@@ -493,6 +493,9 @@ test("Layout Runde 4: Hero, Kopf, Suche und Formular", { skip, timeout: 240000 }
         if (!/1\. Artikel/.test(haupt) || !/2\. Angaben/.test(haupt)) fund.push("Schritte fehlen");
         if (offen("#telefon") || offen("#name") || offen("#von") || offen("#email")) fund.push("Felder in Schritt 1");
         if (!offen("#anfrage-weiter")) fund.push("Weiter-Knopf fehlt");
+        if (!offen("#anfrage-weitere")) fund.push("Weitere Artikel fehlt");
+        const weitere = document.querySelector("#anfrage-weitere");
+        if (!weitere || weitere.getAttribute("href") !== "../mieten/") fund.push(`Weitere Artikel ${weitere ? weitere.getAttribute("href") : "fehlt"}`);
         document.querySelectorAll(".korb-zeile").forEach((zeile) => {
           const box = zeile.getBoundingClientRect();
           if (box.height > 150) fund.push(`Position ${Math.round(box.height)} px`);
@@ -528,8 +531,15 @@ test("Layout Runde 4: Hero, Kopf, Suche und Formular", { skip, timeout: 240000 }
             if (Math.abs(box.left - felder[0].getBoundingClientRect().left) > 1) fund.push(`${feld.id} verrutscht`);
           });
         }
+        const nachricht = document.querySelector("#nachricht");
+        const nachrichtLabel = document.querySelector('label[for="nachricht"]');
+        if (!nachricht || !nachricht.getClientRects().length) fund.push("Nachricht versteckt");
+        else if (nachricht.getAttribute("rows") !== "3") fund.push("Nachricht nicht 3 Zeilen");
+        if (!/Nachricht \(optional\)/.test(nachrichtLabel?.textContent || "")) fund.push("Nachricht-Label");
         const firma = document.querySelector("#firma");
         if (firma && firma.getClientRects().length) fund.push("Firma steht offen");
+        const summary = document.querySelector("#anfrage-mehr summary");
+        if (!summary || summary.textContent.trim() !== "+ Firma hinzufügen") fund.push("Firma-Toggle");
         if (document.documentElement.scrollWidth > document.documentElement.clientWidth + 1) fund.push("Overflow");
         return fund;
       }, breite < 768);
@@ -653,6 +663,8 @@ test("Layout Runde 4: Hero, Kopf, Suche und Formular", { skip, timeout: 240000 }
     ]);
     assert.equal(await sichtbar(kauf, "#von"), false);
     assert.equal(await sichtbar(kauf, "#telefon"), false);
+    assert.equal(await sichtbar(kauf, "#anfrage-weitere"), true);
+    assert.equal(await kauf.locator("#anfrage-weitere").getAttribute("href"), "../kaufen/");
     assert.match(await kauf.locator("#anfrage-liste").innerText(), /Bauzaun Profi/);
     await kauf.locator("#anfrage-schritte [data-schritt='2']").click();
     await kauf.waitForSelector("#telefon", { state: "visible" });
@@ -668,12 +680,17 @@ test("Layout Runde 4: Hero, Kopf, Suche und Formular", { skip, timeout: 240000 }
     await kauf.locator(".korb-pill").filter({ hasText: /^\s*Lieferung\s*$/ }).click();
     assert.equal(await sichtbar(kauf, "#ort"), true);
     assert.equal(await kauf.locator("#ort").evaluate((el) => el.required), true);
+    assert.equal(await sichtbar(kauf, "#nachricht"), true);
+    assert.equal(await sichtbar(kauf, "#firma"), false);
+    assert.equal(await kauf.locator("#nachricht").getAttribute("rows"), "3");
     assert.equal(await kauf.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), true);
     await kauf.close();
 
     const miete = await korb([
       { id: "miete:bauzaun-10075", name: "Bauzaun Profi", qty: 4, welt: "miete", slug: "bauzaun-10075", kat: "bauzaun" },
     ]);
+    assert.equal(await sichtbar(miete, "#anfrage-weitere"), true);
+    assert.equal(await miete.locator("#anfrage-weitere").getAttribute("href"), "../mieten/");
     await miete.locator("#anfrage-weiter").click();
     await miete.waitForSelector("#von", { state: "visible" });
     assert.match(await miete.locator("#anfrage-zeit-titel").innerText(), /^Zeitraum$/);
@@ -706,6 +723,8 @@ test("Layout Runde 4: Hero, Kopf, Suche und Formular", { skip, timeout: 240000 }
       { id: "kauf:schelle", name: "Schelle", qty: 1, welt: "kauf", slug: "schelle" },
     ]);
     assert.equal(await sichtbar(mix, "#name"), false);
+    assert.equal(await sichtbar(mix, "#anfrage-weitere"), true);
+    assert.equal(await mix.locator("#anfrage-weitere").getAttribute("href"), "../mieten/");
     assert.match(await mix.locator("h1").innerText(), /Anfragekorb \(5 Artikel\)/);
     await mix.locator("#anfrage-weiter").click();
     await mix.waitForSelector("#anfrage-zeit-titel", { state: "visible" });
@@ -719,6 +738,20 @@ test("Layout Runde 4: Hero, Kopf, Suche und Formular", { skip, timeout: 240000 }
     assert.equal(await sichtbar(mix, "#anfrage-schritt-2"), false);
     assert.equal(await mix.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), true);
     await mix.close();
+
+    const firmaSeite = await korb([
+      { id: "kauf:fuss", name: "Betonfuß", qty: 1, welt: "kauf", slug: "fuss" },
+    ]);
+    await firmaSeite.evaluate(() => localStorage.setItem("amk-anfrage-meta", JSON.stringify({ firma: "Musterbau", nachricht: "Bitte anrufen" })));
+    await firmaSeite.reload({ waitUntil: "networkidle" });
+    await firmaSeite.locator("#anfrage-weiter").click();
+    await firmaSeite.waitForSelector("#nachricht", { state: "visible" });
+    assert.equal(await sichtbar(firmaSeite, "#nachricht"), true);
+    assert.equal(await sichtbar(firmaSeite, "#firma"), true);
+    assert.equal(await firmaSeite.locator("#anfrage-mehr").evaluate((el) => el.open), true);
+    assert.equal(await firmaSeite.locator("#firma").inputValue(), "Musterbau");
+    assert.equal(await firmaSeite.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), true);
+    await firmaSeite.close();
 
     assert.deepEqual(fehler, []);
   } finally {
