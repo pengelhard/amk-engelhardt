@@ -54,6 +54,7 @@ import {
   var cropBild = null;
   var cropUrl = "";
   var auswahl = new Set();
+  var auswahlModus = false;
   var ziehSlug = "";
   var aktuellDaten = null;
   var aktuellIndex = -1;
@@ -630,7 +631,87 @@ import {
     mehr.hidden = treffer.length <= seite;
     mehr.textContent = "Weitere anzeigen (" + Math.max(treffer.length - seite, 0) + ")";
     zeichneZahl();
+    zeichneKatTabs();
     zeichneSammel();
+  }
+
+  function passtOhneKategorie(produkt) {
+    if (bereich === "karten" && !produkt.istKatalogkarte) return false;
+    if (istPapierkorb(produkt.slug)) return false;
+    var ist = standVon(produkt.slug).ist;
+    if (pill === "sichtbar" && ist.status !== "verfuegbar") return false;
+    if (pill === "ausgeblendet" && ist.status !== "ausgeblendet") return false;
+    if (pill === "verkauft" && ist.status !== "verkauft") return false;
+    if (pill === "demnaechst" && ist.status !== "demnaechst") return false;
+    if (pill === "kauf" && !(ist.kaufen && !ist.mieten)) return false;
+    if (pill === "foto" && produkt.hatFoto) return false;
+    if (pill === "entwurf" && !imEntwurf(produkt.slug)) return false;
+    var nadel = falten(suchtext).trim();
+    if (!nadel) return true;
+    return falten(produkt.name + " " + produkt.artikelnummer + " " + produkt.slug).includes(nadel);
+  }
+
+  function zeichneKatTabs() {
+    var box = document.getElementById("kat-tabs");
+    var chips = document.getElementById("unter-chips");
+    if (!box || !chips || !katalog) return;
+    var hauptWert = document.getElementById("haupt").value;
+    var unterWert = document.getElementById("unter").value;
+    function anzahl(haupt, unter) {
+      return katalog.produkte.filter(function (produkt) {
+        if (!passtOhneKategorie(produkt)) return false;
+        var ist = standVon(produkt.slug).ist;
+        if (haupt && ist.kategorie !== haupt) return false;
+        if (unter && ist.unterkategorie !== unter) return false;
+        return true;
+      }).length;
+    }
+    box.replaceChildren();
+    var alle = el("button", "kat-tab", "Alle (" + anzahl("", "") + ")");
+    alle.type = "button";
+    alle.setAttribute("role", "tab");
+    alle.setAttribute("aria-selected", hauptWert ? "false" : "true");
+    if (!hauptWert) alle.classList.add("ist-an");
+    alle.addEventListener("click", function () {
+      var haupt = document.getElementById("haupt");
+      if (!haupt.value) return;
+      haupt.value = "";
+      haupt.dispatchEvent(new Event("change"));
+    });
+    box.appendChild(alle);
+    (katalog.taxonomie.gruppen || []).forEach(function (gruppe) {
+      var knopf = el("button", "kat-tab", gruppe.label + " (" + anzahl(gruppe.label, "") + ")");
+      knopf.type = "button";
+      knopf.setAttribute("role", "tab");
+      var an = gruppe.label === hauptWert;
+      knopf.setAttribute("aria-selected", an ? "true" : "false");
+      knopf.classList.toggle("ist-an", an);
+      knopf.addEventListener("click", function () {
+        var haupt = document.getElementById("haupt");
+        if (haupt.value === gruppe.label) return;
+        haupt.value = gruppe.label;
+        haupt.dispatchEvent(new Event("change"));
+      });
+      box.appendChild(knopf);
+    });
+    chips.replaceChildren();
+    if (!hauptWert) {
+      chips.hidden = true;
+      return;
+    }
+    chips.hidden = false;
+    unterListe(hauptWert, "").forEach(function (name) {
+      var chip = el("button", "unter-chip" + (name === unterWert ? " ist-an" : ""), name + " (" + anzahl(hauptWert, name) + ")");
+      chip.type = "button";
+      chip.setAttribute("aria-pressed", name === unterWert ? "true" : "false");
+      chip.addEventListener("click", function () {
+        var unter = document.getElementById("unter");
+        unter.value = unter.value === name ? "" : name;
+        seite = 60;
+        zeichneListe();
+      });
+      chips.appendChild(chip);
+    });
   }
 
   function zeichneSammel() {
@@ -638,7 +719,7 @@ import {
     if (!box) return;
     var zahlWahl = document.getElementById("sammel-zahl");
     var n = auswahl.size;
-    box.hidden = n < 1;
+    box.hidden = !auswahlModus;
     var text;
     if (n === 1) text = "1 Produkt ausgewählt";
     else text = n + " Produkte ausgewählt";
@@ -1243,16 +1324,152 @@ import {
     katalog.produkte.unshift(eintrag);
   }
 
-  function slugVorschlag(name, nummer) {
-    function token(text) {
-      return String(text || "").toLowerCase()
-        .replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss")
-        .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  var SLUG_PREFIX = {
+    "Bauzaun": "bauzaun",
+    "Zaunzubehör": "zubehoer",
+    "Absperrgitter": "absperrung",
+    "Schleusen": "absperrung",
+    "Bühnen": "absperrung",
+    "Bodenleitschwellen": "schwelle",
+    "Türen & Tore": "tor",
+    "Sichtschutz & Planen": "sichtschutz",
+    "Absperrschranken": "schranke",
+    "Leitbaken": "schranke",
+    "Schilder": "schilderstand",
+    "Verkehrsschilder": "schild",
+    "Gefahrzeichen": "schild",
+    "Vorschriftzeichen": "schild",
+    "Richtzeichen": "schild",
+    "Verkehrseinrichtungen": "schild",
+    "Zusatzzeichen": "schild",
+    "Hochlader": "hochlader",
+    "Planenanhänger": "planenanhaenger",
+    "Kofferanhänger": "kofferanhaenger",
+    "Fahrzeugtransporter": "fahrzeugtransporter",
+    "Kühlanhänger": "kuehlanhaenger",
+  };
+  var NUMMER_START = {
+    "Bauzaun": 21001,
+    "Zaunzubehör": 21701,
+    "Absperrgitter": 21101,
+    "Schleusen": 21401,
+    "Bühnen": 21301,
+    "Bodenleitschwellen": 21201,
+    "Türen & Tore": 21601,
+    "Sichtschutz & Planen": 21501,
+    "Absperrschranken": 31001,
+    "Leitbaken": 31101,
+    "Schilder": 31201,
+    "Verkehrsschilder": 31301,
+    "Gefahrzeichen": 32001,
+    "Vorschriftzeichen": 32101,
+    "Richtzeichen": 32201,
+    "Verkehrseinrichtungen": 32301,
+    "Zusatzzeichen": 32401,
+    "Hochlader": 41001,
+    "Planenanhänger": 41101,
+    "Kofferanhänger": 41201,
+    "Fahrzeugtransporter": 41301,
+    "Kühlanhänger": 41401,
+  };
+
+  function slugToken(text) {
+    return String(text || "").toLowerCase()
+      .replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss")
+      .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  }
+
+  function nummerToken(nummer) {
+    return slugToken(String(nummer || "").replace(/\./g, "-").replace(/\s+/g, ""));
+  }
+
+  function slugBelegt(slug) {
+    if (!slug || slug === editorSlug) return false;
+    if (nachSlug.has(slug)) return true;
+    return Boolean(stufe.neu[slug]);
+  }
+
+  function slugVorschlag(name, nummer, unter, kategorie) {
+    var prefix = SLUG_PREFIX[unter] || slugToken(kategorie).split("-").filter(Boolean)[0] || "produkt";
+    var namen = slugToken(name).split("-").filter(Boolean).filter(function (teil) { return teil !== prefix; }).slice(0, 2);
+    var nr = nummerToken(nummer);
+    var teile = [prefix].concat(namen);
+    if (nr) teile.push(nr);
+    var basis = teile.join("-").replace(/-+/g, "-").replace(/^-|-$/g, "") || "produkt";
+    var kandidat = basis;
+    var i = 2;
+    while (slugBelegt(kandidat) && i < 40) {
+      kandidat = basis + "-" + i;
+      i += 1;
     }
-    var nummerToken = token(nummer);
-    var nameToken = token(name).split("-")[0];
-    if (nameToken && nummerToken) return (nameToken + "-" + nummerToken).replace(/-+/g, "-");
-    return nummerToken || nameToken || "produkt";
+    return kandidat;
+  }
+
+  function ganzzahl(text) {
+    var treffer = String(text || "").trim().match(/^(\d+)(?:\.\d+)?$/);
+    return treffer ? Number(treffer[1]) : 0;
+  }
+
+  function nummernBelegt() {
+    var set = new Set();
+    katalog.produkte.forEach(function (produkt) {
+      var nr = String(produkt.artikelnummer || "").trim();
+      if (nr) set.add(nr);
+    });
+    Object.keys(stufe.neu || {}).forEach(function (slug) {
+      var nr = String((stufe.neu[slug].felder || {}).artikelnummer || "").trim();
+      if (nr) set.add(nr);
+    });
+    Object.keys(stufe.felder || {}).forEach(function (slug) {
+      var extra = stufe.felder[slug];
+      if (extra && extra.artikelnummer) set.add(String(extra.artikelnummer).trim());
+    });
+    return set;
+  }
+
+  function nummerVorschlag(kategorie, unter) {
+    var belegt = nummernBelegt();
+    var start = NUMMER_START[unter] || NUMMER_START[kategorie] || 20001;
+    var eigene = katalog.produkte.filter(function (produkt) {
+      return unter ? produkt.unterkategorie === unter : produkt.kategorie === kategorie;
+    }).map(function (produkt) {
+      return ganzzahl(produkt.artikelnummer);
+    }).filter(function (n) { return n >= start && (n < 10002 || n > 10077); });
+    var kandidat = eigene.length ? Math.max.apply(null, eigene) + 1 : start;
+    if (kandidat < start) kandidat = start;
+    var schutz = 0;
+    while ((belegt.has(String(kandidat)) || (kandidat >= 10002 && kandidat <= 10077)) && schutz < 5000) {
+      kandidat += 1;
+      schutz += 1;
+    }
+    return String(kandidat);
+  }
+
+  function aktualisiereSlug(erzwingen) {
+    if (!editorNeu) return;
+    var slugFeld = document.getElementById("ed-slug");
+    if (!erzwingen && slugFeld.dataset.fest) return;
+    slugFeld.value = slugVorschlag(
+      document.getElementById("ed-name").value,
+      document.getElementById("ed-nummer").value,
+      document.getElementById("ed-unter").value,
+      document.getElementById("ed-kat").value
+    );
+  }
+
+  function schlageNummerVor(erzwingen) {
+    if (!editorNeu) return;
+    var feld = document.getElementById("ed-nummer");
+    var hinweis = document.getElementById("nummer-hinweis");
+    var aktuell = feld.value.trim();
+    var behalten = !erzwingen && aktuell && aktuell !== (feld.dataset.vorschlag || "");
+    if (!behalten) {
+      var vorschlag = nummerVorschlag(document.getElementById("ed-kat").value, document.getElementById("ed-unter").value);
+      feld.value = vorschlag;
+      feld.dataset.vorschlag = vorschlag;
+      hinweis.textContent = "Vorschlag " + vorschlag + ", noch frei in dieser Kategorie. Lieferantennummern 10002–10077 bleiben unangetastet.";
+    }
+    aktualisiereSlug(false);
   }
 
   function unterOptionen(label, aktuell) {
@@ -1298,18 +1515,30 @@ import {
     });
     if (kat) katWahl.value = kat;
     function sync() {
-      var wert = unterWahl.value || unter;
+      var basis = unterOptionen(katWahl.value, "");
+      var vorher = unterWahl.value;
+      var wert = basis.includes(vorher) ? vorher : "";
+      if (!wert && !vorher && unter) {
+        wert = unter;
+        if (!basis.includes(unter)) basis = [unter].concat(basis);
+      }
+      if (!wert) wert = basis[0] || "";
       unterWahl.replaceChildren();
-      unterOptionen(katWahl.value, wert).forEach(function (name) {
+      basis.forEach(function (name) {
         var option = el("option", "", name);
         option.value = name;
         unterWahl.appendChild(option);
       });
       if (wert) unterWahl.value = wert;
       document.getElementById("ed-anhaenger").hidden = katWahl.value !== "Anhänger";
+      if (editorNeu) schlageNummerVor(false);
       zeichneLive();
     }
     katWahl.onchange = sync;
+    unterWahl.onchange = function () {
+      if (editorNeu) schlageNummerVor(false);
+      zeichneLive();
+    };
     sync();
   }
 
@@ -1387,10 +1616,18 @@ import {
     editorBasis = daten;
     document.getElementById("ed-name").value = daten.name || "";
     document.getElementById("ed-nummer").value = daten.artikelnummer || "";
-    document.getElementById("ed-slug").value = neu ? "" : slug;
-    document.getElementById("ed-slug").readOnly = !neu;
-    document.getElementById("slug-hinweis").hidden = neu;
+    document.getElementById("ed-nummer").dataset.vorschlag = "";
+    document.getElementById("nummer-hinweis").textContent = neu ? "" : "Die Artikelnummer bleibt.";
+    document.getElementById("nummer-vorschlag").hidden = !neu;
+    var slugFeld = document.getElementById("ed-slug");
+    slugFeld.value = neu ? "" : slug;
+    slugFeld.readOnly = !neu;
+    delete slugFeld.dataset.fest;
+    document.getElementById("slug-hinweis").textContent = neu
+      ? "Die Seitenadresse entsteht aus Name, Kategorie und Artikelnummer."
+      : "Die Seitenadresse bestehender Produkte bleibt unverändert.";
     document.getElementById("slug-fehler").hidden = true;
+    document.getElementById("slug-details").open = false;
     document.getElementById("foto-pflicht").hidden = !neu;
     document.getElementById("foto-name").textContent = "Keine Datei ausgewählt";
     document.getElementById("ed-kurz").value = daten.kurzbeschreibung || "";
@@ -1986,6 +2223,18 @@ import {
     window.addEventListener("resize", tabFade);
     tabFade();
   }
+  function auswahlAn(an) {
+    auswahlModus = an;
+    if (!an) auswahl.clear();
+    liste.classList.toggle("ist-auswahl", an);
+    document.getElementById("auswahl-starten").hidden = an;
+    document.getElementById("auswahl-ende").hidden = !an;
+    document.getElementById("sammel-alle").hidden = !an;
+    zeichneListe();
+  }
+  document.getElementById("auswahl-starten").addEventListener("click", function () { auswahlAn(true); });
+  document.getElementById("auswahl-ende").addEventListener("click", function () { auswahlAn(false); });
+  document.getElementById("auswahl-ende-bar").addEventListener("click", function () { auswahlAn(false); });
   document.getElementById("sammel-alle").addEventListener("click", function () {
     gefiltert().forEach(function (produkt) { auswahl.add(produkt.slug); });
     zeichneListe();
@@ -2033,11 +2282,13 @@ import {
   });
   ["ed-name", "ed-mass", "ed-kurz", "ed-nummer"].forEach(function (id) {
     document.getElementById(id).addEventListener("input", function () {
-      if (editorNeu && (id === "ed-name" || id === "ed-nummer") && !document.getElementById("ed-slug").dataset.fest) {
-        document.getElementById("ed-slug").value = slugVorschlag(document.getElementById("ed-name").value, document.getElementById("ed-nummer").value);
-      }
+      if (editorNeu && (id === "ed-name" || id === "ed-nummer")) aktualisiereSlug(false);
       zeichneLive();
     });
+  });
+  document.getElementById("nummer-vorschlag").addEventListener("click", function () {
+    schlageNummerVor(true);
+    zeichneLive();
   });
   document.getElementById("ed-slug").addEventListener("input", function (event) {
     event.target.dataset.fest = "1";

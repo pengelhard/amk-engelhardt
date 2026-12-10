@@ -263,6 +263,77 @@ button:disabled { opacity: 0.55; cursor: not-allowed; }
   margin-top: var(--s-3);
 }
 
+.filter-kat {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.kat-tabs,
+.unter-chips {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0.4rem;
+  overflow-x: auto;
+  padding: 0.55rem var(--s-4) 0;
+  -webkit-overflow-scrolling: touch;
+}
+
+.kat-tab,
+.unter-chip {
+  flex: 0 0 auto;
+  min-height: 40px;
+  border-radius: var(--r-pill);
+  border: 1px solid #8a8578;
+  background: var(--c-white);
+  color: var(--c-ink);
+  padding: 0 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.unter-chip { min-height: 36px; font-size: 0.875rem; }
+
+.kat-tab[aria-selected="true"],
+.unter-chip.ist-an {
+  background: var(--mode-1-bg);
+  color: var(--mode-1-fg);
+  border-color: transparent;
+}
+
+.nummer-zeile {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  align-items: end;
+}
+
+.nummer-zeile label { flex: 1 1 12rem; }
+
+.nummer-zeile .btn { flex: 0 0 auto; }
+
+.erweitert {
+  border: 1px solid #8a8578;
+  border-radius: var(--r-md);
+  padding: var(--s-2) var(--s-3);
+  background: var(--surface-card);
+}
+
+.erweitert summary {
+  min-height: var(--tap);
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.erweitert label { margin-top: var(--s-2); }
+
 [role="tabpanel"] > .lead { padding-inline: var(--s-4); }
 
 .liste { display: grid; gap: var(--s-3); padding: 0 var(--s-4) var(--s-6); }
@@ -281,13 +352,18 @@ button:disabled { opacity: 0.55; cursor: not-allowed; }
 
 .zeile-werk {
   grid-column: 1 / -1;
-  display: flex;
+  display: none;
   flex-wrap: wrap;
   gap: var(--s-2);
   align-items: center;
 }
 
-.zeile-werk .wahl { width: var(--tap); height: var(--tap); }
+.liste.ist-auswahl .zeile-werk,
+.liste.ist-reihenfolge .zeile-werk { display: flex; }
+
+.zeile-werk .wahl { display: none; width: 1.4rem; height: 1.4rem; min-height: 1.4rem; margin: 0; }
+
+.liste.ist-auswahl .zeile-werk .wahl { display: inline-grid; }
 
 .zieh,
 .zeile-werk .hoch,
@@ -301,18 +377,22 @@ button:disabled { opacity: 0.55; cursor: not-allowed; }
 }
 
 .sammel {
-  position: sticky;
+  position: fixed;
+  left: 0;
+  right: 0;
   bottom: var(--entwurf-h, 0px);
-  z-index: 4;
+  z-index: 6;
   display: flex;
   flex-wrap: wrap;
   gap: var(--s-2);
   align-items: center;
   margin: 0;
-  padding: var(--s-3) var(--s-4);
+  padding: var(--s-3) var(--s-4) calc(var(--s-3) + env(safe-area-inset-bottom));
   background: var(--surface-card);
   border-top: 1px solid #8a8578;
 }
+
+.liste.ist-auswahl { padding-bottom: 9rem; }
 
 .sammel p { margin: 0; flex: 1 1 8rem; }
 
@@ -349,7 +429,13 @@ button:disabled { opacity: 0.55; cursor: not-allowed; }
 
 .badge-entwurf { background: var(--mode-1-bg); }
 
-.schalter { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.schalter { display: flex; flex-wrap: wrap; gap: var(--s-2); align-items: center; }
+
+.schalter select {
+  width: auto;
+  min-width: 9.5rem;
+  flex: 0 0 auto;
+}
 
 .schalt {
   min-height: var(--tap);
@@ -419,6 +505,20 @@ button:disabled { opacity: 0.55; cursor: not-allowed; }
 html.hat-entwurf #app { padding-bottom: var(--entwurf-h, 5rem); }
 
 @media (max-width: 768px) {
+  .sammel {
+    flex-wrap: nowrap;
+    align-items: center;
+    overflow-x: auto;
+    gap: 0.4rem;
+    padding: 0.35rem 0.6rem calc(0.35rem + env(safe-area-inset-bottom));
+  }
+  .sammel p,
+  .sammel .btn,
+  .sammel .text-btn,
+  .sammel label { flex: 0 0 auto; white-space: nowrap; }
+  .sammel label { display: flex; align-items: center; gap: 0.3rem; font-size: 0.8rem; }
+  .sammel select { width: auto; min-width: 7.5rem; height: 36px; min-height: 36px; }
+  .sammel .btn, .sammel .text-btn { min-height: 36px; }
   .kopf { position: relative; padding: 0.35rem 0.6rem; gap: 0.3rem; }
   .kopf-kicker, .wer { display: none; }
   .kopf h1 { font-size: 1rem; white-space: nowrap; }
@@ -456,16 +556,88 @@ html.hat-entwurf #app { padding-bottom: var(--entwurf-h, 5rem); }
   .filter { padding-top: var(--s-2); }
   .entwurf-zeile .text-btn { min-height: var(--tap); }
   .zeile {
-    grid-template-columns: 4rem minmax(0, 1fr);
-    gap: var(--s-2);
-    padding: var(--s-2);
-    align-items: start;
+    grid-template-columns: 56px minmax(0, 1fr);
+    grid-template-areas:
+      "bild text"
+      "steuer steuer";
+    gap: 0.35rem 0.5rem;
+    padding: 0.45rem;
+    align-items: center;
   }
-  .vorschau { width: 4rem; }
-  .zeile h2 { font-size: 1rem; }
+  .vorschau {
+    grid-area: bild;
+    width: 56px;
+    height: 56px;
+    aspect-ratio: auto;
+  }
+  .text {
+    grid-area: text;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 0.35rem;
+    align-items: center;
+    min-width: 0;
+  }
+  .zeile h2 {
+    grid-column: 1;
+    grid-row: 1;
+    font-size: 0.95rem;
+    line-height: 1.2;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .text > .text-btn { grid-column: 2; grid-row: 1 / span 2; align-self: center; white-space: nowrap; min-height: 36px; }
+  .meta { grid-column: 1; grid-row: 2; margin: 0; }
+  .meta .badge-nr {
+    min-height: 0;
+    padding: 0;
+    background: transparent;
+    color: var(--muted);
+    font-size: 0.75rem;
+    font-weight: 400;
+  }
+  .schalter {
+    grid-area: steuer;
+    flex-wrap: nowrap;
+    gap: 0.35rem;
+    min-width: 0;
+  }
+  .schalter select {
+    width: auto;
+    min-width: 9.5rem;
+    max-width: none;
+    height: 36px;
+    min-height: 36px;
+    flex: 0 0 auto;
+  }
+  .schalter .schalt {
+    min-height: 36px;
+    padding: 0 0.6rem;
+    font-size: 0.85rem;
+    flex: 0 0 auto;
+  }
+  .kategorien,
+  .meta .badge:not(.badge-nr),
+  .hinweis,
+  .text > .text-btn:not(:first-of-type) { grid-column: 1 / -1; }
   .kategorien,
   .meta .badge:not(.badge-nr) { display: none; }
-  .zeile-werk { grid-column: 1 / -1; }
+  .liste.ist-auswahl .zeile,
+  .liste.ist-reihenfolge .zeile {
+    grid-template-columns: auto 56px minmax(0, 1fr);
+    grid-template-areas:
+      "werk bild text"
+      "werk steuer steuer";
+  }
+  .liste.ist-auswahl .zeile-werk,
+  .liste.ist-reihenfolge .zeile-werk {
+    grid-area: werk;
+    flex-direction: column;
+    align-items: center;
+    align-self: stretch;
+  }
 }
 
 @media (min-width: 769px) {
@@ -473,6 +645,10 @@ html.hat-entwurf #app { padding-bottom: var(--entwurf-h, 5rem); }
   .kopf-links { display: flex; }
   .filter-rest { display: block; }
   .filter-rest summary { display: none; }
+}
+
+@media (max-width: 899px) {
+  .schalter { grid-column: 1 / -1; }
 }
 
 @media (min-width: 900px) {

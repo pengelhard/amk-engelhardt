@@ -87,25 +87,30 @@
               <button type="button" class="pill ist-an" id="bereich-karten" aria-pressed="true">Katalogkarten</button>
               <button type="button" class="pill" id="bereich-alle" aria-pressed="false">Alle inkl. Verkehrszeichen</button>
             </div>
-            <label>
+            <label class="filter-kat" aria-hidden="true">
               <span>Hauptkategorie</span>
-              <select id="haupt"></select>
+              <select id="haupt" tabindex="-1"></select>
             </label>
-            <label>
+            <label class="filter-kat" aria-hidden="true">
               <span>Unterkategorie</span>
-              <select id="unter"></select>
+              <select id="unter" tabindex="-1"></select>
             </label>
             <div class="pills" role="group" aria-label="Status" id="pills"></div>
           </div>
         </details>
+        <div class="kat-tabs" id="kat-tabs" role="tablist" aria-label="Hauptkategorien"></div>
+        <div class="unter-chips" id="unter-chips" role="group" aria-label="Unterkategorien" hidden></div>
         <div class="listen-kopf">
           <p class="zahl" id="zahl" aria-live="polite"></p>
-          <button type="button" class="text-btn" id="sammel-alle">Alle gefilterten auswählen</button>
+          <button type="button" class="text-btn" id="auswahl-starten">Mehrere auswählen</button>
+          <button type="button" class="text-btn" id="sammel-alle" hidden>Alle in dieser Ansicht auswählen</button>
+          <button type="button" class="text-btn" id="auswahl-ende" hidden>Auswahl beenden</button>
           <button type="button" class="text-btn" id="reihenfolge" aria-pressed="false">Reihenfolge ändern</button>
         </div>
         <div class="sammel" id="sammel" hidden>
           <p id="sammel-zahl">0 ausgewählt</p>
           <button type="button" class="text-btn" id="sammel-keine">Auswahl aufheben</button>
+          <button type="button" class="text-btn" id="auswahl-ende-bar">Auswahl beenden</button>
           <button type="button" class="btn" id="sammel-sichtbar" disabled>Sichtbar schalten</button>
           <button type="button" class="btn" id="sammel-aus" disabled>Ausblenden</button>
           <label>Kategorie <select id="sammel-kat" aria-label="Hauptkategorie für die Auswahl"></select></label>
@@ -162,10 +167,11 @@
           <fieldset>
           <legend>Grunddaten</legend>
           <label>Name <input id="ed-name" required maxlength="160"></label>
-          <label>Artikelnummer <input id="ed-nummer" maxlength="40"></label>
-          <label>Seitenadresse <input id="ed-slug" maxlength="80" pattern="[a-z0-9]+(-[a-z0-9]+)*" autocomplete="off" aria-describedby="slug-fehler slug-hinweis"></label>
-          <p class="fehler" id="slug-fehler" hidden></p>
-          <p class="lead" id="slug-hinweis" hidden>Die Seitenadresse bestehender Produkte bleibt unverändert.</p>
+          <div class="nummer-zeile">
+            <label>Artikelnummer <input id="ed-nummer" maxlength="40" aria-describedby="nummer-hinweis"></label>
+            <button type="button" class="btn" id="nummer-vorschlag">Nummer vorschlagen</button>
+          </div>
+          <p class="lead" id="nummer-hinweis"></p>
           <label>Kurztext <textarea id="ed-kurz" rows="2" maxlength="400"></textarea></label>
           <label>Maßzeile auf der Karte <input id="ed-mass" maxlength="120"></label>
           <label>Beschreibung <textarea id="ed-text" rows="5" maxlength="8000"></textarea></label>
@@ -222,6 +228,12 @@
           </div>
           <p class="lead" id="foto-stand"></p>
           </fieldset>
+          <details class="erweitert" id="slug-details">
+            <summary>Erweitert: Seitenadresse</summary>
+            <label>Seitenadresse <input id="ed-slug" maxlength="80" pattern="[a-z0-9]+(-[a-z0-9]+)*" autocomplete="off" aria-describedby="slug-fehler slug-hinweis"></label>
+            <p class="fehler" id="slug-fehler" hidden></p>
+            <p class="lead" id="slug-hinweis">Die Seitenadresse entsteht aus Name, Kategorie und Artikelnummer.</p>
+          </details>
         </div>
         <div>
           <p class="lead">So wirkt die Karte</p>
