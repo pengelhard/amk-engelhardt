@@ -299,13 +299,23 @@ function esc(wert) {
     .replace(/"/g, "&quot;");
 }
 
-export function katalogPfade(taxonomie) {
+function kategorieHat(produkte, weltId, gruppeId, kategorieId) {
+  return produkte.some((produkt) => {
+    if (produkt.gruppe !== gruppeId || produkt.kategorie !== kategorieId) return false;
+    if (produkt.status === "demnaechst") return true;
+    return (produkt.modi || []).includes(weltId);
+  });
+}
+
+export function katalogPfade(taxonomie, katalog = null) {
+  const liste = katalog && Array.isArray(katalog.produkte) ? katalog.produkte : null;
   const pfade = [];
   for (const welt of taxonomie.welten || []) {
     pfade.push({ welt, gruppe: null, kategorie: null, teile: [welt.pfad] });
     for (const gruppe of taxonomie.gruppen || []) {
       pfade.push({ welt, gruppe, kategorie: null, teile: [welt.pfad, gruppe.slug] });
       for (const kategorie of gruppe.kategorien || []) {
+        if (liste && !kategorieHat(liste, welt.id, gruppe.id, kategorie.id)) continue;
         pfade.push({
           welt,
           gruppe,
@@ -373,9 +383,10 @@ export function katalogHtml(site, eintrag) {
 `;
 }
 
-export function schreibeKatalogSeiten(start, site) {
+export function schreibeKatalogSeiten(start, site, produkte) {
   const taxonomie = site.taxonomie || {};
-  for (const eintrag of katalogPfade(taxonomie)) {
+  const katalog = Array.isArray(produkte) ? katalogDaten(produkte, taxonomie) : null;
+  for (const eintrag of katalogPfade(taxonomie, katalog)) {
     const datei = path.join(start, ...eintrag.teile, "index.html");
     fs.mkdirSync(path.dirname(datei), { recursive: true });
     fs.writeFileSync(datei, katalogHtml(site, eintrag));
