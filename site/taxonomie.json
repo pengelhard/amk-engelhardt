@@ -1,7 +1,15 @@
 {
   "welten": [
-    { "id": "miete", "labelKey": "mieten", "pfad": "mieten" },
-    { "id": "kauf", "labelKey": "kaufen", "pfad": "kaufen" }
+    {
+      "id": "miete",
+      "labelKey": "mieten",
+      "pfad": "mieten"
+    },
+    {
+      "id": "kauf",
+      "labelKey": "kaufen",
+      "pfad": "kaufen"
+    }
   ],
   "gruppen": [
     {
@@ -16,41 +24,164 @@
           "id": "bauzaun",
           "slug": "bauzaun",
           "label": "Bauzaun",
-          "unter": ["Bauzaun"],
+          "unter": [
+            "Bauzaun"
+          ],
           "layout": "raster",
           "filter": "mass",
           "laufmeter": true,
           "dreissig": true,
           "rest": "Weitere Bauzäune",
           "teile": [
-            { "id": "h20", "label": "Bauzäune 2,0 m Höhe", "hoehe": "2" },
-            { "id": "h12", "label": "Bauzäune 1,2 m Höhe", "hoehe": "1,2" },
-            { "id": "h25", "label": "Bauzäune 2,5 m Höhe", "hoehe": "2,5" }
+            {
+              "id": "h20",
+              "label": "Bauzäune 2,0 m Höhe",
+              "hoehe": "2"
+            },
+            {
+              "id": "h12",
+              "label": "Bauzäune 1,2 m Höhe",
+              "hoehe": "1,2"
+            },
+            {
+              "id": "h25",
+              "label": "Bauzäune 2,5 m Höhe",
+              "hoehe": "2,5"
+            }
           ]
         },
-        { "id": "gitter", "slug": "absperrgitter", "label": "Absperrgitter", "unter": ["Absperrgitter"], "layout": "raster", "filter": "mass", "laufmeter": true, "dreissig": true },
-        { "id": "schwellen", "slug": "schwellen", "label": "Bodenleitschwellen", "unter": ["Bodenleitschwellen"], "layout": "raster" },
-        { "id": "schleusen", "slug": "schleusen", "label": "Schleusen", "unter": ["Schleusen"], "layout": "raster" },
-        { "id": "buehnen", "slug": "buehnen", "label": "Bühnen", "unter": ["Bühnen"], "layout": "raster" },
+        {
+          "id": "gitter",
+          "slug": "absperrgitter",
+          "label": "Absperrgitter",
+          "unter": [
+            "Absperrgitter"
+          ],
+          "layout": "raster",
+          "filter": "mass",
+          "laufmeter": true,
+          "dreissig": true
+        },
+        {
+          "id": "schwellen",
+          "slug": "schwellen",
+          "label": "Bodenleitschwellen",
+          "unter": [
+            "Bodenleitschwellen"
+          ],
+          "layout": "raster"
+        },
+        {
+          "id": "schleusen",
+          "slug": "schleusen",
+          "label": "Schleusen",
+          "unter": [
+            "Schleusen"
+          ],
+          "layout": "raster"
+        },
+        {
+          "id": "buehnen",
+          "slug": "buehnen",
+          "label": "Bühnen",
+          "unter": [
+            "Bühnen"
+          ],
+          "layout": "raster"
+        },
         {
           "id": "zubehoer",
           "slug": "zubehoer",
           "label": "Zaunzubehör",
-          "unter": ["Zaunzubehör"],
+          "unter": [
+            "Zaunzubehör"
+          ],
           "layout": "raster",
           "rest": "Weiteres Zaunzubehör",
           "teile": [
-            { "id": "fuesse", "label": "Füße & Bodenplatten", "woerter": ["fuß", "fuss", "bodenplatte", "platte 25"] },
-            { "id": "schellen", "label": "Schellen", "woerter": ["schelle", "schlüssel"] },
-            { "id": "erdung", "label": "Erdspieße & Erdnägel", "woerter": ["erdspieß", "erdnagel", "erdhülse"] },
-            { "id": "streben", "label": "Streben & Sicherung", "woerter": ["strebe", "aushebesicherung"] },
-            { "id": "paletten", "label": "Paletten & Lagergestelle", "woerter": ["palette", "lagergestell"] },
-            { "id": "laufrad", "label": "Laufräder & Kupplungen", "woerter": ["laufrad", "kupplung", "adapter"] },
-            { "id": "beschlag", "label": "Tor-Beschläge & Halter", "woerter": ["drehtor", "drehgelenk", "torscharnier", "stacheldraht", "ständer"] }
+            {
+              "id": "fuesse",
+              "label": "Füße & Bodenplatten",
+              "woerter": [
+                "fuß",
+                "fuss",
+                "bodenplatte",
+                "platte 25"
+              ]
+            },
+            {
+              "id": "schellen",
+              "label": "Schellen",
+              "woerter": [
+                "schelle",
+                "schlüssel"
+              ]
+            },
+            {
+              "id": "erdung",
+              "label": "Erdspieße & Erdnägel",
+              "woerter": [
+                "erdspieß",
+                "erdnagel",
+                "erdhülse"
+              ]
+            },
+            {
+              "id": "streben",
+              "label": "Streben & Sicherung",
+              "woerter": [
+                "strebe",
+                "aushebesicherung"
+              ]
+            },
+            {
+              "id": "paletten",
+              "label": "Paletten & Lagergestelle",
+              "woerter": [
+                "palette",
+                "lagergestell"
+              ]
+            },
+            {
+              "id": "laufrad",
+              "label": "Laufräder & Kupplungen",
+              "woerter": [
+                "laufrad",
+                "kupplung",
+                "adapter"
+              ]
+            },
+            {
+              "id": "beschlag",
+              "label": "Tor-Beschläge & Halter",
+              "woerter": [
+                "drehtor",
+                "drehgelenk",
+                "torscharnier",
+                "stacheldraht",
+                "ständer"
+              ]
+            }
           ]
         },
-        { "id": "tore", "slug": "tore", "label": "Türen & Tore", "unter": ["Türen & Tore"], "layout": "raster" },
-        { "id": "sichtschutz", "slug": "sichtschutz", "label": "Sichtschutz & Planen", "unter": ["Sichtschutz & Planen"], "layout": "raster" }
+        {
+          "id": "tore",
+          "slug": "tore",
+          "label": "Türen & Tore",
+          "unter": [
+            "Türen & Tore"
+          ],
+          "layout": "raster"
+        },
+        {
+          "id": "sichtschutz",
+          "slug": "sichtschutz",
+          "label": "Sichtschutz & Planen",
+          "unter": [
+            "Sichtschutz & Planen"
+          ],
+          "layout": "raster"
+        }
       ]
     },
     {
@@ -61,14 +192,88 @@
       "bild": "images/hero/schranke2-kachel.webp",
       "korb": "verkehrssicherung",
       "kategorien": [
-        { "id": "schranken", "slug": "schranken", "label": "Absperrschranken", "nav": "schranken-baken", "navLabel": "Absperrschranken & Leitbaken", "unter": ["Absperrschranken"], "layout": "raster" },
-        { "id": "baken", "slug": "baken", "label": "Leitbaken", "nav": "schranken-baken", "navLabel": "Absperrschranken & Leitbaken", "unter": ["Leitbaken"], "layout": "raster" },
-        { "id": "schilder", "slug": "schilder", "label": "Schilder-Zubehör", "unter": ["Schilder", "Verkehrsschilder"], "layout": "raster" },
-        { "id": "gefahr", "slug": "gefahr", "label": "Gefahrzeichen", "unter": ["Gefahrzeichen"], "layout": "zeichen", "staffel": 12 },
-        { "id": "vorschrift", "slug": "vorschrift", "label": "Vorschriftzeichen", "unter": ["Vorschriftzeichen"], "layout": "zeichen", "staffel": 12 },
-        { "id": "richt", "slug": "richt", "label": "Richtzeichen", "unter": ["Richtzeichen"], "layout": "zeichen", "staffel": 12 },
-        { "id": "einrichtung", "slug": "einrichtung", "label": "Verkehrseinrichtungen", "unter": ["Verkehrseinrichtungen"], "layout": "zeichen", "staffel": 12 },
-        { "id": "zusatz", "slug": "zusatz", "label": "Zusatzzeichen", "unter": ["Zusatzzeichen"], "layout": "zeichen", "staffel": 12 }
+        {
+          "id": "schranken",
+          "slug": "schranken",
+          "label": "Absperrschranken",
+          "nav": "schranken-baken",
+          "navLabel": "Absperrschranken & Leitbaken",
+          "unter": [
+            "Absperrschranken"
+          ],
+          "layout": "raster"
+        },
+        {
+          "id": "baken",
+          "slug": "baken",
+          "label": "Leitbaken",
+          "nav": "schranken-baken",
+          "navLabel": "Absperrschranken & Leitbaken",
+          "unter": [
+            "Leitbaken"
+          ],
+          "layout": "raster"
+        },
+        {
+          "id": "schilder",
+          "slug": "schilder",
+          "label": "Schilder-Zubehör",
+          "unter": [
+            "Schilder",
+            "Verkehrsschilder"
+          ],
+          "layout": "raster"
+        },
+        {
+          "id": "gefahr",
+          "slug": "gefahr",
+          "label": "Gefahrzeichen",
+          "unter": [
+            "Gefahrzeichen"
+          ],
+          "layout": "zeichen",
+          "staffel": 12
+        },
+        {
+          "id": "vorschrift",
+          "slug": "vorschrift",
+          "label": "Vorschriftzeichen",
+          "unter": [
+            "Vorschriftzeichen"
+          ],
+          "layout": "zeichen",
+          "staffel": 12
+        },
+        {
+          "id": "richt",
+          "slug": "richt",
+          "label": "Richtzeichen",
+          "unter": [
+            "Richtzeichen"
+          ],
+          "layout": "zeichen",
+          "staffel": 12
+        },
+        {
+          "id": "einrichtung",
+          "slug": "einrichtung",
+          "label": "Verkehrseinrichtungen",
+          "unter": [
+            "Verkehrseinrichtungen"
+          ],
+          "layout": "zeichen",
+          "staffel": 12
+        },
+        {
+          "id": "zusatz",
+          "slug": "zusatz",
+          "label": "Zusatzzeichen",
+          "unter": [
+            "Zusatzzeichen"
+          ],
+          "layout": "zeichen",
+          "staffel": 12
+        }
       ]
     },
     {
@@ -80,10 +285,42 @@
       "korb": "anhaenger",
       "kontakt": true,
       "kategorien": [
-        { "id": "planen", "slug": "planenanhaenger", "label": "Planenanhänger", "unter": ["Planenanhänger"], "layout": "raster" },
-        { "id": "koffer", "slug": "kofferanhaenger", "label": "Kofferanhänger", "unter": ["Kofferanhänger"], "layout": "raster" },
-        { "id": "transporter", "slug": "fahrzeugtransporter", "label": "Fahrzeugtransporter", "unter": ["Fahrzeugtransporter"], "layout": "raster" },
-        { "id": "kuehl", "slug": "kuehlanhaenger", "label": "Kühlanhänger", "unter": ["Kühlanhänger"], "layout": "raster" }
+        {
+          "id": "planen",
+          "slug": "planenanhaenger",
+          "label": "Planenanhänger",
+          "unter": [
+            "Planenanhänger"
+          ],
+          "layout": "raster"
+        },
+        {
+          "id": "koffer",
+          "slug": "kofferanhaenger",
+          "label": "Kofferanhänger",
+          "unter": [
+            "Kofferanhänger"
+          ],
+          "layout": "raster"
+        },
+        {
+          "id": "transporter",
+          "slug": "fahrzeugtransporter",
+          "label": "Fahrzeugtransporter",
+          "unter": [
+            "Fahrzeugtransporter"
+          ],
+          "layout": "raster"
+        },
+        {
+          "id": "kuehl",
+          "slug": "kuehlanhaenger",
+          "label": "Kühlanhänger",
+          "unter": [
+            "Kühlanhänger"
+          ],
+          "layout": "raster"
+        }
       ]
     }
   ],
