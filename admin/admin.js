@@ -1,3 +1,4 @@
+import { oeffneBildeditor } from "./bildeditor.mjs";
 import {
   aktuellBildId,
   entwurfBody as baueEntwurf,
@@ -51,8 +52,9 @@ import {
   var editorZuErlaubt = false;
   var editorBasis = null;
   var zubehoerWahl = [];
-  var cropBild = null;
   var cropUrl = "";
+  var editorBilder = [];
+  var bilderAngefasst = false;
   var auswahl = new Set();
   var auswahlModus = false;
   var ziehSlug = "";
@@ -1483,7 +1485,8 @@ import {
     var kurz = document.getElementById("ed-kurz").value.trim();
     var karte = el("article", "pkarte");
     var bild = el("span", "pkarte-bild");
-    var src = cropUrl;
+    var src = editorBilder[0] && editorBilder[0].vorschau;
+    if (!src) src = cropUrl;
     if (!src && editorBasis && editorBasis.bilder && editorBasis.bilder[0]) src = bildUrl(editorBasis.bilder[0].pfad);
     if (!src && editorSlug && nachSlug.get(editorSlug)) src = bildUrl(nachSlug.get(editorSlug).bild);
     if (src) {
@@ -1587,10 +1590,11 @@ import {
     editorNeu = neu;
     editorBasis = null;
     cropUrl = "";
+    bilderAngefasst = false;
+    editorBilder = [];
     zubehoerWahl = [];
     document.getElementById("editor-fehler").hidden = true;
     document.getElementById("foto-stand").textContent = "";
-    document.getElementById("zuschnitt").hidden = true;
     document.getElementById("editor-titel").textContent = neu ? "Neues Produkt" : "Produkt bearbeiten";
     var daten = neu ? {
       name: "", artikelnummer: "", slug: "", kurzbeschreibung: "", kurzmass: "", beschreibung: "",
@@ -1629,7 +1633,19 @@ import {
     document.getElementById("slug-fehler").hidden = true;
     document.getElementById("slug-details").open = false;
     document.getElementById("foto-pflicht").hidden = !neu;
-    document.getElementById("foto-name").textContent = "Keine Datei ausgewählt";
+    document.getElementById("foto-name").textContent = "";
+    editorBilder = (daten.bilder || []).filter(function (bild) { return bild && bild.pfad; }).map(function (bild) {
+      return {
+        pfad: bild.pfad,
+        klein: bild.klein || "",
+        alt: bild.alt || "",
+        breite: bild.breite || 1200,
+        hoehe: bild.hoehe || 900,
+        vorschau: bildUrl(bild.klein || bild.pfad),
+        eigen: Boolean(stufe.bilder[bild.pfad]),
+      };
+    });
+    zeichneFotoListe();
     document.getElementById("ed-kurz").value = daten.kurzbeschreibung || "";
     document.getElementById("ed-mass").value = daten.kurzmass || "";
     document.getElementById("ed-text").value = daten.beschreibung || "";
@@ -1752,10 +1768,18 @@ import {
       felder.zustand = document.getElementById("ed-zustand").value;
       felder.einzelstueck = document.getElementById("ed-einzel").checked;
     }
-    var gross = "images/produkte/" + slug + ".webp";
-    var klein = "images/produkte/" + slug + "-640.webp";
-    if (stufe.bilder[gross] && stufe.bilder[klein]) {
-      felder.bilder = [{ pfad: gross, alt: felder.name, breite: 1200, hoehe: 900, klein: klein }];
+    if (editorNeu && bilderAngefasst) bindeBildPfade(slug);
+    if (bilderAngefasst) {
+      felder.bilder = editorBilder.map(function (bild) {
+        var eintrag = {
+          pfad: bild.pfad,
+          alt: felder.name || bild.alt || "Produkt",
+          breite: bild.breite || 1200,
+          hoehe: bild.hoehe || 900,
+        };
+        if (bild.klein) eintrag.klein = bild.klein;
+        return eintrag;
+      });
     }
     return { slug: slug, felder: felder };
   }
@@ -1886,115 +1910,198 @@ import {
     });
   }
 
+  function sortiereNamen(label, reihe) {
+    merkeAktion({ typ: "sortieren", gruppe: label, namen: reihe });
+  }
+
   function zeichneKategorien() {
     var box = document.getElementById("kategorien-liste");
     box.replaceChildren();
     gruppenJetzt().forEach(function (label) {
       var block = el("section", "kat-block");
-      block.appendChild(el("h2", "", label));
-      var namen = namenDerGruppe(label);
-      namen.forEach(function (name, index) {
-        var zeile = el("div", "kat-zeile");
-        zeile.appendChild(el("strong", "", name + " (" + produkteMitUnter(name).length + ")"));
-        var aktionenZeile = el("div", "kat-aktionen");
-        var hoch = schalter("Hoch", false, "", function () {
-          var reihe = namen.slice();
-          var tmp = reihe[index - 1];
-          reihe[index - 1] = reihe[index];
-          reihe[index] = tmp;
-          merkeAktion({ typ: "sortieren", gruppe: label, namen: reihe });
+      var kopf = el("div", "kat-kopf");
+      kopf.appendChild(el("h2", "", label));
+      var neu = el("button", "btn", "+ Neu");
+      neu.type = "button";
+      neu.addEventListener("click", async function () {
+        var namen = namenDerGruppe(label);
+        var feld = document.createElement("input");
+        feld.maxLength = 80;
+        feld.placeholder = "Name";
+        feld.setAttribute("aria-label", "Name der neuen Unterkategorie");
+        var name = await frage({
+          titel: "Neue Unterkategorie",
+          text: label,
+          extra: feld,
+          ok: "Anlegen",
+          fokus: feld,
+          wert: function () { return feld.value.trim(); },
         });
-        hoch.disabled = index === 0;
-        var runter = schalter("Runter", false, "", function () {
-          var reihe = namen.slice();
-          var tmp = reihe[index + 1];
-          reihe[index + 1] = reihe[index];
-          reihe[index] = tmp;
-          merkeAktion({ typ: "sortieren", gruppe: label, namen: reihe });
-        });
-        runter.disabled = index === namen.length - 1;
-        var umbenennen = document.createElement("input");
-        umbenennen.value = name;
-        umbenennen.setAttribute("aria-label", "Neuer Name für " + name);
-        var knopf = schalter("Umbenennen", false, "", async function () {
-          var nach = umbenennen.value.trim();
-          if (!nach || nach === name) return;
-          if (namen.indexOf(nach) >= 0) {
-            await frage({ titel: "Name schon vorhanden", text: "„" + nach + "“ gibt es in dieser Gruppe schon.", ok: "Verstanden", nurHinweis: true });
-            return;
-          }
-          var betroffen = produkteMitUnter(name);
-          if (betroffen.length > 40) {
-            await frage({
-              titel: "Zu viele Produkte",
-              text: "„" + name + "“ hängt an " + betroffen.length + " Produkten. Umbenennen geht hier bis 40 auf einmal.",
-              ok: "Verstanden",
-              nurHinweis: true,
-            });
-            return;
-          }
-          merkeAktion({ typ: "umbenennen", gruppe: label, von: name, nach: nach });
-        });
-        var loeschen = schalter("Löschen", false, "", async function () {
-          var betroffen = produkteMitUnter(name);
-          if (!betroffen.length) {
-            var leerOk = await frage({
-              titel: "Unterkategorie löschen?",
-              text: "„" + name + "“ wirklich löschen?",
-              ok: "Löschen",
-            });
-            if (leerOk) merkeAktion({ typ: "loeschen", gruppe: label, name: name });
-            return;
-          }
-          if (betroffen.length > 40) {
-            await frage({
-              titel: "Zu viele Produkte",
-              text: "„" + name + "“ hängt an " + betroffen.length + " Produkten (" + betroffen.slice(0, 6).map(function (produkt) { return produkt.name; }).join(", ") + "). Erst umhängen, höchstens 40 auf einmal.",
-              ok: "Verstanden",
-              nurHinweis: true,
-            });
-            return;
-          }
-          var select = document.createElement("select");
-          select.setAttribute("aria-label", "Zielkategorie");
-          namen.filter(function (eintrag) { return eintrag !== name; }).forEach(function (eintrag) {
-            var option = el("option", "", eintrag);
-            option.value = eintrag;
-            select.appendChild(option);
-          });
-          var ziel = await frage({
-            titel: "Unterkategorie löschen?",
-            text: "Diese Produkte hängen noch daran:\n" + betroffen.slice(0, 8).map(function (produkt) { return produkt.name; }).join("\n"),
-            extra: select,
-            ok: "Umhängen und löschen",
-            wert: function () { return select.value.trim(); },
-          });
-          if (!ziel) return;
-          betroffen.forEach(function (produkt) {
-            if (!stufe.felder[produkt.slug]) stufe.felder[produkt.slug] = {};
-            stufe.felder[produkt.slug].unterkategorie = ziel;
-            stufe.felder[produkt.slug].kategorie = label;
-          });
-          merkeAktion({ typ: "umhaengen", gruppe: label, von: name, nach: ziel });
-        });
-        aktionenZeile.append(hoch, runter, umbenennen, knopf, loeschen);
-        zeile.appendChild(aktionenZeile);
-        block.appendChild(zeile);
-      });
-      var neuName = document.createElement("input");
-      neuName.placeholder = "Neue Unterkategorie";
-      neuName.setAttribute("aria-label", "Neue Unterkategorie in " + label);
-      var anlegen = schalter("Anlegen", false, "", function () {
-        var name = neuName.value.trim();
         if (!name || namen.indexOf(name) >= 0) return;
         merkeAktion({ typ: "anlegen", gruppe: label, name: name });
       });
-      var fuss = el("div", "schalter");
-      fuss.appendChild(neuName);
-      fuss.appendChild(anlegen);
-      block.appendChild(fuss);
+      kopf.appendChild(neu);
+      block.appendChild(kopf);
+      var liste = el("ul", "kat-liste");
+      var namen = namenDerGruppe(label);
+      namen.forEach(function (name, index) {
+        var zeile = el("li", "kat-zeile");
+        zeile.dataset.name = name;
+        var griff = el("button", "kat-griff", "⋮⋮");
+        griff.type = "button";
+        griff.setAttribute("aria-label", "Reihenfolge von " + name + " ziehen");
+        zieheUnterkategorie(griff, label, index);
+        var text = el("span", "kat-name", name + " · " + produkteMitUnter(name).length);
+        var menu = el("button", "kat-menu", "✎");
+        menu.type = "button";
+        menu.setAttribute("aria-label", name + " bearbeiten");
+        menu.addEventListener("click", function () { kategorieMenue(label, name, index); });
+        zeile.append(griff, text, menu);
+        liste.appendChild(zeile);
+      });
+      block.appendChild(liste);
       box.appendChild(block);
     });
+  }
+
+  function zieheUnterkategorie(griff, label, index) {
+    griff.addEventListener("pointerdown", function (event) {
+      if (event.button != null && event.button !== 0) return;
+      event.preventDefault();
+      griff.setPointerCapture(event.pointerId);
+      var liste = griff.closest(".kat-liste");
+      var zeilen = Array.from(liste.querySelectorAll(".kat-zeile"));
+      var namen = zeilen.map(function (zeile) { return zeile.dataset.name; });
+      var ghost = el("div", "kat-ghost", namen[index]);
+      document.body.appendChild(ghost);
+      var ziel = index;
+      function pos(ev) {
+        ghost.style.transform = "translate(" + ev.clientX + "px, " + ev.clientY + "px)";
+        zeilen.forEach(function (zeile) { zeile.classList.remove("ist-ziel"); });
+        ghost.hidden = true;
+        var unter = document.elementFromPoint(ev.clientX, ev.clientY);
+        ghost.hidden = false;
+        var zeile = unter && unter.closest ? unter.closest(".kat-zeile") : null;
+        if (!zeile || !liste.contains(zeile)) return;
+        var rect = zeile.getBoundingClientRect();
+        var nach = ev.clientY > rect.top + rect.height / 2;
+        ziel = zeilen.indexOf(zeile) + (nach ? 1 : 0);
+        zeile.classList.add("ist-ziel");
+      }
+      function move(ev) { pos(ev); }
+      function up() {
+        griff.removeEventListener("pointermove", move);
+        griff.removeEventListener("pointerup", up);
+        griff.removeEventListener("pointercancel", up);
+        ghost.remove();
+        zeilen.forEach(function (zeile) { zeile.classList.remove("ist-ziel"); });
+        if (ziel === index || ziel === index + 1) return;
+        var reihe = namen.slice();
+        var genommen = reihe.splice(index, 1)[0];
+        reihe.splice(ziel > index ? ziel - 1 : ziel, 0, genommen);
+        sortiereNamen(label, reihe);
+      }
+      griff.addEventListener("pointermove", move);
+      griff.addEventListener("pointerup", up);
+      griff.addEventListener("pointercancel", up);
+      pos(event);
+    });
+  }
+
+  async function kategorieMenue(label, name, index) {
+    var namen = namenDerGruppe(label);
+    var extra = el("div", "kat-dialog");
+    var feld = document.createElement("input");
+    feld.value = name;
+    feld.maxLength = 80;
+    feld.setAttribute("aria-label", "Neuer Name");
+    extra.appendChild(el("label", "", "Umbenennen")).appendChild(feld);
+    var zeile = el("div", "schalter");
+    var hoch = schalter("Hoch", false, "", function () {
+      if (!index) return;
+      var reihe = namen.slice();
+      var tmp = reihe[index - 1];
+      reihe[index - 1] = reihe[index];
+      reihe[index] = tmp;
+      document.getElementById("dialog").close();
+      sortiereNamen(label, reihe);
+    });
+    hoch.disabled = index === 0;
+    var runter = schalter("Runter", false, "", function () {
+      if (index >= namen.length - 1) return;
+      var reihe = namen.slice();
+      var tmp = reihe[index + 1];
+      reihe[index + 1] = reihe[index];
+      reihe[index] = tmp;
+      document.getElementById("dialog").close();
+      sortiereNamen(label, reihe);
+    });
+    runter.disabled = index === namen.length - 1;
+    var loeschen = schalter("Löschen", false, "", async function () {
+      document.getElementById("dialog").close();
+      var betroffen = produkteMitUnter(name);
+      if (!betroffen.length) {
+        var leerOk = await frage({ titel: "Unterkategorie löschen?", text: "„" + name + "“ wirklich löschen?", ok: "Löschen" });
+        if (leerOk) merkeAktion({ typ: "loeschen", gruppe: label, name: name });
+        return;
+      }
+      if (betroffen.length > 40) {
+        await frage({
+          titel: "Zu viele Produkte",
+          text: "„" + name + "“ hängt an " + betroffen.length + " Produkten. Umhängen geht hier bis 40 auf einmal.",
+          ok: "Verstanden",
+          nurHinweis: true,
+        });
+        return;
+      }
+      var select = document.createElement("select");
+      select.setAttribute("aria-label", "Zielkategorie");
+      namen.filter(function (eintrag) { return eintrag !== name; }).forEach(function (eintrag) {
+        var option = el("option", "", eintrag);
+        option.value = eintrag;
+        select.appendChild(option);
+      });
+      var ziel = await frage({
+        titel: "Unterkategorie löschen?",
+        text: "Diese Produkte hängen noch daran:\n" + betroffen.slice(0, 8).map(function (produkt) { return produkt.name; }).join("\n"),
+        extra: select,
+        ok: "Umhängen und löschen",
+        wert: function () { return select.value.trim(); },
+      });
+      if (!ziel) return;
+      betroffen.forEach(function (produkt) {
+        if (!stufe.felder[produkt.slug]) stufe.felder[produkt.slug] = {};
+        stufe.felder[produkt.slug].unterkategorie = ziel;
+        stufe.felder[produkt.slug].kategorie = label;
+      });
+      merkeAktion({ typ: "umhaengen", gruppe: label, von: name, nach: ziel });
+    });
+    zeile.append(hoch, runter, loeschen);
+    extra.appendChild(zeile);
+    var nach = await frage({
+      titel: name,
+      text: "Umbenennen, verschieben oder löschen.",
+      extra: extra,
+      ok: "Umbenennen",
+      fokus: feld,
+      wert: function () { return feld.value.trim(); },
+    });
+    if (!nach || nach === name) return;
+    if (namen.indexOf(nach) >= 0) {
+      await frage({ titel: "Name schon vorhanden", text: "„" + nach + "“ gibt es in dieser Gruppe schon.", ok: "Verstanden", nurHinweis: true });
+      return;
+    }
+    var betroffen = produkteMitUnter(name);
+    if (betroffen.length > 40) {
+      await frage({
+        titel: "Zu viele Produkte",
+        text: "„" + name + "“ hängt an " + betroffen.length + " Produkten. Umbenennen geht hier bis 40 auf einmal.",
+        ok: "Verstanden",
+        nurHinweis: true,
+      });
+      return;
+    }
+    merkeAktion({ typ: "umbenennen", gruppe: label, von: name, nach: nach });
   }
 
   async function ladeInhalte() {
@@ -2004,87 +2111,76 @@ import {
     return inhalte;
   }
 
+  function aktuellesJetzt() {
+    var quelle = stufe.aktuelles || (inhalte && inhalte.aktuelles) || [];
+    return quelle.map(function (eintrag) { return Object.assign({}, eintrag); });
+  }
+
+  function speichereAktuelles(daten) {
+    stufe.aktuelles = daten;
+    speichereStufe();
+    zeichneLeiste();
+  }
+
   async function zeichneInhalte() {
     var box = document.getElementById("inhalte-liste");
-    box.replaceChildren(el("p", "lead", "Inhalte werden geladen …"));
+    box.replaceChildren(el("p", "lead", "Aktionen werden geladen …"));
     try {
       await ladeInhalte();
     } catch {
       box.replaceChildren(el("p", "fehler", "Die Inhalte konnten nicht geladen werden."));
       return;
     }
-    var daten = stufe.aktuelles ? stufe.aktuelles.map(function (eintrag) { return Object.assign({}, eintrag); }) : inhalte.aktuelles.map(function (eintrag) { return Object.assign({}, eintrag); });
+    var daten = aktuellesJetzt();
     box.replaceChildren();
-    daten.forEach(function (eintrag, index) {
-      var karte = el("article", "inhalt-karte");
-      var ueberschrift = el("h2", "", eintrag.titel || "Ohne Titel");
-      karte.appendChild(ueberschrift);
-      var felderAktuell = [
-        ["titel", "Titel", "text"],
-        ["text", "Text", "area"],
-        ["angebotspreis", "Angebotspreis (€)", "text"],
-        ["streichpreis", "Streichpreis (€)", "text"],
-        ["von", "Gültig von", "date"],
-        ["bis", "Gültig bis", "date"],
-      ];
-      felderAktuell.forEach(function (paar) {
-        var input = document.createElement(paar[2] === "area" ? "textarea" : "input");
-        if (paar[2] === "date") input.type = "date";
-        else if (paar[2] !== "area") input.type = "text";
-        input.value = eintrag[paar[0]] || "";
-        input.addEventListener("input", function () {
-          daten[index][paar[0]] = input.value;
-          if (paar[0] === "titel") ueberschrift.textContent = input.value || "Ohne Titel";
-          stufe.aktuelles = daten;
-          speichereStufe();
-          zeichneLeiste();
-        });
-        var lab = el("label", "", paar[1]);
-        lab.appendChild(input);
-        karte.appendChild(lab);
-      });
-      var sichtbar = document.createElement("input");
-      sichtbar.type = "checkbox";
-      sichtbar.checked = eintrag.sichtbar !== false;
-      sichtbar.addEventListener("change", function () {
-        daten[index].sichtbar = sichtbar.checked;
-        stufe.aktuelles = daten;
-        speichereStufe();
-        zeichneLeiste();
-      });
-      var label = el("label", "check", "Sichtbar");
-      label.prepend(sichtbar);
-      karte.appendChild(label);
-      var foto = document.createElement("input");
-      foto.type = "file";
-      foto.className = "datei-input";
-      foto.accept = "image/jpeg,image/png,image/webp";
-      foto.addEventListener("change", function () {
-        var datei = foto.files && foto.files[0];
-        if (!datei) return;
-        aktuellDaten = daten;
-        aktuellIndex = index;
-        ladeAktuellCrop(datei);
-      });
-      var fotoLabel = el("label", "datei-wahl", "");
-      var fotoText = el("span", "btn", "Foto auswählen");
-      fotoLabel.append(foto, fotoText);
-      karte.appendChild(fotoLabel);
-      box.appendChild(karte);
-    });
-    box.appendChild(schalter("Angebot hinzufügen", false, "", function () {
+    var kopf = el("div", "kat-kopf");
+    kopf.appendChild(el("h2", "", "Aktionen und Neuheiten"));
+    var neu = el("button", "btn btn-prim", "+ Neue Aktion");
+    neu.type = "button";
+    neu.addEventListener("click", function () {
       daten.push({
-        slug: "", titel: "Neues Angebot", text: "Kurztext", bild: "",
+        slug: "", titel: "", text: "", bild: "",
         alt: "Angebot", typ: "Angebot", art: "beides", badge: "", gruppe: "Bauzaun & Absperrgitter",
         angebotspreis: "", streichpreis: "", datum: new Date().toISOString().slice(0, 10), von: "", bis: "", sichtbar: false,
       });
-      stufe.aktuelles = daten;
-      speichereStufe();
-      zeichneInhalte();
-      zeichneLeiste();
-    }));
-    var texte = el("details", "kat-block");
-    texte.appendChild(el("summary", "", "Beschriftungen"));
+      oeffneAktion(daten, daten.length - 1, true);
+    });
+    kopf.appendChild(neu);
+    box.appendChild(kopf);
+    if (!daten.length) box.appendChild(el("p", "lead", "Noch keine Aktion."));
+    daten.forEach(function (eintrag, index) {
+      var karte = el("article", "aktion-karte");
+      var bild = document.createElement("img");
+      bild.alt = "";
+      var src = "";
+      if (eintrag.bild && stufe.bilder[eintrag.bild]) src = "data:image/webp;base64," + stufe.bilder[eintrag.bild];
+      else if (eintrag.bildKlein) src = bildUrl(eintrag.bildKlein);
+      else if (eintrag.bild) src = bildUrl(eintrag.bild);
+      if (src) bild.src = src;
+      else bild.hidden = true;
+      var text = el("div", "aktion-text");
+      text.appendChild(el("h2", "", eintrag.titel || "Ohne Titel"));
+      text.appendChild(el("p", "", (eintrag.text || "").slice(0, 120)));
+      var meta = [eintrag.von, eintrag.bis].filter(Boolean).join(" – ");
+      if (eintrag.angebotspreis) meta = (meta ? meta + " · " : "") + eintrag.angebotspreis;
+      if (eintrag.badge) meta = (meta ? meta + " · " : "") + eintrag.badge;
+      if (meta) text.appendChild(el("p", "lead", meta));
+      var sichtbar = el("button", "schalt" + (eintrag.sichtbar !== false ? " ist-an" : ""), eintrag.sichtbar !== false ? "Sichtbar" : "Versteckt");
+      sichtbar.type = "button";
+      sichtbar.setAttribute("aria-pressed", eintrag.sichtbar !== false ? "true" : "false");
+      sichtbar.addEventListener("click", function () {
+        daten[index].sichtbar = sichtbar.getAttribute("aria-pressed") !== "true";
+        speichereAktuelles(daten);
+        zeichneInhalte();
+      });
+      var bearbeiten = el("button", "btn", "Bearbeiten");
+      bearbeiten.type = "button";
+      bearbeiten.addEventListener("click", function () { oeffneAktion(daten, index, false); });
+      karte.append(bild, text, sichtbar, bearbeiten);
+      box.appendChild(karte);
+    });
+    var texte = el("details", "kat-block website-texte");
+    texte.appendChild(el("summary", "", "Website-Texte bearbeiten"));
     var quelle = inhalte.texte || {};
     Object.keys(quelle).forEach(function (key) {
       if (typeof quelle[key] !== "string") return;
@@ -2104,32 +2200,212 @@ import {
     box.appendChild(texte);
   }
 
-  function cropZeichnen() {
-    if (!cropBild) return;
-    var canvas = document.getElementById("crop");
-    var ctx = canvas.getContext("2d");
-    var zoom = Number(document.getElementById("crop-zoom").value);
-    var px = Number(document.getElementById("crop-x").value) / 1000;
-    var py = Number(document.getElementById("crop-y").value) / 1000;
-    var seiten = cropBild.width / cropBild.height;
-    var sichtW = cropBild.width / zoom;
-    var sichtH = sichtW / (4 / 3);
-    if (sichtH > cropBild.height) {
-      sichtH = cropBild.height / zoom;
-      sichtW = sichtH * (4 / 3);
+  var aktionFoto = null;
+
+  function zeichneAktionFoto() {
+    var box = document.getElementById("ak-foto");
+    box.replaceChildren();
+    if (!aktionFoto || !aktionFoto.vorschau) return;
+    var karte = el("article", "foto-kachel");
+    var img = document.createElement("img");
+    img.src = aktionFoto.vorschau;
+    img.alt = "";
+    var weg = el("button", "btn", "Löschen");
+    weg.type = "button";
+    weg.addEventListener("click", function () { aktionFoto = null; zeichneAktionFoto(); });
+    karte.append(img, weg);
+    box.appendChild(karte);
+  }
+
+  function oeffneAktion(daten, index, istNeu) {
+    var eintrag = daten[index];
+    document.getElementById("aktion-titel").textContent = istNeu ? "Neue Aktion" : "Aktion bearbeiten";
+    document.getElementById("ak-titel").value = eintrag.titel || "";
+    document.getElementById("ak-text").value = eintrag.text || "";
+    document.getElementById("ak-sichtbar").checked = eintrag.sichtbar !== false;
+    document.getElementById("ak-angebot").value = eintrag.angebotspreis || "";
+    document.getElementById("ak-streich").value = eintrag.streichpreis || "";
+    document.getElementById("ak-von").value = eintrag.von || "";
+    document.getElementById("ak-bis").value = eintrag.bis || "";
+    document.getElementById("aktion-fehler").hidden = true;
+    var vorschau = "";
+    if (eintrag.bild && stufe.bilder[eintrag.bild]) vorschau = "data:image/webp;base64," + stufe.bilder[eintrag.bild];
+    else if (eintrag.bild) vorschau = bildUrl(eintrag.bildKlein || eintrag.bild);
+    aktionFoto = vorschau ? { vorschau: vorschau, pfad: eintrag.bild || "", klein: eintrag.bildKlein || "", neu: false } : null;
+    aktuellDaten = daten;
+    aktuellIndex = index;
+    zeichneAktionFoto();
+    document.getElementById("aktion-editor").showModal();
+    document.getElementById("ak-titel").focus();
+  }
+
+  function bindeBildPfade(slug) {
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) return;
+    var n = 0;
+    editorBilder.forEach(function (bild) {
+      if (!bild.eigen) return;
+      var teil = n === 0 ? slug : slug + "-b" + (n + 1);
+      n += 1;
+      var pfad = "images/produkte/" + teil + ".webp";
+      var klein = "images/produkte/" + teil + "-640.webp";
+      if (bild.pfad && bild.pfad !== pfad && stufe.bilder[bild.pfad]) {
+        stufe.bilder[pfad] = stufe.bilder[bild.pfad];
+        delete stufe.bilder[bild.pfad];
+      }
+      if (bild.klein && bild.klein !== klein && stufe.bilder[bild.klein]) {
+        stufe.bilder[klein] = stufe.bilder[bild.klein];
+        delete stufe.bilder[bild.klein];
+      }
+      bild.pfad = pfad;
+      bild.klein = klein;
+    });
+  }
+
+  function freierBildPfad(slug) {
+    var n = 0;
+    while (n < 24) {
+      var teil = n === 0 ? slug : slug + "-b" + (n + 1);
+      var pfad = "images/produkte/" + teil + ".webp";
+      var belegt = editorBilder.some(function (bild) { return bild.pfad === pfad; });
+      if (!belegt) return { pfad: pfad, klein: "images/produkte/" + teil + "-640.webp" };
+      n += 1;
     }
-    var maxX = Math.max(cropBild.width - sichtW, 0);
-    var maxY = Math.max(cropBild.height - sichtH, 0);
-    var sx = maxX * px;
-    var sy = maxY * py;
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    ctx.drawImage(cropBild, sx, sy, sichtW, sichtH, 0, 0, canvas.width, canvas.height);
-    rasterZeichnen(ctx, canvas.width, canvas.height);
-    cropBild._sx = sx;
-    cropBild._sy = sy;
-    cropBild._sw = sichtW;
-    cropBild._sh = sichtH;
-    void seiten;
+    return null;
+  }
+
+  function zeichneFotoListe() {
+    var box = document.getElementById("foto-liste");
+    if (!box) return;
+    box.replaceChildren();
+    editorBilder.forEach(function (bild, index) {
+      var karte = el("article", "foto-kachel");
+      var img = document.createElement("img");
+      img.src = bild.vorschau || "";
+      img.alt = "";
+      var kopf = el("p", "foto-haupt", index === 0 ? "Hauptbild" : "Bild " + (index + 1));
+      var aktionen = el("div", "foto-aktionen");
+      if (index > 0) {
+        var haupt = el("button", "btn foto-btn", "Als Hauptbild");
+        haupt.type = "button";
+        haupt.addEventListener("click", function () {
+          var genommen = editorBilder.splice(index, 1)[0];
+          editorBilder.unshift(genommen);
+          bilderAngefasst = true;
+          zeichneFotoListe();
+          zeichneLive();
+        });
+        aktionen.appendChild(haupt);
+      }
+      if (index > 0) {
+        var vor = el("button", "btn foto-btn", "Nach vorn");
+        vor.type = "button";
+        vor.addEventListener("click", function () {
+          var tmp = editorBilder[index - 1];
+          editorBilder[index - 1] = editorBilder[index];
+          editorBilder[index] = tmp;
+          bilderAngefasst = true;
+          zeichneFotoListe();
+          zeichneLive();
+        });
+        aktionen.appendChild(vor);
+      }
+      if (index < editorBilder.length - 1) {
+        var hinten = el("button", "btn foto-btn", "Nach hinten");
+        hinten.type = "button";
+        hinten.addEventListener("click", function () {
+          var tmp = editorBilder[index + 1];
+          editorBilder[index + 1] = editorBilder[index];
+          editorBilder[index] = tmp;
+          bilderAngefasst = true;
+          zeichneFotoListe();
+          zeichneLive();
+        });
+        aktionen.appendChild(hinten);
+      }
+      var schnitt = el("button", "btn foto-btn", "Zuschneiden");
+      schnitt.type = "button";
+      schnitt.addEventListener("click", function () { dateiOderUrl(bild.vorschau, index); });
+      var weg = el("button", "btn foto-btn", "Löschen");
+      weg.type = "button";
+      weg.addEventListener("click", function () {
+        var alt = editorBilder.splice(index, 1)[0];
+        if (alt && alt.eigen) {
+          delete stufe.bilder[alt.pfad];
+          delete stufe.bilder[alt.klein];
+        }
+        bilderAngefasst = true;
+        zeichneFotoListe();
+        zeichneLive();
+        speichereStufe();
+      });
+      aktionen.append(schnitt, weg);
+      karte.append(img, kopf, aktionen);
+      box.appendChild(karte);
+    });
+  }
+
+  function ladeBildElement(src) {
+    return new Promise(function (resolve, reject) {
+      var bild = new Image();
+      bild.onload = function () { resolve(bild); };
+      bild.onerror = function () { reject(new Error("lesen")); };
+      bild.src = src;
+    });
+  }
+
+  async function schneideUndSpeichere(bildElement, index) {
+    var fehler = document.getElementById("editor-fehler");
+    var slug = document.getElementById("ed-slug").value.trim();
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
+      fehler.hidden = false;
+      fehler.textContent = "Zuerst eine gültige Seitenadresse eintragen.";
+      document.getElementById("slug-details").open = true;
+      return;
+    }
+    var flaeche = await oeffneBildeditor(bildElement);
+    if (!flaeche) return;
+    var gross = await alsWebp(flaeche, 1200, 900);
+    var klein = await alsWebp(flaeche, 640, 480);
+    if (gross.fehler || klein.fehler) {
+      fehler.hidden = false;
+      fehler.textContent = gross.fehler || klein.fehler;
+      return;
+    }
+    var ziel = index == null ? freierBildPfad(slug) : { pfad: editorBilder[index].pfad, klein: editorBilder[index].klein };
+    if (!ziel || !ziel.pfad || !/^images\/produkte\//.test(ziel.pfad)) ziel = freierBildPfad(slug);
+    if (!ziel) return;
+    stufe.bilder[ziel.pfad] = gross.base64;
+    stufe.bilder[ziel.klein] = klein.base64;
+    var url = "data:image/webp;base64," + gross.base64;
+    var eintrag = {
+      pfad: ziel.pfad,
+      klein: ziel.klein,
+      alt: document.getElementById("ed-name").value.trim(),
+      breite: 1200,
+      hoehe: 900,
+      vorschau: url,
+      eigen: true,
+    };
+    if (index == null) editorBilder.push(eintrag);
+    else editorBilder[index] = eintrag;
+    bilderAngefasst = true;
+    cropUrl = url;
+    fehler.hidden = true;
+    document.getElementById("foto-stand").textContent = editorBilder.length + " Foto" + (editorBilder.length === 1 ? "" : "s") + " im Entwurf, WebP 4:3.";
+    zeichneFotoListe();
+    zeichneLive();
+    speichereStufe();
+  }
+
+  async function dateiOderUrl(src, index) {
+    var fehler = document.getElementById("editor-fehler");
+    try {
+      var bild = await ladeBildElement(src);
+      await schneideUndSpeichere(bild, index);
+    } catch {
+      fehler.hidden = false;
+      fehler.textContent = "Das Bild lässt sich nicht lesen.";
+    }
   }
 
   function blobZuBase64(blob) {
@@ -2174,16 +2450,17 @@ import {
   document.getElementById("zur-freigabe").addEventListener("click", function () { zeigeBereich("freigabe"); });
   document.getElementById("editor-zu").addEventListener("click", function () { schliesseEditor(); });
   document.getElementById("editor-abbrechen").addEventListener("click", function () { schliesseEditor(); });
-  document.getElementById("aktuell-abbrechen").addEventListener("click", function () {
-    document.getElementById("aktuell-dialog").close();
+  document.getElementById("aktion-zu").addEventListener("click", function () {
+    document.getElementById("aktion-editor").close();
+  });
+  document.getElementById("aktion-abbrechen").addEventListener("click", function () {
+    document.getElementById("aktion-editor").close();
   });
   document.getElementById("editor").addEventListener("cancel", function (event) {
     if (editorZuErlaubt || !editorSchmutzig()) return;
     event.preventDefault();
     schliesseEditor();
   });
-  cropZiehen("crop", "crop-x", "crop-y", cropZeichnen);
-  cropZiehen("aktuell-crop", "aktuell-x", "aktuell-y", aktuellCropZeichnen);
   var tabKnoten = BEREICHE.map(function (id) { return document.getElementById("tab-" + id); });
   tabKnoten.forEach(function (tab, index) {
     tab.addEventListener("keydown", function (event) {
@@ -2294,65 +2571,27 @@ import {
     event.target.dataset.fest = "1";
   });
   document.getElementById("ed-zubehoer-suche").addEventListener("input", zeichneZubehoer);
-  document.getElementById("foto").addEventListener("change", function (event) {
+  document.getElementById("foto-hinzu").addEventListener("click", function () {
+    document.getElementById("foto").click();
+  });
+  document.getElementById("foto").addEventListener("change", async function (event) {
     var datei = event.target.files && event.target.files[0];
+    event.target.value = "";
     var fehler = document.getElementById("editor-fehler");
-    document.getElementById("foto-name").textContent = datei ? datei.name : "Keine Datei ausgewählt";
+    document.getElementById("foto-name").textContent = datei ? datei.name : "";
     if (!datei) return;
-    if (!/^image\/(jpeg|png|webp)$/.test(datei.type)) {
+    if (!/^image\/(jpeg|png|webp)$/.test(datei.type) || datei.size > 8 * 1024 * 1024) {
       fehler.hidden = false;
-      fehler.textContent = "Nur JPEG, PNG oder WebP.";
+      fehler.textContent = "Nur JPEG, PNG oder WebP bis 8 MB.";
       return;
     }
-    if (datei.size > 8 * 1024 * 1024) {
+    try {
+      var bild = await ladeBildElement(URL.createObjectURL(datei));
+      await schneideUndSpeichere(bild, null);
+    } catch {
       fehler.hidden = false;
-      fehler.textContent = "Die Datei ist größer als 8 MB.";
-      return;
+      fehler.textContent = "Das Bild lässt sich nicht lesen.";
     }
-    var url = URL.createObjectURL(datei);
-    var bild = new Image();
-    bild.onload = function () {
-      cropBild = bild;
-      document.getElementById("zuschnitt").hidden = false;
-      cropZeichnen();
-    };
-    bild.src = url;
-  });
-  ["crop-zoom", "crop-x", "crop-y"].forEach(function (id) {
-    document.getElementById(id).addEventListener("input", cropZeichnen);
-  });
-  document.getElementById("crop-uebernehmen").addEventListener("click", async function () {
-    var fehler = document.getElementById("editor-fehler");
-    var slug = document.getElementById("ed-slug").value.trim();
-    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
-      fehler.hidden = false;
-      fehler.textContent = "Nur Kleinbuchstaben, Zahlen und Bindestriche.";
-      document.getElementById("slug-fehler").hidden = false;
-      document.getElementById("slug-fehler").textContent = "Nur Kleinbuchstaben, Zahlen und Bindestriche.";
-      return;
-    }
-    var vorschau = document.createElement("canvas");
-    vorschau.width = 1200;
-    vorschau.height = 900;
-    vorschau.getContext("2d").drawImage(cropBild, cropBild._sx, cropBild._sy, cropBild._sw, cropBild._sh, 0, 0, 1200, 900);
-    var gross = await alsWebp(vorschau, 1200, 900);
-    var klein = await alsWebp(vorschau, 640, 480);
-    if (gross.fehler || klein.fehler) {
-      fehler.hidden = false;
-      fehler.textContent = gross.fehler || klein.fehler;
-      return;
-    }
-    stufe.bilder["images/produkte/" + slug + ".webp"] = gross.base64;
-    stufe.bilder["images/produkte/" + slug + "-640.webp"] = klein.base64;
-    if (cropUrl) URL.revokeObjectURL(cropUrl);
-    var roh = atob(gross.base64);
-    var bytes = new Uint8Array(roh.length);
-    for (var i = 0; i < roh.length; i += 1) bytes[i] = roh.charCodeAt(i);
-    cropUrl = URL.createObjectURL(new Blob([bytes], { type: "image/webp" }));
-    document.getElementById("foto-stand").textContent = "Zuschnitt liegt im Entwurf (1200×900 und 640×480, WebP).";
-    fehler.hidden = true;
-    zeichneLive();
-    speichereStufe();
   });
   document.getElementById("editor-form").addEventListener("submit", function (event) {
     event.preventDefault();
@@ -2414,91 +2653,79 @@ import {
     document.getElementById("hinweis-live").textContent = "Im Entwurf: " + gelesen.felder.name;
   });
 
-  function ausschnitt(bild, zoom, px, py) {
-    var sichtW = bild.width / zoom;
-    var sichtH = sichtW / (4 / 3);
-    if (sichtH > bild.height) {
-      sichtH = bild.height / zoom;
-      sichtW = sichtH * (4 / 3);
-    }
-    var maxX = Math.max(bild.width - sichtW, 0);
-    var maxY = Math.max(bild.height - sichtH, 0);
-    return { sx: maxX * px, sy: maxY * py, sw: sichtW, sh: sichtH };
-  }
-
-  function aktuellCropZeichnen() {
-    if (!cropBild) return;
-    var canvas = document.getElementById("aktuell-crop");
-    var box = ausschnitt(
-      cropBild,
-      Number(document.getElementById("aktuell-zoom").value),
-      Number(document.getElementById("aktuell-x").value) / 1000,
-      Number(document.getElementById("aktuell-y").value) / 1000,
-    );
-    var ctx = canvas.getContext("2d");
-    ctx.drawImage(cropBild, box.sx, box.sy, box.sw, box.sh, 0, 0, canvas.width, canvas.height);
-    rasterZeichnen(ctx, canvas.width, canvas.height);
-    cropBild._sx = box.sx;
-    cropBild._sy = box.sy;
-    cropBild._sw = box.sw;
-    cropBild._sh = box.sh;
-  }
-
-  function ladeAktuellCrop(datei) {
-    var fehler = document.getElementById("aktuell-fehler");
-    fehler.hidden = true;
-    if (!/^image\/(jpeg|png|webp)$/.test(datei.type) || datei.size > 8 * 1024 * 1024) {
+  document.getElementById("ak-foto-neu").addEventListener("click", function () {
+    document.getElementById("ak-datei").click();
+  });
+  document.getElementById("ak-datei").addEventListener("change", async function (event) {
+    var datei = event.target.files && event.target.files[0];
+    event.target.value = "";
+    var fehler = document.getElementById("aktion-fehler");
+    if (!datei || !/^image\/(jpeg|png|webp)$/.test(datei.type) || datei.size > 8 * 1024 * 1024) {
       fehler.hidden = false;
       fehler.textContent = "Nur JPEG, PNG oder WebP bis 8 MB.";
       return;
     }
-    var bild = new Image();
-    bild.onload = function () {
-      cropBild = bild;
-      document.getElementById("aktuell-dialog").showModal();
-      aktuellCropZeichnen();
-    };
-    bild.onerror = function () {
+    try {
+      var bild = await ladeBildElement(URL.createObjectURL(datei));
+      var flaeche = await oeffneBildeditor(bild);
+      if (!flaeche) return;
+      var gross = await alsWebp(flaeche, 1200, 900);
+      var klein = await alsWebp(flaeche, 640, 480);
+      if (gross.fehler || klein.fehler) {
+        fehler.hidden = false;
+        fehler.textContent = gross.fehler || klein.fehler;
+        return;
+      }
+      var eintrag = aktuellDaten && aktuellDaten[aktuellIndex];
+      var id = aktuellBildId(eintrag && eintrag.slug, aktuellIndex);
+      aktionFoto = {
+        vorschau: "data:image/webp;base64," + gross.base64,
+        pfad: "images/aktuelles/" + id + ".webp",
+        klein: "images/aktuelles/" + id + "-640.webp",
+        gross: gross.base64,
+        kleinBytes: klein.base64,
+        neu: true,
+      };
+      fehler.hidden = true;
+      zeichneAktionFoto();
+    } catch {
       fehler.hidden = false;
       fehler.textContent = "Das Bild lässt sich nicht lesen.";
-      document.getElementById("aktuell-dialog").showModal();
-    };
-    bild.src = URL.createObjectURL(datei);
-  }
-
-  ["aktuell-zoom", "aktuell-x", "aktuell-y"].forEach(function (id) {
-    document.getElementById(id).addEventListener("input", aktuellCropZeichnen);
+    }
   });
-  document.getElementById("aktuell-zu").addEventListener("click", function () {
-    document.getElementById("aktuell-dialog").close();
-  });
-  document.getElementById("aktuell-uebernehmen").addEventListener("click", async function () {
-    var fehler = document.getElementById("aktuell-fehler");
+  document.getElementById("aktion-form").addEventListener("submit", function (event) {
+    event.preventDefault();
+    var fehler = document.getElementById("aktion-fehler");
     var eintrag = aktuellDaten && aktuellDaten[aktuellIndex];
-    if (!eintrag || !cropBild) return;
-    var id = aktuellBildId(eintrag.slug, aktuellIndex);
-    var vorschau = document.createElement("canvas");
-    vorschau.width = 1200;
-    vorschau.height = 900;
-    vorschau.getContext("2d").drawImage(cropBild, cropBild._sx, cropBild._sy, cropBild._sw, cropBild._sh, 0, 0, 1200, 900);
-    var gross = await alsWebp(vorschau, 1200, 900);
-    var klein = await alsWebp(vorschau, 640, 480);
-    if (gross.fehler || klein.fehler) {
+    if (!eintrag) return;
+    var titel = document.getElementById("ak-titel").value.trim();
+    if (!titel) {
       fehler.hidden = false;
-      fehler.textContent = gross.fehler || klein.fehler;
+      fehler.textContent = "Der Titel fehlt.";
       return;
     }
-    stufe.bilder["images/aktuelles/" + id + ".webp"] = gross.base64;
-    stufe.bilder["images/aktuelles/" + id + "-640.webp"] = klein.base64;
-    eintrag.bild = "images/aktuelles/" + id + ".webp";
-    eintrag.bildKlein = "images/aktuelles/" + id + "-640.webp";
-    eintrag.breite = 1200;
-    eintrag.hoehe = 900;
-    stufe.aktuelles = aktuellDaten;
-    speichereStufe();
-    document.getElementById("aktuell-dialog").close();
+    eintrag.titel = titel;
+    eintrag.text = document.getElementById("ak-text").value.trim();
+    eintrag.sichtbar = document.getElementById("ak-sichtbar").checked;
+    eintrag.angebotspreis = document.getElementById("ak-angebot").value.trim();
+    eintrag.streichpreis = document.getElementById("ak-streich").value.trim();
+    eintrag.von = document.getElementById("ak-von").value;
+    eintrag.bis = document.getElementById("ak-bis").value;
+    if (aktionFoto && aktionFoto.neu) {
+      stufe.bilder[aktionFoto.pfad] = aktionFoto.gross;
+      stufe.bilder[aktionFoto.klein] = aktionFoto.kleinBytes;
+      eintrag.bild = aktionFoto.pfad;
+      eintrag.bildKlein = aktionFoto.klein;
+      eintrag.alt = titel;
+      eintrag.breite = 1200;
+      eintrag.hoehe = 900;
+    } else if (!aktionFoto) {
+      eintrag.bild = "";
+      eintrag.bildKlein = "";
+    }
+    speichereAktuelles(aktuellDaten);
+    document.getElementById("aktion-editor").close();
     zeichneInhalte();
-    zeichneLeiste();
   });
 
   api("me").then(function (antwort) {

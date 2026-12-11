@@ -41,7 +41,7 @@ if (issues.length === 0) {
   const css = fs.readFileSync(path.join(root, "admin/admin.css"), "utf8");
   fs.writeFileSync(path.join(distAdmin, "admin.css"), `${tokens}\n${css}`);
   fs.copyFileSync(path.join(root, "admin/admin.js"), path.join(distAdmin, "admin.js"));
-  for (const name of ["entwurf-kern.mjs", "overlay.js", "overlay.css"]) {
+  for (const name of ["entwurf-kern.mjs", "bildeditor.mjs", "overlay.js", "overlay.css"]) {
     fs.copyFileSync(path.join(root, "admin", name), path.join(distAdmin, name));
   }
   fs.copyFileSync(path.join(root, "_headers"), path.join(dist, "_headers"));

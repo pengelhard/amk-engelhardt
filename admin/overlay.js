@@ -441,6 +441,9 @@ function schublade(slug, ausloeser) {
   var ist = stand(slug).ist;
   var titel = document.createElement("h2");
   titel.textContent = ist.name || slug;
+  var kopf = document.createElement("div");
+  kopf.className = "amk-admin-kopf";
+  kopf.appendChild(titel);
   var status = document.createElement("select");
   [["verfuegbar", "Sichtbar"], ["ausgeblendet", "Ausgeblendet"], ["verkauft", "Verkauft"], ["demnaechst", "Demnächst"]].forEach(function (paar) {
     var option = document.createElement("option");
@@ -449,19 +452,28 @@ function schublade(slug, ausloeser) {
     if (paar[0] === ist.status) option.selected = true;
     status.appendChild(option);
   });
-  var mieten = knopf("Mieten", "", function () {
+  var mieten = knopf("Mieten", "schalt", function () {
     var an = mieten.getAttribute("aria-pressed") !== "true";
     mieten.setAttribute("aria-pressed", an ? "true" : "false");
+    mieten.classList.toggle("ist-an", an);
   });
   mieten.setAttribute("aria-pressed", ist.mieten ? "true" : "false");
-  var kaufen = knopf("Kaufen", "", function () {
+  mieten.classList.toggle("ist-an", ist.mieten === true);
+  var kaufen = knopf("Kaufen", "schalt ist-kauf", function () {
     var an = kaufen.getAttribute("aria-pressed") !== "true";
     kaufen.setAttribute("aria-pressed", an ? "true" : "false");
+    kaufen.classList.toggle("ist-an", an);
   });
   kaufen.setAttribute("aria-pressed", ist.kaufen ? "true" : "false");
+  kaufen.classList.toggle("ist-an", ist.kaufen === true);
   var schalter = document.createElement("div");
-  schalter.className = "amk-admin-schalter";
-  schalter.append(mieten, kaufen);
+  schalter.className = "schalter welt-gruppe";
+  schalter.setAttribute("role", "group");
+  schalter.setAttribute("aria-labelledby", "drawer-welt");
+  var welt = document.createElement("span");
+  welt.id = "drawer-welt";
+  welt.textContent = "Verfügbar für";
+  schalter.append(welt, mieten, kaufen);
   var name = document.createElement("input");
   name.value = ist.name || "";
   name.maxLength = 160;
@@ -471,6 +483,12 @@ function schublade(slug, ausloeser) {
   kurz.rows = 3;
   kurz.maxLength = 400;
   kurz.setAttribute("aria-label", "Kurztext");
+  var beschreibung = document.createElement("textarea");
+  beschreibung.value = ist.beschreibung || "";
+  beschreibung.rows = 4;
+  beschreibung.maxLength = 8000;
+  var beschreibungStart = beschreibung.value;
+  beschreibung.setAttribute("aria-label", "Beschreibung");
   var kat = document.createElement("select");
   kat.setAttribute("aria-label", "Kategorie");
   taxonomie.forEach(function (gruppe) {
@@ -528,6 +546,7 @@ function schublade(slug, ausloeser) {
     else extra.name = name.value.trim();
     if (kurz.value.trim() === basis.kurzbeschreibung) delete extra.kurzbeschreibung;
     else extra.kurzbeschreibung = kurz.value.trim();
+    if (beschreibung.value !== beschreibungStart) extra.beschreibung = beschreibung.value.trim();
     if (Object.keys(extra).length) stufe.felder[slug] = extra;
     else delete stufe.felder[slug];
     stufeSchreiben(stufe);
@@ -549,25 +568,24 @@ function schublade(slug, ausloeser) {
   var aktionen = document.createElement("div");
   aktionen.className = "amk-admin-aktionen";
   aktionen.append(speichern, schliessen);
+  function feldset(legend) {
+    var satz = document.createElement("fieldset");
+    satz.className = "amk-admin-feld";
+    var nameLegende = document.createElement("legend");
+    nameLegende.textContent = legend;
+    satz.appendChild(nameLegende);
+    return satz;
+  }
+  var grund = feldset("Grunddaten");
+  grund.append(label("Titel", name), label("Kurztext", kurz), label("Beschreibung", beschreibung));
+  var einordnung = feldset("Einordnung und Status");
+  einordnung.append(label("Status", status), schalter, label("Kategorie", kat), label("Unterkategorie", unter), voll, meldung);
   var scroll = document.createElement("div");
   scroll.className = "amk-admin-scroll";
-  var gruppe = document.createElement("p");
-  gruppe.textContent = "Verfügbar für";
-  scroll.append(
-    titel,
-    label("Sichtbar / Status", status),
-    gruppe,
-    schalter,
-    label("Titel", name),
-    label("Kurztext", kurz),
-    label("Kategorie", kat),
-    label("Unterkategorie", unter),
-    voll,
-    meldung,
-  );
+  scroll.append(grund, einordnung);
   var huelle = document.createElement("div");
   huelle.className = "amk-admin-innen";
-  huelle.append(scroll, aktionen);
+  huelle.append(kopf, scroll, aktionen);
   drawer.appendChild(huelle);
   document.body.appendChild(drawer);
   document.documentElement.classList.add("amk-admin-offen");

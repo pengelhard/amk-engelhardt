@@ -153,14 +153,17 @@ html.amk-admin-an .pkarte-link::after { content: none; }
   min-height: 32px;
   margin: 0;
   padding: 0 0.7rem;
-  border: 1px solid #8a8578;
+  border: 1px solid #c62828;
   border-radius: 999px;
-  background: #fff;
-  color: #1a1a18;
+  background: #c62828;
+  color: #fff;
   font: inherit;
   font-size: 0.875rem;
+  font-weight: 700;
   cursor: pointer;
 }
+
+.amk-admin-edit::before { content: "✎ "; }
 
 html.amk-admin-an .produkt-panel-kopf .amk-admin-edit--kopf {
   grid-column: 1 / -1;
@@ -219,16 +222,35 @@ dialog.amk-admin-drawer {
 
 dialog.amk-admin-drawer::backdrop { background: rgba(26, 26, 24, .55); }
 
+dialog.amk-admin-drawer[open] {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
 .amk-admin-innen {
   display: flex;
   flex-direction: column;
-  height: 100%;
+  flex: 1 1 auto;
+  height: auto;
   min-height: 0;
+  max-height: 100%;
+  overflow: hidden;
+}
+
+.amk-admin-kopf {
+  flex: none;
+  padding: calc(0.85rem + env(safe-area-inset-top)) 1rem 0.35rem;
 }
 
 .amk-admin-scroll {
-  overflow: auto;
-  padding: calc(1rem + env(safe-area-inset-top)) 1rem 1rem;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  padding: 0.35rem 1rem 1rem;
 }
 
 .amk-admin-drawer h2 { margin: 0 0 0.75rem; font-size: 1.25rem; }
@@ -247,9 +269,27 @@ dialog.amk-admin-drawer::backdrop { background: rgba(26, 26, 24, .55); }
   padding: 0 0.6rem;
 }
 
-.amk-admin-drawer .amk-admin-schalter { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem; }
+.amk-admin-drawer textarea { min-height: 8rem; height: auto; padding-block: 0.55rem; }
 
-.amk-admin-drawer .amk-admin-schalter button {
+.amk-admin-drawer .amk-admin-feld {
+  margin: 0 0 0.85rem;
+  padding: 0.75rem;
+  border: 1px solid #8a8578;
+  border-radius: 12px;
+  display: grid;
+  gap: 0.65rem;
+}
+
+.amk-admin-drawer legend { font-weight: 700; padding-inline: 0.25rem; }
+
+.amk-admin-drawer .schalter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.amk-admin-drawer .schalt {
   font: inherit;
   display: inline-flex;
   align-items: center;
@@ -262,14 +302,12 @@ dialog.amk-admin-drawer::backdrop { background: rgba(26, 26, 24, .55); }
   cursor: pointer;
 }
 
-.amk-admin-drawer .amk-admin-schalter button[aria-pressed="true"] {
-  background: var(--mode-1-bg, #f5b400);
-  border-color: transparent;
-}
+.amk-admin-drawer .schalt.ist-an { background: var(--surface-brand, #f5b400); border-color: transparent; color: #1a1a18; }
+
+.amk-admin-drawer .schalt.ist-kauf.ist-an { background: var(--mode-2-bg, #2e3236); color: #fff; border-color: transparent; }
 
 .amk-admin-aktionen {
-  position: sticky;
-  bottom: 0;
+  flex: none;
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
@@ -385,10 +423,13 @@ dialog.amk-admin-dialog::backdrop { background: rgba(26, 26, 24, .55); }
     right: 0;
     bottom: 0;
     width: 100%;
-    height: auto;
+    height: 90dvh;
     max-height: 90dvh;
     border-radius: 16px 16px 0 0;
   }
+
+  dialog.amk-admin-drawer[open],
+  .amk-admin-innen { max-height: 90dvh; }
 }
 
 @media (min-width: 721px) {

@@ -57,7 +57,7 @@
           <button type="button" class="tab" id="tab-freigabe" role="tab" aria-selected="false" aria-controls="freigabe" tabindex="-1">Freigabe <span id="tab-freigabe-zahl">0</span></button>
           <button type="button" class="tab" id="tab-kategorien" role="tab" aria-selected="false" aria-controls="kategorien" tabindex="-1">Kategorien</button>
           <button type="button" class="tab" id="tab-papier" role="tab" aria-selected="false" aria-controls="papier" tabindex="-1">Papierkorb</button>
-          <button type="button" class="tab" id="tab-inhalte" role="tab" aria-selected="false" aria-controls="inhalte" tabindex="-1">Inhalte</button>
+          <button type="button" class="tab" id="tab-inhalte" role="tab" aria-selected="false" aria-controls="inhalte" tabindex="-1">Aktionen</button>
           <button type="button" class="tab" id="tab-verlauf" role="tab" aria-selected="false" aria-controls="verlauf" tabindex="-1">Verlauf</button>
         </div>
         </div>
@@ -127,7 +127,7 @@
         <div id="freigabe-liste" class="liste"></div>
       </div>
       <div id="kategorien" role="tabpanel" aria-labelledby="tab-kategorien" hidden>
-        <p class="lead">Unterkategorien je Hauptkategorie. Löschen geht nur, wenn kein Produkt mehr darauf zeigt.</p>
+        <p class="lead">Je Hauptkategorie eine Liste. Ziehen sortiert, das Menü benennt um oder löscht.</p>
         <div id="kategorien-liste" class="liste"></div>
       </div>
       <div id="papier" role="tabpanel" aria-labelledby="tab-papier" hidden>
@@ -135,7 +135,7 @@
         <div id="papier-liste" class="liste"></div>
       </div>
       <div id="inhalte" role="tabpanel" aria-labelledby="tab-inhalte" hidden>
-        <p class="lead">Aktuelles, Angebote und die Beschriftungen der Website.</p>
+        <p class="lead">Aktionen und Neuheiten. Die Beschriftungen der Website stehen unten.</p>
         <div id="inhalte-liste" class="liste"></div>
       </div>
       <div id="verlauf" role="tabpanel" aria-labelledby="tab-verlauf" hidden>
@@ -209,23 +209,12 @@
           </div>
           </fieldset>
           <fieldset>
-          <legend>Foto</legend>
-          <div class="datei">
-            <p>Foto <span class="pflicht" id="foto-pflicht" hidden>erforderlich</span></p>
-            <label class="datei-wahl">
-              <input id="foto" class="datei-input" type="file" accept="image/jpeg,image/png,image/webp">
-              <span class="btn">Foto auswählen</span>
-            </label>
-            <p class="lead" id="foto-name">Keine Datei ausgewählt</p>
-          </div>
-          <div id="zuschnitt" hidden>
-            <p class="lead">Ausschnitt 4:3 (WebP)</p>
-            <canvas id="crop" width="400" height="300"></canvas>
-            <label>Zoom <input id="crop-zoom" type="range" min="1" max="3" step="0.01" value="1"></label>
-            <label>Links–rechts <input id="crop-x" type="range" min="0" max="1000" value="500"></label>
-            <label>Oben–unten <input id="crop-y" type="range" min="0" max="1000" value="500"></label>
-            <button type="button" class="btn" id="crop-uebernehmen">Zuschnitt übernehmen</button>
-          </div>
+          <legend>Fotos</legend>
+          <p>Fotos <span class="pflicht" id="foto-pflicht" hidden>mindestens eines</span></p>
+          <div id="foto-liste" class="foto-liste"></div>
+          <button type="button" class="btn" id="foto-hinzu">+ Foto hinzufügen</button>
+          <input id="foto" class="datei-input" type="file" accept="image/jpeg,image/png,image/webp">
+          <p class="lead" id="foto-name"></p>
           <p class="lead" id="foto-stand"></p>
           </fieldset>
           <details class="erweitert" id="slug-details">
@@ -248,23 +237,37 @@
       </div>
     </form>
   </dialog>
-  <dialog id="aktuell-dialog" class="editor">
-    <form>
+  <dialog id="aktion-editor" class="editor">
+    <form id="aktion-form">
+      <div class="editor-kopf">
+        <h2 id="aktion-titel">Aktion</h2>
+        <button type="button" class="btn" id="aktion-zu">Schließen</button>
+      </div>
       <div class="editor-scroll">
-        <div class="editor-kopf">
-          <h2>Foto für Aktuelles</h2>
-          <button type="button" class="btn" id="aktuell-zu">Schließen</button>
-        </div>
-        <p class="lead">Ausschnitt 4:3 (WebP)</p>
-        <canvas id="aktuell-crop" width="400" height="300"></canvas>
-        <label>Zoom <input id="aktuell-zoom" type="range" min="1" max="3" step="0.01" value="1"></label>
-        <label>Links–rechts <input id="aktuell-x" type="range" min="0" max="1000" value="500"></label>
-        <label>Oben–unten <input id="aktuell-y" type="range" min="0" max="1000" value="500"></label>
-        <p class="fehler" id="aktuell-fehler" role="alert" hidden></p>
+        <fieldset>
+          <legend>Grunddaten</legend>
+          <label>Titel <input id="ak-titel" required maxlength="160"></label>
+          <label>Text <textarea id="ak-text" rows="4" maxlength="2000"></textarea></label>
+        </fieldset>
+        <fieldset>
+          <legend>Foto</legend>
+          <div id="ak-foto" class="foto-liste"></div>
+          <button type="button" class="btn" id="ak-foto-neu">+ Foto hinzufügen</button>
+          <input id="ak-datei" class="datei-input" type="file" accept="image/jpeg,image/png,image/webp">
+        </fieldset>
+        <fieldset>
+          <legend>Angebot</legend>
+          <label class="check"><input id="ak-sichtbar" type="checkbox"> Sichtbar</label>
+          <label>Angebotspreis <input id="ak-angebot" maxlength="40"></label>
+          <label>Streichpreis <input id="ak-streich" maxlength="40"></label>
+          <label>Gültig von <input id="ak-von" type="date"></label>
+          <label>Gültig bis <input id="ak-bis" type="date"></label>
+        </fieldset>
+        <p class="fehler" id="aktion-fehler" role="alert" hidden></p>
       </div>
       <div class="editor-fuss">
-        <button type="button" class="btn btn-prim" id="aktuell-uebernehmen">Zuschnitt übernehmen</button>
-        <button type="button" class="btn" id="aktuell-abbrechen">Abbrechen</button>
+        <button type="submit" class="btn btn-prim">In den Entwurf</button>
+        <button type="button" class="btn" id="aktion-abbrechen">Schließen</button>
       </div>
     </form>
   </dialog>

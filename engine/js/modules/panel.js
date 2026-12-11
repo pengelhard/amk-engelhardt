@@ -151,8 +151,12 @@ import { istPaket } from "./feld-paket.mjs";
       return '<img src="' + esc(adresse) + '" alt="' + esc(bild.alt || produkt.name || "") + '" width="640" height="480" decoding="async">';
     }).join("");
     var eins = bilder.length < 2;
+    var punkte = eins ? "" : '<div class="galerie-punkte">' + bilder.map(function (_, i) {
+      return '<button type="button" class="galerie-punkt" data-galerie-punkt="' + i + '" aria-label="Bild ' + (i + 1) + '"></button>';
+    }).join("") + "</div>";
     var pfeile = eins ? "" : '<button type="button" class="galerie-pfeil galerie-pfeil--zurueck" data-galerie-zurueck aria-label="Vorheriges Bild">‹</button>'
       + '<button type="button" class="galerie-pfeil galerie-pfeil--vor" data-galerie-vor aria-label="Nächstes Bild">›</button>'
+      + punkte
       + '<p class="galerie-stand" data-galerie-stand>1 / ' + bilder.length + "</p>";
     return '<div class="produkt-panel-buehne">'
       + '<div class="produkt-panel-galerie" data-galerie' + (eins ? ' data-eins="ja"' : "") + ">" + galerie + "</div>"
@@ -179,6 +183,12 @@ import { istPaket } from "./feld-paket.mjs";
       if (stand) stand.textContent = (bei + 1) + " / " + bilder.length;
       if (zurueck) zurueck.disabled = bei <= 0;
       if (vor) vor.disabled = bei >= bilder.length - 1;
+      scroll.querySelectorAll("[data-galerie-punkt]").forEach(function (punkt, i) {
+        var an = i === bei;
+        punkt.classList.toggle("ist-an", an);
+        if (an) punkt.setAttribute("aria-current", "true");
+        else punkt.removeAttribute("aria-current");
+      });
     }
     function geh(richtung) {
       var ziel = Math.max(0, Math.min(bilder.length - 1, index() + richtung));
@@ -186,6 +196,12 @@ import { istPaket } from "./feld-paket.mjs";
     }
     if (zurueck) zurueck.addEventListener("click", function () { geh(-1); });
     if (vor) vor.addEventListener("click", function () { geh(1); });
+    scroll.querySelectorAll("[data-galerie-punkt]").forEach(function (punkt) {
+      punkt.addEventListener("click", function () {
+        var ziel = Number(punkt.getAttribute("data-galerie-punkt")) || 0;
+        band.scrollTo({ left: ziel * schritt(), behavior: reduziert ? "auto" : "smooth" });
+      });
+    });
     band.addEventListener("scroll", malen, { passive: true });
     malen();
   }

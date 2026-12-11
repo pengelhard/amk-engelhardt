@@ -300,6 +300,47 @@
   });
 })();
 
+(function produktGalerie() {
+  document.querySelectorAll("figure.produkt-galerie").forEach(function (figur) {
+    var band = figur.querySelector("[data-galerie]");
+    if (!band) return;
+    var bilder = band.querySelectorAll("img");
+    if (bilder.length < 2) return;
+    var zurueck = figur.querySelector("[data-galerie-zurueck]");
+    var vor = figur.querySelector("[data-galerie-vor]");
+    var stand = figur.querySelector("[data-galerie-stand]");
+    var reduziert = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function schritt() {
+      return band.clientWidth || 1;
+    }
+    function index() {
+      return Math.max(0, Math.min(bilder.length - 1, Math.round(band.scrollLeft / schritt())));
+    }
+    function malen() {
+      var bei = index();
+      if (stand) stand.textContent = (bei + 1) + " / " + bilder.length;
+      if (zurueck) zurueck.disabled = bei <= 0;
+      if (vor) vor.disabled = bei >= bilder.length - 1;
+      figur.querySelectorAll("[data-galerie-punkt]").forEach(function (punkt, i) {
+        punkt.classList.toggle("ist-an", i === bei);
+      });
+    }
+    function geh(richtung) {
+      var ziel = Math.max(0, Math.min(bilder.length - 1, index() + richtung));
+      band.scrollTo({ left: ziel * schritt(), behavior: reduziert ? "auto" : "smooth" });
+    }
+    if (zurueck) zurueck.addEventListener("click", function () { geh(-1); });
+    if (vor) vor.addEventListener("click", function () { geh(1); });
+    figur.querySelectorAll("[data-galerie-punkt]").forEach(function (punkt) {
+      punkt.addEventListener("click", function () {
+        band.scrollTo({ left: (Number(punkt.getAttribute("data-galerie-punkt")) || 0) * schritt(), behavior: reduziert ? "auto" : "smooth" });
+      });
+    });
+    band.addEventListener("scroll", malen, { passive: true });
+    malen();
+  });
+})();
+
 (function adminModusTor() {
   var suche = location.search || "";
   var flag = "";
