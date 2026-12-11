@@ -1,11 +1,11 @@
-import { oeffneBildeditor } from "./bildeditor.mjs";
+import { erstelleAktionSteuerung, montiereAktionEditor } from "./aktion-editor.mjs";
 import {
-  aktuellBildId,
   entwurfBody as baueEntwurf,
   imEntwurf as kernImEntwurf,
   sammelAktion,
   sortierungNachReihe,
 } from "./entwurf-kern.mjs";
+import { erstelleProduktSteuerung, montiereProduktEditor } from "./produkt-editor.mjs";
 
 (function () {
   var ENTWURF = "amk-admin-entwurf";
@@ -47,19 +47,9 @@ import {
   var inhalte = null;
   var bereichName = "sortiment";
   var editorSlug = "";
-  var editorNeu = false;
-  var editorSnapshot = "";
-  var editorZuErlaubt = false;
-  var editorBasis = null;
-  var zubehoerWahl = [];
-  var cropUrl = "";
-  var editorBilder = [];
-  var bilderAngefasst = false;
   var auswahl = new Set();
   var auswahlModus = false;
   var ziehSlug = "";
-  var aktuellDaten = null;
-  var aktuellIndex = -1;
   var BEREICHE = ["sortiment", "freigabe", "kategorien", "papier", "inhalte", "verlauf"];
 
   var login = document.getElementById("login");
@@ -1326,231 +1316,6 @@ import {
     katalog.produkte.unshift(eintrag);
   }
 
-  var SLUG_PREFIX = {
-    "Bauzaun": "bauzaun",
-    "Zaunzubehör": "zubehoer",
-    "Absperrgitter": "absperrung",
-    "Schleusen": "absperrung",
-    "Bühnen": "absperrung",
-    "Bodenleitschwellen": "schwelle",
-    "Türen & Tore": "tor",
-    "Sichtschutz & Planen": "sichtschutz",
-    "Absperrschranken": "schranke",
-    "Leitbaken": "schranke",
-    "Schilder": "schilderstand",
-    "Verkehrsschilder": "schild",
-    "Gefahrzeichen": "schild",
-    "Vorschriftzeichen": "schild",
-    "Richtzeichen": "schild",
-    "Verkehrseinrichtungen": "schild",
-    "Zusatzzeichen": "schild",
-    "Hochlader": "hochlader",
-    "Planenanhänger": "planenanhaenger",
-    "Kofferanhänger": "kofferanhaenger",
-    "Fahrzeugtransporter": "fahrzeugtransporter",
-    "Kühlanhänger": "kuehlanhaenger",
-  };
-  var NUMMER_START = {
-    "Bauzaun": 21001,
-    "Zaunzubehör": 21701,
-    "Absperrgitter": 21101,
-    "Schleusen": 21401,
-    "Bühnen": 21301,
-    "Bodenleitschwellen": 21201,
-    "Türen & Tore": 21601,
-    "Sichtschutz & Planen": 21501,
-    "Absperrschranken": 31001,
-    "Leitbaken": 31101,
-    "Schilder": 31201,
-    "Verkehrsschilder": 31301,
-    "Gefahrzeichen": 32001,
-    "Vorschriftzeichen": 32101,
-    "Richtzeichen": 32201,
-    "Verkehrseinrichtungen": 32301,
-    "Zusatzzeichen": 32401,
-    "Hochlader": 41001,
-    "Planenanhänger": 41101,
-    "Kofferanhänger": 41201,
-    "Fahrzeugtransporter": 41301,
-    "Kühlanhänger": 41401,
-  };
-
-  function slugToken(text) {
-    return String(text || "").toLowerCase()
-      .replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss")
-      .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-  }
-
-  function nummerToken(nummer) {
-    return slugToken(String(nummer || "").replace(/\./g, "-").replace(/\s+/g, ""));
-  }
-
-  function slugBelegt(slug) {
-    if (!slug || slug === editorSlug) return false;
-    if (nachSlug.has(slug)) return true;
-    return Boolean(stufe.neu[slug]);
-  }
-
-  function slugVorschlag(name, nummer, unter, kategorie) {
-    var prefix = SLUG_PREFIX[unter] || slugToken(kategorie).split("-").filter(Boolean)[0] || "produkt";
-    var namen = slugToken(name).split("-").filter(Boolean).filter(function (teil) { return teil !== prefix; }).slice(0, 2);
-    var nr = nummerToken(nummer);
-    var teile = [prefix].concat(namen);
-    if (nr) teile.push(nr);
-    var basis = teile.join("-").replace(/-+/g, "-").replace(/^-|-$/g, "") || "produkt";
-    var kandidat = basis;
-    var i = 2;
-    while (slugBelegt(kandidat) && i < 40) {
-      kandidat = basis + "-" + i;
-      i += 1;
-    }
-    return kandidat;
-  }
-
-  function ganzzahl(text) {
-    var treffer = String(text || "").trim().match(/^(\d+)(?:\.\d+)?$/);
-    return treffer ? Number(treffer[1]) : 0;
-  }
-
-  function nummernBelegt() {
-    var set = new Set();
-    katalog.produkte.forEach(function (produkt) {
-      var nr = String(produkt.artikelnummer || "").trim();
-      if (nr) set.add(nr);
-    });
-    Object.keys(stufe.neu || {}).forEach(function (slug) {
-      var nr = String((stufe.neu[slug].felder || {}).artikelnummer || "").trim();
-      if (nr) set.add(nr);
-    });
-    Object.keys(stufe.felder || {}).forEach(function (slug) {
-      var extra = stufe.felder[slug];
-      if (extra && extra.artikelnummer) set.add(String(extra.artikelnummer).trim());
-    });
-    return set;
-  }
-
-  function nummerVorschlag(kategorie, unter) {
-    var belegt = nummernBelegt();
-    var start = NUMMER_START[unter] || NUMMER_START[kategorie] || 20001;
-    var eigene = katalog.produkte.filter(function (produkt) {
-      return unter ? produkt.unterkategorie === unter : produkt.kategorie === kategorie;
-    }).map(function (produkt) {
-      return ganzzahl(produkt.artikelnummer);
-    }).filter(function (n) { return n >= start && (n < 10002 || n > 10077); });
-    var kandidat = eigene.length ? Math.max.apply(null, eigene) + 1 : start;
-    if (kandidat < start) kandidat = start;
-    var schutz = 0;
-    while ((belegt.has(String(kandidat)) || (kandidat >= 10002 && kandidat <= 10077)) && schutz < 5000) {
-      kandidat += 1;
-      schutz += 1;
-    }
-    return String(kandidat);
-  }
-
-  function aktualisiereSlug(erzwingen) {
-    if (!editorNeu) return;
-    var slugFeld = document.getElementById("ed-slug");
-    if (!erzwingen && slugFeld.dataset.fest) return;
-    slugFeld.value = slugVorschlag(
-      document.getElementById("ed-name").value,
-      document.getElementById("ed-nummer").value,
-      document.getElementById("ed-unter").value,
-      document.getElementById("ed-kat").value
-    );
-  }
-
-  function schlageNummerVor(erzwingen) {
-    if (!editorNeu) return;
-    var feld = document.getElementById("ed-nummer");
-    var hinweis = document.getElementById("nummer-hinweis");
-    var aktuell = feld.value.trim();
-    var behalten = !erzwingen && aktuell && aktuell !== (feld.dataset.vorschlag || "");
-    if (!behalten) {
-      var vorschlag = nummerVorschlag(document.getElementById("ed-kat").value, document.getElementById("ed-unter").value);
-      feld.value = vorschlag;
-      feld.dataset.vorschlag = vorschlag;
-      hinweis.textContent = "Vorschlag " + vorschlag + ", noch frei in dieser Kategorie. Lieferantennummern 10002–10077 bleiben unangetastet.";
-    }
-    aktualisiereSlug(false);
-  }
-
-  function unterOptionen(label, aktuell) {
-    return unterListe(label, aktuell);
-  }
-
-  function zeichneLive() {
-    var box = document.getElementById("live-karte");
-    var name = document.getElementById("ed-name").value.trim() || "Neues Produkt";
-    var mass = document.getElementById("ed-mass").value.trim();
-    var kurz = document.getElementById("ed-kurz").value.trim();
-    var karte = el("article", "pkarte");
-    var bild = el("span", "pkarte-bild");
-    var src = editorBilder[0] && editorBilder[0].vorschau;
-    if (!src) src = cropUrl;
-    if (!src && editorBasis && editorBasis.bilder && editorBasis.bilder[0]) src = bildUrl(editorBasis.bilder[0].pfad);
-    if (!src && editorSlug && nachSlug.get(editorSlug)) src = bildUrl(nachSlug.get(editorSlug).bild);
-    if (src) {
-      var img = document.createElement("img");
-      img.src = src;
-      img.alt = "";
-      bild.appendChild(img);
-    }
-    var text = el("div", "pkarte-text");
-    if (document.getElementById("ed-status").value === "demnaechst") text.appendChild(el("span", "badge", "Demnächst"));
-    text.appendChild(el("h3", "", name));
-    text.appendChild(el("p", "pkarte-mass", mass));
-    text.appendChild(el("p", "pkarte-teaser", kurz));
-    var fuss = el("span", "pkarte-link");
-    karte.appendChild(bild);
-    karte.appendChild(text);
-    karte.appendChild(fuss);
-    box.replaceChildren(karte);
-  }
-
-  function fuelleEditorSelects(kat, unter) {
-    var katWahl = document.getElementById("ed-kat");
-    var unterWahl = document.getElementById("ed-unter");
-    katWahl.replaceChildren();
-    (katalog.taxonomie.gruppen || []).forEach(function (gruppe) {
-      var option = el("option", "", gruppe.label);
-      option.value = gruppe.label;
-      katWahl.appendChild(option);
-    });
-    if (kat) katWahl.value = kat;
-    function sync() {
-      var basis = unterOptionen(katWahl.value, "");
-      var vorher = unterWahl.value;
-      var wert = basis.includes(vorher) ? vorher : "";
-      if (!wert && !vorher && unter) {
-        wert = unter;
-        if (!basis.includes(unter)) basis = [unter].concat(basis);
-      }
-      if (!wert) wert = basis[0] || "";
-      unterWahl.replaceChildren();
-      basis.forEach(function (name) {
-        var option = el("option", "", name);
-        option.value = name;
-        unterWahl.appendChild(option);
-      });
-      if (wert) unterWahl.value = wert;
-      document.getElementById("ed-anhaenger").hidden = katWahl.value !== "Anhänger";
-      if (editorNeu) schlageNummerVor(false);
-      zeichneLive();
-    }
-    katWahl.onchange = sync;
-    unterWahl.onchange = function () {
-      if (editorNeu) schlageNummerVor(false);
-      zeichneLive();
-    };
-    sync();
-  }
-
-  function setzeSchalter(id, an) {
-    var knopf = document.getElementById(id);
-    knopf.classList.toggle("ist-an", an);
-    knopf.setAttribute("aria-pressed", an ? "true" : "false");
-  }
-
   function aktualisiereWebsiteLink() {
     var link = document.getElementById("website-admin");
     if (!link) return;
@@ -1582,206 +1347,6 @@ import {
     }
     kat.onchange = sync;
     sync();
-  }
-
-  async function oeffneEditor(slug, neu) {
-    editorSlug = slug;
-    aktualisiereWebsiteLink();
-    editorNeu = neu;
-    editorBasis = null;
-    cropUrl = "";
-    bilderAngefasst = false;
-    editorBilder = [];
-    zubehoerWahl = [];
-    document.getElementById("editor-fehler").hidden = true;
-    document.getElementById("foto-stand").textContent = "";
-    document.getElementById("editor-titel").textContent = neu ? "Neues Produkt" : "Produkt bearbeiten";
-    var daten = neu ? {
-      name: "", artikelnummer: "", slug: "", kurzbeschreibung: "", kurzmass: "", beschreibung: "",
-      kategorie: katalog.taxonomie.gruppen[0].label, unterkategorie: "", status: "ausgeblendet",
-      mieten: false, kaufen: true, technische_daten: [], zubehoer: [], einzelstueck: false,
-    } : null;
-    if (!neu) {
-      var antwort = await api("produkt?slug=" + encodeURIComponent(slug));
-      if (antwort.ok && antwort.daten.produkt) daten = antwort.daten.produkt;
-      else {
-        var kurz = nachSlug.get(slug) || {};
-        daten = Object.assign({
-          slug: slug, name: kurz.name || "", artikelnummer: kurz.artikelnummer || "",
-          kurzbeschreibung: "", kurzmass: kurz.kurzmass || "", beschreibung: "",
-          technische_daten: [], zubehoer: kurz.zubehoer || [], status: "ausgeblendet",
-          mieten: false, kaufen: true, kategorie: kurz.kategorie || "", unterkategorie: kurz.unterkategorie || "",
-        }, stufe.felder[slug] || {});
-        document.getElementById("editor-fehler").hidden = false;
-        document.getElementById("editor-fehler").textContent = "Die volle Produktdatei lädt über die Anmeldung. Es werden nur Felder gespeichert, die du hier änderst.";
-      }
-      if (stufe.felder[slug]) daten = Object.assign({}, daten, stufe.felder[slug]);
-    }
-    editorBasis = daten;
-    document.getElementById("ed-name").value = daten.name || "";
-    document.getElementById("ed-nummer").value = daten.artikelnummer || "";
-    document.getElementById("ed-nummer").dataset.vorschlag = "";
-    document.getElementById("nummer-hinweis").textContent = neu ? "" : "Die Artikelnummer bleibt.";
-    document.getElementById("nummer-vorschlag").hidden = !neu;
-    var slugFeld = document.getElementById("ed-slug");
-    slugFeld.value = neu ? "" : slug;
-    slugFeld.readOnly = !neu;
-    delete slugFeld.dataset.fest;
-    document.getElementById("slug-hinweis").textContent = neu
-      ? "Die Seitenadresse entsteht aus Name, Kategorie und Artikelnummer."
-      : "Die Seitenadresse bestehender Produkte bleibt unverändert.";
-    document.getElementById("slug-fehler").hidden = true;
-    document.getElementById("slug-details").open = false;
-    document.getElementById("foto-pflicht").hidden = !neu;
-    document.getElementById("foto-name").textContent = "";
-    editorBilder = (daten.bilder || []).filter(function (bild) { return bild && bild.pfad; }).map(function (bild) {
-      return {
-        pfad: bild.pfad,
-        klein: bild.klein || "",
-        alt: bild.alt || "",
-        breite: bild.breite || 1200,
-        hoehe: bild.hoehe || 900,
-        vorschau: bildUrl(bild.klein || bild.pfad),
-        eigen: Boolean(stufe.bilder[bild.pfad]),
-      };
-    });
-    zeichneFotoListe();
-    document.getElementById("ed-kurz").value = daten.kurzbeschreibung || "";
-    document.getElementById("ed-mass").value = daten.kurzmass || "";
-    document.getElementById("ed-text").value = daten.beschreibung || "";
-    document.getElementById("ed-technik").value = (daten.technische_daten || []).map(function (zeile) {
-      return zeile.schluessel + ": " + zeile.wert;
-    }).join("\n");
-    var status = document.getElementById("ed-status");
-    status.replaceChildren();
-    STATUS.forEach(function (paar) {
-      var option = el("option", "", paar[1]);
-      option.value = paar[0];
-      status.appendChild(option);
-    });
-    status.value = daten.status || "ausgeblendet";
-    setzeSchalter("ed-mieten", daten.mieten === true);
-    setzeSchalter("ed-kaufen", daten.kaufen !== false);
-    fuelleEditorSelects(daten.kategorie, daten.unterkategorie);
-    zubehoerWahl = (daten.zubehoer || []).map(function (wert) { return String(wert); });
-    zeichneZubehoer();
-    document.getElementById("ed-zgg").value = daten.zgg || "";
-    document.getElementById("ed-nutzlast").value = daten.nutzlast || "";
-    document.getElementById("ed-ladeflaeche").value = daten.ladeflaeche || "";
-    document.getElementById("ed-baujahr").value = daten.baujahr || "";
-    document.getElementById("ed-tuev").value = daten.tuevBis || "";
-    document.getElementById("ed-zustand").value = daten.zustand || "";
-    document.getElementById("ed-einzel").checked = daten.einzelstueck === true;
-    document.getElementById("editor").showModal();
-    zeichneLive();
-    editorSnapshot = JSON.stringify(editorFelder());
-    editorZuErlaubt = false;
-    document.getElementById("ed-name").focus();
-  }
-
-  function editorSchmutzig() {
-    try { return JSON.stringify(editorFelder()) !== editorSnapshot; } catch { return false; }
-  }
-
-  async function schliesseEditor() {
-    if (!editorZuErlaubt && editorSchmutzig()) {
-      var ja = await frage({
-        titel: "Änderungen verwerfen?",
-        text: "Es gibt ungespeicherte Änderungen in diesem Produkt.",
-        ok: "Änderungen verwerfen",
-      });
-      if (!ja) return;
-    }
-    editorZuErlaubt = true;
-    document.getElementById("editor").close();
-  }
-
-  function zeichneZubehoer() {
-    var box = document.getElementById("ed-zubehoer");
-    box.replaceChildren();
-    zubehoerWahl.forEach(function (wert) {
-      var chip = el("button", "pill ist-an", wert + " ×");
-      chip.type = "button";
-      chip.addEventListener("click", function () {
-        zubehoerWahl = zubehoerWahl.filter(function (eintrag) { return eintrag !== wert; });
-        zeichneZubehoer();
-      });
-      box.appendChild(chip);
-    });
-    var nadel = falten(document.getElementById("ed-zubehoer-suche").value).trim();
-    if (nadel.length < 2) return;
-    katalog.produkte.filter(function (produkt) {
-      return produkt.slug !== editorSlug && falten(produkt.name + " " + produkt.artikelnummer + " " + produkt.slug).includes(nadel);
-    }).slice(0, 6).forEach(function (produkt) {
-      if (zubehoerWahl.indexOf(produkt.slug) >= 0) return;
-      var knopf = el("button", "pill", (produkt.artikelnummer ? produkt.artikelnummer + " " : "") + produkt.name);
-      knopf.type = "button";
-      knopf.addEventListener("click", function () {
-        zubehoerWahl.push(produkt.slug);
-        zeichneZubehoer();
-      });
-      box.appendChild(knopf);
-    });
-  }
-
-  function technikLesen() {
-    return document.getElementById("ed-technik").value.split("\n").map(function (zeile) {
-      var teile = zeile.split(":");
-      if (teile.length < 2) return null;
-      return { schluessel: teile.shift().trim(), wert: teile.join(":").trim() };
-    }).filter(function (zeile) { return zeile && zeile.schluessel && zeile.wert; });
-  }
-
-  function geaenderteFelder(felder) {
-    var aus = {};
-    Object.keys(felder).forEach(function (key) {
-      var vorher = editorBasis ? editorBasis[key] : undefined;
-      var links = vorher == null ? "" : vorher;
-      var rechts = felder[key] == null ? "" : felder[key];
-      if (JSON.stringify(links) !== JSON.stringify(rechts)) aus[key] = felder[key];
-    });
-    return aus;
-  }
-
-  function editorFelder() {
-    var slug = document.getElementById("ed-slug").value.trim();
-    var felder = {
-      name: document.getElementById("ed-name").value.trim(),
-      artikelnummer: document.getElementById("ed-nummer").value.trim(),
-      kurzbeschreibung: document.getElementById("ed-kurz").value.trim(),
-      kurzmass: document.getElementById("ed-mass").value.trim(),
-      beschreibung: document.getElementById("ed-text").value.trim(),
-      kategorie: document.getElementById("ed-kat").value,
-      unterkategorie: document.getElementById("ed-unter").value,
-      status: document.getElementById("ed-status").value,
-      mieten: document.getElementById("ed-mieten").getAttribute("aria-pressed") === "true",
-      kaufen: document.getElementById("ed-kaufen").getAttribute("aria-pressed") === "true",
-      technische_daten: technikLesen(),
-      zubehoer: zubehoerWahl.slice(),
-    };
-    if (felder.kategorie === "Anhänger") {
-      felder.zgg = document.getElementById("ed-zgg").value.trim();
-      felder.nutzlast = document.getElementById("ed-nutzlast").value.trim();
-      felder.ladeflaeche = document.getElementById("ed-ladeflaeche").value.trim();
-      felder.baujahr = document.getElementById("ed-baujahr").value.trim();
-      felder.tuevBis = document.getElementById("ed-tuev").value;
-      felder.zustand = document.getElementById("ed-zustand").value;
-      felder.einzelstueck = document.getElementById("ed-einzel").checked;
-    }
-    if (editorNeu && bilderAngefasst) bindeBildPfade(slug);
-    if (bilderAngefasst) {
-      felder.bilder = editorBilder.map(function (bild) {
-        var eintrag = {
-          pfad: bild.pfad,
-          alt: felder.name || bild.alt || "Produkt",
-          breite: bild.breite || 1200,
-          hoehe: bild.hoehe || 900,
-        };
-        if (bild.klein) eintrag.klein = bild.klein;
-        return eintrag;
-      });
-    }
-    return { slug: slug, felder: felder };
   }
 
   function zeichneFreigabe() {
@@ -2200,246 +1765,6 @@ import {
     box.appendChild(texte);
   }
 
-  var aktionFoto = null;
-
-  function zeichneAktionFoto() {
-    var box = document.getElementById("ak-foto");
-    box.replaceChildren();
-    if (!aktionFoto || !aktionFoto.vorschau) return;
-    var karte = el("article", "foto-kachel");
-    var img = document.createElement("img");
-    img.src = aktionFoto.vorschau;
-    img.alt = "";
-    var weg = el("button", "btn", "Löschen");
-    weg.type = "button";
-    weg.addEventListener("click", function () { aktionFoto = null; zeichneAktionFoto(); });
-    karte.append(img, weg);
-    box.appendChild(karte);
-  }
-
-  function oeffneAktion(daten, index, istNeu) {
-    var eintrag = daten[index];
-    document.getElementById("aktion-titel").textContent = istNeu ? "Neue Aktion" : "Aktion bearbeiten";
-    document.getElementById("ak-titel").value = eintrag.titel || "";
-    document.getElementById("ak-text").value = eintrag.text || "";
-    document.getElementById("ak-sichtbar").checked = eintrag.sichtbar !== false;
-    document.getElementById("ak-angebot").value = eintrag.angebotspreis || "";
-    document.getElementById("ak-streich").value = eintrag.streichpreis || "";
-    document.getElementById("ak-von").value = eintrag.von || "";
-    document.getElementById("ak-bis").value = eintrag.bis || "";
-    document.getElementById("aktion-fehler").hidden = true;
-    var vorschau = "";
-    if (eintrag.bild && stufe.bilder[eintrag.bild]) vorschau = "data:image/webp;base64," + stufe.bilder[eintrag.bild];
-    else if (eintrag.bild) vorschau = bildUrl(eintrag.bildKlein || eintrag.bild);
-    aktionFoto = vorschau ? { vorschau: vorschau, pfad: eintrag.bild || "", klein: eintrag.bildKlein || "", neu: false } : null;
-    aktuellDaten = daten;
-    aktuellIndex = index;
-    zeichneAktionFoto();
-    document.getElementById("aktion-editor").showModal();
-    document.getElementById("ak-titel").focus();
-  }
-
-  function bindeBildPfade(slug) {
-    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) return;
-    var n = 0;
-    editorBilder.forEach(function (bild) {
-      if (!bild.eigen) return;
-      var teil = n === 0 ? slug : slug + "-b" + (n + 1);
-      n += 1;
-      var pfad = "images/produkte/" + teil + ".webp";
-      var klein = "images/produkte/" + teil + "-640.webp";
-      if (bild.pfad && bild.pfad !== pfad && stufe.bilder[bild.pfad]) {
-        stufe.bilder[pfad] = stufe.bilder[bild.pfad];
-        delete stufe.bilder[bild.pfad];
-      }
-      if (bild.klein && bild.klein !== klein && stufe.bilder[bild.klein]) {
-        stufe.bilder[klein] = stufe.bilder[bild.klein];
-        delete stufe.bilder[bild.klein];
-      }
-      bild.pfad = pfad;
-      bild.klein = klein;
-    });
-  }
-
-  function freierBildPfad(slug) {
-    var n = 0;
-    while (n < 24) {
-      var teil = n === 0 ? slug : slug + "-b" + (n + 1);
-      var pfad = "images/produkte/" + teil + ".webp";
-      var belegt = editorBilder.some(function (bild) { return bild.pfad === pfad; });
-      if (!belegt) return { pfad: pfad, klein: "images/produkte/" + teil + "-640.webp" };
-      n += 1;
-    }
-    return null;
-  }
-
-  function zeichneFotoListe() {
-    var box = document.getElementById("foto-liste");
-    if (!box) return;
-    box.replaceChildren();
-    editorBilder.forEach(function (bild, index) {
-      var karte = el("article", "foto-kachel");
-      var img = document.createElement("img");
-      img.src = bild.vorschau || "";
-      img.alt = "";
-      var kopf = el("p", "foto-haupt", index === 0 ? "Hauptbild" : "Bild " + (index + 1));
-      var aktionen = el("div", "foto-aktionen");
-      if (index > 0) {
-        var haupt = el("button", "btn foto-btn", "Als Hauptbild");
-        haupt.type = "button";
-        haupt.addEventListener("click", function () {
-          var genommen = editorBilder.splice(index, 1)[0];
-          editorBilder.unshift(genommen);
-          bilderAngefasst = true;
-          zeichneFotoListe();
-          zeichneLive();
-        });
-        aktionen.appendChild(haupt);
-      }
-      if (index > 0) {
-        var vor = el("button", "btn foto-btn", "Nach vorn");
-        vor.type = "button";
-        vor.addEventListener("click", function () {
-          var tmp = editorBilder[index - 1];
-          editorBilder[index - 1] = editorBilder[index];
-          editorBilder[index] = tmp;
-          bilderAngefasst = true;
-          zeichneFotoListe();
-          zeichneLive();
-        });
-        aktionen.appendChild(vor);
-      }
-      if (index < editorBilder.length - 1) {
-        var hinten = el("button", "btn foto-btn", "Nach hinten");
-        hinten.type = "button";
-        hinten.addEventListener("click", function () {
-          var tmp = editorBilder[index + 1];
-          editorBilder[index + 1] = editorBilder[index];
-          editorBilder[index] = tmp;
-          bilderAngefasst = true;
-          zeichneFotoListe();
-          zeichneLive();
-        });
-        aktionen.appendChild(hinten);
-      }
-      var schnitt = el("button", "btn foto-btn", "Zuschneiden");
-      schnitt.type = "button";
-      schnitt.addEventListener("click", function () { dateiOderUrl(bild.vorschau, index); });
-      var weg = el("button", "btn foto-btn", "Löschen");
-      weg.type = "button";
-      weg.addEventListener("click", function () {
-        var alt = editorBilder.splice(index, 1)[0];
-        if (alt && alt.eigen) {
-          delete stufe.bilder[alt.pfad];
-          delete stufe.bilder[alt.klein];
-        }
-        bilderAngefasst = true;
-        zeichneFotoListe();
-        zeichneLive();
-        speichereStufe();
-      });
-      aktionen.append(schnitt, weg);
-      karte.append(img, kopf, aktionen);
-      box.appendChild(karte);
-    });
-  }
-
-  function ladeBildElement(src) {
-    return new Promise(function (resolve, reject) {
-      var bild = new Image();
-      bild.onload = function () { resolve(bild); };
-      bild.onerror = function () { reject(new Error("lesen")); };
-      bild.src = src;
-    });
-  }
-
-  async function schneideUndSpeichere(bildElement, index) {
-    var fehler = document.getElementById("editor-fehler");
-    var slug = document.getElementById("ed-slug").value.trim();
-    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
-      fehler.hidden = false;
-      fehler.textContent = "Zuerst eine gültige Seitenadresse eintragen.";
-      document.getElementById("slug-details").open = true;
-      return;
-    }
-    var flaeche = await oeffneBildeditor(bildElement);
-    if (!flaeche) return;
-    var gross = await alsWebp(flaeche, 1200, 900);
-    var klein = await alsWebp(flaeche, 640, 480);
-    if (gross.fehler || klein.fehler) {
-      fehler.hidden = false;
-      fehler.textContent = gross.fehler || klein.fehler;
-      return;
-    }
-    var ziel = index == null ? freierBildPfad(slug) : { pfad: editorBilder[index].pfad, klein: editorBilder[index].klein };
-    if (!ziel || !ziel.pfad || !/^images\/produkte\//.test(ziel.pfad)) ziel = freierBildPfad(slug);
-    if (!ziel) return;
-    stufe.bilder[ziel.pfad] = gross.base64;
-    stufe.bilder[ziel.klein] = klein.base64;
-    var url = "data:image/webp;base64," + gross.base64;
-    var eintrag = {
-      pfad: ziel.pfad,
-      klein: ziel.klein,
-      alt: document.getElementById("ed-name").value.trim(),
-      breite: 1200,
-      hoehe: 900,
-      vorschau: url,
-      eigen: true,
-    };
-    if (index == null) editorBilder.push(eintrag);
-    else editorBilder[index] = eintrag;
-    bilderAngefasst = true;
-    cropUrl = url;
-    fehler.hidden = true;
-    document.getElementById("foto-stand").textContent = editorBilder.length + " Foto" + (editorBilder.length === 1 ? "" : "s") + " im Entwurf, WebP 4:3.";
-    zeichneFotoListe();
-    zeichneLive();
-    speichereStufe();
-  }
-
-  async function dateiOderUrl(src, index) {
-    var fehler = document.getElementById("editor-fehler");
-    try {
-      var bild = await ladeBildElement(src);
-      await schneideUndSpeichere(bild, index);
-    } catch {
-      fehler.hidden = false;
-      fehler.textContent = "Das Bild lässt sich nicht lesen.";
-    }
-  }
-
-  function blobZuBase64(blob) {
-    return blob.arrayBuffer().then(function (puffer) {
-      var bytes = new Uint8Array(puffer);
-      var bin = "";
-      var schritt = 4096;
-      for (var i = 0; i < bytes.length; i += schritt) {
-        bin += String.fromCharCode.apply(null, bytes.subarray(i, Math.min(i + schritt, bytes.length)));
-      }
-      return btoa(bin);
-    });
-  }
-
-  function canvasBlob(canvas, typ, qualitaet) {
-    return new Promise(function (resolve) { canvas.toBlob(resolve, typ, qualitaet); });
-  }
-
-  async function alsWebp(quellCanvas, breite, hoehe) {
-    var canvas = document.createElement("canvas");
-    canvas.width = breite;
-    canvas.height = hoehe;
-    canvas.getContext("2d").drawImage(quellCanvas, 0, 0, breite, hoehe);
-    var qualitaet = 0.86;
-    var blob = await canvasBlob(canvas, "image/webp", qualitaet);
-    if (!blob || blob.type !== "image/webp") return { fehler: "Dieser Browser schreibt kein WebP." };
-    while (blob.size > 500 * 1024 && qualitaet > 0.5) {
-      qualitaet -= 0.08;
-      blob = await canvasBlob(canvas, "image/webp", qualitaet);
-    }
-    if (blob.size > 500 * 1024) return { fehler: "Das Bild bleibt über 500 KiB." };
-    return { base64: await blobZuBase64(blob) };
-  }
-
   document.getElementById("kopf-mehr").addEventListener("click", function () {
     var links = document.getElementById("kopf-links");
     var offen = !links.classList.contains("ist-offen");
@@ -2448,19 +1773,6 @@ import {
   });
   document.getElementById("neu-produkt").addEventListener("click", function () { oeffneEditor("", true); });
   document.getElementById("zur-freigabe").addEventListener("click", function () { zeigeBereich("freigabe"); });
-  document.getElementById("editor-zu").addEventListener("click", function () { schliesseEditor(); });
-  document.getElementById("editor-abbrechen").addEventListener("click", function () { schliesseEditor(); });
-  document.getElementById("aktion-zu").addEventListener("click", function () {
-    document.getElementById("aktion-editor").close();
-  });
-  document.getElementById("aktion-abbrechen").addEventListener("click", function () {
-    document.getElementById("aktion-editor").close();
-  });
-  document.getElementById("editor").addEventListener("cancel", function (event) {
-    if (editorZuErlaubt || !editorSchmutzig()) return;
-    event.preventDefault();
-    schliesseEditor();
-  });
   var tabKnoten = BEREICHE.map(function (id) { return document.getElementById("tab-" + id); });
   tabKnoten.forEach(function (tab, index) {
     tab.addEventListener("keydown", function (event) {
@@ -2551,184 +1863,66 @@ import {
     this.setAttribute("aria-pressed", an ? "true" : "false");
     this.textContent = an ? "Reihenfolge fertig" : "Reihenfolge ändern";
   });
-  document.getElementById("ed-mieten").addEventListener("click", function () {
-    setzeSchalter("ed-mieten", document.getElementById("ed-mieten").getAttribute("aria-pressed") !== "true");
-  });
-  document.getElementById("ed-kaufen").addEventListener("click", function () {
-    setzeSchalter("ed-kaufen", document.getElementById("ed-kaufen").getAttribute("aria-pressed") !== "true");
-  });
-  ["ed-name", "ed-mass", "ed-kurz", "ed-nummer"].forEach(function (id) {
-    document.getElementById(id).addEventListener("input", function () {
-      if (editorNeu && (id === "ed-name" || id === "ed-nummer")) aktualisiereSlug(false);
-      zeichneLive();
-    });
-  });
-  document.getElementById("nummer-vorschlag").addEventListener("click", function () {
-    schlageNummerVor(true);
-    zeichneLive();
-  });
-  document.getElementById("ed-slug").addEventListener("input", function (event) {
-    event.target.dataset.fest = "1";
-  });
-  document.getElementById("ed-zubehoer-suche").addEventListener("input", zeichneZubehoer);
-  document.getElementById("foto-hinzu").addEventListener("click", function () {
-    document.getElementById("foto").click();
-  });
-  document.getElementById("foto").addEventListener("change", async function (event) {
-    var datei = event.target.files && event.target.files[0];
-    event.target.value = "";
-    var fehler = document.getElementById("editor-fehler");
-    document.getElementById("foto-name").textContent = datei ? datei.name : "";
-    if (!datei) return;
-    if (!/^image\/(jpeg|png|webp)$/.test(datei.type) || datei.size > 8 * 1024 * 1024) {
-      fehler.hidden = false;
-      fehler.textContent = "Nur JPEG, PNG oder WebP bis 8 MB.";
-      return;
-    }
-    try {
-      var bild = await ladeBildElement(URL.createObjectURL(datei));
-      await schneideUndSpeichere(bild, null);
-    } catch {
-      fehler.hidden = false;
-      fehler.textContent = "Das Bild lässt sich nicht lesen.";
-    }
-  });
-  document.getElementById("editor-form").addEventListener("submit", function (event) {
-    event.preventDefault();
-    var fehler = document.getElementById("editor-fehler");
-    var gelesen = editorFelder();
-    if (!gelesen.felder.name) {
-      fehler.hidden = false;
-      fehler.textContent = "Der Name fehlt.";
-      return;
-    }
-    var diff = editorNeu ? gelesen.felder : geaenderteFelder(gelesen.felder);
-    if (editorNeu) {
-      var slugFeld = document.getElementById("slug-fehler");
-      if (!gelesen.slug) {
-        fehler.hidden = false;
-        fehler.textContent = "Die Seitenadresse fehlt.";
-        slugFeld.hidden = false;
-        slugFeld.textContent = "Die Seitenadresse fehlt.";
-        return;
+  montiereProduktEditor(document.getElementById("editor"));
+  montiereAktionEditor(document.getElementById("aktion-editor"));
+  var produktUi = erstelleProduktSteuerung({
+    gruppen: function () { return (katalog && katalog.taxonomie && katalog.taxonomie.gruppen) || []; },
+    produkte: function () { return (katalog && katalog.produkte) || []; },
+    neu: function () { return stufe.neu; },
+    alleFelder: function () { return stufe.felder; },
+    felder: function (slug) { return stufe.felder[slug] || null; },
+    bilder: function () { return stufe.bilder; },
+    belegt: function (slug) { return nachSlug.has(slug); },
+    bildUrl: bildUrl,
+    lade: async function (slug) {
+      var antwort = await api("produkt?slug=" + encodeURIComponent(slug));
+      if (antwort.ok && antwort.daten && antwort.daten.produkt) return antwort.daten.produkt;
+      return null;
+    },
+    kurz: function (slug) { return nachSlug.get(slug) || {}; },
+    frage: frage,
+    persist: function () { speichereStufe(); },
+    onOffen: function (slug) {
+      editorSlug = slug;
+      aktualisiereWebsiteLink();
+    },
+    speichern: function (payload) {
+      if (payload.neu) {
+        stufe.neu[payload.slug] = { felder: payload.felder };
+        merkeNeu(Object.assign({ slug: payload.slug }, payload.felder));
+      } else {
+        if (payload.diff && Object.keys(payload.diff).length) {
+          if (!stufe.felder[payload.slug]) stufe.felder[payload.slug] = payload.diff;
+          else Object.assign(stufe.felder[payload.slug], payload.diff);
+        }
+        setze(payload.slug, "status", payload.felder.status);
+        setze(payload.slug, "mieten", payload.felder.mieten);
+        setze(payload.slug, "kaufen", payload.felder.kaufen);
+        setze(payload.slug, "kategorie", payload.felder.kategorie);
+        setze(payload.slug, "unterkategorie", payload.felder.unterkategorie);
       }
-      if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(gelesen.slug)) {
-        fehler.hidden = false;
-        fehler.textContent = "Nur Kleinbuchstaben, Zahlen und Bindestriche.";
-        slugFeld.hidden = false;
-        slugFeld.textContent = "Nur Kleinbuchstaben, Zahlen und Bindestriche.";
-        return;
-      }
-      if (nachSlug.has(gelesen.slug)) {
-        fehler.hidden = false;
-        fehler.textContent = "Die Seitenadresse ist schon vergeben.";
-        slugFeld.hidden = false;
-        slugFeld.textContent = "Die Seitenadresse ist schon vergeben.";
-        return;
-      }
-      if (!gelesen.felder.bilder) {
-        fehler.hidden = false;
-        fehler.textContent = "Ein neues Produkt braucht einen Foto-Zuschnitt.";
-        return;
-      }
-      stufe.neu[gelesen.slug] = { felder: gelesen.felder };
-      merkeNeu(gelesen.felder);
-    } else if (Object.keys(diff).length) {
-      if (!stufe.felder[editorSlug]) stufe.felder[editorSlug] = diff;
-      else Object.assign(stufe.felder[editorSlug], diff);
-    }
-    if (!editorNeu) {
-      setze(editorSlug, "status", gelesen.felder.status);
-      setze(editorSlug, "mieten", gelesen.felder.mieten);
-      setze(editorSlug, "kaufen", gelesen.felder.kaufen);
-      setze(editorSlug, "kategorie", gelesen.felder.kategorie);
-      setze(editorSlug, "unterkategorie", gelesen.felder.unterkategorie);
-    }
-    speichereStufe();
-    editorZuErlaubt = true;
-    editorSnapshot = JSON.stringify(editorFelder());
-    document.getElementById("editor").close();
-    zeichneListe();
-    zeichneLeiste();
-    document.getElementById("hinweis-live").textContent = "Im Entwurf: " + gelesen.felder.name;
+      speichereStufe();
+      zeichneListe();
+      zeichneLeiste();
+      var live = document.getElementById("hinweis-live");
+      if (live) live.textContent = "Im Entwurf: " + payload.felder.name;
+      toast("Im Entwurf gespeichert");
+    },
   });
+  var aktionUi = erstelleAktionSteuerung({
+    bilder: function () { return stufe.bilder; },
+    bildUrl: bildUrl,
+    frage: frage,
+    speichern: function (daten, bilder) {
+      if (bilder) Object.assign(stufe.bilder, bilder);
+      speichereAktuelles(daten);
+      zeichneInhalte();
+    },
+  });
+  function oeffneEditor(slug, neu) { return produktUi.oeffne(slug, neu); }
+  function oeffneAktion(daten, index, istNeu) { return aktionUi.oeffne(daten, index, istNeu); }
 
-  document.getElementById("ak-foto-neu").addEventListener("click", function () {
-    document.getElementById("ak-datei").click();
-  });
-  document.getElementById("ak-datei").addEventListener("change", async function (event) {
-    var datei = event.target.files && event.target.files[0];
-    event.target.value = "";
-    var fehler = document.getElementById("aktion-fehler");
-    if (!datei || !/^image\/(jpeg|png|webp)$/.test(datei.type) || datei.size > 8 * 1024 * 1024) {
-      fehler.hidden = false;
-      fehler.textContent = "Nur JPEG, PNG oder WebP bis 8 MB.";
-      return;
-    }
-    try {
-      var bild = await ladeBildElement(URL.createObjectURL(datei));
-      var flaeche = await oeffneBildeditor(bild);
-      if (!flaeche) return;
-      var gross = await alsWebp(flaeche, 1200, 900);
-      var klein = await alsWebp(flaeche, 640, 480);
-      if (gross.fehler || klein.fehler) {
-        fehler.hidden = false;
-        fehler.textContent = gross.fehler || klein.fehler;
-        return;
-      }
-      var eintrag = aktuellDaten && aktuellDaten[aktuellIndex];
-      var id = aktuellBildId(eintrag && eintrag.slug, aktuellIndex);
-      aktionFoto = {
-        vorschau: "data:image/webp;base64," + gross.base64,
-        pfad: "images/aktuelles/" + id + ".webp",
-        klein: "images/aktuelles/" + id + "-640.webp",
-        gross: gross.base64,
-        kleinBytes: klein.base64,
-        neu: true,
-      };
-      fehler.hidden = true;
-      zeichneAktionFoto();
-    } catch {
-      fehler.hidden = false;
-      fehler.textContent = "Das Bild lässt sich nicht lesen.";
-    }
-  });
-  document.getElementById("aktion-form").addEventListener("submit", function (event) {
-    event.preventDefault();
-    var fehler = document.getElementById("aktion-fehler");
-    var eintrag = aktuellDaten && aktuellDaten[aktuellIndex];
-    if (!eintrag) return;
-    var titel = document.getElementById("ak-titel").value.trim();
-    if (!titel) {
-      fehler.hidden = false;
-      fehler.textContent = "Der Titel fehlt.";
-      return;
-    }
-    eintrag.titel = titel;
-    eintrag.text = document.getElementById("ak-text").value.trim();
-    eintrag.sichtbar = document.getElementById("ak-sichtbar").checked;
-    eintrag.angebotspreis = document.getElementById("ak-angebot").value.trim();
-    eintrag.streichpreis = document.getElementById("ak-streich").value.trim();
-    eintrag.von = document.getElementById("ak-von").value;
-    eintrag.bis = document.getElementById("ak-bis").value;
-    if (aktionFoto && aktionFoto.neu) {
-      stufe.bilder[aktionFoto.pfad] = aktionFoto.gross;
-      stufe.bilder[aktionFoto.klein] = aktionFoto.kleinBytes;
-      eintrag.bild = aktionFoto.pfad;
-      eintrag.bildKlein = aktionFoto.klein;
-      eintrag.alt = titel;
-      eintrag.breite = 1200;
-      eintrag.hoehe = 900;
-    } else if (!aktionFoto) {
-      eintrag.bild = "";
-      eintrag.bildKlein = "";
-    }
-    speichereAktuelles(aktuellDaten);
-    document.getElementById("aktion-editor").close();
-    zeichneInhalte();
-  });
-
-  api("me").then(function (antwort) {
+    api("me").then(function (antwort) {
     if (antwort.ok && antwort.daten.user) zeigeApp(antwort.daten.user);
     else zeigeLogin("");
   });

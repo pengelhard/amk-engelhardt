@@ -1,3 +1,4 @@
+import { erstelleAktionSteuerung, montiereAktionEditor } from "./aktion-editor.mjs";
 import {
   BEARBEITEN,
   ENTWURF_KEY,
@@ -12,6 +13,7 @@ import {
   setzeSchnell,
   zaehleAenderungen,
 } from "./entwurf-kern.mjs";
+import { erstelleProduktSteuerung, montiereProduktEditor } from "./produkt-editor.mjs";
 
 var katalog = new Map();
 var taxonomie = [];
@@ -19,6 +21,9 @@ var aktiv = true;
 var beobachter = null;
 var leistenBeobachter = null;
 var masseGebunden = false;
+var menuGebunden = false;
+var aktionenLive = [];
+var bildSpeicher = null;
 
 function wurzel() {
   var tag = document.querySelector("script[src*='assets/shell.']");
@@ -44,6 +49,15 @@ function stufeSchreiben(stufe) {
   var kopie = leereStufe(stufe);
   delete kopie.bilder;
   schreibe(STUFE_KEY, kopie);
+  try {
+    var bilder = bildSpeicher || (stufe && stufe.bilder) || {};
+    if (bilder && Object.keys(bilder).length) sessionStorage.setItem(STUFE_KEY + "-bilder", JSON.stringify(bilder));
+  } catch { /* Bilder bleiben im Speicher dieser Seite. */ }
+}
+
+function bilderHolen() {
+  if (!bildSpeicher) bildSpeicher = stufeLesen().bilder;
+  return bildSpeicher;
 }
 
 function slugAusHref(href) {
@@ -157,6 +171,12 @@ function lesbareZeilen() {
     var titel = (stufe.neu[slug].felder && stufe.neu[slug].felder.name) || slug;
     zeilen.push(titel + ": neu angelegt");
   });
+  if (stufe.taxonomie && stufe.taxonomie.aktionen && stufe.taxonomie.aktionen.length) {
+    zeilen.push("Kategorien: " + stufe.taxonomie.aktionen.length + " Änderungen");
+  }
+  if (stufe.aktuelles) zeilen.push("Aktuelles: Einträge geändert");
+  if (stufe.texte && Object.keys(stufe.texte).length) zeilen.push("Beschriftungen geändert");
+  if (stufe.bilder && Object.keys(stufe.bilder).length) zeilen.push("Bilder geändert");
   return zeilen;
 }
 
@@ -175,6 +195,7 @@ function overlayFrage(opts) {
   return new Promise(function (resolve) {
     var dialog = document.createElement("dialog");
     dialog.className = "amk-admin-dialog";
+    if (dialog.closedBy !== undefined) dialog.closedBy = "closerequest";
     var titel = document.createElement("h2");
     titel.textContent = opts.titel || "";
     var text = document.createElement("p");
@@ -286,10 +307,32 @@ function leisteZeichnen(name) {
   ausMobil.textContent = "Admin-Modus beenden";
   ausMobil.addEventListener("click", modusAus);
   menu.append(heimMobil, ausMobil);
-  mehr.addEventListener("click", function () {
+  mehr.addEventListener("click", function (event) {
+    event.preventDefault();
+    event.stopPropagation();
     menu.hidden = !menu.hidden;
     mehr.setAttribute("aria-expanded", menu.hidden ? "false" : "true");
   });
+  if (!menuGebunden) {
+    menuGebunden = true;
+    document.addEventListener("click", function (event) {
+      var offen = document.querySelector(".amk-admin-menu");
+      var knopfMehr = document.querySelector(".amk-admin-mehr");
+      if (!offen || offen.hidden) return;
+      if (knopfMehr && (event.target === knopfMehr || knopfMehr.contains(event.target))) return;
+      if (offen.contains(event.target)) return;
+      offen.hidden = true;
+      if (knopfMehr) knopfMehr.setAttribute("aria-expanded", "false");
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key !== "Escape" || document.querySelector("dialog[open]")) return;
+      var offen = document.querySelector(".amk-admin-menu");
+      var knopfMehr = document.querySelector(".amk-admin-mehr");
+      if (!offen || offen.hidden) return;
+      offen.hidden = true;
+      if (knopfMehr) knopfMehr.setAttribute("aria-expanded", "false");
+    });
+  }
   leiste.append(punkt, kurz, text, publiziere, verwerfen, heim, aus, mehr, menu);
   document.body.appendChild(leiste);
   document.documentElement.classList.add("amk-admin-an");
@@ -402,195 +445,119 @@ function knopf(text, klasse, klick) {
   return el;
 }
 
-function schublade(slug, ausloeser) {
-  document.querySelectorAll(".amk-admin-drawer").forEach(function (el) { el.remove(); });
-  var produkt = katalog.get(slug);
-  var drawer = document.createElement("dialog");
-  drawer.className = "amk-admin-drawer";
-  drawer.setAttribute("aria-label", "Produkt bearbeiten");
-  var aus = ausloeser && ausloeser.focus ? ausloeser : document.activeElement;
-  function zu() {
-    document.documentElement.classList.remove("amk-admin-offen");
-    if (drawer.open) drawer.close();
-    drawer.remove();
-    if (aus && aus.focus) aus.focus();
+var produktUi = null;
+var aktionUi = null;
+
+function produktSteuerung() {
+  if (produktUi) return produktUi;
+  var dialog = document.getElementById("editor");
+  if (!dialog) {
+    dialog = document.createElement("dialog");
+    dialog.id = "editor";
+    dialog.className = "editor";
+    document.body.appendChild(dialog);
   }
-  drawer.addEventListener("cancel", function (event) {
-    event.preventDefault();
-    zu();
+  montiereProduktEditor(dialog);
+  produktUi = erstelleProduktSteuerung({
+    gruppen: function () { return taxonomie; },
+    produkte: function () { return Array.from(katalog.values()); },
+    neu: function () { return stufeLesen().neu; },
+    alleFelder: function () { return stufeLesen().felder; },
+    felder: function (slug) { return (stufeLesen().felder || {})[slug] || null; },
+    bilder: bilderHolen,
+    belegt: function (slug) { return katalog.has(slug); },
+    bildUrl: function (pfad) { return wurzel() + String(pfad || "").replace(/^\//, ""); },
+    lade: async function (slug) {
+      try {
+        var res = await fetch(wurzel() + "api/admin/produkt?slug=" + encodeURIComponent(slug), {
+          credentials: "same-origin",
+          cache: "no-store",
+          redirect: "manual",
+          headers: { accept: "application/json" },
+        });
+        if (!res.ok) return null;
+        var daten = await res.json();
+        return daten && daten.produkt ? daten.produkt : null;
+      } catch {
+        return null;
+      }
+    },
+    kurz: function (slug) { return katalog.get(slug) || {}; },
+    frage: overlayFrage,
+    persist: function () {
+      var stufe = stufeLesen();
+      stufe.bilder = bilderHolen();
+      stufeSchreiben(stufe);
+    },
+    speichern: function (payload) {
+      var stufe = stufeLesen();
+      stufe.bilder = bilderHolen();
+      if (payload.neu) {
+        stufe.neu[payload.slug] = { felder: payload.felder };
+      } else if (payload.diff && Object.keys(payload.diff).length) {
+        stufe.felder[payload.slug] = Object.assign({}, stufe.felder[payload.slug] || {}, payload.diff);
+        var basis = stand(payload.slug).basis;
+        var entwurf = lese(ENTWURF_KEY) || {};
+        SCHNELL.forEach(function (key) {
+          entwurf = setzeSchnell(entwurf, basis, payload.slug, key, payload.felder[key]);
+        });
+        schreibe(ENTWURF_KEY, entwurf);
+      }
+      stufeSchreiben(stufe);
+      leisteZeichnen(nameAusLeiste());
+      markiere();
+      overlayToast("Im Entwurf gespeichert");
+    },
   });
-  drawer.addEventListener("click", function (event) {
-    var rect = drawer.getBoundingClientRect();
-    var innen = event.clientX >= rect.left && event.clientX <= rect.right && event.clientY >= rect.top && event.clientY <= rect.bottom;
-    if (!innen) zu();
+  return produktUi;
+}
+
+function aktionSteuerung() {
+  if (aktionUi) return aktionUi;
+  var dialog = document.getElementById("aktion-editor");
+  if (!dialog) {
+    dialog = document.createElement("dialog");
+    dialog.id = "aktion-editor";
+    dialog.className = "editor";
+    document.body.appendChild(dialog);
+  }
+  montiereAktionEditor(dialog);
+  aktionUi = erstelleAktionSteuerung({
+    bilder: bilderHolen,
+    bildUrl: function (pfad) { return wurzel() + String(pfad || "").replace(/^\//, ""); },
+    frage: overlayFrage,
+    speichern: function (daten, bilder) {
+      var stufe = stufeLesen();
+      stufe.aktuelles = daten;
+      if (bilder) Object.assign(bilderHolen(), bilder);
+      stufe.bilder = bilderHolen();
+      stufeSchreiben(stufe);
+      leisteZeichnen(nameAusLeiste());
+      markiere();
+      overlayToast("Im Entwurf gespeichert");
+    },
   });
-  if (!produkt) {
-    drawer.appendChild(document.createElement("h2")).textContent = "Produkt";
-    var fehlend = document.createElement("p");
-    fehlend.textContent = "Dieses Produkt steht nicht im Admin-Katalog.";
-    var link = document.createElement("a");
-    link.href = wurzel() + "admin/";
-    link.className = "amk-admin-voll";
-    link.textContent = "Vollständig in Schaltzentrale öffnen";
-    drawer.append(fehlend, link, knopf("Schließen", "", zu));
-    document.body.appendChild(drawer);
-    document.documentElement.classList.add("amk-admin-offen");
-    drawer.showModal();
+  return aktionUi;
+}
+
+function oeffneProdukt(slug) {
+  if (!katalog.get(slug)) {
+    overlayToast("Dieses Produkt steht nicht im Admin-Katalog.");
     return;
   }
-  var ist = stand(slug).ist;
-  var titel = document.createElement("h2");
-  titel.textContent = ist.name || slug;
-  var kopf = document.createElement("div");
-  kopf.className = "amk-admin-kopf";
-  kopf.appendChild(titel);
-  var status = document.createElement("select");
-  [["verfuegbar", "Sichtbar"], ["ausgeblendet", "Ausgeblendet"], ["verkauft", "Verkauft"], ["demnaechst", "Demnächst"]].forEach(function (paar) {
-    var option = document.createElement("option");
-    option.value = paar[0];
-    option.textContent = paar[1];
-    if (paar[0] === ist.status) option.selected = true;
-    status.appendChild(option);
-  });
-  var mieten = knopf("Mieten", "schalt", function () {
-    var an = mieten.getAttribute("aria-pressed") !== "true";
-    mieten.setAttribute("aria-pressed", an ? "true" : "false");
-    mieten.classList.toggle("ist-an", an);
-  });
-  mieten.setAttribute("aria-pressed", ist.mieten ? "true" : "false");
-  mieten.classList.toggle("ist-an", ist.mieten === true);
-  var kaufen = knopf("Kaufen", "schalt ist-kauf", function () {
-    var an = kaufen.getAttribute("aria-pressed") !== "true";
-    kaufen.setAttribute("aria-pressed", an ? "true" : "false");
-    kaufen.classList.toggle("ist-an", an);
-  });
-  kaufen.setAttribute("aria-pressed", ist.kaufen ? "true" : "false");
-  kaufen.classList.toggle("ist-an", ist.kaufen === true);
-  var schalter = document.createElement("div");
-  schalter.className = "schalter welt-gruppe";
-  schalter.setAttribute("role", "group");
-  schalter.setAttribute("aria-labelledby", "drawer-welt");
-  var welt = document.createElement("span");
-  welt.id = "drawer-welt";
-  welt.textContent = "Verfügbar für";
-  schalter.append(welt, mieten, kaufen);
-  var name = document.createElement("input");
-  name.value = ist.name || "";
-  name.maxLength = 160;
-  name.setAttribute("aria-label", "Titel");
-  var kurz = document.createElement("textarea");
-  kurz.value = ist.kurzbeschreibung || "";
-  kurz.rows = 3;
-  kurz.maxLength = 400;
-  kurz.setAttribute("aria-label", "Kurztext");
-  var beschreibung = document.createElement("textarea");
-  beschreibung.value = ist.beschreibung || "";
-  beschreibung.rows = 4;
-  beschreibung.maxLength = 8000;
-  var beschreibungStart = beschreibung.value;
-  beschreibung.setAttribute("aria-label", "Beschreibung");
-  var kat = document.createElement("select");
-  kat.setAttribute("aria-label", "Kategorie");
-  taxonomie.forEach(function (gruppe) {
-    var option = document.createElement("option");
-    option.value = gruppe.label;
-    option.textContent = gruppe.label;
-    if (gruppe.label === ist.kategorie) option.selected = true;
-    kat.appendChild(option);
-  });
-  var unter = document.createElement("select");
-  unter.setAttribute("aria-label", "Unterkategorie");
-  function fuelleUnter() {
-    var wert = unter.value || ist.unterkategorie;
-    unter.replaceChildren();
-    unterListe(kat.value).forEach(function (eintrag) {
-      var option = document.createElement("option");
-      option.value = eintrag;
-      option.textContent = eintrag;
-      if (eintrag === wert) option.selected = true;
-      unter.appendChild(option);
-    });
+  produktSteuerung().oeffne(slug, false);
+}
+
+function oeffneAktion(karte) {
+  var titel = ((karte.querySelector("h3") || {}).textContent || "").trim();
+  var stufe = stufeLesen();
+  var liste = stufe.aktuelles ? stufe.aktuelles.map(function (eintrag) { return Object.assign({}, eintrag); }) : aktionenLive.map(function (eintrag) { return Object.assign({}, eintrag); });
+  var index = liste.findIndex(function (eintrag) { return eintrag && eintrag.titel === titel; });
+  if (index < 0) {
+    overlayToast("Diese Aktion steht nicht im Entwurf.");
+    return;
   }
-  kat.addEventListener("change", fuelleUnter);
-  fuelleUnter();
-  function label(text, feld) {
-    var lab = document.createElement("label");
-    lab.append(document.createTextNode(text), feld);
-    return lab;
-  }
-  var voll = document.createElement("a");
-  voll.className = "amk-admin-voll";
-  voll.href = wurzel() + "admin/#produkt-" + slug;
-  voll.textContent = "Vollständig in Schaltzentrale öffnen";
-  var meldung = document.createElement("p");
-  meldung.setAttribute("role", "alert");
-  var speichern = knopf("In den Entwurf", "amk-admin-prim", function () {
-    var basis = stand(slug).basis;
-    var entwurf = lese(ENTWURF_KEY) || {};
-    var werte = {
-      status: status.value,
-      mieten: mieten.getAttribute("aria-pressed") === "true",
-      kaufen: kaufen.getAttribute("aria-pressed") === "true",
-      kategorie: kat.value,
-      unterkategorie: unter.value,
-    };
-    if (werte.status === "verfuegbar" && !werte.mieten && !werte.kaufen) {
-      meldung.textContent = "Ein sichtbares Produkt braucht mindestens Mieten oder Kaufen.";
-      return;
-    }
-    SCHNELL.forEach(function (key) { entwurf = setzeSchnell(entwurf, basis, slug, key, werte[key]); });
-    schreibe(ENTWURF_KEY, entwurf);
-    var stufe = stufeLesen();
-    var extra = Object.assign({}, stufe.felder[slug] || {});
-    if (name.value.trim() === basis.name) delete extra.name;
-    else extra.name = name.value.trim();
-    if (kurz.value.trim() === basis.kurzbeschreibung) delete extra.kurzbeschreibung;
-    else extra.kurzbeschreibung = kurz.value.trim();
-    if (beschreibung.value !== beschreibungStart) extra.beschreibung = beschreibung.value.trim();
-    if (Object.keys(extra).length) stufe.felder[slug] = extra;
-    else delete stufe.felder[slug];
-    stufeSchreiben(stufe);
-    document.querySelectorAll(".pkarte, article.tile").forEach(function (karte) {
-      var linkKarte = karte.querySelector("a[href*='produkt/']");
-      var treffer = slugAusHref(linkKarte && linkKarte.getAttribute("href"));
-      if (treffer !== slug && karte.getAttribute("data-slug") !== slug) return;
-      var h3 = karte.querySelector("h3");
-      if (h3 && name.value.trim()) h3.textContent = name.value.trim();
-      var teaser = karte.querySelector(".pkarte-teaser");
-      if (teaser) teaser.textContent = kurz.value.trim();
-    });
-    zu();
-    leisteZeichnen(nameAusLeiste());
-    markiere();
-    overlayToast("Im Entwurf gespeichert");
-  });
-  var schliessen = knopf("Schließen", "", zu);
-  var aktionen = document.createElement("div");
-  aktionen.className = "amk-admin-aktionen";
-  aktionen.append(speichern, schliessen);
-  function feldset(legend) {
-    var satz = document.createElement("fieldset");
-    satz.className = "amk-admin-feld";
-    var nameLegende = document.createElement("legend");
-    nameLegende.textContent = legend;
-    satz.appendChild(nameLegende);
-    return satz;
-  }
-  var grund = feldset("Grunddaten");
-  grund.append(label("Titel", name), label("Kurztext", kurz), label("Beschreibung", beschreibung));
-  var einordnung = feldset("Einordnung und Status");
-  einordnung.append(label("Status", status), schalter, label("Kategorie", kat), label("Unterkategorie", unter), voll, meldung);
-  var scroll = document.createElement("div");
-  scroll.className = "amk-admin-scroll";
-  scroll.append(grund, einordnung);
-  var huelle = document.createElement("div");
-  huelle.className = "amk-admin-innen";
-  huelle.append(kopf, scroll, aktionen);
-  drawer.appendChild(huelle);
-  document.body.appendChild(drawer);
-  document.documentElement.classList.add("amk-admin-offen");
-  drawer.showModal();
-  name.focus();
+  aktionSteuerung().oeffne(liste, index, false);
 }
 
 function nameAusLeiste() {
@@ -617,7 +584,7 @@ function setzeKnopf(ziel, slug, inline) {
       : Boolean(ziel.querySelector(":scope > .amk-admin-edit"));
   if (!schon) {
     var el = knopf("Bearbeiten", inline ? "amk-admin-edit amk-admin-edit--inline" : "amk-admin-edit", function (event) {
-      schublade(slug, event.currentTarget);
+      oeffneProdukt(slug);
     });
     if (karte) {
       var fuss = document.createElement("div");
@@ -646,19 +613,31 @@ function setzeKnopf(ziel, slug, inline) {
   }
 }
 
-function nebenTitel(titel, text, klick) {
-  if (!titel || titel.parentElement.classList.contains("amk-admin-titelzeile")) return;
-  var zeile = document.createElement("div");
-  zeile.className = "amk-admin-titelzeile";
-  titel.replaceWith(zeile);
-  zeile.appendChild(titel);
-  zeile.appendChild(knopf(text, "amk-admin-edit", klick));
+function setzeAktionKnopf(karte) {
+  if (karte.querySelector(":scope > .amk-admin-edit")) return;
+  karte.appendChild(knopf("Bearbeiten", "amk-admin-edit", function () { oeffneAktion(karte); }));
+}
+
+function setzeKategorienKnopf() {
+  document.querySelectorAll("[data-kat-leiste]").forEach(function (leiste) {
+    if (leiste.querySelector(":scope > .amk-admin-kat")) return;
+    var link = document.createElement("a");
+    link.className = "amk-admin-kat";
+    link.href = wurzel() + "admin/#kategorien";
+    link.textContent = "Kategorien anpassen";
+    leiste.insertBefore(link, leiste.firstChild);
+  });
 }
 
 function markiere() {
   if (!aktiv) return;
   BEARBEITEN.karten.forEach(function (selektor) {
     document.querySelectorAll(selektor).forEach(function (karte) {
+      if (karte.closest("dialog")) return;
+      if (karte.closest("[data-aktuelles]")) {
+        setzeAktionKnopf(karte);
+        return;
+      }
       var slug = karte.getAttribute("data-slug") || "";
       if (!slug) {
         var link = karte.querySelector("a[href*='produkt/']");
@@ -667,17 +646,7 @@ function markiere() {
       setzeKnopf(karte, slug, false);
     });
   });
-  document.querySelectorAll(".katalog-abschnitt .katalog-abschnitt-titel").forEach(function (titel) {
-    nebenTitel(titel, "Kategorien bearbeiten", function () {
-      location.href = wurzel() + "admin/#kategorien";
-    });
-  });
-  if (document.querySelector("[data-kat-kacheln]")) {
-    var h1 = document.querySelector("h1");
-    nebenTitel(h1, "Kategorien bearbeiten", function () {
-      location.href = wurzel() + "admin/#kategorien";
-    });
-  }
+  setzeKategorienKnopf();
   document.querySelectorAll(".produkt-panel-kopf").forEach(function (panel) {
     if (panel.querySelector(".amk-admin-edit")) return;
     var ziel = panel.querySelector("h2, h1");
@@ -685,8 +654,8 @@ function markiere() {
       setzeKnopf(panel, slugAusPfad(), true);
       return;
     }
-    var el = knopf("Bearbeiten", "amk-admin-edit amk-admin-edit--kopf", function (event) {
-      schublade(slugAusPfad(), event.currentTarget);
+    var el = knopf("Bearbeiten", "amk-admin-edit amk-admin-edit--kopf", function () {
+      oeffneProdukt(slugAusPfad());
     });
     panel.appendChild(el);
   });
@@ -701,6 +670,11 @@ async function start(name) {
     var daten = await res.json();
     taxonomie = (daten.taxonomie && daten.taxonomie.gruppen) || [];
     (daten.produkte || []).forEach(function (produkt) { katalog.set(produkt.slug, produkt); });
+    try {
+      var aktionRes = await fetch(wurzel() + "data/aktuelles.json", { cache: "no-store" });
+      var aktionDaten = await aktionRes.json();
+      aktionenLive = Array.isArray(aktionDaten) ? aktionDaten : [];
+    } catch { aktionenLive = []; }
   } catch {
     modusAus();
     return;

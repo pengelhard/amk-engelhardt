@@ -47,8 +47,13 @@ test("Admin-Oberfläche versteckt hidden, ohne alert, mit Kontrast", () => {
   const seiteAdmin = readFileSync(path.join(root, "admin/index.html"), "utf8");
   assert.match(seiteAdmin, /Mehrere auswählen/);
   assert.match(seiteAdmin, /id="kat-tabs"/);
-  assert.match(seiteAdmin, /Nummer vorschlagen/);
-  assert.match(seiteAdmin, /Erweitert: Seitenadresse/);
+  assert.match(seiteAdmin, /id="editor"/);
+  const maske = readFileSync(path.join(root, "admin/produkt-editor.mjs"), "utf8");
+  assert.match(maske, /Nummer vorschlagen/);
+  assert.match(maske, /Erweitert: Seitenadresse/);
+  assert.match(maske, /Mehrfachbild-Galerie/);
+  assert.match(readFileSync(path.join(root, "admin/admin.js"), "utf8"), /produkt-editor\.mjs/);
+  assert.match(readFileSync(path.join(root, "admin/aktion-editor.mjs"), "utf8"), /Angebotspreis/);
   assert.match(readFileSync(path.join(root, "admin/admin.css"), "utf8"), /min-width:\s*9\.5rem/);
   const js = readdirSync(path.join(root, "admin")).filter((name) => name.endsWith(".js") || name.endsWith(".mjs"));
   for (const name of js) {
@@ -244,6 +249,110 @@ test("Schaltzentrale und Admin-Leiste überdecken Kopf und Tabbar nicht", { skip
         assert.ok(titel && titel.width >= 100, `Titel zu schmal: ${titel && titel.width}`);
         assert.ok(titelText.length > 3 && titelText !== "m");
       }
+      if ([1440, 390, 360].includes(viewport.width)) {
+        if (await seite.locator(".produkt-panel.ist-offen").count()) {
+          await seite.keyboard.press("Escape");
+          await seite.waitForFunction(() => !document.querySelector(".produkt-panel.ist-offen"));
+        }
+        if (await seite.locator(".amk-admin-menu").isVisible()) await seite.locator(".amk-admin-mehr").click();
+        await seite.locator(".amk-admin-mehr").click();
+        await seite.waitForSelector(".amk-admin-menu:not([hidden])");
+        const menu = await seite.locator(".amk-admin-menu").boundingBox();
+        const bar = await seite.locator(".amk-admin-leiste").boundingBox();
+        assert.ok(menu && menu.height > 20, "Menü unsichtbar");
+        if (viewport.width <= 720) {
+          assert.ok(menu.y + menu.height <= bar.y + 4, `Menü öffnet nicht nach oben: ${menu.y + menu.height} / ${bar.y}`);
+        }
+        await seite.locator(".amk-admin-mehr").click();
+        await seite.waitForSelector(".amk-admin-menu", { state: "hidden" });
+        await seite.locator(".amk-admin-mehr").click();
+        await seite.locator(".amk-admin-punkt").click();
+        await seite.waitForSelector(".amk-admin-menu", { state: "hidden" });
+        await seite.locator(".amk-admin-mehr").click();
+        await seite.keyboard.press("Escape");
+        await seite.waitForSelector(".amk-admin-menu", { state: "hidden" });
+        const kategorien = seite.getByRole("link", { name: "Kategorien anpassen" });
+        assert.equal(await kategorien.count(), 1);
+        assert.match(await kategorien.getAttribute("href"), /\/admin\/#kategorien$/);
+        assert.equal(await seite.getByRole("button", { name: "Kategorien bearbeiten" }).count(), 0);
+        assert.equal(await seite.getByRole("link", { name: "Kategorien bearbeiten" }).count(), 0);
+        assert.equal(await seite.locator(".kat-kachel .amk-admin-edit, .katalog-abschnitt-titel .amk-admin-edit").count(), 0);
+        await seite.evaluate(() => {
+          localStorage.removeItem("amk-admin-entwurf");
+          localStorage.removeItem("amk-admin-stufe2");
+          sessionStorage.removeItem("amk-admin-stufe2-bilder");
+        });
+        await seite.locator(".pkarte .amk-admin-edit").first().click();
+        await seite.waitForSelector("#editor[open] #ed-text");
+        assert.equal(seite.url().includes("/admin/"), false);
+        const felder = await seite.locator("#editor .editor-scroll").evaluate((el) => ({
+          overflow: getComputedStyle(el).overflowY,
+          scroll: el.scrollHeight,
+          client: el.clientHeight,
+          text: Boolean(el.querySelector("#ed-text")),
+          technik: Boolean(el.querySelector("#ed-technik")),
+          zubehoer: Boolean(el.querySelector("#ed-zubehoer")),
+          galerie: Boolean(el.querySelector("#foto-liste")),
+          datei: Boolean(el.querySelector("#foto")) && !el.querySelector("#foto").disabled,
+        }));
+        assert.ok(felder.overflow === "auto" || felder.overflow === "scroll", felder.overflow);
+        assert.ok(felder.scroll > felder.client, `Maske scrollt nicht: ${JSON.stringify(felder)}`);
+        assert.equal(felder.text && felder.technik && felder.zubehoer && felder.galerie && felder.datei, true);
+        await seite.locator("#ed-technik").scrollIntoViewIfNeeded();
+        const nameVorher = await seite.locator("#ed-name").inputValue();
+        await seite.locator("#ed-name").fill(`${nameVorher} Test`);
+        await seite.locator("#editor").getByRole("button", { name: "In den Entwurf", exact: true }).click();
+        await seite.waitForSelector(".amk-admin-toast");
+        assert.match(await seite.locator(".amk-admin-toast").innerText(), /Im Entwurf gespeichert/);
+        assert.match(await seite.locator(".amk-admin-leiste").evaluate((el) => el.textContent), /1 Änderung/);
+        assert.match(await seite.evaluate(() => localStorage.getItem("amk-admin-stufe2") || ""), /Test/);
+        assert.equal(await seite.locator("#editor[open]").count(), 0);
+        assert.equal(seite.url().includes("/admin/"), false);
+        await seite.getByRole("button", { name: "Veröffentlichen", exact: true }).click();
+        await seite.waitForSelector("dialog.amk-admin-dialog[open]");
+        assert.match(await seite.locator("dialog.amk-admin-dialog h2").innerText(), /Veröffentlichen/);
+        assert.ok((await seite.locator("dialog.amk-admin-dialog li").count()) >= 1);
+        await seite.locator("dialog.amk-admin-dialog").getByRole("button", { name: "Abbrechen" }).click();
+        await seite.locator(".pkarte-link").first().click();
+        await seite.waitForSelector(".produkt-panel-kopf .amk-admin-edit");
+        await seite.locator(".produkt-panel-kopf .amk-admin-edit").click();
+        await seite.waitForSelector("#editor[open] #ed-zubehoer-suche");
+        await seite.locator("#ed-zubehoer-suche").scrollIntoViewIfNeeded();
+        assert.equal(await seite.locator("#ed-zubehoer-suche").isVisible(), true);
+        assert.equal(seite.url().includes("/admin/"), false);
+        await seite.locator("#editor-abbrechen").click();
+        await seite.waitForFunction(() => !document.getElementById("editor")?.open);
+        if (await seite.locator(".produkt-panel.ist-offen").count()) {
+          await seite.keyboard.press("Escape");
+          await seite.waitForFunction(() => !document.querySelector(".produkt-panel.ist-offen"));
+        }
+        await seite.locator(".pkarte .amk-admin-edit").first().click();
+        await seite.waitForSelector("#editor[open] #foto");
+        await seite.locator("#foto").setInputFiles({
+          name: "hof.png",
+          mimeType: "image/png",
+          buffer: Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAoAAAAKCAYAAACNMs+9AAAAFUlEQVR42mP8z8BQz0AEYBxVSF+FABJADveWkH6oAAAAAElFTkSuQmCC", "base64"),
+        });
+        await seite.waitForSelector("#bild-editor[open] canvas");
+        await seite.locator("#bild-editor").getByRole("button", { name: "Abbrechen" }).click();
+        await seite.waitForFunction(() => !document.getElementById("bild-editor")?.open);
+        await seite.locator("#editor-abbrechen").click();
+        await seite.waitForFunction(() => !document.getElementById("editor")?.open);
+        await seite.goto(`${base}/?admin=1`, { waitUntil: "domcontentloaded" });
+        await seite.waitForSelector("[data-aktuelles] article.tile .amk-admin-edit");
+        await seite.locator("[data-aktuelles] article.tile .amk-admin-edit").first().click();
+        const aktion = seite.locator("dialog#aktion-editor");
+        await aktion.waitFor({ state: "visible" });
+        assert.equal(seite.url().includes("/admin/"), false);
+        for (const label of ["Titel", "Text", "Angebotspreis", "Streichpreis", "Gültig von", "Gültig bis"]) {
+          assert.equal(await aktion.getByLabel(label).count(), 1, label);
+        }
+        assert.equal(await aktion.locator("canvas").count(), 0);
+        assert.equal(await aktion.locator("#ak-datei").isEnabled(), true);
+        assert.equal(await aktion.locator("input[type=checkbox]").count(), 1);
+        await aktion.getByRole("button", { name: "Abbrechen" }).click();
+        await seite.waitForFunction(() => !document.getElementById("aktion-editor")?.open);
+      }
       await seite.close();
     }
   } finally {
@@ -327,59 +436,36 @@ test("Bildeditor, Kategorien, Drawer und Galerie", { skip, timeout: 180000 }, as
     assert.match(rot.icon, /✎/);
     assert.ok(kontrast("#c62828", "#ffffff") >= 5);
     await mobil.locator(".pkarte .amk-admin-edit").first().click();
-    await mobil.waitForSelector("dialog.amk-admin-drawer[open] .amk-admin-scroll");
+    await mobil.waitForSelector("#editor[open] .editor-scroll");
+    assert.equal(mobil.url().includes("/admin/"), false);
     const masse = await mobil.evaluate(() => {
-      const scroll = document.querySelector(".amk-admin-scroll");
+      const scroll = document.querySelector("#editor .editor-scroll");
       return { sh: scroll.scrollHeight, ch: scroll.clientHeight };
     });
-    assert.ok(masse.sh > masse.ch, `Drawer scrollt nicht: ${masse.sh} / ${masse.ch}`);
-    await mobil.evaluate(() => {
-      document.querySelector(".amk-admin-scroll").scrollTop = document.querySelector(".amk-admin-scroll").scrollHeight;
-    });
-    const unten = await mobil.evaluate(() => {
-      const scroll = document.querySelector(".amk-admin-scroll").getBoundingClientRect();
-      function innen(el) {
-        const rect = el.getBoundingClientRect();
-        return rect.height > 0 && rect.top >= scroll.top - 2 && rect.bottom <= scroll.bottom + 2;
-      }
-      return {
-        feld: innen(document.querySelector("[aria-label='Unterkategorie']")),
-        link: innen(document.querySelector(".amk-admin-voll")),
-      };
-    });
-    assert.equal(unten.feld, true);
-    assert.equal(unten.link, true);
-    await mobil.locator(".amk-admin-voll").click({ trial: true });
+    assert.ok(masse.sh > masse.ch, `Maske scrollt nicht: ${masse.sh} / ${masse.ch}`);
+    const fuss = await mobil.locator("#editor .editor-fuss").boundingBox();
+    assert.ok(fuss && fuss.y + fuss.height <= 844 + 2, `Fußleiste abgeschnitten: ${fuss && fuss.y + fuss.height}`);
+    await mobil.locator("#editor").getByRole("button", { name: "In den Entwurf", exact: true }).click({ trial: true });
+    await mobil.keyboard.press("Escape");
+    await mobil.waitForFunction(() => !document.getElementById("editor")?.open);
     await mobil.close();
 
     const schmal = await seiteMit({ width: 360, height: 800 });
     await schmal.goto(`${base}/mieten/?admin=1`, { waitUntil: "domcontentloaded" });
     await schmal.waitForSelector(".pkarte .amk-admin-edit");
     await schmal.locator(".pkarte .amk-admin-edit").first().click();
-    await schmal.waitForSelector("dialog.amk-admin-drawer[open] .amk-admin-scroll");
+    await schmal.waitForSelector("#editor[open] .editor-scroll");
+    assert.equal(schmal.url().includes("/admin/"), false);
     const masseSchmal = await schmal.evaluate(() => {
-      const scroll = document.querySelector(".amk-admin-scroll");
+      const scroll = document.querySelector("#editor .editor-scroll");
       return { sh: scroll.scrollHeight, ch: scroll.clientHeight };
     });
-    assert.ok(masseSchmal.sh > masseSchmal.ch, `Drawer 360 scrollt nicht: ${masseSchmal.sh} / ${masseSchmal.ch}`);
-    await schmal.evaluate(() => {
-      document.querySelector(".amk-admin-scroll").scrollTop = document.querySelector(".amk-admin-scroll").scrollHeight;
-    });
-    const untenSchmal = await schmal.evaluate(() => {
-      const scroll = document.querySelector(".amk-admin-scroll").getBoundingClientRect();
-      function innen(el) {
-        const rect = el.getBoundingClientRect();
-        return rect.height > 0 && rect.top >= scroll.top - 2 && rect.bottom <= scroll.bottom + 2;
-      }
-      return {
-        feld: innen(document.querySelector("[aria-label='Unterkategorie']")),
-        link: innen(document.querySelector(".amk-admin-voll")),
-      };
-    });
-    assert.equal(untenSchmal.feld, true);
-    assert.equal(untenSchmal.link, true);
-    await schmal.locator(".amk-admin-voll").click({ trial: true });
+    assert.ok(masseSchmal.sh > masseSchmal.ch, `Maske 360 scrollt nicht: ${masseSchmal.sh} / ${masseSchmal.ch}`);
+    const fussSchmal = await schmal.locator("#editor .editor-fuss").boundingBox();
+    assert.ok(fussSchmal && fussSchmal.y + fussSchmal.height <= 800 + 2, `Fußleiste 360 abgeschnitten`);
+    await schmal.locator("#editor").getByRole("button", { name: "In den Entwurf", exact: true }).click({ trial: true });
     await schmal.keyboard.press("Escape");
+    await schmal.waitForFunction(() => !document.getElementById("editor")?.open);
     await schmal.goto(`${base}/admin/`, { waitUntil: "domcontentloaded" });
     await schmal.waitForSelector("#liste .zeile");
     await schmal.getByRole("tab", { name: "Kategorien" }).click();
