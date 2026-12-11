@@ -40,7 +40,7 @@ function produktdaten(produkt) {
     name: produkt.name,
     bild: bild.pfad || "",
     alt: bild.alt || produkt.name || "",
-    bilder: (produkt.bilder || []).slice(0, 6).filter((eintrag) => eintrag && eintrag.pfad).map((eintrag) => ({
+    bilder: (produkt.bilder || []).filter((eintrag) => eintrag && eintrag.pfad).map((eintrag) => ({
       src: eintrag.pfad,
       alt: eintrag.alt || produkt.name || "",
     })),
@@ -68,11 +68,22 @@ function kategorieKat(produkt) {
 }
 
 function figure(produkt) {
-  const bild = hauptbild(produkt);
+  const bilder = (produkt.bilder || []).filter((eintrag) => eintrag && eintrag.pfad);
+  const bild = bilder[0] || hauptbild(produkt);
   const srcset = srcsetWert(produkt, "../../");
   const set = srcset ? ` srcset="${esc(srcset)}"` : "";
   const sizes = srcset ? ' sizes="(min-width: 800px) 46vw, 100vw"' : "";
-  return `<figure class="scene"><img src="../../${esc(bild.pfad)}"${set}${sizes} width="${bild.breite}" height="${bild.hoehe}" alt="${esc(bild.alt)}" decoding="async"></figure>`;
+  const haupt = `<img src="../../${esc(bild.pfad)}"${set}${sizes} width="${bild.breite}" height="${bild.hoehe}" alt="${esc(bild.alt)}" decoding="async">`;
+  if (bilder.length < 2) {
+    return `<figure class="scene">${haupt}</figure>`;
+  }
+  const imgs = haupt + bilder.slice(1).map((eintrag) => (
+    `<img src="../../${esc(eintrag.pfad)}" alt="${esc(eintrag.alt || produkt.name)}" width="${eintrag.breite}" height="${eintrag.hoehe}" decoding="async">`
+  )).join("");
+  const punkte = bilder.map((_, index) => (
+    `<button type="button" class="galerie-punkt" data-galerie-punkt="${index}" aria-label="Bild ${index + 1}"></button>`
+  )).join("");
+  return `<figure class="scene produkt-galerie"><div class="produkt-galerie-band" data-galerie>${imgs}</div><button type="button" class="galerie-pfeil galerie-pfeil--zurueck" data-galerie-zurueck aria-label="Vorheriges Bild">‹</button><button type="button" class="galerie-pfeil galerie-pfeil--vor" data-galerie-vor aria-label="Nächstes Bild">›</button><div class="galerie-punkte">${punkte}</div><p class="galerie-stand" data-galerie-stand>1 / ${bilder.length}</p></figure>`;
 }
 
 function crumbs(produkt) {

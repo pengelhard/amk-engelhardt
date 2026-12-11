@@ -211,7 +211,7 @@ export function katalogDaten(produkte, taxonomie) {
     } else if (ort.kategorie.dreissig) {
       eintrag.dreissig = true;
     }
-    const bilder = (produkt.bilder || []).slice(0, 6).filter((bild) => bild && bild.pfad).map((bild) => ({
+    const bilder = (produkt.bilder || []).filter((bild) => bild && bild.pfad).map((bild) => ({
       src: bild.pfad,
       alt: bild.alt || produkt.name || "",
     }));

@@ -236,6 +236,29 @@ html.panel-offen .tabbar { right: var(--panel-sperre, 0px); }
 .galerie-pfeil--vor { right: var(--s-2); }
 .galerie-pfeil:disabled { opacity: 0.38; }
 
+.galerie-punkte {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--s-2) + 1.4rem);
+  display: flex;
+  justify-content: center;
+  gap: 0.35rem;
+  margin: 0;
+}
+
+.galerie-punkt {
+  width: 0.55rem;
+  height: 0.55rem;
+  padding: 0.45rem;
+  border: 0;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--c-white) 55%, transparent) content-box;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--c-ink) 25%, transparent);
+}
+
+.galerie-punkt.ist-an { background-color: var(--c-white); }
+
 .galerie-stand {
   position: absolute;
   left: 50%;

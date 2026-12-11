@@ -251,3 +251,241 @@ test("Schaltzentrale und Admin-Leiste überdecken Kopf und Tabbar nicht", { skip
     server.kill();
   }
 });
+
+test("Bildeditor, Kategorien, Drawer und Galerie", { skip, timeout: 180000 }, async () => {
+  const { chromium } = createRequire(playwrightPkg)("playwright-core");
+  const port = 8943;
+  const server = spawn("python3", ["-m", "http.server", String(port), "--bind", "127.0.0.1"], {
+    cwd: path.join(root, "dist"),
+    stdio: "ignore",
+  });
+  const base = `http://127.0.0.1:${port}`;
+  const png = Buffer.from(
+    "iVBORw0KGgoAAAANSUhEUgAAAAoAAAAKCAYAAACNMs+9AAAAFUlEQVR42mP8z8BQz0AEYBxVSF+FABJADveWkH6oAAAAAElFTkSuQmCC",
+    "base64",
+  );
+  const png2 = Buffer.from(
+    "iVBORw0KGgoAAAANSUhEUgAAAAoAAAAKCAYAAACNMs+9AAAAGklEQVR42mP8z8DwHwMdwP8ZGBgYGEYwGgAAmg0E4p0e3wAAAABJRU5ErkJggg==",
+    "base64",
+  );
+  const browser = await chromium.launch({ executablePath: chrome, headless: true, args: ["--no-sandbox"] });
+  try {
+    await new Promise((resolve, reject) => {
+      const timer = setTimeout(() => reject(new Error("Server startet nicht")), 8000);
+      const ask = () => {
+        const req = http.get(`${base}/admin/`, (res) => {
+          res.resume();
+          if (res.statusCode === 200) {
+            clearTimeout(timer);
+            resolve();
+          } else setTimeout(ask, 150);
+        });
+        req.on("error", () => setTimeout(ask, 150));
+      };
+      ask();
+    });
+    async function seiteMit(viewport) {
+      const seite = await browser.newPage({ viewport, hasTouch: true });
+      await seite.route("**/api/admin/**", async (route) => {
+        const url = route.request().url();
+        if (url.includes("/api/admin/me")) {
+          await route.fulfill({
+            status: 200,
+            contentType: "application/json",
+            body: JSON.stringify({ authenticated: true, user: { id: "michael", name: "Michael Engelhardt", role: "redaktion" } }),
+          });
+          return;
+        }
+        if (url.includes("/api/admin/produkt")) {
+          await route.fulfill({
+            status: 200,
+            contentType: "application/json",
+            body: JSON.stringify({
+              produkt: {
+                slug: "probe",
+                name: "Probe",
+                bilder: [{ pfad: "images/produkte/probe.webp", alt: "Probe", breite: 1200, hoehe: 900, klein: "images/produkte/probe-640.webp" }],
+              },
+            }),
+          });
+          return;
+        }
+        await route.fulfill({ status: 200, contentType: "application/json", body: "{}" });
+      });
+      return seite;
+    }
+
+    const mobil = await seiteMit({ width: 390, height: 844 });
+    await mobil.goto(`${base}/mieten/?admin=1`, { waitUntil: "domcontentloaded" });
+    await mobil.waitForSelector(".pkarte .amk-admin-edit");
+    const rot = await mobil.locator(".pkarte .amk-admin-edit").first().evaluate((el) => {
+      const stil = getComputedStyle(el);
+      return { hintergrund: stil.backgroundColor, schrift: stil.color, icon: getComputedStyle(el, "::before").content };
+    });
+    assert.equal(rot.hintergrund, "rgb(198, 40, 40)");
+    assert.equal(rot.schrift, "rgb(255, 255, 255)");
+    assert.match(rot.icon, /✎/);
+    assert.ok(kontrast("#c62828", "#ffffff") >= 5);
+    await mobil.locator(".pkarte .amk-admin-edit").first().click();
+    await mobil.waitForSelector("dialog.amk-admin-drawer[open] .amk-admin-scroll");
+    const masse = await mobil.evaluate(() => {
+      const scroll = document.querySelector(".amk-admin-scroll");
+      return { sh: scroll.scrollHeight, ch: scroll.clientHeight };
+    });
+    assert.ok(masse.sh > masse.ch, `Drawer scrollt nicht: ${masse.sh} / ${masse.ch}`);
+    await mobil.evaluate(() => {
+      document.querySelector(".amk-admin-scroll").scrollTop = document.querySelector(".amk-admin-scroll").scrollHeight;
+    });
+    const unten = await mobil.evaluate(() => {
+      const scroll = document.querySelector(".amk-admin-scroll").getBoundingClientRect();
+      function innen(el) {
+        const rect = el.getBoundingClientRect();
+        return rect.height > 0 && rect.top >= scroll.top - 2 && rect.bottom <= scroll.bottom + 2;
+      }
+      return {
+        feld: innen(document.querySelector("[aria-label='Unterkategorie']")),
+        link: innen(document.querySelector(".amk-admin-voll")),
+      };
+    });
+    assert.equal(unten.feld, true);
+    assert.equal(unten.link, true);
+    await mobil.locator(".amk-admin-voll").click({ trial: true });
+    await mobil.close();
+
+    const schmal = await seiteMit({ width: 360, height: 800 });
+    await schmal.goto(`${base}/mieten/?admin=1`, { waitUntil: "domcontentloaded" });
+    await schmal.waitForSelector(".pkarte .amk-admin-edit");
+    await schmal.locator(".pkarte .amk-admin-edit").first().click();
+    await schmal.waitForSelector("dialog.amk-admin-drawer[open] .amk-admin-scroll");
+    const masseSchmal = await schmal.evaluate(() => {
+      const scroll = document.querySelector(".amk-admin-scroll");
+      return { sh: scroll.scrollHeight, ch: scroll.clientHeight };
+    });
+    assert.ok(masseSchmal.sh > masseSchmal.ch, `Drawer 360 scrollt nicht: ${masseSchmal.sh} / ${masseSchmal.ch}`);
+    await schmal.evaluate(() => {
+      document.querySelector(".amk-admin-scroll").scrollTop = document.querySelector(".amk-admin-scroll").scrollHeight;
+    });
+    const untenSchmal = await schmal.evaluate(() => {
+      const scroll = document.querySelector(".amk-admin-scroll").getBoundingClientRect();
+      function innen(el) {
+        const rect = el.getBoundingClientRect();
+        return rect.height > 0 && rect.top >= scroll.top - 2 && rect.bottom <= scroll.bottom + 2;
+      }
+      return {
+        feld: innen(document.querySelector("[aria-label='Unterkategorie']")),
+        link: innen(document.querySelector(".amk-admin-voll")),
+      };
+    });
+    assert.equal(untenSchmal.feld, true);
+    assert.equal(untenSchmal.link, true);
+    await schmal.locator(".amk-admin-voll").click({ trial: true });
+    await schmal.keyboard.press("Escape");
+    await schmal.goto(`${base}/admin/`, { waitUntil: "domcontentloaded" });
+    await schmal.waitForSelector("#liste .zeile");
+    await schmal.getByRole("tab", { name: "Kategorien" }).click();
+    await schmal.waitForSelector(".kat-zeile");
+    const griffStil = await schmal.locator(".kat-griff").first().evaluate((el) => getComputedStyle(el).touchAction);
+    assert.equal(griffStil, "none");
+    assert.equal(await schmal.locator(".kat-kopf .btn", { hasText: "+ Neu" }).count() > 0, true);
+    const kasten = await schmal.locator(".kat-zeile").first().evaluate((el) => {
+      const kinder = [...el.children].map((kind) => kind.getBoundingClientRect());
+      const parent = el.getBoundingClientRect();
+      let ueber = false;
+      kinder.forEach((rect, index) => {
+        if (rect.right > parent.right + 1 || rect.left < parent.left - 1) ueber = true;
+        kinder.slice(index + 1).forEach((andere) => {
+          if (rect.left < andere.right - 1 && rect.right > andere.left + 1 && rect.top < andere.bottom - 1 && rect.bottom > andere.top + 1) ueber = true;
+        });
+      });
+      return ueber;
+    });
+    assert.equal(kasten, false);
+    const listen = schmal.locator(".kat-liste");
+    let liste = listen.first();
+    for (let i = 0; i < await listen.count(); i += 1) {
+      if (await listen.nth(i).locator(".kat-zeile").count() >= 2) {
+        liste = listen.nth(i);
+        break;
+      }
+    }
+    const vorher = await liste.locator(".kat-name").allInnerTexts();
+    const griff = await liste.locator(".kat-griff").first().boundingBox();
+    const ziel = await liste.locator(".kat-zeile").nth(1).boundingBox();
+    await schmal.mouse.move(griff.x + 12, griff.y + 12);
+    await schmal.mouse.down();
+    await schmal.mouse.move(ziel.x + 30, ziel.y + ziel.height - 2, { steps: 10 });
+    await schmal.mouse.up();
+    await schmal.waitForTimeout(50);
+    const nach = await liste.locator(".kat-name").allInnerTexts();
+    assert.notDeepEqual(nach, vorher);
+    await schmal.close();
+
+    const desktop = await seiteMit({ width: 1440, height: 900 });
+    await desktop.goto(`${base}/admin/`, { waitUntil: "domcontentloaded" });
+    await desktop.waitForSelector("#neu-produkt");
+    await desktop.locator("#neu-produkt").click();
+    await desktop.waitForSelector("#editor[open] #foto");
+    await desktop.locator("#ed-name").fill("Hofzaun Probe");
+    await desktop.locator("#ed-slug").evaluate(async (feld) => {
+      const start = Date.now();
+      while (Date.now() - start < 3000) {
+        if (/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(feld.value)) return;
+        await new Promise((warten) => setTimeout(warten, 30));
+      }
+      throw new Error("Slug bleibt leer");
+    });
+    await desktop.locator("#foto").setInputFiles({ name: "hof.png", mimeType: "image/png", buffer: png });
+    await desktop.waitForSelector("#bild-editor[open] canvas");
+    await desktop.locator("#bild-editor canvas").evaluate(async (canvas) => {
+      const start = Date.now();
+      while (Date.now() - start < 3000) {
+        const breite = Number((canvas.dataset.crop || "0,0,0,0").split(",")[2]);
+        if (breite > 40) return;
+        await new Promise((warten) => setTimeout(warten, 30));
+      }
+      throw new Error("Zuschnitt-Rahmen bleibt leer");
+    });
+    const vor = await desktop.locator("#bild-editor canvas").getAttribute("data-crop");
+    assert.match(vor, /^\d+,\d+,\d+,\d+$/);
+    const teile = vor.split(",").map(Number);
+    const canvasBox = await desktop.locator("#bild-editor canvas").boundingBox();
+    await desktop.mouse.move(canvasBox.x + teile[0] + teile[2], canvasBox.y + teile[1] + teile[3]);
+    await desktop.mouse.down();
+    await desktop.mouse.move(canvasBox.x + teile[0] + teile[2] - 40, canvasBox.y + teile[1] + teile[3] - 30, { steps: 6 });
+    await desktop.mouse.up();
+    const nachCrop = await desktop.locator("#bild-editor canvas").getAttribute("data-crop");
+    assert.notEqual(nachCrop, vor);
+    await desktop.getByRole("button", { name: "90° rechts" }).click();
+    assert.equal(await desktop.locator("#bild-editor").getAttribute("data-drehung"), "90");
+    await desktop.getByRole("button", { name: "Zuschnitt übernehmen" }).click();
+    await desktop.waitForSelector(".foto-kachel");
+    assert.match(await desktop.locator(".foto-haupt").first().innerText(), /Hauptbild/);
+    await desktop.locator("#foto").setInputFiles({ name: "hof-2.png", mimeType: "image/png", buffer: png2 });
+    await desktop.waitForSelector("#bild-editor[open]");
+    await desktop.getByRole("button", { name: "Zuschnitt übernehmen" }).click();
+    await desktop.locator(".foto-kachel").nth(1).waitFor();
+    const zweites = await desktop.locator(".foto-kachel img").nth(1).getAttribute("src");
+    await desktop.getByRole("button", { name: "Als Hauptbild" }).click();
+    assert.equal(await desktop.locator(".foto-kachel img").first().getAttribute("src"), zweites);
+    assert.match(await desktop.locator(".foto-haupt").first().innerText(), /Hauptbild/);
+    assert.equal(await desktop.locator(".foto-kachel").count(), 2);
+    await desktop.getByRole("button", { name: "Löschen" }).first().click();
+    await desktop.locator(".foto-kachel").nth(1).waitFor({ state: "detached" });
+    await desktop.close();
+
+    const galerie = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true });
+    await galerie.goto(`${base}/produkt/absperrung-10025-0/`, { waitUntil: "domcontentloaded" });
+    await galerie.waitForSelector("figure.produkt-galerie [data-galerie-vor]");
+    assert.match(await galerie.locator("[data-galerie-stand]").innerText(), /1\s*\/\s*/);
+    await galerie.locator("[data-galerie-vor]").click();
+    await galerie.locator("[data-galerie-stand]").filter({ hasText: /2\s*\// }).waitFor();
+    const links = await galerie.locator(".produkt-galerie-band").evaluate((el) => el.scrollLeft);
+    assert.ok(links > 20, `Wischen/Weiter setzt scrollLeft, ist ${links}`);
+    await galerie.locator("[data-galerie-punkt='0']").click();
+    await galerie.locator("[data-galerie-stand]").filter({ hasText: /1\s*\// }).waitFor();
+    await galerie.close();
+  } finally {
+    await browser.close();
+    server.kill();
+  }
+});

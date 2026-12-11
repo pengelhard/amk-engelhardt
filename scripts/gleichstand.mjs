@@ -110,7 +110,7 @@ export function seitenStand(html) {
     lead: lead(main),
     preis: decode((main.match(/<ul class="specs">[\s\S]*?<strong>([^<]*)<\/strong>/) || [])[1] || ""),
     crumbs: crumbs(main),
-    img: imgDaten((main.match(/<figure class="scene"><img([^>]*)>/) || [])[1] || ""),
+    img: imgDaten((((main.match(/<figure class="scene[\s\S]*?<\/figure>/) || [])[0] || "").match(/<img([^>]*)>/) || [])[1] || ""),
     specs: specs(main),
     texte: beschreibung(main),
     pdf: pdf(main),
