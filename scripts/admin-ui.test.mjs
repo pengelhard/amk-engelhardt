@@ -951,6 +951,32 @@ test("Bildeditor, Kategorien, Drawer und Galerie", { skip, timeout: 180000 }, as
     assert.ok(webPfade.some((src) => src.includes("images/produkte/bauzaun-10075-1-kk-1.webp")));
     await bildGeladen(lueckeWeb, "#live-karte img");
     await lueckeWeb.close();
+
+    const geloescht = await seiteMit({ width: 1440, height: 900 });
+    await geloescht.route("**/api/admin/produkt**", (route) => route.fulfill({
+      status: 404,
+      contentType: "application/json",
+      body: "{}",
+    }));
+    await geloescht.goto(`${base}/admin/`, { waitUntil: "domcontentloaded" });
+    await geloescht.waitForSelector("#suche");
+    await geloescht.locator("#suche").fill("10075.1");
+    await geloescht.locator('#liste .zeile[data-slug="bauzaun-10075-1"]').getByRole("button", { name: "Bearbeiten" }).click();
+    await geloescht.locator("#editor[open] .foto-kachel").nth(1).waitFor();
+    await geloescht.locator("#editor .foto-kachel").nth(1).getByRole("button", { name: "Löschen" }).click();
+    await geloescht.locator("#editor").getByRole("button", { name: "In den Entwurf", exact: true }).click();
+    await geloescht.waitForFunction(() => !document.getElementById("editor")?.open);
+    await geloescht.reload({ waitUntil: "domcontentloaded" });
+    await geloescht.waitForSelector("#suche");
+    await geloescht.locator("#suche").fill("10075.1");
+    await geloescht.locator('#liste .zeile[data-slug="bauzaun-10075-1"]').getByRole("button", { name: "Bearbeiten" }).click();
+    await geloescht.waitForSelector("#editor[open] .foto-kachel img");
+    const nachLoeschen = await geloescht.locator("#editor .foto-kachel img").evaluateAll((liste) => liste.map((img) => img.getAttribute("src")));
+    assert.equal(nachLoeschen.length, 1);
+    assert.match(nachLoeschen[0], /images\/kk\/bauzaun-10075-1\.webp/);
+    assert.equal(nachLoeschen.some((src) => src.includes("bauzaun-10075-1-kk-1")), false);
+    assert.equal(await geloescht.locator("#editor .foto-fehlt").count(), 0);
+    await geloescht.close();
     await erneut.close();
     const website = await seiteMit({ width: 1440, height: 900 });
     await website.goto(`${base}/mieten/?admin=1`, { waitUntil: "domcontentloaded" });

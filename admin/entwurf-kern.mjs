@@ -103,23 +103,26 @@ function bildListe(roh) {
   return (Array.isArray(roh) ? roh : []).filter((bild) => bild && typeof bild.pfad === "string" && bild.pfad);
 }
 
-export function vereinigeBilder(entwurf, veroeffentlicht, hatDaten) {
-  const pub = bildListe(veroeffentlicht);
-  const ent = Array.isArray(entwurf) ? bildListe(entwurf) : null;
-  const quelle = ent || pub;
+function einzig(liste) {
   const gesehen = new Set();
   const aus = [];
-  const dazu = (bild) => {
-    if (!bild || gesehen.has(bild.pfad)) return;
+  for (const bild of liste) {
+    if (gesehen.has(bild.pfad)) continue;
     gesehen.add(bild.pfad);
     aus.push(bild);
-  };
-  for (const bild of quelle) dazu(bild);
-  for (const bild of pub) dazu(bild);
+  }
+  return aus;
+}
+
+export function vereinigeBilder(entwurf, veroeffentlicht, hatDaten) {
+  const pub = einzig(bildListe(veroeffentlicht));
+  if (!Array.isArray(entwurf)) return pub;
+  const ent = einzig(bildListe(entwurf));
   const pubPfade = new Set(pub.map((bild) => bild.pfad));
-  if (!pubPfade.size) return aus;
   const pruefe = typeof hatDaten === "function" ? hatDaten : () => false;
-  return aus.filter((bild) => pubPfade.has(bild.pfad) || pruefe(bild));
+  const tragend = ent.filter((bild) => pubPfade.has(bild.pfad) || pruefe(bild));
+  if (tragend.length || !ent.length) return tragend;
+  return pub.length ? pub : ent;
 }
 
 export function imEntwurf(entwurf, stufeRoh, slug) {

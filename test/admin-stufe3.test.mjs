@@ -155,9 +155,20 @@ test("Entwurf ohne Bilddaten gibt das veröffentlichte Foto frei", () => {
   const ohne = vereinigeBilder([tot], [erstes, zweites], () => false);
   assert.deepEqual(ohne.map((bild) => bild.pfad), [erstes.pfad, zweites.pfad]);
   const mitDaten = vereinigeBilder([tot, erstes], [erstes, zweites], (bild) => bild.pfad === tot.pfad);
-  assert.deepEqual(mitDaten.map((bild) => bild.pfad), [tot.pfad, erstes.pfad, zweites.pfad]);
+  assert.deepEqual(mitDaten.map((bild) => bild.pfad), [tot.pfad, erstes.pfad]);
   assert.deepEqual(vereinigeBilder(null, [erstes], () => false).map((bild) => bild.pfad), [erstes.pfad]);
   assert.deepEqual(vereinigeBilder([tot], [], () => false).map((bild) => bild.pfad), [tot.pfad]);
+  assert.deepEqual(vereinigeBilder([], [erstes, zweites], () => false), []);
+});
+
+test("Gelöschtes veröffentlichtes Foto bleibt nach dem Öffnen weg", () => {
+  const erstes = { pfad: "images/kk/bauzaun-10075-1.webp" };
+  const zweites = { pfad: "images/produkte/bauzaun-10075-1-kk-1.webp" };
+  const tot = { pfad: "images/produkte/nur-entwurf-weg.webp" };
+  const geloescht = vereinigeBilder([erstes], [erstes, zweites], () => false);
+  assert.deepEqual(geloescht.map((bild) => bild.pfad), [erstes.pfad]);
+  const totUndEins = vereinigeBilder([tot, erstes], [erstes, zweites], () => false);
+  assert.deepEqual(totUndEins.map((bild) => bild.pfad), [erstes.pfad]);
 });
 
 test("Entwurfsfotos liegen lokal und übernehmen alte Sitzungsbytes", () => {
