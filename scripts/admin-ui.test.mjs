@@ -44,6 +44,9 @@ test("Admin-Oberfläche versteckt hidden, ohne alert, mit Kontrast", () => {
   assert.match(overlay, /max-width:\s*720px[\s\S]*\.amk-admin-menu\s*\{[^}]*bottom:\s*calc\(100% \+ 8px\)/);
   const mobilBlock = overlay.slice(overlay.indexOf("@media (max-width: 720px)"));
   assert.equal(/kat-leiste\s*\{[^}]*--amk-admin-h/.test(mobilBlock), false);
+  assert.match(overlay, /dialog\.editor \.schalt\.ist-an/);
+  assert.match(overlay, /dialog\.editor \.schalt\.ist-kauf\.ist-an/);
+  assert.match(overlay, /html\.amk-admin-an body \{ overflow-anchor: none; \}/);
   const seiteAdmin = readFileSync(path.join(root, "admin/index.html"), "utf8");
   assert.match(seiteAdmin, /Mehrere auswählen/);
   assert.match(seiteAdmin, /id="kat-tabs"/);
@@ -56,6 +59,7 @@ test("Admin-Oberfläche versteckt hidden, ohne alert, mit Kontrast", () => {
   assert.match(maske, /Mehrfachbild-Galerie/);
   assert.match(maske, /passeInVierDrei/);
   assert.match(maske, /createObjectURL/);
+  assert.match(maske, /addEventListener\("error"/);
   assert.equal(/vorschau:\s*`data:/.test(maske), false);
   assert.match(maske, /foto-leiste/);
   assert.equal(maske.includes("foto-name"), false);
@@ -109,11 +113,73 @@ async function knopfMass(knopf) {
   assert.ok(box && box.width >= 44 && box.height >= 44, `Tippfläche zu klein: ${JSON.stringify(box)}`);
 }
 
+async function vorhandenesHauptbild(seite) {
+  await seite.waitForSelector("#editor[open] .foto-kachel img");
+  await bildGeladen(seite, "#editor .foto-kachel img");
+  const src = await seite.locator("#editor .foto-kachel img").first().getAttribute("src");
+  assert.match(src, /images\/kk\/bauzaun-10075/);
+  assert.equal(String(src).startsWith("data:"), false);
+  assert.equal(String(src).startsWith("blob:"), false);
+  const breite = await seite.locator("#editor .foto-kachel img").first().evaluate((img) => img.naturalWidth);
+  assert.ok(breite > 0, `Vorhandenes Hauptbild bleibt leer: ${src}`);
+  await bildGeladen(seite, "#live-karte img");
+}
+
 async function bildGeladen(seite, selektor, index = 0) {
   await seite.waitForFunction(({ selektor, index }) => {
     const img = document.querySelectorAll(selektor)[index];
     return Boolean(img && img.complete && img.naturalWidth > 0);
   }, { selektor, index });
+}
+
+async function schalterSichtbar(seite) {
+  await seite.locator(".pkarte .amk-admin-edit").first().click();
+  await seite.waitForSelector("#editor[open] #ed-mieten");
+  const kaufenVorher = await seite.locator("#ed-kaufen").getAttribute("aria-pressed");
+  await seite.locator("#ed-mieten").click();
+  await seite.locator("#ed-kaufen").click();
+  const stil = await seite.evaluate(() => {
+    const mieten = document.getElementById("ed-mieten");
+    const kaufen = document.getElementById("ed-kaufen");
+    return {
+      mieten: mieten.getAttribute("aria-pressed"),
+      kaufen: kaufen.getAttribute("aria-pressed"),
+      radius: parseFloat(getComputedStyle(mieten).borderRadius),
+      hoehe: Math.round(mieten.getBoundingClientRect().height),
+      mietenBg: getComputedStyle(mieten).backgroundColor,
+      kaufenBg: getComputedStyle(kaufen).backgroundColor,
+    };
+  });
+  assert.equal(stil.mieten, "true");
+  assert.equal(stil.kaufen, kaufenVorher === "true" ? "false" : "true");
+  assert.ok(stil.hoehe >= 44, `Schalter sind zu niedrig: ${stil.hoehe}`);
+  assert.ok(stil.radius >= 16, `Schalter bleiben eckig: ${stil.radius}`);
+  assert.notEqual(stil.mietenBg, stil.kaufenBg, "Mieten und Kaufen sind nicht unterscheidbar");
+  assert.notEqual(stil.mietenBg, "rgb(239, 239, 239)");
+  await seite.locator("#ed-mieten").click();
+  assert.equal(await seite.locator("#ed-mieten").getAttribute("aria-pressed"), "false");
+  await seite.keyboard.press("Escape");
+  const dialog = seite.locator("dialog.amk-admin-dialog");
+  if (await dialog.count()) {
+    const verwerfen = dialog.getByRole("button", { name: "Änderungen verwerfen" });
+    if (await verwerfen.count()) await verwerfen.click();
+  }
+  await seite.waitForFunction(() => !document.getElementById("editor")?.open);
+}
+
+async function scrollOhneSprung(seite) {
+  await seite.waitForTimeout(150);
+  let y = await seite.evaluate(() => Math.round(window.scrollY));
+  let rueck = 0;
+  for (let i = 0; i < 28; i += 1) {
+    await seite.mouse.wheel(0, 16);
+    await seite.waitForTimeout(160);
+    const jetzt = await seite.evaluate(() => Math.round(window.scrollY));
+    if (jetzt < y - 8) rueck += 1;
+    y = jetzt;
+  }
+  assert.equal(rueck, 0, `Die Seite springt ${rueck} mal beim langsamen Scrollen zurück`);
+  assert.ok(y > 300, `Der langsame Scroll kommt nicht voran, Stand ${y}`);
 }
 
 async function seitenRichtlinie(seite) {
@@ -234,7 +300,7 @@ const skip = !chrome || !playwrightPkg || !existsSync(path.join(root, "dist/admi
   ? "Chrome, Playwright oder dist fehlt"
   : false;
 
-test("Schaltzentrale und Admin-Leiste überdecken Kopf und Tabbar nicht", { skip, timeout: 180000 }, async () => {
+test("Schaltzentrale und Admin-Leiste überdecken Kopf und Tabbar nicht", { skip, timeout: 240000 }, async () => {
   const { chromium } = createRequire(playwrightPkg)("playwright-core");
   const port = 8941;
   const server = spawn("python3", ["-m", "http.server", String(port), "--bind", "127.0.0.1"], {
@@ -419,9 +485,8 @@ test("Schaltzentrale und Admin-Leiste überdecken Kopf und Tabbar nicht", { skip
         await seite.locator(".amk-admin-mehr").click();
         await seite.keyboard.press("Escape");
         await seite.waitForSelector(".amk-admin-menu", { state: "hidden" });
-        const kategorien = seite.getByRole("link", { name: "Kategorien anpassen" });
-        assert.equal(await kategorien.count(), 1);
-        assert.match(await kategorien.getAttribute("href"), /\/admin\/#kategorien$/);
+        assert.equal(await seite.getByRole("link", { name: "Kategorien anpassen" }).count(), 0);
+        assert.equal(await seite.locator(".amk-admin-kat").count(), 0);
         assert.equal(await seite.getByRole("button", { name: "Kategorien bearbeiten" }).count(), 0);
         assert.equal(await seite.getByRole("link", { name: "Kategorien bearbeiten" }).count(), 0);
         assert.equal(await seite.locator(".kat-kachel .amk-admin-edit, .katalog-abschnitt-titel .amk-admin-edit").count(), 0);
@@ -481,19 +546,12 @@ test("Schaltzentrale und Admin-Leiste überdecken Kopf und Tabbar nicht", { skip
         await seite.locator("dialog.amk-admin-dialog").getByRole("button", { name: "Änderungen verwerfen" }).click();
         await seite.waitForFunction(() => !document.getElementById("editor")?.open);
         await seite.goto(`${base}/?admin=1`, { waitUntil: "domcontentloaded" });
-        await seite.waitForSelector("[data-aktuelles] article.tile .amk-admin-edit");
-        await seite.locator("[data-aktuelles] article.tile .amk-admin-edit").first().click();
-        const aktion = seite.locator("dialog#aktion-editor");
-        await aktion.waitFor({ state: "visible" });
-        assert.equal(seite.url().includes("/admin/"), false);
-        for (const label of ["Titel", "Text", "Angebotspreis", "Streichpreis", "Gültig von", "Gültig bis"]) {
-          assert.equal(await aktion.getByLabel(label).count(), 1, label);
-        }
-        assert.equal(await aktion.locator("canvas").count(), 0);
-        assert.equal(await aktion.locator("#ak-datei").isEnabled(), true);
-        assert.equal(await aktion.locator("input[type=checkbox]").count(), 1);
-        await aktion.getByRole("button", { name: "Abbrechen" }).click();
-        await seite.waitForFunction(() => !document.getElementById("aktion-editor")?.open);
+        await seite.waitForSelector(".amk-admin-leiste");
+        await seite.waitForSelector("[data-aktuelles] article.tile");
+        await seite.waitForTimeout(120);
+        assert.equal(await seite.locator("[data-aktuelles] .amk-admin-edit").count(), 0);
+        assert.equal(await seite.locator("#aktion-editor").count(), 0);
+        assert.equal(await seite.getByRole("link", { name: "Kategorien anpassen" }).count(), 0);
       }
       await seite.close();
     }
@@ -547,7 +605,7 @@ test("Bildeditor, Kategorien, Drawer und Galerie", { skip, timeout: 180000 }, as
               produkt: {
                 slug: "probe",
                 name: "Probe",
-                bilder: [{ pfad: "images/produkte/probe.webp", alt: "Probe", breite: 1200, hoehe: 900, klein: "images/produkte/probe-640.webp" }],
+                bilder: [{ pfad: "images/kk/bauzaun-10075.webp", alt: "Probe", breite: 1200, hoehe: 900, klein: "images/kk/bauzaun-10075-640.webp" }],
               },
             }),
           });
@@ -767,6 +825,7 @@ test("Bildeditor, Kategorien, Drawer und Galerie", { skip, timeout: 180000 }, as
     const slug = await erneut.locator("#liste .zeile").first().getAttribute("data-slug");
     await erneut.locator("#liste .zeile").first().getByRole("button", { name: "Bearbeiten" }).click();
     await erneut.waitForSelector("#editor[open] #foto");
+    await vorhandenesHauptbild(erneut);
     await erneut.locator("#foto").setInputFiles({ name: "entwurf.png", mimeType: "image/png", buffer: FOTO_PNG });
     await erneut.locator(".foto-kachel").nth(1).waitFor();
     await erneut.locator(".foto-kachel").nth(1).getByRole("button", { name: "Als Hauptbild" }).click();
@@ -783,6 +842,23 @@ test("Bildeditor, Kategorien, Drawer und Galerie", { skip, timeout: 180000 }, as
     assert.match(await entwurfBild.getAttribute("src"), /^blob:/);
     await bildGeladen(erneut, ".foto-kachel img[src^='blob:']");
     await bildGeladen(erneut, "#live-karte img");
+    const entwurfKachel = erneut.locator(".foto-kachel").filter({ has: erneut.locator("img[src^='blob:']") }).first();
+    await entwurfKachel.getByRole("button", { name: "Zuschneiden" }).click();
+    await erneut.waitForSelector("#bild-editor[open] canvas");
+    assert.equal(await erneut.locator("#editor-fehler").isHidden(), true);
+    await erneut.locator("#bild-editor").getByRole("button", { name: "Abbrechen" }).click();
+    await erneut.waitForFunction(() => !document.getElementById("bild-editor")?.open);
+    await erneut.evaluate(() => sessionStorage.removeItem("amk-admin-stufe2-bilder"));
+    await erneut.reload({ waitUntil: "domcontentloaded" });
+    await erneut.locator(`#liste .zeile[data-slug="${slug}"]`).getByRole("button", { name: "Bearbeiten" }).click();
+    await erneut.waitForSelector("#editor[open] .foto-fehlt");
+    await bildGeladen(erneut, "#editor .foto-kachel img");
+    const ohneBytes = await erneut.locator("#editor .foto-kachel img").evaluateAll((liste) => ({
+      fehlt: document.querySelectorAll("#editor .foto-fehlt").length,
+      kaputt: liste.filter((img) => img.complete && img.naturalWidth === 0).length,
+    }));
+    assert.ok(ohneBytes.fehlt >= 1);
+    assert.equal(ohneBytes.kaputt, 0);
     await erneut.close();
 
     const website = await seiteMit({ width: 1440, height: 900 });
@@ -791,6 +867,7 @@ test("Bildeditor, Kategorien, Drawer und Galerie", { skip, timeout: 180000 }, as
     const produktHref = await website.locator(".pkarte a[href*='produkt/']").first().getAttribute("href");
     await website.locator(".pkarte").first().locator(".amk-admin-edit").click();
     await website.waitForSelector("#editor[open] #foto");
+    await vorhandenesHauptbild(website);
     await website.locator("#foto").setInputFiles({ name: "entwurf-web.png", mimeType: "image/png", buffer: FOTO_PNG });
     await website.locator(".foto-kachel").nth(1).waitFor();
     await website.locator(".foto-kachel").nth(1).getByRole("button", { name: "Als Hauptbild" }).click();
@@ -806,6 +883,61 @@ test("Bildeditor, Kategorien, Drawer und Galerie", { skip, timeout: 180000 }, as
     await bildGeladen(website, ".foto-kachel img[src^='blob:']");
     await bildGeladen(website, "#live-karte img");
     await website.close();
+
+    const kaputt = await seiteMit({ width: 1440, height: 900 });
+    await kaputt.addInitScript(() => {
+      sessionStorage.setItem("amk-admin-stufe2-bilder", JSON.stringify({
+        "images/kk/bauzaun-10075.webp": btoa("RIFF--------"),
+      }));
+    });
+    await kaputt.goto(`${base}/admin/`, { waitUntil: "domcontentloaded" });
+    await kaputt.waitForSelector("#liste .zeile");
+    await kaputt.locator("#liste .zeile").first().getByRole("button", { name: "Bearbeiten" }).click();
+    await vorhandenesHauptbild(kaputt);
+    await kaputt.close();
+
+    const kaputtWeb = await seiteMit({ width: 390, height: 844 });
+    await kaputtWeb.addInitScript(() => {
+      sessionStorage.setItem("amk-admin-stufe2-bilder", JSON.stringify({
+        "images/kk/bauzaun-10075.webp": "aaaa",
+      }));
+    });
+    await kaputtWeb.goto(`${base}/mieten/?admin=1`, { waitUntil: "domcontentloaded" });
+    await kaputtWeb.waitForSelector(".pkarte .amk-admin-edit");
+    await kaputtWeb.locator(".pkarte .amk-admin-edit").first().click();
+    await vorhandenesHauptbild(kaputtWeb);
+    await kaputtWeb.close();
+
+    for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
+      for (const pfad of ["/", "/mieten/", "/kaufen/"]) {
+        const seite = await seiteMit(viewport);
+        await seite.goto(`${base}${pfad}?admin=1`, { waitUntil: "domcontentloaded" });
+        await seite.waitForSelector(".amk-admin-leiste");
+        await scrollOhneSprung(seite);
+        if (pfad !== "/") {
+          await seite.waitForFunction(() => document.querySelector("[data-kat-leiste]")?.getAttribute("data-kompakt") === "true");
+          assert.equal(await seite.locator(".amk-admin-kat").count(), 0);
+          const bild = await seite.locator(".kat-leiste .kat-bild").first().evaluate((el) => el.getBoundingClientRect().height);
+          assert.ok(bild < 2, `Gruppenbild bleibt sichtbar: ${bild}`);
+        }
+        if (pfad === "/mieten/") {
+          await seite.evaluate(() => window.scrollTo(0, 0));
+          await seite.waitForFunction(() => document.querySelector("[data-kat-leiste]")?.getAttribute("data-kompakt") !== "true");
+          await schalterSichtbar(seite);
+        }
+        await seite.close();
+      }
+    }
+
+    for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
+      for (const pfad of ["/mieten/", "/kaufen/"]) {
+        const seite = await browser.newPage({ viewport });
+        await seite.goto(`${base}${pfad}`, { waitUntil: "domcontentloaded" });
+        await seite.waitForSelector("[data-kat-leiste]");
+        await scrollOhneSprung(seite);
+        await seite.close();
+      }
+    }
 
     const galerie = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true });
     await galerie.goto(`${base}/produkt/absperrung-10025-0/`, { waitUntil: "domcontentloaded" });

@@ -238,9 +238,14 @@ export async function alsWebp(quellCanvas, breite, hoehe) {
 
 function blobUrlAusBase64(text) {
   try {
-    const bin = atob(String(text || ""));
+    const roh = String(text || "");
+    const payload = (roh.includes(",") ? roh.slice(roh.indexOf(",") + 1) : roh).replace(/\s/g, "");
+    const bin = atob(payload);
     const bytes = new Uint8Array(bin.length);
     for (let i = 0; i < bin.length; i += 1) bytes[i] = bin.charCodeAt(i);
+    if (bytes.length < 12) return "";
+    const kopf = String.fromCharCode(bytes[0], bytes[1], bytes[2], bytes[3]);
+    if (kopf !== "RIFF") return "";
     return URL.createObjectURL(new Blob([bytes], { type: "image/webp" }));
   } catch {
     return "";
@@ -383,11 +388,8 @@ export function erstelleProduktSteuerung(hooks) {
       const kurzEintrag = hooks.kurz(editorSlug);
       if (kurzEintrag && kurzEintrag.bild) src = hooks.bildUrl(kurzEintrag.bild);
     }
-    if (src) {
-      const img = doc.createElement("img");
-      img.src = src;
-      img.alt = "";
-      bild.appendChild(img);
+    if (src || (editorBilder[0] && (editorBilder[0].pfad || editorBilder[0].vorschau))) {
+      bild.appendChild(bildKnoten(editorBilder[0] || { vorschau: src, pfad: "", klein: "" }));
     }
     const text = knoten(doc, "div", "pkarte-text");
     if ($("ed-status").value === "demnaechst") text.appendChild(knoten(doc, "span", "badge", "Demnächst"));
@@ -578,13 +580,50 @@ export function erstelleProduktSteuerung(hooks) {
     if (bild.vorschau !== bild.quelle) gibBlobFrei(bild.vorschau);
   }
 
+  function dateiAdresse(pfad) {
+    const text = String(pfad || "").trim();
+    if (!text || /^(?:[a-z]+:|\/\/)/i.test(text) || text.includes("..")) return "";
+    const url = hooks.bildUrl(text.replace(/^[/\\]+/, ""));
+    return url && url !== hooks.bildUrl("") ? url : "";
+  }
+
   function vorschauAusSpeicher(bild, map) {
     const roh = (bild.pfad && map[bild.pfad]) || (bild.klein && map[bild.klein]) || "";
     if (roh) {
       const url = blobUrlAusBase64(roh);
       if (url) return { vorschau: url, quelle: url };
     }
-    return { vorschau: hooks.bildUrl(bild.klein || bild.pfad), quelle: "" };
+    const datei = dateiAdresse(bild.pfad) || dateiAdresse(bild.klein);
+    return { vorschau: datei, quelle: datei };
+  }
+
+  function fehlHinweis() {
+    return knoten(doc, "p", "lead foto-fehlt", "Dieses Foto liegt nur in dem Tab, in dem es hinzugefügt wurde.");
+  }
+
+  function bildKnoten(bild) {
+    const quellen = [];
+    const dazu = (url) => {
+      if (url && !quellen.includes(url)) quellen.push(url);
+    };
+    dazu(bild.vorschau);
+    dazu(dateiAdresse(bild.pfad));
+    dazu(dateiAdresse(bild.klein));
+    if (!quellen.length) return fehlHinweis();
+    const img = doc.createElement("img");
+    img.alt = "";
+    let n = 0;
+    const weiter = () => {
+      if (n >= quellen.length) {
+        if (img.isConnected) img.replaceWith(fehlHinweis());
+        return;
+      }
+      img.src = quellen[n];
+      n += 1;
+    };
+    img.addEventListener("error", weiter);
+    weiter();
+    return img;
   }
 
   function nachAenderung() {
@@ -600,9 +639,7 @@ export function erstelleProduktSteuerung(hooks) {
     const letzte = editorBilder.length - 1;
     editorBilder.forEach((bild, index) => {
       const karte = knoten(doc, "article", "foto-kachel");
-      const img = doc.createElement("img");
-      img.src = bild.vorschau || "";
-      img.alt = "";
+      const img = bildKnoten(bild);
       const kopf = knoten(doc, "p", "foto-haupt", index === 0 ? "Hauptbild" : `Bild ${index + 1}`);
       const aktionen = knoten(doc, "div", "foto-aktionen");
       const leiste = knoten(doc, "div", "foto-leiste");
@@ -640,7 +677,10 @@ export function erstelleProduktSteuerung(hooks) {
       if (leiste.childElementCount) aktionen.appendChild(leiste);
       const werkzeug = knoten(doc, "div", "foto-werkzeug");
       const schnitt = fotoKnopf("Zuschneiden");
-      schnitt.addEventListener("click", () => { dateiOderUrl(bild.quelle || bild.vorschau, index); });
+      schnitt.addEventListener("click", () => {
+        const blob = [bild.quelle, bild.vorschau].find((url) => String(url || "").startsWith("blob:"));
+        dateiOderUrl(blob || bild.quelle || bild.vorschau, index);
+      });
       const weg = fotoKnopf("Löschen");
       weg.addEventListener("click", () => {
         const alt = editorBilder.splice(index, 1)[0];
@@ -946,7 +986,6 @@ export function erstelleProduktSteuerung(hooks) {
         kleinBytes: bild.klein ? (map[bild.klein] || "") : "",
       };
     });
-    zeichneFotoListe();
     $("ed-kurz").value = daten.kurzbeschreibung || "";
     $("ed-mass").value = daten.kurzmass || "";
     $("ed-text").value = daten.beschreibung || "";
@@ -974,6 +1013,7 @@ export function erstelleProduktSteuerung(hooks) {
     const box = $("editor");
     if (box.closedBy !== undefined) box.closedBy = "closerequest";
     if (!box.open) box.showModal();
+    zeichneFotoListe();
     zeichneLive();
     editorSnapshot = JSON.stringify(editorFelder());
     editorZuErlaubt = false;

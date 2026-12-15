@@ -45,9 +45,9 @@ test("Besucher ohne Schalter laden kein Overlay und werden nicht umgeleitet", ()
   assert.match(overlay, /Admin-Modus beenden/);
   assert.match(overlay, /Veröffentlichen/);
   assert.match(overlay, /Schaltzentrale/);
-  assert.match(overlay, /Kategorien anpassen/);
+  assert.equal(/Kategorien anpassen/.test(overlay), false);
   assert.match(overlay, /produkt-editor\.mjs/);
-  assert.match(overlay, /aktion-editor\.mjs/);
+  assert.equal(/aktion-editor/.test(overlay), false);
   assert.equal(/Vollständig in Schaltzentrale/.test(overlay), false);
   assert.equal(/Kategorien bearbeiten/.test(overlay), false);
   assert.match(overlay, /Im Entwurf geändert/);
