@@ -900,15 +900,83 @@ test("Bildeditor, Kategorien, Drawer und Galerie", { skip, timeout: 180000 }, as
     await anderer.evaluate(() => localStorage.removeItem("amk-admin-stufe2-bilder"));
     await anderer.reload({ waitUntil: "domcontentloaded" });
     await anderer.locator(`#liste .zeile[data-slug="${slug}"]`).getByRole("button", { name: "Bearbeiten" }).click();
-    await anderer.waitForSelector("#editor[open] .foto-fehlt");
+    await anderer.waitForSelector("#editor[open] .foto-kachel img");
+    assert.equal(await anderer.locator("#editor .foto-fehlt").count(), 0);
     await bildGeladen(anderer, "#editor .foto-kachel img");
-    const ohneBytes = await anderer.locator("#editor .foto-kachel img").evaluateAll((liste) => ({
-      fehlt: document.querySelectorAll("#editor .foto-fehlt").length,
-      kaputt: liste.filter((img) => img.complete && img.naturalWidth === 0).length,
-    }));
-    assert.ok(ohneBytes.fehlt >= 1);
-    assert.equal(ohneBytes.kaputt, 0);
+    await bildGeladen(anderer, "#live-karte img");
+    assert.match(await anderer.locator("#editor .foto-kachel img").first().getAttribute("src"), /images\/kk\/bauzaun-10075/);
     await anderer.close();
+
+    async function toterEntwurf(seite, ziel) {
+      await seite.route("**/api/admin/produkt**", (route) => route.fulfill({
+        status: 404,
+        contentType: "application/json",
+        body: "{}",
+      }));
+      await seite.goto(ziel, { waitUntil: "domcontentloaded" });
+      await seite.evaluate(() => {
+        const stufe = JSON.parse(localStorage.getItem("amk-admin-stufe2") || "{}");
+        stufe.felder = stufe.felder || {};
+        stufe.neu = stufe.neu || {};
+        stufe.felder["bauzaun-10075-1"] = Object.assign({}, stufe.felder["bauzaun-10075-1"] || {}, {
+          bilder: [{ pfad: "images/produkte/nur-entwurf-weg.webp", alt: "Entwurf", breite: 1200, hoehe: 900 }],
+        });
+        localStorage.setItem("amk-admin-stufe2", JSON.stringify(stufe));
+      });
+      await seite.reload({ waitUntil: "domcontentloaded" });
+    }
+    const luecke = await seiteMit({ width: 1440, height: 900 });
+    await toterEntwurf(luecke, `${base}/admin/`);
+    await luecke.waitForSelector("#suche");
+    await luecke.locator("#suche").fill("10075.1");
+    await luecke.locator('#liste .zeile[data-slug="bauzaun-10075-1"]').getByRole("button", { name: "Bearbeiten" }).click();
+    await luecke.waitForSelector("#editor[open] .foto-kachel img");
+    assert.equal(await luecke.locator("#editor .foto-fehlt").count(), 0);
+    assert.match(await luecke.locator("#editor-fehler").innerText(), /volle Produktdatei/);
+    const pfade = await luecke.locator("#editor .foto-kachel img").evaluateAll((liste) => liste.map((img) => img.getAttribute("src")));
+    assert.ok(pfade.some((src) => src.includes("images/kk/bauzaun-10075-1.webp")));
+    assert.ok(pfade.some((src) => src.includes("images/produkte/bauzaun-10075-1-kk-1.webp")));
+    await bildGeladen(luecke, "#editor .foto-kachel img", 0);
+    await bildGeladen(luecke, "#editor .foto-kachel img", 1);
+    await bildGeladen(luecke, "#live-karte img");
+    await luecke.close();
+
+    const lueckeWeb = await seiteMit({ width: 390, height: 844 });
+    await toterEntwurf(lueckeWeb, `${base}/produkt/bauzaun-10075-1/?admin=1`);
+    await lueckeWeb.locator("body.ist-produkt h1 .amk-admin-edit, body.ist-produkt .amk-admin-edit").first().click();
+    await lueckeWeb.waitForSelector("#editor[open] .foto-kachel img");
+    assert.equal(await lueckeWeb.locator("#editor .foto-fehlt").count(), 0);
+    const webPfade = await lueckeWeb.locator("#editor .foto-kachel img").evaluateAll((liste) => liste.map((img) => img.getAttribute("src")));
+    assert.ok(webPfade.some((src) => src.includes("images/kk/bauzaun-10075-1.webp")));
+    assert.ok(webPfade.some((src) => src.includes("images/produkte/bauzaun-10075-1-kk-1.webp")));
+    await bildGeladen(lueckeWeb, "#live-karte img");
+    await lueckeWeb.close();
+
+    const geloescht = await seiteMit({ width: 1440, height: 900 });
+    await geloescht.route("**/api/admin/produkt**", (route) => route.fulfill({
+      status: 404,
+      contentType: "application/json",
+      body: "{}",
+    }));
+    await geloescht.goto(`${base}/admin/`, { waitUntil: "domcontentloaded" });
+    await geloescht.waitForSelector("#suche");
+    await geloescht.locator("#suche").fill("10075.1");
+    await geloescht.locator('#liste .zeile[data-slug="bauzaun-10075-1"]').getByRole("button", { name: "Bearbeiten" }).click();
+    await geloescht.locator("#editor[open] .foto-kachel").nth(1).waitFor();
+    await geloescht.locator("#editor .foto-kachel").nth(1).getByRole("button", { name: "Löschen" }).click();
+    await geloescht.locator("#editor").getByRole("button", { name: "In den Entwurf", exact: true }).click();
+    await geloescht.waitForFunction(() => !document.getElementById("editor")?.open);
+    await geloescht.reload({ waitUntil: "domcontentloaded" });
+    await geloescht.waitForSelector("#suche");
+    await geloescht.locator("#suche").fill("10075.1");
+    await geloescht.locator('#liste .zeile[data-slug="bauzaun-10075-1"]').getByRole("button", { name: "Bearbeiten" }).click();
+    await geloescht.waitForSelector("#editor[open] .foto-kachel img");
+    const nachLoeschen = await geloescht.locator("#editor .foto-kachel img").evaluateAll((liste) => liste.map((img) => img.getAttribute("src")));
+    assert.equal(nachLoeschen.length, 1);
+    assert.match(nachLoeschen[0], /images\/kk\/bauzaun-10075-1\.webp/);
+    assert.equal(nachLoeschen.some((src) => src.includes("bauzaun-10075-1-kk-1")), false);
+    assert.equal(await geloescht.locator("#editor .foto-fehlt").count(), 0);
+    await geloescht.close();
     await erneut.close();
     const website = await seiteMit({ width: 1440, height: 900 });
     await website.goto(`${base}/mieten/?admin=1`, { waitUntil: "domcontentloaded" });

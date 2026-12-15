@@ -46,6 +46,16 @@ function bildPfad(produkt) {
   return bild ? bild.pfad : "";
 }
 
+function bilderFuerEditor(produkt) {
+  return (produkt.bilder || []).filter((eintrag) => eintrag && typeof eintrag.pfad === "string" && eintrag.pfad).map((eintrag) => ({
+    pfad: eintrag.pfad,
+    klein: eintrag.klein || "",
+    alt: eintrag.alt || "",
+    breite: eintrag.breite || 0,
+    hoehe: eintrag.hoehe || 0,
+  }));
+}
+
 export function adminEintrag(produkt, zeichen) {
   const bild = bildPfad(produkt);
   const zeichenIst = istVerkehrszeichen(produkt, zeichen);
@@ -59,6 +69,7 @@ export function adminEintrag(produkt, zeichen) {
     mieten: produkt.mieten === true,
     kaufen: produkt.kaufen === true,
     bild,
+    bilder: bilderFuerEditor(produkt),
     hatFoto: Boolean(bild),
     istVerkehrszeichen: zeichenIst,
     istKatalogkarte: !zeichenIst,
