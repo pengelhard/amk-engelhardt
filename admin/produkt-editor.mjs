@@ -233,7 +233,22 @@ export async function alsWebp(quellCanvas, breite, hoehe) {
     blob = await canvasBlob(canvas, "image/webp", qualitaet);
   }
   if (blob.size > 500 * 1024) return { fehler: "Das Bild bleibt über 500 KiB." };
-  return { base64: await blobZuBase64(blob) };
+  return { base64: await blobZuBase64(blob), blob };
+}
+
+function blobUrlAusBase64(text) {
+  try {
+    const bin = atob(String(text || ""));
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i += 1) bytes[i] = bin.charCodeAt(i);
+    return URL.createObjectURL(new Blob([bytes], { type: "image/webp" }));
+  } catch {
+    return "";
+  }
+}
+
+function gibBlobFrei(url) {
+  if (url && String(url).startsWith("blob:")) URL.revokeObjectURL(url);
 }
 
 export function erstelleProduktSteuerung(hooks) {
@@ -557,8 +572,19 @@ export function erstelleProduktSteuerung(hooks) {
     return knopf;
   }
 
-  function gibQuelleFrei(bild) {
-    if (bild && bild.quelle && String(bild.quelle).startsWith("blob:")) URL.revokeObjectURL(bild.quelle);
+  function gibBildFrei(bild) {
+    if (!bild) return;
+    gibBlobFrei(bild.quelle);
+    if (bild.vorschau !== bild.quelle) gibBlobFrei(bild.vorschau);
+  }
+
+  function vorschauAusSpeicher(bild, map) {
+    const roh = (bild.pfad && map[bild.pfad]) || (bild.klein && map[bild.klein]) || "";
+    if (roh) {
+      const url = blobUrlAusBase64(roh);
+      if (url) return { vorschau: url, quelle: url };
+    }
+    return { vorschau: hooks.bildUrl(bild.klein || bild.pfad), quelle: "" };
   }
 
   function nachAenderung() {
@@ -618,7 +644,7 @@ export function erstelleProduktSteuerung(hooks) {
       const weg = fotoKnopf("Löschen");
       weg.addEventListener("click", () => {
         const alt = editorBilder.splice(index, 1)[0];
-        gibQuelleFrei(alt);
+        gibBildFrei(alt);
         if (alt && alt.eigen) {
           const map = bilder();
           delete map[alt.pfad];
@@ -660,7 +686,7 @@ export function erstelleProduktSteuerung(hooks) {
     const gross = await alsWebp(flaeche, 1200, 900);
     const klein = await alsWebp(flaeche, 640, 480);
     if (gross.fehler || klein.fehler) {
-      if (quelle && String(quelle).startsWith("blob:")) URL.revokeObjectURL(quelle);
+      gibBlobFrei(quelle);
       fehler.hidden = false;
       fehler.textContent = gross.fehler || klein.fehler;
       return;
@@ -674,8 +700,9 @@ export function erstelleProduktSteuerung(hooks) {
       map[ziel.pfad] = gross.base64;
       if (ziel.klein) map[ziel.klein] = klein.base64;
     }
-    if (alt) gibQuelleFrei(alt);
-    const url = `data:image/webp;base64,${gross.base64}`;
+    const vorschau = gross.blob ? URL.createObjectURL(gross.blob) : "";
+    if (alt) gibBildFrei(alt);
+    const url = vorschau || (quelle && String(quelle).startsWith("blob:") ? quelle : "");
     const eintrag = {
       pfad: ziel ? ziel.pfad : "",
       klein: ziel ? ziel.klein : "",
@@ -683,7 +710,7 @@ export function erstelleProduktSteuerung(hooks) {
       breite: 1200,
       hoehe: 900,
       vorschau: url,
-      quelle: quelle || "",
+      quelle: (quelle && String(quelle).startsWith("blob:") ? quelle : "") || url,
       eigen: true,
       gross: gross.base64,
       kleinBytes: klein.base64,
@@ -838,6 +865,7 @@ export function erstelleProduktSteuerung(hooks) {
     editorBasis = null;
     cropUrl = "";
     bilderAngefasst = false;
+    editorBilder.forEach((bild) => gibBildFrei(bild));
     editorBilder = [];
     zubehoerWahl = [];
     if (hooks.onOffen) hooks.onOffen(editorSlug);
@@ -903,15 +931,21 @@ export function erstelleProduktSteuerung(hooks) {
     $("slug-details").open = false;
     $("foto-pflicht").hidden = !neu;
     const map = bilder();
-    editorBilder = (daten.bilder || []).filter((bild) => bild && bild.pfad).map((bild) => ({
-      pfad: bild.pfad,
-      klein: bild.klein || "",
-      alt: bild.alt || "",
-      breite: bild.breite || 1200,
-      hoehe: bild.hoehe || 900,
-      vorschau: hooks.bildUrl(bild.klein || bild.pfad),
-      eigen: Boolean(map[bild.pfad]),
-    }));
+    editorBilder = (daten.bilder || []).filter((bild) => bild && bild.pfad).map((bild) => {
+      const sichtbar = vorschauAusSpeicher(bild, map);
+      return {
+        pfad: bild.pfad,
+        klein: bild.klein || "",
+        alt: bild.alt || "",
+        breite: bild.breite || 1200,
+        hoehe: bild.hoehe || 900,
+        vorschau: sichtbar.vorschau,
+        quelle: sichtbar.quelle,
+        eigen: Boolean(map[bild.pfad]),
+        gross: map[bild.pfad] || "",
+        kleinBytes: bild.klein ? (map[bild.klein] || "") : "",
+      };
+    });
     zeichneFotoListe();
     $("ed-kurz").value = daten.kurzbeschreibung || "";
     $("ed-mass").value = daten.kurzmass || "";

@@ -48,11 +48,15 @@ test("Admin-Oberfläche versteckt hidden, ohne alert, mit Kontrast", () => {
   assert.match(seiteAdmin, /Mehrere auswählen/);
   assert.match(seiteAdmin, /id="kat-tabs"/);
   assert.match(seiteAdmin, /id="editor"/);
+  assert.match(seiteAdmin, /img-src 'self' blob:/);
+  assert.equal(/img-src[^;]*\bdata:/.test(seiteAdmin), false);
   const maske = readFileSync(path.join(root, "admin/produkt-editor.mjs"), "utf8");
   assert.match(maske, /Nummer vorschlagen/);
   assert.match(maske, /Erweitert: Seitenadresse/);
   assert.match(maske, /Mehrfachbild-Galerie/);
   assert.match(maske, /passeInVierDrei/);
+  assert.match(maske, /createObjectURL/);
+  assert.equal(/vorschau:\s*`data:/.test(maske), false);
   assert.match(maske, /foto-leiste/);
   assert.equal(maske.includes("foto-name"), false);
   assert.equal(maske.includes('knoten(doc, "button", "btn foto-btn", "Nach vorn")'), false);
@@ -105,6 +109,34 @@ async function knopfMass(knopf) {
   assert.ok(box && box.width >= 44 && box.height >= 44, `Tippfläche zu klein: ${JSON.stringify(box)}`);
 }
 
+async function bildGeladen(seite, selektor, index = 0) {
+  await seite.waitForFunction(({ selektor, index }) => {
+    const img = document.querySelectorAll(selektor)[index];
+    return Boolean(img && img.complete && img.naturalWidth > 0);
+  }, { selektor, index });
+}
+
+async function seitenRichtlinie(seite) {
+  return seite.evaluate(() => {
+    const meta = document.querySelector('meta[http-equiv="Content-Security-Policy"]');
+    return meta ? meta.getAttribute("content") || "" : "";
+  });
+}
+
+async function zuschnittSichtbar(seite) {
+  await seite.waitForFunction(() => {
+    const canvas = document.querySelector("#bild-editor[open] canvas");
+    if (!canvas || !canvas.dataset.crop) return false;
+    const teile = canvas.dataset.crop.split(",").map(Number);
+    if (!(teile[2] > 40)) return false;
+    const faktor = canvas.width / canvas.getBoundingClientRect().width;
+    const x = Math.min(canvas.width - 1, Math.max(0, Math.floor((teile[0] + teile[2] / 2) * faktor)));
+    const y = Math.min(canvas.height - 1, Math.max(0, Math.floor((teile[1] + teile[3] / 2) * faktor)));
+    const px = canvas.getContext("2d").getImageData(x, y, 1, 1).data;
+    return px[0] > 40 || px[1] > 40 || px[2] > 40;
+  });
+}
+
 async function pruefeVierDrei(seite) {
   const editor = seite.locator("#bild-editor");
   await seite.waitForSelector("#bild-editor[open] canvas");
@@ -136,7 +168,8 @@ async function pruefeSofortGalerie(seite) {
   const neu = editor.locator(".foto-kachel").nth(vorher);
   await neu.scrollIntoViewIfNeeded();
   const srcNeu = await neu.locator("img").getAttribute("src");
-  assert.match(srcNeu, /^data:image\/webp;base64,/);
+  assert.match(srcNeu, /^blob:/);
+  await bildGeladen(seite, ".foto-kachel img", vorher);
   const texte = await editor.locator(".foto-kachel button").evaluateAll((liste) => liste.map((el) => el.textContent.trim()));
   assert.equal(texte.includes("Nach vorn"), false);
   assert.equal(texte.includes("Nach hinten"), false);
@@ -144,6 +177,7 @@ async function pruefeSofortGalerie(seite) {
     assert.match(await neu.locator(".foto-haupt").innerText(), /Hauptbild/);
     assert.equal(await neu.locator(".foto-leiste").count(), 0);
     assert.equal(await seite.locator("#live-karte img").getAttribute("src"), srcNeu);
+    await bildGeladen(seite, "#live-karte img");
   } else {
     const namen = await neu.locator(".foto-leiste button").evaluateAll((liste) => liste.map((el) => el.getAttribute("aria-label") || el.textContent.trim()));
     assert.deepEqual(namen, ["Nach vorn", "Als Hauptbild"]);
@@ -166,16 +200,30 @@ async function pruefeSofortGalerie(seite) {
     await editor.locator(".foto-kachel").nth(1).getByRole("button", { name: "Nach vorn" }).click();
     assert.equal(await editor.locator(".foto-kachel img").first().getAttribute("src"), srcNeu);
     assert.equal(await seite.locator("#live-karte img").getAttribute("src"), srcNeu);
+    await bildGeladen(seite, "#live-karte img");
   }
   const ersteJetzt = editor.locator(".foto-kachel").first();
   const werkzeug = await ersteJetzt.locator(".foto-werkzeug button").evaluateAll((liste) => liste.map((el) => el.textContent.trim()));
   assert.deepEqual(werkzeug, ["Zuschneiden", "Löschen"]);
   await knopfMass(ersteJetzt.getByRole("button", { name: "Zuschneiden" }));
   await knopfMass(ersteJetzt.getByRole("button", { name: "Löschen" }));
+  const csp = await seitenRichtlinie(seite);
+  if (csp) {
+    assert.match(csp, /img-src 'self' blob:/);
+    assert.equal(/img-src[^;]*\bdata:/.test(csp), false);
+  }
   await ersteJetzt.getByRole("button", { name: "Zuschneiden" }).click();
   await pruefeVierDrei(seite);
+  await zuschnittSichtbar(seite);
+  await seite.locator("#bild-editor").getByRole("button", { name: "Zuschnitt übernehmen" }).click();
+  await seite.waitForFunction(() => !document.getElementById("bild-editor")?.open);
+  await bildGeladen(seite, ".foto-kachel img");
+  await editor.locator(".foto-kachel").first().getByRole("button", { name: "Zuschneiden" }).click();
+  await seite.waitForSelector("#bild-editor[open] canvas");
+  await zuschnittSichtbar(seite);
   await seite.locator("#bild-editor").getByRole("button", { name: "Abbrechen" }).click();
   await seite.waitForFunction(() => !document.getElementById("bild-editor")?.open);
+  await bildGeladen(seite, ".foto-kachel img");
   assert.equal(await editor.locator(".foto-kachel").count(), vorher + 1);
   assert.equal(await editor.locator(".foto-kachel img").first().getAttribute("src") !== "", true);
 }
@@ -612,8 +660,13 @@ test("Bildeditor, Kategorien, Drawer und Galerie", { skip, timeout: 180000 }, as
     assert.equal(await desktop.locator("#editor").getByText("REHEnergieGbR_Logo.png").count(), 0);
     assert.match(await desktop.locator(".foto-haupt").first().innerText(), /Hauptbild/);
     const ersteSrc = await desktop.locator(".foto-kachel img").first().getAttribute("src");
-    assert.match(ersteSrc, /^data:image\/webp;base64,/);
+    assert.match(ersteSrc, /^blob:/);
+    await bildGeladen(desktop, ".foto-kachel img");
     assert.equal(await desktop.locator("#live-karte img").getAttribute("src"), ersteSrc);
+    await bildGeladen(desktop, "#live-karte img");
+    const csp = await seitenRichtlinie(desktop);
+    assert.match(csp, /img-src 'self' blob:/);
+    assert.equal(/img-src[^;]*\bdata:/.test(csp), false);
     assert.equal(await desktop.locator(".foto-kachel .foto-leiste").count(), 0);
     assert.deepEqual(
       await desktop.locator(".foto-werkzeug button").evaluateAll((liste) => liste.map((el) => el.textContent.trim())),
@@ -648,8 +701,19 @@ test("Bildeditor, Kategorien, Drawer und Galerie", { skip, timeout: 180000 }, as
     await desktop.waitForSelector(".foto-kachel");
     assert.match(await desktop.locator(".foto-haupt").first().innerText(), /Hauptbild/);
     const nachSchnitt = await desktop.locator(".foto-kachel img").first().getAttribute("src");
-    assert.match(nachSchnitt, /^data:image\/webp;base64,/);
-    assert.equal(await desktop.locator("#live-karte img").getAttribute("src"), nachSchnitt);
+    assert.match(nachSchnitt, /^blob:/);
+    await bildGeladen(desktop, ".foto-kachel img");
+    await desktop.waitForFunction(() => {
+      const galerie = document.querySelector(".foto-kachel img");
+      const live = document.querySelector("#live-karte img");
+      return Boolean(galerie && live && galerie.naturalWidth > 0 && live.naturalWidth > 0 && galerie.src === live.src);
+    });
+    await desktop.getByRole("button", { name: "Zuschneiden" }).click();
+    await desktop.waitForSelector("#bild-editor[open] canvas");
+    await zuschnittSichtbar(desktop);
+    await desktop.locator("#bild-editor").getByRole("button", { name: "Abbrechen" }).click();
+    await desktop.waitForFunction(() => !document.getElementById("bild-editor")?.open);
+    await bildGeladen(desktop, ".foto-kachel img");
     await desktop.locator("#foto").setInputFiles({ name: "hof-2.png", mimeType: "image/png", buffer: FOTO_PNG_2 });
     await desktop.locator(".foto-kachel").nth(1).waitFor();
     assert.equal(await desktop.locator("#bild-editor[open]").count(), 0);
@@ -696,6 +760,52 @@ test("Bildeditor, Kategorien, Drawer und Galerie", { skip, timeout: 180000 }, as
       await pruefeSofortGalerie(seite);
       await seite.close();
     }
+
+    const erneut = await seiteMit({ width: 1440, height: 900 });
+    await erneut.goto(`${base}/admin/`, { waitUntil: "domcontentloaded" });
+    await erneut.waitForSelector("#liste .zeile");
+    const slug = await erneut.locator("#liste .zeile").first().getAttribute("data-slug");
+    await erneut.locator("#liste .zeile").first().getByRole("button", { name: "Bearbeiten" }).click();
+    await erneut.waitForSelector("#editor[open] #foto");
+    await erneut.locator("#foto").setInputFiles({ name: "entwurf.png", mimeType: "image/png", buffer: FOTO_PNG });
+    await erneut.locator(".foto-kachel").nth(1).waitFor();
+    await erneut.locator(".foto-kachel").nth(1).getByRole("button", { name: "Als Hauptbild" }).click();
+    await bildGeladen(erneut, ".foto-kachel img");
+    await bildGeladen(erneut, "#live-karte img");
+    await erneut.locator("#editor").getByRole("button", { name: "In den Entwurf", exact: true }).click();
+    await erneut.waitForFunction(() => !document.getElementById("editor")?.open);
+    await erneut.reload({ waitUntil: "domcontentloaded" });
+    await erneut.waitForSelector(`#liste .zeile[data-slug="${slug}"]`);
+    await erneut.locator(`#liste .zeile[data-slug="${slug}"]`).getByRole("button", { name: "Bearbeiten" }).click();
+    await erneut.waitForSelector("#editor[open] .foto-kachel img");
+    const entwurfBild = erneut.locator(".foto-kachel img[src^='blob:']").first();
+    await entwurfBild.waitFor();
+    assert.match(await entwurfBild.getAttribute("src"), /^blob:/);
+    await bildGeladen(erneut, ".foto-kachel img[src^='blob:']");
+    await bildGeladen(erneut, "#live-karte img");
+    await erneut.close();
+
+    const website = await seiteMit({ width: 1440, height: 900 });
+    await website.goto(`${base}/mieten/?admin=1`, { waitUntil: "domcontentloaded" });
+    await website.waitForSelector(".pkarte .amk-admin-edit");
+    const produktHref = await website.locator(".pkarte a[href*='produkt/']").first().getAttribute("href");
+    await website.locator(".pkarte").first().locator(".amk-admin-edit").click();
+    await website.waitForSelector("#editor[open] #foto");
+    await website.locator("#foto").setInputFiles({ name: "entwurf-web.png", mimeType: "image/png", buffer: FOTO_PNG });
+    await website.locator(".foto-kachel").nth(1).waitFor();
+    await website.locator(".foto-kachel").nth(1).getByRole("button", { name: "Als Hauptbild" }).click();
+    await bildGeladen(website, ".foto-kachel img");
+    await website.locator("#editor").getByRole("button", { name: "In den Entwurf", exact: true }).click();
+    await website.waitForFunction(() => !document.getElementById("editor")?.open);
+    await website.reload({ waitUntil: "domcontentloaded" });
+    await website.waitForSelector(".pkarte .amk-admin-edit");
+    await website.locator(`.pkarte:has(a[href="${produktHref}"]) .amk-admin-edit`).click();
+    await website.waitForSelector("#editor[open] .foto-kachel img");
+    const webBild = website.locator(".foto-kachel img[src^='blob:']").first();
+    await webBild.waitFor();
+    await bildGeladen(website, ".foto-kachel img[src^='blob:']");
+    await bildGeladen(website, "#live-karte img");
+    await website.close();
 
     const galerie = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true });
     await galerie.goto(`${base}/produkt/absperrung-10025-0/`, { waitUntil: "domcontentloaded" });
