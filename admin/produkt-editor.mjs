@@ -121,7 +121,6 @@ export function produktFormularHtml() {
           <div id="foto-liste" class="foto-liste" aria-label="Mehrfachbild-Galerie"></div>
           <button type="button" class="btn" id="foto-hinzu">+ Foto hinzufügen</button>
           <input id="foto" class="datei-input" type="file" accept="image/jpeg,image/png,image/webp">
-          <p class="lead" id="foto-name"></p>
           <p class="lead" id="foto-stand"></p>
           </fieldset>
           <details class="erweitert" id="slug-details">
@@ -205,6 +204,20 @@ function blobZuBase64(blob) {
 
 function canvasBlob(canvas, typ, qualitaet) {
   return new Promise((resolve) => { canvas.toBlob(resolve, typ, qualitaet); });
+}
+
+export function passeInVierDrei(bild, breite = 1200, hoehe = 900) {
+  const canvas = document.createElement("canvas");
+  canvas.width = breite;
+  canvas.height = hoehe;
+  const ctx = canvas.getContext("2d");
+  ctx.fillStyle = "#f4f1ea";
+  ctx.fillRect(0, 0, breite, hoehe);
+  const skala = Math.min(breite / bild.width, hoehe / bild.height);
+  const dw = bild.width * skala;
+  const dh = bild.height * skala;
+  ctx.drawImage(bild, (breite - dw) / 2, (hoehe - dh) / 2, dw, dh);
+  return canvas;
 }
 
 export async function alsWebp(quellCanvas, breite, hoehe) {
@@ -509,7 +522,7 @@ export function erstelleProduktSteuerung(hooks) {
       felder.zustand = $("ed-zustand").value;
       felder.einzelstueck = $("ed-einzel").checked;
     }
-    if (editorNeu && bilderAngefasst) bindeBildPfade(slug);
+    if (bilderAngefasst) sichereOffeneBilder();
     if (bilderAngefasst) {
       felder.bilder = editorBilder.map((bild) => {
         const eintrag = {
@@ -537,10 +550,28 @@ export function erstelleProduktSteuerung(hooks) {
     return null;
   }
 
+  function fotoKnopf(label, text, klasse) {
+    const knopf = knoten(doc, "button", `btn foto-btn${klasse ? ` ${klasse}` : ""}`, text || label);
+    knopf.type = "button";
+    if (text && text !== label) knopf.setAttribute("aria-label", label);
+    return knopf;
+  }
+
+  function gibQuelleFrei(bild) {
+    if (bild && bild.quelle && String(bild.quelle).startsWith("blob:")) URL.revokeObjectURL(bild.quelle);
+  }
+
+  function nachAenderung() {
+    bilderAngefasst = true;
+    zeichneFotoListe();
+    zeichneLive();
+  }
+
   function zeichneFotoListe() {
     const box = $("foto-liste");
     if (!box) return;
     box.replaceChildren();
+    const letzte = editorBilder.length - 1;
     editorBilder.forEach((bild, index) => {
       const karte = knoten(doc, "article", "foto-kachel");
       const img = doc.createElement("img");
@@ -548,97 +579,114 @@ export function erstelleProduktSteuerung(hooks) {
       img.alt = "";
       const kopf = knoten(doc, "p", "foto-haupt", index === 0 ? "Hauptbild" : `Bild ${index + 1}`);
       const aktionen = knoten(doc, "div", "foto-aktionen");
+      const leiste = knoten(doc, "div", "foto-leiste");
+      leiste.setAttribute("role", "group");
+      leiste.setAttribute("aria-label", "Reihenfolge");
       if (index > 0) {
-        const haupt = knoten(doc, "button", "btn foto-btn", "Als Hauptbild");
-        haupt.type = "button";
-        haupt.addEventListener("click", () => {
-          const genommen = editorBilder.splice(index, 1)[0];
-          editorBilder.unshift(genommen);
-          bilderAngefasst = true;
-          zeichneFotoListe();
-          zeichneLive();
-        });
-        const vor = knoten(doc, "button", "btn foto-btn", "Nach vorn");
-        vor.type = "button";
+        const vor = fotoKnopf("Nach vorn", "←", "foto-pfeil");
         vor.addEventListener("click", () => {
           const tmp = editorBilder[index - 1];
           editorBilder[index - 1] = editorBilder[index];
           editorBilder[index] = tmp;
-          bilderAngefasst = true;
-          zeichneFotoListe();
-          zeichneLive();
+          nachAenderung();
         });
-        aktionen.append(haupt, vor);
+        leiste.appendChild(vor);
       }
-      if (index < editorBilder.length - 1) {
-        const hinten = knoten(doc, "button", "btn foto-btn", "Nach hinten");
-        hinten.type = "button";
+      if (index < letzte) {
+        const hinten = fotoKnopf("Nach hinten", "→", "foto-pfeil");
         hinten.addEventListener("click", () => {
           const tmp = editorBilder[index + 1];
           editorBilder[index + 1] = editorBilder[index];
           editorBilder[index] = tmp;
-          bilderAngefasst = true;
-          zeichneFotoListe();
-          zeichneLive();
+          nachAenderung();
         });
-        aktionen.appendChild(hinten);
+        leiste.appendChild(hinten);
       }
-      const schnitt = knoten(doc, "button", "btn foto-btn", "Zuschneiden");
-      schnitt.type = "button";
-      schnitt.addEventListener("click", () => { dateiOderUrl(bild.vorschau, index); });
-      const weg = knoten(doc, "button", "btn foto-btn", "Löschen");
-      weg.type = "button";
+      if (index > 0) {
+        const haupt = fotoKnopf("Als Hauptbild", "", "foto-haupt-btn");
+        haupt.addEventListener("click", () => {
+          const genommen = editorBilder.splice(index, 1)[0];
+          editorBilder.unshift(genommen);
+          nachAenderung();
+        });
+        leiste.appendChild(haupt);
+      }
+      if (leiste.childElementCount) aktionen.appendChild(leiste);
+      const werkzeug = knoten(doc, "div", "foto-werkzeug");
+      const schnitt = fotoKnopf("Zuschneiden");
+      schnitt.addEventListener("click", () => { dateiOderUrl(bild.quelle || bild.vorschau, index); });
+      const weg = fotoKnopf("Löschen");
       weg.addEventListener("click", () => {
         const alt = editorBilder.splice(index, 1)[0];
+        gibQuelleFrei(alt);
         if (alt && alt.eigen) {
           const map = bilder();
           delete map[alt.pfad];
           delete map[alt.klein];
         }
-        bilderAngefasst = true;
-        zeichneFotoListe();
-        zeichneLive();
+        nachAenderung();
         if (hooks.persist) hooks.persist();
       });
-      aktionen.append(schnitt, weg);
+      werkzeug.append(schnitt, weg);
+      aktionen.appendChild(werkzeug);
       karte.append(img, kopf, aktionen);
       box.appendChild(karte);
     });
   }
 
-  async function schneideUndSpeichere(bildElement, index) {
-    const fehler = $("editor-fehler");
+  function sichereOffeneBilder() {
     const slug = $("ed-slug").value.trim();
-    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
-      fehler.hidden = false;
-      fehler.textContent = "Zuerst eine gültige Seitenadresse eintragen.";
-      $("slug-details").open = true;
-      return;
-    }
-    const flaeche = await oeffneBildeditor(bildElement);
-    if (!flaeche) return;
+    const slugOk = /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug);
+    if (editorNeu && slugOk) bindeBildPfade(slug);
+    const map = bilder();
+    editorBilder.forEach((bild) => {
+      if (!bild.eigen) return;
+      if (!bild.pfad && slugOk) {
+        const ziel = freierBildPfad(slug);
+        if (ziel) {
+          bild.pfad = ziel.pfad;
+          bild.klein = ziel.klein;
+        }
+      }
+      if (bild.pfad && bild.gross) {
+        map[bild.pfad] = bild.gross;
+        if (bild.klein && bild.kleinBytes) map[bild.klein] = bild.kleinBytes;
+      }
+    });
+  }
+
+  async function uebernimmFlaeche(flaeche, index, quelle) {
+    const fehler = $("editor-fehler");
     const gross = await alsWebp(flaeche, 1200, 900);
     const klein = await alsWebp(flaeche, 640, 480);
     if (gross.fehler || klein.fehler) {
+      if (quelle && String(quelle).startsWith("blob:")) URL.revokeObjectURL(quelle);
       fehler.hidden = false;
       fehler.textContent = gross.fehler || klein.fehler;
       return;
     }
-    let ziel = index == null ? freierBildPfad(slug) : { pfad: editorBilder[index].pfad, klein: editorBilder[index].klein };
-    if (!ziel || !ziel.pfad || !/^images\/produkte\//.test(ziel.pfad)) ziel = freierBildPfad(slug);
-    if (!ziel) return;
-    const map = bilder();
-    map[ziel.pfad] = gross.base64;
-    map[ziel.klein] = klein.base64;
+    const alt = index == null ? null : editorBilder[index];
+    const slug = $("ed-slug").value.trim();
+    let ziel = alt && alt.pfad ? { pfad: alt.pfad, klein: alt.klein || "" } : null;
+    if (!ziel && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) ziel = freierBildPfad(slug);
+    if (ziel && ziel.pfad && /^images\/produkte\//.test(ziel.pfad)) {
+      const map = bilder();
+      map[ziel.pfad] = gross.base64;
+      if (ziel.klein) map[ziel.klein] = klein.base64;
+    }
+    if (alt) gibQuelleFrei(alt);
     const url = `data:image/webp;base64,${gross.base64}`;
     const eintrag = {
-      pfad: ziel.pfad,
-      klein: ziel.klein,
+      pfad: ziel ? ziel.pfad : "",
+      klein: ziel ? ziel.klein : "",
       alt: $("ed-name").value.trim(),
       breite: 1200,
       hoehe: 900,
       vorschau: url,
+      quelle: quelle || "",
       eigen: true,
+      gross: gross.base64,
+      kleinBytes: klein.base64,
     };
     if (index == null) editorBilder.push(eintrag);
     else editorBilder[index] = eintrag;
@@ -655,7 +703,9 @@ export function erstelleProduktSteuerung(hooks) {
     const fehler = $("editor-fehler");
     try {
       const bild = await ladeBildElement(src);
-      await schneideUndSpeichere(bild, index);
+      const flaeche = await oeffneBildeditor(bild);
+      if (!flaeche) return;
+      await uebernimmFlaeche(flaeche, index, "");
     } catch {
       fehler.hidden = false;
       fehler.textContent = "Das Bild lässt sich nicht lesen.";
@@ -707,17 +757,18 @@ export function erstelleProduktSteuerung(hooks) {
       const datei = event.target.files && event.target.files[0];
       event.target.value = "";
       const fehler = $("editor-fehler");
-      $("foto-name").textContent = datei ? datei.name : "";
       if (!datei) return;
       if (!/^image\/(jpeg|png|webp)$/.test(datei.type) || datei.size > 8 * 1024 * 1024) {
         fehler.hidden = false;
         fehler.textContent = "Nur JPEG, PNG oder WebP bis 8 MB.";
         return;
       }
+      const url = URL.createObjectURL(datei);
       try {
-        const bild = await ladeBildElement(URL.createObjectURL(datei));
-        await schneideUndSpeichere(bild, null);
+        const bild = await ladeBildElement(url);
+        await uebernimmFlaeche(passeInVierDrei(bild), null, url);
       } catch {
+        URL.revokeObjectURL(url);
         fehler.hidden = false;
         fehler.textContent = "Das Bild lässt sich nicht lesen.";
       }
@@ -851,7 +902,6 @@ export function erstelleProduktSteuerung(hooks) {
     $("slug-fehler").hidden = true;
     $("slug-details").open = false;
     $("foto-pflicht").hidden = !neu;
-    $("foto-name").textContent = "";
     const map = bilder();
     editorBilder = (daten.bilder || []).filter((bild) => bild && bild.pfad).map((bild) => ({
       pfad: bild.pfad,

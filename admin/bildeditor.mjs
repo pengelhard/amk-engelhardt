@@ -15,10 +15,11 @@ export function oeffneBildeditor(bild) {
         '<button type="button" class="btn" data-schliessen>Schließen</button></div>',
         '<div class="bild-editor-buehne"><canvas data-crop="0,0,0,0"></canvas></div>',
         '<div class="bild-editor-werkzeug" role="group" aria-label="Zuschnitt">',
-        '<button type="button" class="btn ist-an" data-ratio="1.333">4:3</button>',
-        '<button type="button" class="btn" data-ratio="0">Frei</button>',
-        '<button type="button" class="btn" data-ratio="1">1:1</button>',
-        '<button type="button" class="btn" data-ratio="1.777">16:9</button>',
+        '<p class="bild-editor-hinweis">4:3 ist das ideale Bildformat. Andere Formate bleiben möglich und werden mit Rand in 4:3 eingepasst.</p>',
+        '<button type="button" class="btn ist-an" data-ratio="1.333" aria-pressed="true">4:3 ideal</button>',
+        '<button type="button" class="btn" data-ratio="0" aria-pressed="false">Frei</button>',
+        '<button type="button" class="btn" data-ratio="1" aria-pressed="false">1:1</button>',
+        '<button type="button" class="btn" data-ratio="1.777" aria-pressed="false">16:9</button>',
         '<button type="button" class="btn" data-rot="-90">90° links</button>',
         '<button type="button" class="btn" data-rot="90">90° rechts</button>',
         '<button type="button" class="btn" data-reset>Zurücksetzen</button>',
@@ -169,6 +170,14 @@ export function oeffneBildeditor(bild) {
       return Math.hypot(a.x - b.x, a.y - b.y) || 1;
     }
 
+    function markiereFormat(aktiv) {
+      dialog.querySelectorAll("[data-ratio]").forEach(function (andere) {
+        var an = andere === aktiv;
+        andere.classList.toggle("ist-an", an);
+        andere.setAttribute("aria-pressed", an ? "true" : "false");
+      });
+    }
+
     function setzeZoom(wert) {
       zoom = Math.max(1, Math.min(4, wert));
       zoomFeld.value = String(zoom);
@@ -209,9 +218,7 @@ export function oeffneBildeditor(bild) {
     dialog.querySelectorAll("[data-ratio]").forEach(function (knopf) {
       knopf.onclick = function () {
         ratio = Number(knopf.getAttribute("data-ratio")) || 0;
-        dialog.querySelectorAll("[data-ratio]").forEach(function (andere) {
-          andere.classList.toggle("ist-an", andere === knopf);
-        });
+        markiereFormat(knopf);
         setzeRahmen();
         zeichne(true);
       };
@@ -230,9 +237,7 @@ export function oeffneBildeditor(bild) {
       panY = 0;
       ratio = 4 / 3;
       dialog.dataset.drehung = "0";
-      dialog.querySelectorAll("[data-ratio]").forEach(function (knopf) {
-        knopf.classList.toggle("ist-an", knopf.getAttribute("data-ratio") === "1.333");
-      });
+      markiereFormat(dialog.querySelector('[data-ratio="1.333"]'));
       setzeZoom(1);
       setzeRahmen();
       zeichne(true);
@@ -308,6 +313,8 @@ export function oeffneBildeditor(bild) {
 
     dialog.addEventListener("close", beiClose);
     dialog.dataset.drehung = "0";
+    ratio = 4 / 3;
+    markiereFormat(dialog.querySelector('[data-ratio="1.333"]'));
     dialog.showModal();
     requestAnimationFrame(function () {
       setzeZoom(1);
