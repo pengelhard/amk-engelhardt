@@ -485,9 +485,8 @@ test("Schaltzentrale und Admin-Leiste überdecken Kopf und Tabbar nicht", { skip
         await seite.locator(".amk-admin-mehr").click();
         await seite.keyboard.press("Escape");
         await seite.waitForSelector(".amk-admin-menu", { state: "hidden" });
-        const kategorien = seite.getByRole("link", { name: "Kategorien anpassen" });
-        assert.equal(await kategorien.count(), 1);
-        assert.match(await kategorien.getAttribute("href"), /\/admin\/#kategorien$/);
+        assert.equal(await seite.getByRole("link", { name: "Kategorien anpassen" }).count(), 0);
+        assert.equal(await seite.locator(".amk-admin-kat").count(), 0);
         assert.equal(await seite.getByRole("button", { name: "Kategorien bearbeiten" }).count(), 0);
         assert.equal(await seite.getByRole("link", { name: "Kategorien bearbeiten" }).count(), 0);
         assert.equal(await seite.locator(".kat-kachel .amk-admin-edit, .katalog-abschnitt-titel .amk-admin-edit").count(), 0);
@@ -547,19 +546,12 @@ test("Schaltzentrale und Admin-Leiste überdecken Kopf und Tabbar nicht", { skip
         await seite.locator("dialog.amk-admin-dialog").getByRole("button", { name: "Änderungen verwerfen" }).click();
         await seite.waitForFunction(() => !document.getElementById("editor")?.open);
         await seite.goto(`${base}/?admin=1`, { waitUntil: "domcontentloaded" });
-        await seite.waitForSelector("[data-aktuelles] article.tile .amk-admin-edit");
-        await seite.locator("[data-aktuelles] article.tile .amk-admin-edit").first().click();
-        const aktion = seite.locator("dialog#aktion-editor");
-        await aktion.waitFor({ state: "visible" });
-        assert.equal(seite.url().includes("/admin/"), false);
-        for (const label of ["Titel", "Text", "Angebotspreis", "Streichpreis", "Gültig von", "Gültig bis"]) {
-          assert.equal(await aktion.getByLabel(label).count(), 1, label);
-        }
-        assert.equal(await aktion.locator("canvas").count(), 0);
-        assert.equal(await aktion.locator("#ak-datei").isEnabled(), true);
-        assert.equal(await aktion.locator("input[type=checkbox]").count(), 1);
-        await aktion.getByRole("button", { name: "Abbrechen" }).click();
-        await seite.waitForFunction(() => !document.getElementById("aktion-editor")?.open);
+        await seite.waitForSelector(".amk-admin-leiste");
+        await seite.waitForSelector("[data-aktuelles] article.tile");
+        await seite.waitForTimeout(120);
+        assert.equal(await seite.locator("[data-aktuelles] .amk-admin-edit").count(), 0);
+        assert.equal(await seite.locator("#aktion-editor").count(), 0);
+        assert.equal(await seite.getByRole("link", { name: "Kategorien anpassen" }).count(), 0);
       }
       await seite.close();
     }
@@ -850,6 +842,23 @@ test("Bildeditor, Kategorien, Drawer und Galerie", { skip, timeout: 180000 }, as
     assert.match(await entwurfBild.getAttribute("src"), /^blob:/);
     await bildGeladen(erneut, ".foto-kachel img[src^='blob:']");
     await bildGeladen(erneut, "#live-karte img");
+    const entwurfKachel = erneut.locator(".foto-kachel").filter({ has: erneut.locator("img[src^='blob:']") }).first();
+    await entwurfKachel.getByRole("button", { name: "Zuschneiden" }).click();
+    await erneut.waitForSelector("#bild-editor[open] canvas");
+    assert.equal(await erneut.locator("#editor-fehler").isHidden(), true);
+    await erneut.locator("#bild-editor").getByRole("button", { name: "Abbrechen" }).click();
+    await erneut.waitForFunction(() => !document.getElementById("bild-editor")?.open);
+    await erneut.evaluate(() => sessionStorage.removeItem("amk-admin-stufe2-bilder"));
+    await erneut.reload({ waitUntil: "domcontentloaded" });
+    await erneut.locator(`#liste .zeile[data-slug="${slug}"]`).getByRole("button", { name: "Bearbeiten" }).click();
+    await erneut.waitForSelector("#editor[open] .foto-fehlt");
+    await bildGeladen(erneut, "#editor .foto-kachel img");
+    const ohneBytes = await erneut.locator("#editor .foto-kachel img").evaluateAll((liste) => ({
+      fehlt: document.querySelectorAll("#editor .foto-fehlt").length,
+      kaputt: liste.filter((img) => img.complete && img.naturalWidth === 0).length,
+    }));
+    assert.ok(ohneBytes.fehlt >= 1);
+    assert.equal(ohneBytes.kaputt, 0);
     await erneut.close();
 
     const website = await seiteMit({ width: 1440, height: 900 });
@@ -907,7 +916,7 @@ test("Bildeditor, Kategorien, Drawer und Galerie", { skip, timeout: 180000 }, as
         await scrollOhneSprung(seite);
         if (pfad !== "/") {
           await seite.waitForFunction(() => document.querySelector("[data-kat-leiste]")?.getAttribute("data-kompakt") === "true");
-          assert.equal(await seite.locator(".amk-admin-kat").count(), 1);
+          assert.equal(await seite.locator(".amk-admin-kat").count(), 0);
           const bild = await seite.locator(".kat-leiste .kat-bild").first().evaluate((el) => el.getBoundingClientRect().height);
           assert.ok(bild < 2, `Gruppenbild bleibt sichtbar: ${bild}`);
         }

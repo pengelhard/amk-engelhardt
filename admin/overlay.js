@@ -1,4 +1,3 @@
-import { erstelleAktionSteuerung, montiereAktionEditor } from "./aktion-editor.mjs";
 import {
   BEARBEITEN,
   ENTWURF_KEY,
@@ -22,7 +21,6 @@ var beobachter = null;
 var leistenBeobachter = null;
 var masseGebunden = false;
 var menuGebunden = false;
-var aktionenLive = [];
 var bildSpeicher = null;
 
 function wurzel() {
@@ -452,7 +450,6 @@ function knopf(text, klasse, klick) {
 }
 
 var produktUi = null;
-var aktionUi = null;
 
 function produktSteuerung() {
   if (produktUi) return produktUi;
@@ -518,52 +515,12 @@ function produktSteuerung() {
   return produktUi;
 }
 
-function aktionSteuerung() {
-  if (aktionUi) return aktionUi;
-  var dialog = document.getElementById("aktion-editor");
-  if (!dialog) {
-    dialog = document.createElement("dialog");
-    dialog.id = "aktion-editor";
-    dialog.className = "editor";
-    document.body.appendChild(dialog);
-  }
-  montiereAktionEditor(dialog);
-  aktionUi = erstelleAktionSteuerung({
-    bilder: bilderHolen,
-    bildUrl: bildUrl,
-    frage: overlayFrage,
-    speichern: function (daten, bilder) {
-      var stufe = stufeLesen();
-      stufe.aktuelles = daten;
-      if (bilder) Object.assign(bilderHolen(), bilder);
-      stufe.bilder = bilderHolen();
-      stufeSchreiben(stufe);
-      leisteZeichnen(nameAusLeiste());
-      markiere();
-      overlayToast("Im Entwurf gespeichert");
-    },
-  });
-  return aktionUi;
-}
-
 function oeffneProdukt(slug) {
   if (!katalog.get(slug)) {
     overlayToast("Dieses Produkt steht nicht im Admin-Katalog.");
     return;
   }
   produktSteuerung().oeffne(slug, false);
-}
-
-function oeffneAktion(karte) {
-  var titel = ((karte.querySelector("h3") || {}).textContent || "").trim();
-  var stufe = stufeLesen();
-  var liste = stufe.aktuelles ? stufe.aktuelles.map(function (eintrag) { return Object.assign({}, eintrag); }) : aktionenLive.map(function (eintrag) { return Object.assign({}, eintrag); });
-  var index = liste.findIndex(function (eintrag) { return eintrag && eintrag.titel === titel; });
-  if (index < 0) {
-    overlayToast("Diese Aktion steht nicht im Entwurf.");
-    return;
-  }
-  aktionSteuerung().oeffne(liste, index, false);
 }
 
 function nameAusLeiste() {
@@ -619,31 +576,12 @@ function setzeKnopf(ziel, slug, inline) {
   }
 }
 
-function setzeAktionKnopf(karte) {
-  if (karte.querySelector(":scope > .amk-admin-edit")) return;
-  karte.appendChild(knopf("Bearbeiten", "amk-admin-edit", function () { oeffneAktion(karte); }));
-}
-
-function setzeKategorienKnopf() {
-  document.querySelectorAll("[data-kat-leiste]").forEach(function (leiste) {
-    if (leiste.querySelector(":scope > .amk-admin-kat")) return;
-    var link = document.createElement("a");
-    link.className = "amk-admin-kat";
-    link.href = wurzel() + "admin/#kategorien";
-    link.textContent = "Kategorien anpassen";
-    leiste.insertBefore(link, leiste.firstChild);
-  });
-}
-
 function markiere() {
   if (!aktiv) return;
   BEARBEITEN.karten.forEach(function (selektor) {
     document.querySelectorAll(selektor).forEach(function (karte) {
       if (karte.closest("dialog")) return;
-      if (karte.closest("[data-aktuelles]")) {
-        setzeAktionKnopf(karte);
-        return;
-      }
+      if (karte.closest("[data-aktuelles]")) return;
       var slug = karte.getAttribute("data-slug") || "";
       if (!slug) {
         var link = karte.querySelector("a[href*='produkt/']");
@@ -652,7 +590,7 @@ function markiere() {
       setzeKnopf(karte, slug, false);
     });
   });
-  setzeKategorienKnopf();
+  document.querySelectorAll(".amk-admin-kat").forEach(function (knoten) { knoten.remove(); });
   document.querySelectorAll(".produkt-panel-kopf").forEach(function (panel) {
     if (panel.querySelector(".amk-admin-edit")) return;
     var ziel = panel.querySelector("h2, h1");
@@ -676,11 +614,6 @@ async function start(name) {
     var daten = await res.json();
     taxonomie = (daten.taxonomie && daten.taxonomie.gruppen) || [];
     (daten.produkte || []).forEach(function (produkt) { katalog.set(produkt.slug, produkt); });
-    try {
-      var aktionRes = await fetch(wurzel() + "data/aktuelles.json", { cache: "no-store" });
-      var aktionDaten = await aktionRes.json();
-      aktionenLive = Array.isArray(aktionDaten) ? aktionDaten : [];
-    } catch { aktionenLive = []; }
   } catch {
     modusAus();
     return;

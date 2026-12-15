@@ -94,19 +94,6 @@ html.amk-admin-offen { overflow: hidden; }
 .amk-admin-menu a,
 .amk-admin-menu button { width: 100%; justify-content: flex-start; min-height: 44px; }
 
-.amk-admin-kat {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  margin: 0.35rem 0.5rem 0.15rem;
-  padding: 0 0.9rem;
-  border-radius: 999px;
-  background: var(--footer-bg, #2e3236);
-  color: #fff;
-  font-weight: 700;
-  text-decoration: none;
-}
-
 .amk-admin-fehler {
   flex-basis: 100%;
   margin: 0;
@@ -591,5 +578,84 @@ dialog.editor .foto-werkzeug .btn {
   min-height: 44px;
   white-space: nowrap;
 }
-.bild-editor-hinweis { margin: 0.25rem 0.75rem; line-height: 1.35; }
+dialog.editor .foto-fehlt { margin: 0; }
+dialog.editor .nummer-zeile { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: end; }
+dialog.editor .nummer-zeile label { flex: 1 1 12rem; }
+dialog.editor .nummer-zeile .btn { flex: 0 0 auto; }
+dialog.editor .erweitert {
+  border: 1px solid #8a8578;
+  border-radius: 12px;
+  padding: 0.5rem 0.75rem;
+}
+dialog.editor .erweitert summary { min-height: 44px; cursor: pointer; font-weight: 700; }
+dialog.editor .check { display: flex; align-items: center; gap: 0.5rem; min-height: 44px; }
+dialog.editor .check input { width: 20px; height: 20px; min-height: 20px; margin: 0; }
+dialog.editor .zubehoer { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+dialog.editor .pill {
+  min-height: 44px;
+  border-radius: 999px;
+  border: 1px solid #8a8578;
+  background: #fff;
+  padding: 0 0.9rem;
+  cursor: pointer;
+}
+dialog.editor .pill.ist-an { background: var(--mode-1-bg, #f5b400); border-color: transparent; }
+dialog.editor .editor-layout { display: grid; gap: 0.75rem; }
+dialog.editor .live-karte .pkarte {
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 18rem);
+  overflow: hidden;
+  border: 1px solid #8a8578;
+  border-radius: 12px;
+  background: #fff;
+}
+dialog.editor .live-karte .pkarte-bild {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 3;
+  background: #f4f1ea;
+}
+dialog.editor .live-karte .pkarte-bild img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+@media (min-width: 800px) {
+  dialog.editor .editor-layout { grid-template-columns: 1.4fr 0.8fr; align-items: start; }
+  dialog.editor .live-karte { position: sticky; top: 0.75rem; }
+}
+.bild-editor {
+  width: 100vw;
+  height: 100dvh;
+  max-width: 100vw;
+  max-height: 100dvh;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: #141412;
+  color: #fff;
+}
+.bild-editor[open] { display: flex; flex-direction: column; }
+.bild-editor-kopf,
+.bild-editor-fuss,
+.bild-editor-werkzeug {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: center;
+  padding: 0.5rem 0.75rem;
+}
+.bild-editor-hinweis { flex: 1 1 100%; margin: 0; font-size: 0.95rem; line-height: 1.35; }
+.bild-editor-kopf { justify-content: space-between; }
+.bild-editor-kopf h2 { margin: 0; font-size: 1.1rem; }
+.bild-editor-buehne { flex: 1 1 auto; min-height: 0; }
+.bild-editor canvas { width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+.bild-editor .btn { color: #1a1a18; background: #fff; }
+.bild-editor .btn.ist-an { background: #f5b400; }
+.bild-editor .btn-prim { background: #76b729; }
+.bild-editor label { display: flex; align-items: center; gap: 0.35rem; min-height: 44px; }
+.bild-editor input[type="range"] { width: 8rem; }
 dialog.editor [hidden] { display: none !important; }

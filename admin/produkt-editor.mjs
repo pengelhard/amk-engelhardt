@@ -388,11 +388,8 @@ export function erstelleProduktSteuerung(hooks) {
       const kurzEintrag = hooks.kurz(editorSlug);
       if (kurzEintrag && kurzEintrag.bild) src = hooks.bildUrl(kurzEintrag.bild);
     }
-    if (src || (editorBilder[0] && editorBilder[0].pfad)) {
-      const img = doc.createElement("img");
-      img.alt = "";
-      setzeBildQuelle(img, editorBilder[0] || { vorschau: src, pfad: "", klein: "" });
-      bild.appendChild(img);
+    if (src || (editorBilder[0] && (editorBilder[0].pfad || editorBilder[0].vorschau))) {
+      bild.appendChild(bildKnoten(editorBilder[0] || { vorschau: src, pfad: "", klein: "" }));
     }
     const text = knoten(doc, "div", "pkarte-text");
     if ($("ed-status").value === "demnaechst") text.appendChild(knoten(doc, "span", "badge", "Demnächst"));
@@ -594,13 +591,17 @@ export function erstelleProduktSteuerung(hooks) {
     const roh = (bild.pfad && map[bild.pfad]) || (bild.klein && map[bild.klein]) || "";
     if (roh) {
       const url = blobUrlAusBase64(roh);
-      const datei = dateiAdresse(bild.pfad) || dateiAdresse(bild.klein);
-      if (url) return { vorschau: url, quelle: datei || url };
+      if (url) return { vorschau: url, quelle: url };
     }
-    return { vorschau: dateiAdresse(bild.pfad) || dateiAdresse(bild.klein), quelle: "" };
+    const datei = dateiAdresse(bild.pfad) || dateiAdresse(bild.klein);
+    return { vorschau: datei, quelle: datei };
   }
 
-  function setzeBildQuelle(img, bild) {
+  function fehlHinweis() {
+    return knoten(doc, "p", "lead foto-fehlt", "Dieses Foto liegt nur in dem Tab, in dem es hinzugefügt wurde.");
+  }
+
+  function bildKnoten(bild) {
     const quellen = [];
     const dazu = (url) => {
       if (url && !quellen.includes(url)) quellen.push(url);
@@ -608,14 +609,21 @@ export function erstelleProduktSteuerung(hooks) {
     dazu(bild.vorschau);
     dazu(dateiAdresse(bild.pfad));
     dazu(dateiAdresse(bild.klein));
+    if (!quellen.length) return fehlHinweis();
+    const img = doc.createElement("img");
+    img.alt = "";
     let n = 0;
     const weiter = () => {
-      if (n >= quellen.length) return;
+      if (n >= quellen.length) {
+        if (img.isConnected) img.replaceWith(fehlHinweis());
+        return;
+      }
       img.src = quellen[n];
       n += 1;
     };
     img.addEventListener("error", weiter);
     weiter();
+    return img;
   }
 
   function nachAenderung() {
@@ -631,9 +639,7 @@ export function erstelleProduktSteuerung(hooks) {
     const letzte = editorBilder.length - 1;
     editorBilder.forEach((bild, index) => {
       const karte = knoten(doc, "article", "foto-kachel");
-      const img = doc.createElement("img");
-      img.alt = "";
-      setzeBildQuelle(img, bild);
+      const img = bildKnoten(bild);
       const kopf = knoten(doc, "p", "foto-haupt", index === 0 ? "Hauptbild" : `Bild ${index + 1}`);
       const aktionen = knoten(doc, "div", "foto-aktionen");
       const leiste = knoten(doc, "div", "foto-leiste");
@@ -671,7 +677,10 @@ export function erstelleProduktSteuerung(hooks) {
       if (leiste.childElementCount) aktionen.appendChild(leiste);
       const werkzeug = knoten(doc, "div", "foto-werkzeug");
       const schnitt = fotoKnopf("Zuschneiden");
-      schnitt.addEventListener("click", () => { dateiOderUrl(bild.quelle || bild.vorschau, index); });
+      schnitt.addEventListener("click", () => {
+        const blob = [bild.quelle, bild.vorschau].find((url) => String(url || "").startsWith("blob:"));
+        dateiOderUrl(blob || bild.quelle || bild.vorschau, index);
+      });
       const weg = fotoKnopf("Löschen");
       weg.addEventListener("click", () => {
         const alt = editorBilder.splice(index, 1)[0];
