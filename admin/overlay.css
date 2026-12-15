@@ -10,6 +10,10 @@
   html.amk-admin-an .kat-leiste { top: calc(var(--amk-admin-h, 0px) + var(--h-header, 72px) + 1px); }
 }
 
+/* Einklappen der Gruppenbilder darf die Scrollposition nicht zurückziehen. */
+html.amk-admin-an,
+html.amk-admin-an body { overflow-anchor: none; }
+
 html.amk-admin-offen { overflow: hidden; }
 
 .amk-admin-leiste {
@@ -297,14 +301,16 @@ dialog.amk-admin-drawer[open] {
 
 .amk-admin-drawer legend { font-weight: 700; padding-inline: 0.25rem; }
 
-.amk-admin-drawer .schalter {
+.amk-admin-drawer .schalter,
+dialog.editor .schalter {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
   align-items: center;
 }
 
-.amk-admin-drawer .schalt {
+.amk-admin-drawer .schalt,
+dialog.editor .schalt {
   font: inherit;
   display: inline-flex;
   align-items: center;
@@ -317,9 +323,11 @@ dialog.amk-admin-drawer[open] {
   cursor: pointer;
 }
 
-.amk-admin-drawer .schalt.ist-an { background: var(--surface-brand, #f5b400); border-color: transparent; color: #1a1a18; }
+.amk-admin-drawer .schalt.ist-an,
+dialog.editor .schalt.ist-an { background: var(--surface-brand, #f5b400); border-color: transparent; color: #1a1a18; }
 
-.amk-admin-drawer .schalt.ist-kauf.ist-an { background: var(--mode-2-bg, #2e3236); color: #fff; border-color: transparent; }
+.amk-admin-drawer .schalt.ist-kauf.ist-an,
+dialog.editor .schalt.ist-kauf.ist-an { background: var(--mode-2-bg, #2e3236); color: #fff; border-color: transparent; }
 
 .amk-admin-aktionen {
   flex: none;

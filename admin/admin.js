@@ -265,8 +265,8 @@ import { erstelleProduktSteuerung, montiereProduktEditor } from "./produkt-edito
   };
 
   function bildUrl(pfad) {
-    if (!pfad || /^(?:[a-z]+:|\/\/)/i.test(pfad) || pfad.includes("..") || pfad.startsWith("/") || pfad.startsWith("\\")) return "";
-    return "../" + pfad;
+    if (!pfad || /^(?:[a-z]+:|\/\/)/i.test(pfad) || pfad.includes("..")) return "";
+    return "../" + String(pfad).replace(/^[/\\]+/, "");
   }
 
   async function api(pfad, optionen) {

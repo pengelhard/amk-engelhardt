@@ -31,6 +31,12 @@ function wurzel() {
   return tag.src.replace(/assets\/shell\.[^/?#]+\.js(?:[?#].*)?$/, "");
 }
 
+function bildUrl(pfad) {
+  var text = String(pfad || "").replace(/^[/\\]+/, "");
+  if (!text || text.indexOf("..") >= 0 || /^(?:[a-z]+:|\/\/)/i.test(text)) return "";
+  return wurzel() + text;
+}
+
 function lese(key) {
   try { return JSON.parse(localStorage.getItem(key) || "null"); } catch { return null; }
 }
@@ -466,7 +472,7 @@ function produktSteuerung() {
     felder: function (slug) { return (stufeLesen().felder || {})[slug] || null; },
     bilder: bilderHolen,
     belegt: function (slug) { return katalog.has(slug); },
-    bildUrl: function (pfad) { return wurzel() + String(pfad || "").replace(/^\//, ""); },
+    bildUrl: bildUrl,
     lade: async function (slug) {
       try {
         var res = await fetch(wurzel() + "api/admin/produkt?slug=" + encodeURIComponent(slug), {
@@ -524,7 +530,7 @@ function aktionSteuerung() {
   montiereAktionEditor(dialog);
   aktionUi = erstelleAktionSteuerung({
     bilder: bilderHolen,
-    bildUrl: function (pfad) { return wurzel() + String(pfad || "").replace(/^\//, ""); },
+    bildUrl: bildUrl,
     frage: overlayFrage,
     speichern: function (daten, bilder) {
       var stufe = stufeLesen();
