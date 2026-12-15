@@ -125,6 +125,18 @@ async function vorhandenesHauptbild(seite) {
   await bildGeladen(seite, "#live-karte img");
 }
 
+async function entwurfFotoSichtbar(seite) {
+  await seite.waitForSelector("#editor[open] .foto-kachel img[src^='blob:']");
+  await bildGeladen(seite, ".foto-kachel img[src^='blob:']");
+  await bildGeladen(seite, "#live-karte img");
+  const kachel = seite.locator(".foto-kachel").filter({ has: seite.locator("img[src^='blob:']") }).first();
+  await kachel.getByRole("button", { name: "Zuschneiden" }).click();
+  await seite.waitForSelector("#bild-editor[open] canvas");
+  assert.equal(await seite.locator("#editor-fehler").isHidden(), true);
+  await seite.locator("#bild-editor").getByRole("button", { name: "Abbrechen" }).click();
+  await seite.waitForFunction(() => !document.getElementById("bild-editor")?.open);
+}
+
 async function bildGeladen(seite, selektor, index = 0) {
   await seite.waitForFunction(({ selektor, index }) => {
     const img = document.querySelectorAll(selektor)[index];
@@ -585,34 +597,42 @@ test("Bildeditor, Kategorien, Drawer und Galerie", { skip, timeout: 180000 }, as
       };
       ask();
     });
+    async function routeAdmin(route) {
+      const url = route.request().url();
+      if (url.includes("/api/admin/me")) {
+        await route.fulfill({
+          status: 200,
+          contentType: "application/json",
+          body: JSON.stringify({ authenticated: true, user: { id: "michael", name: "Michael Engelhardt", role: "redaktion" } }),
+        });
+        return;
+      }
+      if (url.includes("/api/admin/produkt")) {
+        await route.fulfill({
+          status: 200,
+          contentType: "application/json",
+          body: JSON.stringify({
+            produkt: {
+              slug: "probe",
+              name: "Probe",
+              bilder: [{ pfad: "images/kk/bauzaun-10075.webp", alt: "Probe", breite: 1200, hoehe: 900, klein: "images/kk/bauzaun-10075-640.webp" }],
+            },
+          }),
+        });
+        return;
+      }
+      await route.fulfill({ status: 200, contentType: "application/json", body: "{}" });
+    }
     async function seiteMit(viewport) {
-      const seite = await browser.newPage({ viewport, hasTouch: true });
-      await seite.route("**/api/admin/**", async (route) => {
-        const url = route.request().url();
-        if (url.includes("/api/admin/me")) {
-          await route.fulfill({
-            status: 200,
-            contentType: "application/json",
-            body: JSON.stringify({ authenticated: true, user: { id: "michael", name: "Michael Engelhardt", role: "redaktion" } }),
-          });
-          return;
-        }
-        if (url.includes("/api/admin/produkt")) {
-          await route.fulfill({
-            status: 200,
-            contentType: "application/json",
-            body: JSON.stringify({
-              produkt: {
-                slug: "probe",
-                name: "Probe",
-                bilder: [{ pfad: "images/kk/bauzaun-10075.webp", alt: "Probe", breite: 1200, hoehe: 900, klein: "images/kk/bauzaun-10075-640.webp" }],
-              },
-            }),
-          });
-          return;
-        }
-        await route.fulfill({ status: 200, contentType: "application/json", body: "{}" });
-      });
+      const fenster = await browser.newContext({ viewport, hasTouch: true });
+      const seite = await fenster.newPage();
+      await seite.route("**/api/admin/**", routeAdmin);
+      return seite;
+    }
+    async function seiteImGleichenFenster(vorlage, viewport) {
+      const seite = await vorlage.context().newPage();
+      await seite.setViewportSize(viewport);
+      await seite.route("**/api/admin/**", routeAdmin);
       return seite;
     }
 
@@ -848,19 +868,48 @@ test("Bildeditor, Kategorien, Drawer und Galerie", { skip, timeout: 180000 }, as
     assert.equal(await erneut.locator("#editor-fehler").isHidden(), true);
     await erneut.locator("#bild-editor").getByRole("button", { name: "Abbrechen" }).click();
     await erneut.waitForFunction(() => !document.getElementById("bild-editor")?.open);
-    await erneut.evaluate(() => sessionStorage.removeItem("amk-admin-stufe2-bilder"));
+    const abgelegt = await erneut.evaluate(() => ({
+      lokal: localStorage.getItem("amk-admin-stufe2-bilder") || "",
+      sitzung: sessionStorage.getItem("amk-admin-stufe2-bilder"),
+    }));
+    assert.ok(abgelegt.lokal.length > 20);
+    assert.equal(abgelegt.sitzung, null);
+    await erneut.evaluate(() => {
+      sessionStorage.setItem("amk-admin-stufe2-bilder", localStorage.getItem("amk-admin-stufe2-bilder"));
+      localStorage.removeItem("amk-admin-stufe2-bilder");
+    });
     await erneut.reload({ waitUntil: "domcontentloaded" });
+    await erneut.waitForSelector(`#liste .zeile[data-slug="${slug}"]`);
     await erneut.locator(`#liste .zeile[data-slug="${slug}"]`).getByRole("button", { name: "Bearbeiten" }).click();
-    await erneut.waitForSelector("#editor[open] .foto-fehlt");
-    await bildGeladen(erneut, "#editor .foto-kachel img");
-    const ohneBytes = await erneut.locator("#editor .foto-kachel img").evaluateAll((liste) => ({
+    await entwurfFotoSichtbar(erneut);
+    const uebernommen = await erneut.evaluate(() => ({
+      lokal: localStorage.getItem("amk-admin-stufe2-bilder") || "",
+      sitzung: sessionStorage.getItem("amk-admin-stufe2-bilder"),
+    }));
+    assert.ok(uebernommen.lokal.length > 20);
+    assert.equal(uebernommen.sitzung, null);
+    const anderer = await seiteImGleichenFenster(erneut, { width: 1440, height: 900 });
+    await anderer.goto(`${base}/admin/`, { waitUntil: "domcontentloaded" });
+    await anderer.waitForSelector(`#liste .zeile[data-slug="${slug}"]`);
+    await anderer.locator(`#liste .zeile[data-slug="${slug}"]`).getByRole("button", { name: "Bearbeiten" }).click();
+    await entwurfFotoSichtbar(anderer);
+    await anderer.reload({ waitUntil: "domcontentloaded" });
+    await anderer.waitForSelector(`#liste .zeile[data-slug="${slug}"]`);
+    await anderer.locator(`#liste .zeile[data-slug="${slug}"]`).getByRole("button", { name: "Bearbeiten" }).click();
+    await entwurfFotoSichtbar(anderer);
+    await anderer.evaluate(() => localStorage.removeItem("amk-admin-stufe2-bilder"));
+    await anderer.reload({ waitUntil: "domcontentloaded" });
+    await anderer.locator(`#liste .zeile[data-slug="${slug}"]`).getByRole("button", { name: "Bearbeiten" }).click();
+    await anderer.waitForSelector("#editor[open] .foto-fehlt");
+    await bildGeladen(anderer, "#editor .foto-kachel img");
+    const ohneBytes = await anderer.locator("#editor .foto-kachel img").evaluateAll((liste) => ({
       fehlt: document.querySelectorAll("#editor .foto-fehlt").length,
       kaputt: liste.filter((img) => img.complete && img.naturalWidth === 0).length,
     }));
     assert.ok(ohneBytes.fehlt >= 1);
     assert.equal(ohneBytes.kaputt, 0);
+    await anderer.close();
     await erneut.close();
-
     const website = await seiteMit({ width: 1440, height: 900 });
     await website.goto(`${base}/mieten/?admin=1`, { waitUntil: "domcontentloaded" });
     await website.waitForSelector(".pkarte .amk-admin-edit");
@@ -878,10 +927,16 @@ test("Bildeditor, Kategorien, Drawer und Galerie", { skip, timeout: 180000 }, as
     await website.waitForSelector(".pkarte .amk-admin-edit");
     await website.locator(`.pkarte:has(a[href="${produktHref}"]) .amk-admin-edit`).click();
     await website.waitForSelector("#editor[open] .foto-kachel img");
-    const webBild = website.locator(".foto-kachel img[src^='blob:']").first();
-    await webBild.waitFor();
-    await bildGeladen(website, ".foto-kachel img[src^='blob:']");
-    await bildGeladen(website, "#live-karte img");
+    await entwurfFotoSichtbar(website);
+    const webSpeicher = await website.evaluate(() => sessionStorage.getItem("amk-admin-stufe2-bilder"));
+    assert.equal(webSpeicher, null);
+    const webAnderer = await seiteImGleichenFenster(website, { width: 390, height: 844 });
+    await webAnderer.goto(`${base}/mieten/?admin=1`, { waitUntil: "domcontentloaded" });
+    await webAnderer.waitForSelector(".pkarte .amk-admin-edit");
+    await webAnderer.locator(`.pkarte:has(a[href="${produktHref}"]) .amk-admin-edit`).click();
+    await entwurfFotoSichtbar(webAnderer);
+    await webAnderer.close();
+    await website.evaluate(() => localStorage.removeItem("amk-admin-stufe2-bilder"));
     await website.close();
 
     const kaputt = await seiteMit({ width: 1440, height: 900 });

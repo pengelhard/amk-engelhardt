@@ -5,11 +5,15 @@ import test from "node:test";
 import { fileURLToPath } from "node:url";
 import {
   BEARBEITEN,
+  BILDER_KEY,
   aktuellBildId,
   entwurfBody,
+  fuehreBilderZusammen,
+  liesBildspeicher,
   modusAktiv,
   overlayNachMe,
   sammelAktion,
+  schreibeBildspeicher,
   sortierungNachReihe,
   zaehleAenderungen,
 } from "../admin/entwurf-kern.mjs";
@@ -132,4 +136,40 @@ test("Aktuelles-Zuschnitt bleibt in der Bildprüfung, die Sperre bleibt", () => 
   assert.match(headers, /X-Robots-Tag: noindex, nofollow/);
   assert.match(headers, /Cache-Control: no-store/);
   assert.equal(fs.readFileSync(path.join(root, "robots.txt"), "utf8").includes("Disallow: /"), true);
+});
+
+function bildSpeicher(werte) {
+  const map = new Map(Object.entries(werte || {}));
+  return {
+    getItem(key) { return map.has(key) ? map.get(key) : null; },
+    setItem(key, value) { map.set(key, String(value)); },
+    removeItem(key) { map.delete(key); },
+  };
+}
+
+test("Entwurfsfotos liegen lokal und übernehmen alte Sitzungsbytes", () => {
+  assert.equal(BILDER_KEY, "amk-admin-stufe2-bilder");
+  const nurSitzung = bildSpeicher();
+  const sitzung = bildSpeicher({ [BILDER_KEY]: JSON.stringify({ "images/produkte/a.webp": "SITZ" }) });
+  const ueber = liesBildspeicher(nurSitzung, sitzung);
+  assert.equal(ueber["images/produkte/a.webp"], "SITZ");
+  assert.equal(sitzung.getItem(BILDER_KEY), null);
+  assert.match(nurSitzung.getItem(BILDER_KEY), /SITZ/);
+  const lokal = bildSpeicher({ [BILDER_KEY]: JSON.stringify({ "images/produkte/a.webp": "NEU", "images/produkte/b.webp": "B" }) });
+  const alt = bildSpeicher({ [BILDER_KEY]: JSON.stringify({ "images/produkte/a.webp": "ALT", "images/produkte/c.webp": "C" }) });
+  assert.equal(fuehreBilderZusammen(
+    { "images/produkte/a.webp": "NEU", "images/produkte/b.webp": "B" },
+    { "images/produkte/a.webp": "ALT", "images/produkte/c.webp": "C" },
+  )["images/produkte/a.webp"], "NEU");
+  const zusammen = liesBildspeicher(lokal, alt);
+  assert.equal(zusammen["images/produkte/a.webp"], "NEU");
+  assert.equal(zusammen["images/produkte/c.webp"], "C");
+  assert.equal(alt.getItem(BILDER_KEY), null);
+  assert.equal(schreibeBildspeicher(lokal, alt, {}), true);
+  assert.equal(lokal.getItem(BILDER_KEY), null);
+  const voll = bildSpeicher();
+  const bleibt = bildSpeicher({ [BILDER_KEY]: JSON.stringify({ "images/produkte/a.webp": "BLEIBT" }) });
+  voll.setItem = () => { throw new Error("voll"); };
+  assert.equal(schreibeBildspeicher(voll, bleibt, { "images/produkte/a.webp": "NEU" }), false);
+  assert.match(bleibt.getItem(BILDER_KEY), /BLEIBT/);
 });

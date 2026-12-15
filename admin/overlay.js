@@ -8,7 +8,9 @@ import {
   entwurfBody,
   imEntwurf,
   leereStufe,
+  liesBildspeicher,
   overlayNachMe,
+  schreibeBildspeicher,
   setzeSchnell,
   zaehleAenderungen,
 } from "./entwurf-kern.mjs";
@@ -45,22 +47,21 @@ function schreibe(key, wert) {
 
 function stufeLesen() {
   var stufe = leereStufe(lese(STUFE_KEY));
-  try { stufe.bilder = JSON.parse(sessionStorage.getItem(STUFE_KEY + "-bilder") || "{}") || {}; } catch { stufe.bilder = {}; }
+  stufe.bilder = liesBildspeicher(localStorage, sessionStorage);
   return stufe;
 }
 
 function stufeSchreiben(stufe) {
   var kopie = leereStufe(stufe);
+  var bilder = stufe && Object.prototype.hasOwnProperty.call(stufe, "bilder") ? (stufe.bilder || {}) : (bildSpeicher || {});
   delete kopie.bilder;
   schreibe(STUFE_KEY, kopie);
-  try {
-    var bilder = bildSpeicher || (stufe && stufe.bilder) || {};
-    if (bilder && Object.keys(bilder).length) sessionStorage.setItem(STUFE_KEY + "-bilder", JSON.stringify(bilder));
-  } catch { /* Bilder bleiben im Speicher dieser Seite. */ }
+  bildSpeicher = bilder;
+  schreibeBildspeicher(localStorage, sessionStorage, bilder);
 }
 
 function bilderHolen() {
-  if (!bildSpeicher) bildSpeicher = stufeLesen().bilder;
+  if (!bildSpeicher) bildSpeicher = liesBildspeicher(localStorage, sessionStorage);
   return bildSpeicher;
 }
 
@@ -376,8 +377,7 @@ async function allesVerwerfen(name) {
   });
   if (!ja) return;
   schreibe(ENTWURF_KEY, {});
-  stufeSchreiben({ felder: {}, neu: {}, taxonomie: null, aktuelles: null, texte: null });
-  try { sessionStorage.removeItem(STUFE_KEY + "-bilder"); } catch { /* leer */ }
+  stufeSchreiben({ felder: {}, neu: {}, bilder: {}, taxonomie: null, aktuelles: null, texte: null });
   leisteZeichnen(name);
   markiere();
   overlayToast("Änderungen verworfen");
@@ -428,8 +428,7 @@ async function veroeffentlichen(name, knopf) {
   Object.keys(entwurf).forEach(function (slug) { live[slug] = Object.assign({}, live[slug] || {}, entwurf[slug]); });
   schreibe(LIVE_KEY, live);
   schreibe(ENTWURF_KEY, {});
-  stufeSchreiben({ felder: {}, neu: {}, taxonomie: null, aktuelles: null, texte: null });
-  try { sessionStorage.removeItem(STUFE_KEY + "-bilder"); } catch { /* leer */ }
+  stufeSchreiben({ felder: {}, neu: {}, bilder: {}, taxonomie: null, aktuelles: null, texte: null });
   leisteZeichnen(name);
   markiere();
   fehlerZeigen("");
