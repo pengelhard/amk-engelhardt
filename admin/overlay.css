@@ -549,7 +549,39 @@ dialog.editor .datei-input {
   clip: rect(0, 0, 0, 0);
 }
 
-dialog.editor .foto-liste { display: grid; gap: 0.5rem; }
+dialog.editor .foto-liste {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+  gap: 0.5rem;
+}
+dialog.editor .foto-kachel {
+  display: grid;
+  gap: 0.35rem;
+  padding: 0.4rem;
+  border: 1px solid #8a8578;
+  border-radius: 12px;
+}
 dialog.editor .foto-kachel img { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; background: #f4f1ea; }
-dialog.editor .foto-aktionen { display: flex; flex-wrap: wrap; gap: 0.25rem; }
+dialog.editor .foto-haupt { margin: 0; font-weight: 700; }
+dialog.editor .foto-aktionen { display: grid; gap: 0.35rem; }
+dialog.editor .foto-leiste,
+dialog.editor .foto-werkzeug { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: stretch; }
+dialog.editor .foto-pfeil {
+  flex: 0 0 44px;
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0;
+  font-size: 1.35rem;
+  line-height: 1;
+}
+dialog.editor .foto-haupt-btn,
+dialog.editor .foto-werkzeug .btn {
+  flex: 1 1 8rem;
+  min-width: 44px;
+  min-height: 44px;
+  white-space: nowrap;
+}
+.bild-editor-hinweis { margin: 0.25rem 0.75rem; line-height: 1.35; }
 dialog.editor [hidden] { display: none !important; }

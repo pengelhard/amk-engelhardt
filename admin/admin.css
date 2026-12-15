@@ -923,7 +923,7 @@ dialog.editor form {
 
 .foto-liste {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
   gap: var(--s-3);
 }
 
@@ -946,12 +946,37 @@ dialog.editor form {
 
 .foto-haupt { margin: 0; font-size: var(--fs-2); font-weight: 700; }
 
-.foto-aktionen { display: flex; flex-wrap: wrap; gap: 0.25rem; }
+.foto-aktionen { display: grid; gap: 0.35rem; }
+
+.foto-leiste,
+.foto-werkzeug {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  align-items: stretch;
+}
 
 .foto-btn {
   min-height: 44px;
+  min-width: 44px;
   padding: 0 0.55rem;
   font-size: var(--fs-2);
+}
+
+.foto-pfeil {
+  flex: 0 0 44px;
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+  padding: 0;
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+.foto-haupt-btn,
+.foto-werkzeug .foto-btn {
+  flex: 1 1 8rem;
+  white-space: nowrap;
 }
 
 #foto-hinzu,
@@ -1010,6 +1035,13 @@ dialog.editor form {
   gap: 0.4rem;
   align-items: center;
   padding: 0.5rem 0.75rem;
+}
+
+.bild-editor-hinweis {
+  flex: 1 1 100%;
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.35;
 }
 
 .bild-editor-kopf { justify-content: space-between; }
