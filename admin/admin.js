@@ -2,7 +2,9 @@ import { erstelleAktionSteuerung, montiereAktionEditor } from "./aktion-editor.m
 import {
   entwurfBody as baueEntwurf,
   imEntwurf as kernImEntwurf,
+  liesBildspeicher,
   sammelAktion,
+  schreibeBildspeicher,
   sortierungNachReihe,
 } from "./entwurf-kern.mjs";
 import { erstelleProduktSteuerung, montiereProduktEditor } from "./produkt-editor.mjs";
@@ -42,8 +44,7 @@ import { erstelleProduktSteuerung, montiereProduktEditor } from "./produkt-edito
   var stufe = lese(STUFE) || { felder: {}, neu: {}, bilder: {}, taxonomie: null, aktuelles: null, texte: null };
   if (!stufe.felder) stufe.felder = {};
   if (!stufe.neu) stufe.neu = {};
-  stufe.bilder = {};
-  try { stufe.bilder = JSON.parse(sessionStorage.getItem(STUFE + "-bilder") || "{}") || {}; } catch { stufe.bilder = {}; }
+  stufe.bilder = liesBildspeicher(localStorage, sessionStorage);
   var inhalte = null;
   var bereichName = "sortiment";
   var editorSlug = "";
@@ -342,12 +343,10 @@ import { erstelleProduktSteuerung, montiereProduktEditor } from "./produkt-edito
     };
     try {
       localStorage.setItem(STUFE, JSON.stringify(kopie));
-      if (stufe.bilder && Object.keys(stufe.bilder).length) {
-        sessionStorage.setItem(STUFE + "-bilder", JSON.stringify(stufe.bilder));
-      }
     } catch {
-      /* Bilder bleiben im Speicher dieser Seite. */
+      /* Der Entwurf ohne Bildbytes bleibt im Speicher dieser Seite. */
     }
+    schreibeBildspeicher(localStorage, sessionStorage, stufe.bilder);
   }
 
   function istPapierkorb(slug) {
@@ -1215,7 +1214,6 @@ import { erstelleProduktSteuerung, montiereProduktEditor } from "./produkt-edito
     stufe = { felder: {}, neu: {}, bilder: {}, taxonomie: null, aktuelles: null, texte: null };
     schreibe(ENTWURF, entwurf);
     speichereStufe();
-    sessionStorage.removeItem(STUFE + "-bilder");
     document.getElementById("erfolg").hidden = true;
     document.getElementById("erfolg").textContent = "";
     zeichneListe();
@@ -1270,7 +1268,6 @@ import { erstelleProduktSteuerung, montiereProduktEditor } from "./produkt-edito
     schreibe(ENTWURF, entwurf);
     schreibe(LIVE, optimistisch);
     speichereStufe();
-    sessionStorage.removeItem(STUFE + "-bilder");
     erfolg.hidden = true;
     erfolg.textContent = "";
     fehler.hidden = true;

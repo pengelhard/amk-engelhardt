@@ -5,6 +5,7 @@
 
 export const ENTWURF_KEY = "amk-admin-entwurf";
 export const STUFE_KEY = "amk-admin-stufe2";
+export const BILDER_KEY = `${STUFE_KEY}-bilder`;
 export const LIVE_KEY = "amk-admin-optimistisch";
 export const MODUS_KEY = "schaltzentrale";
 export const SCHNELL = ["status", "mieten", "kaufen", "kategorie", "unterkategorie"];
@@ -47,6 +48,55 @@ export function leereStufe(roh) {
     aktuelles: Array.isArray(stufe.aktuelles) ? stufe.aktuelles : null,
     texte: istObjekt(stufe.texte) ? stufe.texte : null,
   };
+}
+
+function bildMap(roh) {
+  if (!istObjekt(roh)) return {};
+  const aus = {};
+  for (const key of Object.keys(roh)) {
+    if (typeof roh[key] === "string" && roh[key]) aus[key] = roh[key];
+  }
+  return aus;
+}
+
+function leseBildJson(speicher) {
+  if (!speicher || typeof speicher.getItem !== "function") return {};
+  try {
+    return bildMap(JSON.parse(speicher.getItem(BILDER_KEY) || "null"));
+  } catch {
+    return {};
+  }
+}
+
+export function fuehreBilderZusammen(lokal, sitzung) {
+  return { ...bildMap(sitzung), ...bildMap(lokal) };
+}
+
+export function schreibeBildspeicher(lokal, sitzung, bilder) {
+  const map = bildMap(bilder);
+  if (!Object.keys(map).length) {
+    try { lokal.removeItem(BILDER_KEY); } catch { /* Der Stand bleibt, wenn der Speicher gesperrt ist. */ }
+    try { if (sitzung) sitzung.removeItem(BILDER_KEY); } catch { /* Altbestand. */ }
+    return true;
+  }
+  try {
+    lokal.setItem(BILDER_KEY, JSON.stringify(map));
+  } catch {
+    return false;
+  }
+  try { if (sitzung) sitzung.removeItem(BILDER_KEY); } catch { /* Der lokale Stand gilt. */ }
+  return true;
+}
+
+export function liesBildspeicher(lokal, sitzung) {
+  const ausLokal = leseBildJson(lokal);
+  const ausSitzung = leseBildJson(sitzung);
+  const bilder = fuehreBilderZusammen(ausLokal, ausSitzung);
+  const sitzungHat = Object.keys(ausSitzung).length > 0;
+  const lokalGleich = Object.keys(ausLokal).length === Object.keys(bilder).length
+    && Object.keys(bilder).every((key) => ausLokal[key] === bilder[key]);
+  if (sitzungHat || !lokalGleich) schreibeBildspeicher(lokal, sitzung, bilder);
+  return bilder;
 }
 
 export function imEntwurf(entwurf, stufeRoh, slug) {
