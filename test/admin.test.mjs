@@ -328,6 +328,11 @@ test("Katalogindex ist schlank und wie der Katalog sortiert", () => {
   assert.equal(zaun.istKatalogkarte, true);
   assert.equal(zaun.istVerkehrszeichen, false);
   assert.equal(zaun.hatFoto, true);
+  const eng = daten.produkte.find((produkt) => produkt.slug === "bauzaun-10075-1");
+  assert.deepEqual(eng.bilder.map((bild) => bild.pfad), [
+    "images/kk/bauzaun-10075-1.webp",
+    "images/produkte/bauzaun-10075-1-kk-1.webp",
+  ]);
   assert.equal(zaun.status, "verfuegbar");
   assert.equal(schild.istVerkehrszeichen, true);
   assert.equal(schild.istKatalogkarte, false);

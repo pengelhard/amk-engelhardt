@@ -3,6 +3,7 @@
  * Der Zuschnitt läuft über admin/bildeditor.mjs.
  */
 
+import { vereinigeBilder } from "./entwurf-kern.mjs";
 import { oeffneBildeditor } from "./bildeditor.mjs";
 
 const STATUS = [
@@ -932,6 +933,10 @@ export function erstelleProduktSteuerung(hooks) {
       const voll = hooks.lade ? await hooks.lade(slug) : null;
       const kurz = (hooks.kurz && hooks.kurz(slug)) || {};
       const extra = (hooks.felder && hooks.felder(slug)) || {};
+      const ausKurz = Array.isArray(kurz.bilder) && kurz.bilder.some((bild) => bild && bild.pfad)
+        ? kurz.bilder
+        : (kurz.bild ? [{ pfad: kurz.bild, klein: kurz.bildSmall || "", alt: kurz.name || "", breite: kurz.width || 1200, hoehe: kurz.height || 900 }] : []);
+      const veroeffentlicht = voll && Array.isArray(voll.bilder) ? voll.bilder : ausKurz;
       if (voll) daten = Object.assign({}, voll, extra);
       else {
         daten = Object.assign({
@@ -943,7 +948,7 @@ export function erstelleProduktSteuerung(hooks) {
           beschreibung: "",
           technische_daten: [],
           zubehoer: kurz.zubehoer || [],
-          bilder: kurz.bild ? [{ pfad: kurz.bild, alt: kurz.name || "", breite: 1200, hoehe: 900, klein: "" }] : [],
+          bilder: ausKurz,
           status: kurz.status || "ausgeblendet",
           mieten: kurz.mieten === true,
           kaufen: kurz.kaufen !== false,
@@ -953,6 +958,11 @@ export function erstelleProduktSteuerung(hooks) {
         $("editor-fehler").hidden = false;
         $("editor-fehler").textContent = "Die volle Produktdatei lädt über die Anmeldung. Es werden nur Felder gespeichert, die du hier änderst.";
       }
+      const map = bilder();
+      daten.bilder = vereinigeBilder(Array.isArray(extra.bilder) ? extra.bilder : null, veroeffentlicht, (bild) => {
+        const roh = (bild.pfad && map[bild.pfad]) || (bild.klein && map[bild.klein]) || "";
+        return Boolean(blobUrlAusBase64(roh));
+      });
     }
     editorBasis = daten;
     $("ed-name").value = daten.name || "";
